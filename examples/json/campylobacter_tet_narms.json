@@ -1,0 +1,1 @@
+{"reference": {"thresholds": [0.125, 0.25, 0.5, 1, 2, 4, 8, 16, 32, 64], "counts": [3, 6, 3, 1, 0, 0, 0, 0, 2, 6, 13], "iid": true, "unit": "mg/L", "label": "Campylobacter, tetracycline, NARMS (archived example)"}}

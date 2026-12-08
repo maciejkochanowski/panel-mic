@@ -1,0 +1,14 @@
+{
+  "title": "Panel-MIC: deciding whether MIC90, P95 and P99 lie within the dilution panel",
+  "upload_type": "software",
+  "description": "Python implementation of the counting rule that decides from the counts at the highest tested concentration whether MIC90, P95 and P99 lie within the dilution panel, above it or cannot be placed, with the reporting phrase and next step of the article and its calculator page (docs/index.html).",
+  "creators": [
+    {
+      "name": "Kochanowski, Maciej",
+      "orcid": "0000-0002-9982-3028",
+      "affiliation": "Department of Bacteriology and Bacterial Animal Diseases, National Veterinary Research Institute, Puławy, Poland"
+    }
+  ],
+  "license": "MIT",
+  "keywords": ["minimum inhibitory concentration", "MIC90", "antimicrobial susceptibility testing", "dilution panel", "exact binomial limits"]
+}

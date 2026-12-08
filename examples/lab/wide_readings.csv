@@ -1,0 +1,11 @@
+isolate,species,panel,TET,CIP
+w01,Salmonella,CMV4AGNF,<=4,<=0.015
+w02,Salmonella,CMV4AGNF,<=4,0.03
+w03,Salmonella,CMV4AGNF,8,<=0.015
+w04,Salmonella,CMV4AGNF,>32,0.06
+w05,Salmonella,CMV4AGNF,<=4,0.03
+w06,Salmonella,CMV4AGNF,16,<=0.015
+w07,Salmonella,CMV4AGNF,<=4,NT
+w08,Salmonella,CMV4AGNF,>32,0.25
+w09,Salmonella,CMV4AGNF,<=4,0.03
+w10,Salmonella,CMV4AGNF,32,>2

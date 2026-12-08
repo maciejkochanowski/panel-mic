@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "panel-mic"
+dynamic = ["version"]
+description = "Deciding whether MIC90, P95 and P99 lie within the dilution panel, from the counts at the highest tested concentration"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{name = "Maciej Kochanowski", email = "maciej.kochanowski@piwet.pulawy.pl"}]
+keywords = ["MIC", "MIC90", "antimicrobial susceptibility testing", "dilution panel", "exact binomial limits"]
+dependencies = ["scipy>=1.11"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov", "build", "setuptools>=77", "wheel"]
+excel = ["openpyxl>=3.1"]
+[project.scripts]
+panel-mic = "panel_mic.cli:main"
+[project.urls]
+Repository = "https://github.com/maciejkochanowski/panel-mic"
+Calculator = "https://maciejkochanowski.github.io/panel-mic/"
+Documentation = "https://github.com/maciejkochanowski/panel-mic/blob/main/docs/METHOD.md"
+Issues = "https://github.com/maciejkochanowski/panel-mic/issues"
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.setuptools.dynamic]
+version = {attr = "panel_mic._version.__version__"}
+[tool.setuptools.package-data]
+panel_mic = ["py.typed"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = "-q"
+[tool.coverage.run]
+source = ["panel_mic"]
+branch = true
+[tool.coverage.report]
+show_missing = true

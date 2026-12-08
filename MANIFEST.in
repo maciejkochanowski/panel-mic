@@ -1,0 +1,19 @@
+include LICENSE NOTICE.md README.md CHANGELOG.md CITATION.cff
+include SOURCE_MANIFEST.json .zenodo.json
+include docs/.nojekyll
+recursive-include .github *.yml
+recursive-include src/panel_mic *.py py.typed
+recursive-include docs *.md *.txt *.html *.png
+recursive-include tools *.py
+recursive-include examples *.py *.json *.csv *.xlsx *.tsv *.md
+recursive-include tests *.py
+prune audit
+prune data
+prune figures
+prune manuscript
+prune protocol
+prune results
+prune submission
+prune wheelhouse
+prune workflow
+global-exclude __pycache__ *.py[cod]

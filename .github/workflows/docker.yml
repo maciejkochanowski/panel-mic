@@ -1,0 +1,94 @@
+name: docker
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  image:
+    name: image (${{ matrix.arch }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [amd64, arm64]
+    env:
+      GH_TOKEN: ${{ github.token }}
+      IMAGE: panel-mic:3.0.0
+      PLATFORM: linux/${{ matrix.arch }}
+      OUT: panel-mic_3.0.0_docker_linux-${{ matrix.arch }}.tar.gz
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the release files
+        run: |
+          mkdir dist
+          gh release download v3.0.0 --pattern 'panel_mic-3.0.0*' --dir dist
+          sha256sum dist/*
+      - uses: docker/setup-qemu-action@v3
+        if: matrix.arch == 'arm64'
+      - uses: docker/setup-buildx-action@v3
+      - name: Build the image (runs the 659 tests)
+        run: docker buildx build --platform "$PLATFORM" --file docker/Dockerfile --tag "$IMAGE" --load --progress plain .
+      - name: Save the image
+        run: |
+          docker save "$IMAGE" | gzip -n -9 > "$OUT"
+          sha256sum "$OUT" | tee "$OUT.sha256"
+      - name: Load the saved file and run it
+        run: |
+          docker image rm "$IMAGE"
+          docker load --input "$OUT"
+          docker run --rm --platform "$PLATFORM" "$IMAGE" --version | tee version.txt
+          grep -qx "panel-mic 3.0.0" version.txt
+          mkdir check
+          for f in examples/json/table4_*.json; do
+            docker run --rm --platform "$PLATFORM" -v "$PWD/examples:/data/examples:ro" "$IMAGE" analyse "$f" > "check/$(basename "$f" .json).txt"
+          done
+          docker run --rm --platform "$PLATFORM" --entrypoint tail "$IMAGE" -n 3 /usr/share/doc/panel-mic/test-report.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: image-${{ matrix.arch }}
+          path: |
+            ${{ env.OUT }}
+            ${{ env.OUT }}.sha256
+            version.txt
+            check/
+          compression-level: 0
+          retention-days: 30
+      - name: Attach the image to the release
+        if: github.event_name == 'release'
+        run: gh release upload v3.0.0 "$OUT" "$OUT.sha256" --clobber
+
+  compare:
+    needs: image
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run the examples without Docker
+        run: |
+          mkdir dist native
+          gh release download v3.0.0 --pattern 'panel_mic-3.0.0-py3-none-any.whl' --dir dist
+          python -m pip install --no-deps --require-hashes --only-binary=:all: -r docker/requirements.txt
+          python -m pip install --no-deps --no-index dist/panel_mic-3.0.0-py3-none-any.whl
+          for f in examples/json/table4_*.json; do
+            panel-mic analyse "$f" > "native/$(basename "$f" .json).txt"
+          done
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: image-*
+          path: artifacts
+      - name: Compare amd64, arm64 and the wheel
+        run: |
+          ls native
+          diff -r native artifacts/image-amd64/check
+          diff -r native artifacts/image-arm64/check
+          echo "The Table 4 examples give identical output on amd64, on arm64 and without Docker."
