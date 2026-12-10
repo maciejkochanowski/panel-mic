@@ -1,0 +1,1 @@
+{"reference": {"thresholds": [1, 2, 4, 8, 16, 32, 64], "counts": [0, 6, 10, 2, 1, 5, 18, 119], "iid": true, "unit": "mg/L", "label": "C. jejuni, nalidixic acid, Spain 2016"}, "percentiles": [0.9]}

@@ -85,6 +85,6 @@ def test_design_effect_is_checked(d):
 
 def test_command_line(capsys):
     assert main(['analyse', str(EXAMPLES/'table4_within_spain_2016_STR.json'), '--percentile', '0.9', '--design-effect', '1.65']) == 0
-    assert 'design effect 1.65, effective n = 97.58' in capsys.readouterr().out
+    assert 'design effect 1.65, effective n = 97.58' in ' '.join(capsys.readouterr().out.split())
     with pytest.raises(SystemExit):
         main(['certify', str(EXAMPLES/'certify_bdq.json'), '--design-effect', '2'])

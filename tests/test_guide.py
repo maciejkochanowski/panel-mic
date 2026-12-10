@@ -28,20 +28,25 @@ def first_cells(text):
 def folder(tmp_path, monkeypatch):
     shutil.copytree(ROOT/'examples', tmp_path/'examples')
     monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv('SOURCE_DATE_EPOCH', '1796774400')   # the reports shown in the guide are dated 9 December 2026
     return tmp_path
 
 
 @pytest.mark.parametrize('code,shown', RUNS)
 def test_commands_print_what_the_guide_shows(code, shown, folder, capsys):
+    """A shown output is the whole output, its first lines when it ends with '...', or, when it also starts with
+    '...', lines that appear together somewhere in the output."""
     for line in code.strip().splitlines():
         assert line.startswith('panel-mic ')
         assert main(shlex.split(line)[1:]) == 0
     if shown is not None:
         out, want = capsys.readouterr().out.splitlines(), shown.rstrip('\n').splitlines()
-        if want[-1] == '...':
-            want = want[:-1]
-            out = out[:len(want)]
-        assert out == want
+        head, tail = want[0] == '...', want[-1] == '...'
+        want = want[head:len(want) - tail]
+        if head:
+            assert any(out[k:k + len(want)] == want for k in range(len(out) - len(want) + 1)), want
+        else:
+            assert (out[:len(want)] if tail else out) == want
 
 
 def test_results_table_columns(folder):

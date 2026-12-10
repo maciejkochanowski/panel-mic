@@ -4,6 +4,7 @@ from numbers import Integral, Real
 import math
 import json
 from .errors import ValidationError
+from .shared import message
 
 MAX_INTEGER = 2**53 - 1
 
@@ -14,21 +15,21 @@ def integer(value, name, minimum=0):
 
 def real(value, name, *, minimum=None, maximum=None, open_min=False, open_max=False):
     if isinstance(value, bool) or not isinstance(value, Real) or not math.isfinite(value):
-        raise ValidationError(f'{name} must be a finite real number')
+        raise ValidationError(message('value_real', name=name))
     value = float(value)
     if minimum is not None and (value < minimum or (open_min and value == minimum)):
-        raise ValidationError(f'{name} is below its permitted range')
+        raise ValidationError(message('value_below', name=name))
     if maximum is not None and (value > maximum or (open_max and value == maximum)):
-        raise ValidationError(f'{name} is above its permitted range')
+        raise ValidationError(message('value_above', name=name))
     return value
 
 def grid(values):
     try:
         values = tuple(real(x, 'concentration', minimum=0, open_min=True) for x in values)
     except TypeError as exc:
-        raise ValidationError('concentrations must be a sequence') from exc
+        raise ValidationError(message('grid_sequence')) from exc
     if not values or any(a >= b for a,b in zip(values, values[1:])):
-        raise ValidationError('concentrations must be nonempty, strictly increasing and distinct')
+        raise ValidationError(message('grid_order'))
     return values
 
 def _metadata_keys(value):

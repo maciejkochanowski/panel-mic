@@ -1,0 +1,128 @@
+Panel-MIC {VERSION} report                                         9 December 2026
+Readings: othernames.csv, 2 rows in 1 group
+  SHA-256 {SHA-256 of othernames.csv}
+Panels: narms_batch_demo_panels.json
+  SHA-256 {SHA-256 of narms_batch_demo_panels.json}
+Columns: Species, Antibiotic as drug, MIC value as MIC readings; no panel
+  column
+Settings: two-sided 95% confidence; design effect 1 (no clustering assumed);
+  MIC90, P95 and P99
+Isolates: declared independent and representative; Panel-MIC cannot check this
+To reproduce: panel-mic analyse tests/golden/inputs/othernames.csv --panels
+  examples/lab/narms_batch_demo_panels.json --independent-isolates
+Software: Panel-MIC {VERSION}; the rule and its thresholds are those of version
+  3.0.0, and the lines marked Version 3.0.0 wording repeat its words.
+
+==============================================================================
+1 SUMMARY
+1 group from 2 rows, refused (see 3 Problems and notes).
+
+MIC90 FOR THE REPORT
+  1  Salmonella, TET (no tested concentrations declared)
+     not analysed                          refused
+     next step: See 3 Problems and notes.
+
+WORK LIST
+Fix the problems and run again
+  1 Salmonella, TET: see 3 Problems and notes
+
+==============================================================================
+2 GROUPS
+------------------------------------------------------------------------------
+Group 1 of 1: Salmonella, TET
+Refused: no decision for this group. See 3 Problems and notes.
+Rows: 2 in the table, 0 without a reading; repeated isolates not checked (no
+isolate column chosen).
+
+==============================================================================
+3 PROBLEMS AND NOTES
+PROBLEMS
+1 group refused.
+
+Salmonella, TET: refused, no decision.
+  The readings have no panel column, and no concentrations are declared
+  without a panel name (declared: "CMV4AGNF"). Declare the tested
+  concentrations of TET without a panel name (in a panel table, leave the
+  panel cell empty), add a panel column to the readings, or name the panel of
+  all rows with --panel-name.
+  Code: PANEL_NOT_DECLARED
+
+NOTES
+No row was set aside: every row of the table was used.
+
+==============================================================================
+4 WHAT THE TERMS MEAN
+U    The highest tested concentration: the top well of the panel for the drug,
+     from the panel declaration (the plate layout). Panel-MIC never takes U
+     from the readings: a drug can have no reading near the top of its panel.
+n    Isolates with a reading, each isolate counted once. Rows without a
+     reading are not counted.
+A    Readings above U: growth in every well, recorded as >U (for example >32).
+M    Readings unclear at U, which may lie on either side of it: growth in the
+     top well with a skipped well below it, trailing or hazy growth at U,
+     readers or methods that disagree, or a result recorded as ≥U or as above
+     a concentration lower than U. After a re-read or retest, replace the old
+     reading in its row; do not add a row (the first row of an isolate is the
+     one counted).
+population
+     All isolates of this species from the source, region and period that the
+     sample stands for (for example all Salmonella from broiler flocks of the
+     country in 2026), not only the isolates tested.
+within the panel
+     The population percentile lies at or below U, so the panel can locate it:
+     report the sample value with its 95% interval, not U, the top of the
+     panel (at the confidence level in Settings).
+above the panel
+     The population percentile lies above U: report >U; only concentrations
+     well above U would give a value (at the confidence level in Settings).
+unresolved: too few isolates
+     Too few isolates to place the percentile within the panel, whatever they
+     read: even with no reading above U, the share of the population above U
+     could still be more than 10% for MIC90. Within the panel needs at least
+     36 isolates for MIC90, 72 for P95 and 368 for P99 at 95% confidence.
+     Report not determined; more isolates, or a larger group such as several
+     years together, can resolve it, a wider panel cannot.
+unresolved: readings above U
+     Too many readings above or unclear at U for within the panel, too few
+     above U for above it. Report not determined. More isolates or a panel
+     that reaches higher can resolve it; with unclear readings, re-read or
+     retest those isolates first.
+sample value
+     The percentile of the isolates tested: for MIC90 the lowest concentration
+     at or below which at least 90% of the readings lie. It describes the
+     isolates tested; it stands for the population only when the percentile is
+     within the panel.
+95% interval
+     The concentrations at which the population percentile can lie, given the
+     readings (distribution-free, two-sided). It ends at or below U exactly
+     when the decision is within the panel, starts above U when it is above
+     the panel, and crosses U when it is unresolved. An open end means the
+     readings set no limit on that side.
+check
+     The counts of the counting rule for this number of isolates, at the
+     confidence level and design effect in Settings: the percentile is within
+     the panel if A + M is at most the first count, and above the panel if A
+     reaches the second. Table 2 of the article lists them for its confidence
+     level and a design effect of 1; with a design effect above 1 they are the
+     counts for clustered isolates.
+independence
+     The decisions assume independent isolates that represent the population
+     described: one isolate per animal, flock or batch, sampled as planned.
+     Panel-MIC cannot check this and relies on the declaration.
+
+==============================================================================
+5 TEXT TO PASTE
+None: no group was analysed.
+
+==============================================================================
+6 RECORD OF THE RUN
+Groups: species, drug and panel; no isolate column chosen, so repeated
+  isolates were not checked.
+Declared but not in the readings: TET on panel CMV4AGNF, CIP on panel CMV4AGNF
+  and AMP on panel CMV4AGNF.
+Date: 9 December 2026
+
+------------------------------------------------------------------------------
+Decisions assume independent, representative isolates and correct readings;
+each group and percentile is tested separately. Research use, not a clinical
+interpretation.

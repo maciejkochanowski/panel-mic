@@ -2,7 +2,7 @@
 from .errors import ValidationError
 from .models import Reference, Interval
 from .integrated import certify, n_zero
-from .wording import report
+from . import report  # a module that can be called: report(ref, p, ...) is panel_mic.wording.report
 from ._version import __version__
 
 __all__=['Reference','Interval','ValidationError','certify','report','n_zero']

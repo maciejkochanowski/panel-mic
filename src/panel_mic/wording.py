@@ -13,24 +13,25 @@ sampling every excess error of the plain division by D was a false 'above'. D = 
 from decimal import Decimal, ROUND_HALF_UP
 from functools import lru_cache
 import math
+from fractions import Fraction
 from scipy.special import betainc, betaincinv
-from scipy.stats import binom
+from . import shared
 from .errors import ValidationError
-from .integrated import certify, epsilon
+from .integrated import certify, epsilon, n_zero
 from .models import Reference, grid as validate_grid, real
 from .numerics import binomial_cutoff, excess_tail_significant
 
 #: Numbers of isolates in a next step are searched up to this n, as on the page (up to 2n for larger groups).
-NMAX = 5000
-NAMES = {0.5: 'MIC50', 0.9: 'MIC90', 0.95: 'P95', 0.99: 'P99'}
+NMAX = shared.NMAX
+NAMES = {float(p): label for p, label in shared.PERCENTILE_NAMES.items()}
 #: Slope of the 'above' design effect D_above = 1 + ABOVE_SLOPE (D - 1). In the exact clustered-sampling study of
 #: validation run 20261206 (beta-binomial and logit-normal clusters, equal clusters and the NARMS structure), 1.2 is
 #: the smallest slope on a 0.1 grid for which every exact error of the evaluated scenarios is at most alpha; 1.1 fails.
-ABOVE_SLOPE = 1.2
+ABOVE_SLOPE = shared.ABOVE_SLOPE
 
 
 def name(p):
-    return NAMES.get(p, f'P{100 * p:g}')
+    return NAMES.get(p) or shared.fill(shared.PERCENTILE_NAME_OTHER, {'percent': 100 * p})
 
 
 def _big(x):
@@ -74,7 +75,7 @@ def _above(n, eps, alpha):
 def check_design_effect(d):
     d = real(d, 'design_effect')
     if not 1 <= d <= 100:
-        raise ValidationError('design_effect must be between 1 and 100')
+        raise ValidationError(shared.message('deff_range'))
     return d
 
 
@@ -139,6 +140,26 @@ def decide(n, a, m, p, alpha, d):
     return 'unresolved', 'too few isolates' if _W(n, p, alpha, d) < 0 else 'readings above U'
 
 
+def count_decision(n, a, m, p, alpha, d=1):
+    """The decision and the type of an unresolved result that report() gives a group of n isolates with a readings
+    above U and m unclear at U: ('within the panel', None), ('above the panel', None) or ('unresolved',
+    'too few isolates' or 'readings above U'), by the primitives report() uses; with d > 1 by decide()."""
+    if d != 1:
+        return decide(n, a, m, p, alpha, d)
+    eps = epsilon(p)
+    above = excess_tail_significant(a, n, eps, alpha)
+    cutoff = binomial_cutoff(n, eps, alpha)
+    inside = cutoff is not None and a + m <= cutoff
+    if above and inside:
+        raise ArithmeticError('inconsistent count decisions')
+    if above:
+        return 'above the panel', None
+    if inside:
+        return 'within the panel', None
+    n0 = n_zero(p, alpha)
+    return 'unresolved', 'too few isolates' if n0 is None or n < n0 else 'readings above U'
+
+
 def _isolates_for_within(n, c, p, alpha, d, limit):
     """Fewest isolates (at least n) for which c readings above or unclear could place the percentile within."""
     return next((k for k in range(n, limit + 1) if _W(k, p, alpha, d) >= c), None)
@@ -159,6 +180,56 @@ def _isolates_at_share(n, num, p, alpha, d, side, limit):
     return first
 
 
+def _numbers(n, a, m, p, alpha, kind, d, limit):
+    """The numbers behind the next step of an unresolved result, shared by words() and advice(). Keys that do
+    not belong to the branch are None."""
+    out = {'need': None, 'extra': None, 'reread': None, 'wider': None, 'share': None,
+           'share_below_limit': None, 'share_within': None, 'share_above': None}
+    if kind == 'too few isolates':
+        out['need'] = _isolates_for_within(n, a + m, p, alpha, d, limit)
+        out['extra'] = None if out['need'] is None else out['need'] - n
+        return out
+    w = _W(n, p, alpha, d)
+    if m > 0 and a <= w:
+        out['reread'] = w - a
+        return out
+    out['wider'] = a + m - w
+    out['share'] = (a + m) / n
+    L = _round(1 / (1 - p))  # the share limit 1 - p is 1/L
+    out['share_below_limit'] = (a + m) * L < n
+    if out['share_below_limit']:
+        out['share_within'] = _isolates_at_share(n, a + m, p, alpha, d, 'within', limit)
+    elif a * L > n:
+        out['share_above'] = _isolates_at_share(n, a, p, alpha, d, 'above', limit)
+    return out
+
+
+def advice(n, a, m, p, alpha, decision, kind, d=1):
+    """The numbers behind the phrases of words() for one result, for the report layer.
+    within_max: the largest count above or unclear at U that is still within the panel (-1 if none);
+    above_min: the smallest count above U that is above the panel (None if more than n);
+    limit: the largest number of isolates searched; n_min: the fewest isolates at which any group can be within the
+    panel (None if none up to the limit). For an unresolved result also the numbers of its next step: need (isolates
+    in total) and extra (still to test) for too few isolates, reread for unclear readings, wider and the share
+    numbers for readings above U. Numbers that the branch does not use are None. projection: for too few isolates
+    with readings above U, when at an unchanged share A/n a larger group would show the percentile above the panel,
+    {share: A/n, above: the fewest isolates from which it would} (the unchanged-share projection of the article);
+    else None."""
+    limit = NMAX if n <= NMAX else 2 * n
+    b = _B(n, p, alpha, d)
+    out = {'n_min': next((k for k in range(1, limit + 1) if _W(k, p, alpha, d) >= 0), None), 'need': None,
+           'extra': None, 'limit': limit, 'within_max': _W(n, p, alpha, d), 'above_min': b if b <= n else None,
+           'reread': None, 'wider': None, 'share': None, 'share_below_limit': None, 'share_within': None,
+           'share_above': None, 'projection': None}
+    if decision == 'unresolved':
+        out.update(_numbers(n, a, m, p, alpha, kind, d, limit))
+        if kind == 'too few isolates' and a > 0 and a * _round(1 / (1 - p)) > n:
+            k = _isolates_at_share(n, a, p, alpha, d, 'above', limit)
+            if k is not None:
+                out['projection'] = {'share': a / n, 'above': k}
+    return out
+
+
 def words(n, a, m, p, alpha, u, decision, kind, values=None, d=1):
     """Reporting phrase and next step. u: the highest tested concentration with its unit, as text.
     values: sample, lo and hi labels with the unit, from the readings; without them the phrase is the page's.
@@ -174,34 +245,33 @@ def words(n, a, m, p, alpha, u, decision, kind, values=None, d=1):
         return report, 'none'
     if decision == 'above the panel':
         return '>' + u, f'only concentrations well above {u} would locate it'
+    num = _numbers(n, a, m, p, alpha, kind, d, limit)
     if kind == 'too few isolates':
-        extra = _isolates_for_within(n, a + m, p, alpha, d, limit)
+        extra = num['need']
         need = 'more than ' + _big(limit) if extra is None else _big(extra)
         sample = f'the sample {nm}' if values is None or values['sample'] is None else values['sample']
         report = f'{sample} for the {_big(n)} isolates tested; population {nm} not determined ({need} isolates needed)'
         step = ('test more than ' + _big(limit - n) + ' more isolates' if extra is None else
                 'test at least ' + _big(extra - n) + ' more isolates (enough only if all of them read at or below U)')
         return report, step + '; a wider panel cannot help'
-    w = _W(n, p, alpha, d)
-    if m > 0 and a <= w:
+    if num['reread'] is not None:
         return ('within only after the unclear readings are resolved',
                 f're-read or retest the {_big(m)} isolates with unclear readings; '
-                f'{nm} is within the panel if at most {_big(w - a)} of them read above {u}')
+                f'{nm} is within the panel if at most {_big(num["reread"])} of them read above {u}')
     report = f'not determined: {_big(a)} of {_big(n)} readings above {u}'
-    L = _round(1 / (1 - p))  # the share limit 1 - p is 1/L
-    share = _pct((a + m) / n) + (f' above or unclear at {u}' if m > 0 else '')
-    step = (f'more isolates or a wider panel. A panel reaching higher places {nm} within it if at least {_big(a + m - w)} '
+    share = _pct(num['share']) + (f' above or unclear at {u}' if m > 0 else '')
+    step = (f'more isolates or a wider panel. A panel reaching higher places {nm} within it if at least {_big(num["wider"])} '
             f"of the {_big(a + m)} readings {'above or unclear at ' if m > 0 else 'above '}{u} "
             'read at or below its highest concentration. ')
-    if (a + m) * L < n:
-        k = _isolates_at_share(n, a + m, p, alpha, d, 'within', limit)
+    if num['share_below_limit']:
+        k = num['share_within']
         step += (f'At an unchanged share of {share}, more than {_big(limit)} isolates would be needed, '
                  'so a wider panel is the practical route' if k is None else
                  f'At an unchanged share of {share}, {_big(k)} isolates or more would place it within the panel')
     else:
         step += (f'At an unchanged share of {share} (limit {_round(100 * (1 - p))}%), '
                  'more isolates would not place it within the panel')
-        k = _isolates_at_share(n, a, p, alpha, d, 'above', limit) if a * L > n else None
+        k = num['share_above']
         if k is not None:
             step += (', and ' + (f'with {_pct(a / n)} definitely above {u}, ' if m > 0 else '')
                      + f'{_big(k)} isolates or more would show it lies above')
@@ -241,20 +311,18 @@ def _spans(ref, g):
 
 
 def sample_and_interval(ref, g, p, alpha=.025):
-    """Labels of the sample percentile and of its distribution-free interval X(L) to X(H) on the panel g.
+    """Labels of the sample percentile and of its interval on the panel g.
 
-    A reading that may lie in several panel intervals takes its lowest one for X(L), its highest for X(H),
-    and gives a sample percentile only if both positions agree. None marks an open end or an
-    undetermined sample value."""
+    The sample percentile is the reading of rank ceil(n p), computed in exact rational arithmetic from p as written;
+    a reading that may lie in several panel intervals takes its lowest one for the lower position and its highest for
+    the upper position, and gives a sample percentile only if both agree. The interval ends are those of
+    interval_by_rule with no design effect: the panel concentrations the rule cannot exclude, which equal the order
+    statistics X(L) and X(H) of the distribution-free interval. None marks an open end or an undetermined sample."""
     low, high = _spans(ref, g)
-    n = ref.n
-    rank = math.ceil(n * p - 1e-12)
+    rank = math.ceil(Fraction(str(float(p))) * ref.n)
     s_low, s_high = _kth(low, rank), _kth(high, rank)
-    L = int(binom.ppf(alpha, n, p))
-    H = int(binom.ppf(1 - alpha, n, p)) + 1
-    return (_label(s_low, g) if s_low == s_high else None,
-            _label(_kth(low, L), g) if L >= 1 else None,
-            _label(_kth(high, H), g) if H <= n else None)
+    lo, hi = interval_by_rule(ref, g, p, alpha, 1)
+    return _label(s_low, g) if s_low == s_high else None, lo, hi
 
 
 def interval_by_rule(ref, g, p, alpha=.025, d=1):
@@ -289,7 +357,7 @@ def report(ref, p, alpha=.025, grid=None, design_effect=1):
            'n': c['n'], 'A': c['A'], 'M': c['M'], 'possible': c['possible'], 'design_effect': d, 'effective_n': c['n'] / d,
            'decision': c['decision'], 'unresolved_type': c['unresolved_type'], 'verdict': c['verdict'],
            'sample': sample, 'interval_lower': None, 'interval_upper': None, 'report_as': None, 'next_step': None,
-           'q_bounds': c['q_bounds'], 'p_above': c.get('p_above'), 'p_inside': c.get('p_inside')}
+           'q_bounds': c['q_bounds'], 'p_above': c.get('p_above'), 'p_inside': c.get('p_inside'), 'advice': None}
     if d != 1:
         ne, x = c['n'] / d, c['possible'] / d
         da = above_design_effect(d)
@@ -307,4 +375,5 @@ def report(ref, p, alpha=.025, grid=None, design_effect=1):
     values = {'sample': None if sample is None else f'{sample} {ref.unit}', 'lo': lo, 'hi': hi, 'unit': ref.unit}
     out['report_as'], out['next_step'] = words(c['n'], c['A'], c['M'], p, alpha, u, out['decision'], out['unresolved_type'], values, d)
     out['interval_lower'], out['interval_upper'] = lo, hi
+    out['advice'] = advice(c['n'], c['A'], c['M'], p, alpha, out['decision'], out['unresolved_type'], d)
     return out

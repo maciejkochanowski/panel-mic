@@ -10,7 +10,7 @@ import pytest
 from panel_mic import Reference
 from panel_mic.cli import explain, main
 from panel_mic.errors import ValidationError
-from panel_mic.request import analyze, certified, load_ref, percentiles, read_json, reference_from_dict
+from panel_mic.request import analyze, certify_request, load_ref, percentiles, read_json, reference_from_dict
 
 EXAMPLES = Path(__file__).resolve().parents[1] / 'examples' / 'json'
 REF = {'thresholds': [1], 'counts': [36, 0], 'iid': True}
@@ -59,15 +59,15 @@ def test_requests():
         analyze({'operation': 'certify', 'reference': REF, 'parameters': {'t': 1}})
     for op in ('analyse', 'analyze', 'report'):
         (r,) = analyze({'operation': op, 'reference': REF, 'percentiles': [.9]})
-        assert (r['decision'], r['label'], r['iid'], r['software_version']) == ('within the panel', '', True, '3.0.0')
+        assert (r['decision'], r['label'], r['iid'], r['software_version']) == ('within the panel', '', True, '3.1.0')
     c = analyze({'operation': 'certify', 'reference': REF, 'parameters': {'t': 1, 'p': .9}})
     assert c['minimum_n_zero_exceedances'] == 36 and c['unit'] == 'mg/L'
     assert c['scope'] == 'Fixed threshold and percentile; IID assay units and truthful observations required.'
 
 
-def test_certified_record():
-    c = certified(Reference([1], [36, 0], iid=True, label='x'), 1, .9, .05)
-    assert (c['label'], c['iid'], c['software_version'], c['minimum_n_zero_exceedances'], c['alpha']) == ('x', True, '3.0.0', 29, .05)
+def test_certify_request_record():
+    c = certify_request(Reference([1], [36, 0], iid=True, label='x'), 1, .9, .05)
+    assert (c['label'], c['iid'], c['software_version'], c['minimum_n_zero_exceedances'], c['alpha']) == ('x', True, '3.1.0', 29, .05)
 
 
 def test_read_json(tmp_path):
@@ -99,30 +99,43 @@ def request(tmp_path, doc, name='r.json'):
     ([1, 2], [], 'supply a JSON request object'),
     ({'operation': 'certify', 'reference': REF}, [], 'JSON operation conflicts with the CLI command'),
     ({'reference': [1]}, [], 'request requires a reference object'),
-    ({'reference': dict(REF, iid=False)}, ['--iid'], '--iid conflicts with JSON iid=false; resolve the sampling declaration'),
+    ({'reference': dict(REF, iid=False)}, ['--iid'], '--independent-isolates conflicts with JSON iid=false; resolve the sampling declaration'),
     ({'reference': REF, 'percentiles': [.95]}, ['--percentile', '0.9'], '--percentile conflicts with JSON percentiles'),
+    ({'reference': REF, 'parameters': {'alpha': .05}}, ['--confidence', '95'], '--confidence conflicts with JSON parameters'),
     ({'reference': REF, 'parameters': {'design_effect': 2}}, ['--design-effect', '3'], '--design-effect conflicts with JSON parameters'),
-    ({'reference': REF}, ['--json', '--text'], 'choose --json or --text'),
-    ({'reference': REF}, ['--panels', 'x.json'], 'table options require CSV/XLSX input'),
-    ({'reference': REF}, ['--wide'], 'table options require CSV/XLSX input'),
 ])
 def test_cli_request_refusals(tmp_path, capsys, doc, args, message):
-    code, out, err = run(['analyse', request(tmp_path, doc), *args], capsys)
-    assert code == 2 and err == f'Panel-MIC: {message}\n' and out == ''
+    path = request(tmp_path, doc)
+    code, out, err = run(['analyse', path, *args], capsys)
+    assert code == 2 and err == f'Panel-MIC: {path}: {message}\n' and out == ''
+
+
+@pytest.mark.parametrize('args,option', [(['--json', '--text'], None), (['--panels', 'x.json'], '--panels'),
+                                         (['--wide'], '--wide'), (['--mic-column', 'x'], '--mic-column'),
+                                         (['--table', 'out.csv'], '--table')])
+def test_cli_options_that_do_not_fit_a_json_request(tmp_path, capsys, args, option):
+    path = request(tmp_path, {'reference': REF})
+    code, out, err = run(['analyse', path, *args], capsys)
+    want = ('give --json or --text, not both.' if option is None else
+            f'--table needs a table of readings as input; {path} is read as a JSON request. Use --report for a '
+            'printable report of a request.' if option == '--table' else
+            f'{option} needs a table of readings as input; {path} is read as a JSON request.')
+    assert code == 2 and err == f'Panel-MIC: {want}\n' and out == ''
 
 
 def test_cli_certify_refusals(tmp_path, capsys):
     doc = {'reference': REF, 'parameters': {'t': 1, 'p': .9}}
-    code, _, err = run(['certify', request(tmp_path, doc), '--percentile', '0.9'], capsys)
-    assert code == 2 and err == 'Panel-MIC: --percentile is for analyse; set p in JSON parameters for certify\n'
+    path = request(tmp_path, doc)
+    code, _, err = run(['certify', path, '--percentile', '0.9'], capsys)
+    assert code == 2 and err == f'Panel-MIC: {path}: --percentile is for analyse; set p in JSON parameters for certify\n'
     code, out, err = run(['certify', request(tmp_path, dict(doc, operation='certify'), 'c.json')], capsys)
     assert code == 0 and 'MIC90 at 1 mg/L: within the panel' in out and 'Exact 95% limits for the proportion above 1 mg/L: 0 to ' in out
     lab = tmp_path / 'lab.csv'
     lab.write_text('species,drug,mic\nE,CIP,1\n', encoding='utf-8')
     code, _, err = run(['certify', str(lab)], capsys)
-    assert code == 2 and err == 'Panel-MIC: table input is for analyse; use its exported reference in JSON for certify\n'
+    assert code == 2 and err == 'Panel-MIC: table input is for analyse; for certify give a JSON request.\n'
     code, _, err = run(['analyse', str(lab)], capsys)
-    assert code == 2 and err == 'Panel-MIC: --panels required for table input\n'
+    assert code == 2 and err.startswith(f'Panel-MIC: {lab} is a table of readings, so --panels is needed')
 
 
 def test_cli_json_iid_and_percentiles(tmp_path, capsys):
@@ -131,7 +144,10 @@ def test_cli_json_iid_and_percentiles(tmp_path, capsys):
     (r,) = json.loads(out)
     assert code == 0 and (r['iid'], r['decision'], r['design_effect']) == (True, 'within the panel', 1.0)
     code, out, _ = run(['analyse', path], capsys)
-    assert code == 0 and out.splitlines()[1] == 'MIC90 at 1 mg/L: n = 36, A = 0, M = 0; sample MIC90 ≤1 mg/L; no decision without the --iid declaration'
+    out = ' '.join(out.split())
+    assert code == 0 and 'Sample value of the 36 isolates tested: ≤1 mg/L (n = 36, A = 0, M = 0)' in out
+    assert ('Next step: Declare that the isolates are independent and representative, if they are '
+            '(--independent-isolates on the command line, the independence box on the page).') in out
 
 
 def test_cli_certify_text_without_iid(tmp_path, capsys):
@@ -149,28 +165,33 @@ def test_explain_texts():
     assert 'Fewest isolates that can place P99 at or below a tested concentration: not computed' in text
     assert text.endswith('Research use, not a clinical interpretation.\n')
     cells = {'cells': [{'species': 'E', 'drug': 'CIP', 'panel': 'P', 'strata': {'year': '2020'}, 'n': None, 'status': 'REFUSED',
-                        'missing_readings': 0, 'duplicates_removed': 0, 'reason': 'NO_READINGS', 'results': []}]}
+                        'n_input_rows': 0, 'missing_readings': 0, 'duplicates_removed': 0, 'reason': 'NO_READINGS',
+                        'results': []}]}
     lines = explain(cells, 'report').splitlines()
-    assert lines[2:5] == ['E | CIP | P | year=2020', 'REFUSED; not counted; empty or missing readings not counted: 0; duplicates removed: 0',
-                          'NO_READINGS']
+    assert 'Group 1 of 1: E, CIP, panel P, year 2020' in lines and 'Code: NO_READINGS' in [x.strip() for x in lines]
+    assert lines[0].startswith('Panel-MIC 3.1.0 report') and '6 RECORD OF THE RUN' in lines
 
 
 def test_cli_outputs(tmp_path, capsys):
     path = request(tmp_path, {'reference': REF, 'percentiles': [.9]})
     same = tmp_path / 'o.txt'
-    code, _, err = run(['analyse', path, '--output', str(same), '--table', str(same)], capsys)
-    assert code == 2 and 'output paths must be distinct, new files and must not replace input' in err
+    lab0 = tmp_path / 'lab0.csv'
+    lab0.write_text('species,drug,panel,mic\nE,CIP,P,1\n', encoding='utf-8')
+    pj = tmp_path / 'pj.json'
+    pj.write_text(json.dumps({'P': {'CIP': [1, 2]}}), encoding='utf-8')
+    code, _, err = run(['analyse', str(lab0), '--panels', str(pj), '--output', str(same), '--table', str(same)], capsys)
+    assert code == 2 and err == f'Panel-MIC: --output and --table both name {same}. Give each output its own name.\n'
     lab = tmp_path / 'lab.csv'
     lab.write_text('species,drug,panel,mic\n' + 'E,CIP,P,1\n' * 36, encoding='utf-8')
     panels = tmp_path / 'p.json'
     panels.write_text(json.dumps({'P': {'CIP': [1, 2]}}), encoding='utf-8')
     code, _, err = run(['analyse', str(lab), '--panels', str(panels), '--output', str(panels)], capsys)
-    assert code == 2 and 'must not replace input' in err
+    assert code == 2 and f'--output {panels} is also an input file' in err
     out, table = tmp_path / 'out.txt', tmp_path / 'missing_dir' / 't.tsv'
     code, _, err = run(['analyse', str(lab), '--panels', str(panels), '--iid', '--output', str(out), '--table', str(table)], capsys)
-    assert code == 2 and err.startswith('Panel-MIC: ') and not out.exists()       # nothing is left behind
+    assert code == 2 and err.startswith(f'Panel-MIC: the folder of --table {table} does not exist') and not out.exists()
     code, stdout, _ = run(['analyse', str(lab), '--panels', str(panels), '--iid', '--output', str(out)], capsys)
-    assert code == 0 and stdout == '' and out.read_text(encoding='utf-8').startswith('Panel-MIC 3.0.0\n')
+    assert code == 0 and stdout == '' and out.read_text(encoding='utf-8').startswith('Panel-MIC 3.1.0 report ')
 
 
 def test_main_module_runs_the_command(tmp_path, capsys, monkeypatch):
@@ -181,7 +202,7 @@ def test_main_module_runs_the_command(tmp_path, capsys, monkeypatch):
         runpy.run_module('panel_mic', run_name='__main__')
     assert exc.value.code == 0
     lines = capsys.readouterr().out.splitlines()
-    assert lines[0] == 'Panel-MIC 3.0.0' and lines[3] == '  Report as: 2 mg/L (95% interval 1 to 2 mg/L)'
+    assert lines[0].startswith('Panel-MIC 3.1.0 report') and '  MIC90  2 mg/L (95% interval 1 to 2 mg/L)' in lines
 
 
 def test_design_effect_help_states_the_corrected_rule(capsys, monkeypatch):
@@ -191,8 +212,7 @@ def test_design_effect_help_states_the_corrected_rule(capsys, monkeypatch):
     with pytest.raises(SystemExit) as exit_info:
         main(['--help'])
     assert exit_info.value.code == 0
-    usage = capsys.readouterr().out
-    expected = ("analyse only: design effect D from 1 to 100 for isolates clustered by farm, flock or region: n and A + M "
-                "are divided by D for 'within', n and A by 1 + 1.2 (D - 1) for 'above'; default 1")
-    assert re.search(r'^  --design-effect D +' + re.escape(expected) + '$', usage, flags=re.M)
-    assert 'divide n and the counts by D' not in usage
+    usage = ' '.join(capsys.readouterr().out.split())
+    expected = ('--design-effect D 1 to 100 for isolates clustered by farm, flock or region (default 1): n and A + M are '
+                'divided by D for within the panel, n and A by 1 + 1.2 (D - 1) for above')
+    assert expected in usage and 'divide n and the counts by D' not in usage

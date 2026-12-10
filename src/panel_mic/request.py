@@ -1,13 +1,15 @@
 """Validated JSON requests for analyse and certify."""
 import json
 from pathlib import Path
+from . import shared
+from .shared import message
 from .models import Reference, real, grid as validate_grid
 from .integrated import certify, n_zero
 from .wording import report
 from .errors import ValidationError
 from ._version import __version__
 
-DEFAULT_PERCENTILES = (.9, .95, .99)
+DEFAULT_PERCENTILES = tuple(shared.DEFAULT_PERCENTILES)
 OPERATIONS = {'analyse':'report','analyze':'report','report':'report','certify':'certify'}
 
 
@@ -54,14 +56,14 @@ def load_ref(x):
 
 def percentiles(values):
     if not isinstance(values,(list,tuple)) or not values:
-        raise ValidationError('percentiles must be a nonempty array')
+        raise ValidationError(message('percentiles_empty'))
     ps=tuple(real(p,'p',minimum=0,maximum=1,open_min=True,open_max=True) for p in values)
     if len(set(ps))!=len(ps):
-        raise ValidationError('percentiles must be distinct')
+        raise ValidationError(message('percentiles_distinct'))
     return ps
 
 
-def certified(ref,t,p,alpha=.025):
+def certify_request(ref,t,p,alpha=.025):
     out=certify(ref,t,p,alpha)
     out.update(unit=ref.unit,label=ref.label,iid=ref.iid,software_version=__version__,
                minimum_n_zero_exceedances=n_zero(p,alpha),
@@ -97,6 +99,6 @@ def analyze(x):
             alpha,d=args.get('alpha',.025),args.get('design_effect',1)
             return [dict(report(ref,p,alpha=alpha,grid=g,design_effect=d),label=ref.label,iid=ref.iid,software_version=__version__)
                     for p in percentiles(x.get('percentiles',DEFAULT_PERCENTILES))]
-        return certified(ref,**args)
+        return certify_request(ref,**args)
     except (TypeError,KeyError) as exc:
         raise ValidationError(str(exc)) from exc

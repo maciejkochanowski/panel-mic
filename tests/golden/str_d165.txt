@@ -1,0 +1,153 @@
+Panel-MIC {VERSION} report                                         9 December 2026
+Request: table4_within_spain_2016_STR.json, counts of 1 group
+  SHA-256 {SHA-256 of table4_within_spain_2016_STR.json}
+Tested, mg/L: 0.25 0.5 1 2 4 8 16 (U 16)
+Settings: two-sided 95% confidence; design effect 1.65; MIC90
+Isolates: declared representative; clustering allowed for by design effect
+  1.65; Panel-MIC cannot check this
+To reproduce: panel-mic analyse
+  examples/json/table4_within_spain_2016_STR.json --percentile 0.9
+  --design-effect 1.65 --independent-isolates
+Software: Panel-MIC {VERSION}; the rule and its thresholds are those of version
+  3.0.0, and the lines marked Version 3.0.0 wording repeat its words.
+
+==============================================================================
+1 SUMMARY
+1 group, given as counts in the request.
+
+MIC90 FOR THE REPORT
+  1  C. jejuni, streptomycin, Spain 2016 (n = 161, A = 6, M = 0; tested 0.25
+     to 16 mg/L)
+     2 mg/L (95% interval 1 to 4 mg/L)     within the panel
+n: isolates tested; A: readings above the highest tested concentration U (>U);
+M: readings unclear at U. MIC90 is the value to report, with its 95% interval
+when it lies within the panel. Range tested gives the concentrations of each
+panel; the highest, U, is where the panel stops, not a MIC90 value. A sample
+value describes only the isolates tested.
+
+WORK LIST
+Nothing to do: every result is within or above the panel.
+
+==============================================================================
+2 GROUPS
+------------------------------------------------------------------------------
+Group 1 of 1: C. jejuni, streptomycin, Spain 2016
+161 isolates tested; 6 read above 16 mg/L, 0 unclear at 16 mg/L (n = 161,
+A = 6, M = 0; design effect 1.65, effective n = 97.58).
+Tested at 0.25, 0.5, 1, 2, 4, 8 and 16 mg/L; U = 16 mg/L.
+Counts as given in the request table4_within_spain_2016_STR.json.
+
+  MIC, mg/L  ≤0.25  0.5    1   2  4  8  16 |  >16
+  Isolates       3   16  118  16  2  0   0 |    6
+
+  MIC90  2 mg/L (95% interval 1 to 4 mg/L)
+    Decision: within the panel. With 95% confidence the population MIC90 lies
+      at or below 16 mg/L, the highest concentration tested, so the panel can
+      locate it: the sample value estimates it and the 95% interval bounds it.
+    Check: with 161 isolates and design effect 1.65, MIC90 is within the panel
+      if at most 6 read above or unclear at 16 mg/L; 6 did.
+    Next step: none
+  What not to conclude
+    Report MIC90 with its 95% interval, not as 16 mg/L, the top of the panel.
+
+==============================================================================
+3 PROBLEMS AND NOTES
+PROBLEMS
+None.
+
+==============================================================================
+4 WHAT THE TERMS MEAN
+U    The highest tested concentration: the top well of the panel for the drug,
+     from the panel declaration (the plate layout). Panel-MIC never takes U
+     from the readings: a drug can have no reading near the top of its panel.
+n    Isolates with a reading, each isolate counted once. Rows without a
+     reading are not counted.
+A    Readings above U: growth in every well, recorded as >U (for example >32).
+M    Readings unclear at U, which may lie on either side of it: growth in the
+     top well with a skipped well below it, trailing or hazy growth at U,
+     readers or methods that disagree, or a result recorded as ≥U or as above
+     a concentration lower than U. After a re-read or retest, replace the old
+     reading in its row; do not add a row (the first row of an isolate is the
+     one counted).
+population
+     All isolates of this species from the source, region and period that the
+     sample stands for (for example all Salmonella from broiler flocks of the
+     country in 2026), not only the isolates tested.
+within the panel
+     The population percentile lies at or below U, so the panel can locate it:
+     report the sample value with its 95% interval, not U, the top of the
+     panel (at the confidence level in Settings).
+above the panel
+     The population percentile lies above U: report >U; only concentrations
+     well above U would give a value (at the confidence level in Settings).
+unresolved: too few isolates
+     Too few isolates to place the percentile within the panel, whatever they
+     read: even with no reading above U, the share of the population above U
+     could still be more than 10% for MIC90. Within the panel needs at least
+     58 isolates for MIC90 at 95% confidence and design effect 1.65. Report
+     not determined; more isolates, or a larger group such as several years
+     together, can resolve it, a wider panel cannot.
+unresolved: readings above U
+     Too many readings above or unclear at U for within the panel, too few
+     above U for above it. Report not determined. More isolates or a panel
+     that reaches higher can resolve it; with unclear readings, re-read or
+     retest those isolates first.
+sample value
+     The percentile of the isolates tested: for MIC90 the lowest concentration
+     at or below which at least 90% of the readings lie. It describes the
+     isolates tested; it stands for the population only when the percentile is
+     within the panel.
+95% interval
+     The concentrations at which the population percentile can lie, given the
+     readings (distribution-free, two-sided). It ends at or below U exactly
+     when the decision is within the panel, starts above U when it is above
+     the panel, and crosses U when it is unresolved. An open end means the
+     readings set no limit on that side.
+check
+     The counts of the counting rule for this number of isolates, at the
+     confidence level and design effect in Settings: the percentile is within
+     the panel if A + M is at most the first count, and above the panel if A
+     reaches the second. Table 2 of the article lists them for its confidence
+     level and a design effect of 1; with a design effect above 1 they are the
+     counts for clustered isolates.
+design effect
+     D greater than 1 for isolates clustered by farm, flock or region: n and A
+     + M are divided by D for within the panel, and n and A by 1 + 1.2 (D - 1)
+     for above it, so clustering can only make a decision unresolved. Numbers
+     of isolates in a next step are isolates to test. The article calls the
+     design effect at which a decision would change the critical design
+     effect; running again with a larger D shows where that is.
+independence
+     The decisions assume independent isolates that represent the population
+     described: one isolate per animal, flock or batch, sampled as planned.
+     Panel-MIC cannot check this and relies on the declaration.
+
+==============================================================================
+5 TEXT TO PASTE
+Methods:
+  From the number of isolates (n), the number of readings above the highest
+  tested concentration U (A) and the number of unclear readings at U (M),
+  MIC90 was classified as within the dilution panel, above it or unresolved by
+  the exact counting rule of reference [1], at two-sided 95% confidence, for
+  isolates declared representative of the population, with a design effect of
+  1.65. Software: reference [2].
+References:
+  [1] Kochanowski M, Żmudzki J. Counts at the highest tested concentration
+      show whether MIC90 lies within the dilution panel and whether more
+      isolates or wider panels help.
+  [2] Kochanowski M. Panel-MIC: deciding whether MIC90, P95 and P99 lie within
+      the dilution panel [software]. Version {VERSION}. Zenodo; 2026. doi:
+      10.5281/zenodo.24989737
+Results:
+  C. jejuni, streptomycin, Spain 2016 (n = 161, A = 6, M = 0): MIC90 2 mg/L
+    (95% interval 1 to 4 mg/L).
+
+==============================================================================
+6 RECORD OF THE RUN
+Groups: one group, given as counts in the request.
+Date: 9 December 2026
+
+------------------------------------------------------------------------------
+Decisions assume independent, representative isolates and correct readings;
+each group and percentile is tested separately. Research use, not a clinical
+interpretation.

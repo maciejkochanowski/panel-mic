@@ -1,0 +1,341 @@
+Panel-MIC {VERSION} report                                         9 December 2026
+Readings: SWINExportFile_compact_utf16le_nobom.txt, 40 rows in 3 groups
+  SHA-256 {SHA-256 of SWINExportFile_compact_utf16le_nobom.txt}
+Panels: testplate1_panels.csv
+  SHA-256 {SHA-256 of testplate1_panels.csv}
+Tested, mg/L: TESTPLATE1: AMPICI 1 2 4 8 16 32 (U 32), TETRAC 2 4 8 16 32
+  (U 32), CIPROF 0.015 0.03 0.06 0.12 0.25 0.5 1 2 4 8 (U 8)
+Columns: Sensititre SWIN export, compact layout (UTF-16 without byte-order
+  mark, tab-separated): isolate from column C, species from column E, all rows
+  on panel TESTPLATE1, test time from column J; readings from the groups of
+  drug code, MIC and interpretation that follow (interpretations not used).
+Settings: two-sided 95% confidence; design effect 1 (no clustering assumed);
+  MIC90, P95 and P99
+Isolates: declared independent and representative; Panel-MIC cannot check this
+To reproduce: panel-mic analyse
+  tests/data/swin/SWINExportFile_compact_utf16le_nobom.txt --panels
+  tests/data/swin/testplate1_panels.csv --panel-name TESTPLATE1
+  --independent-isolates
+Software: Panel-MIC {VERSION}; the rule and its thresholds are those of version
+  3.0.0, and the lines marked Version 3.0.0 wording repeat its words.
+
+==============================================================================
+1 SUMMARY
+3 groups analysed from 40 rows, none refused.
+
+DECISIONS
+                                       unresolved:  unresolved:
+                 within     above      too few      readings
+                 the panel  the panel  isolates     above U      refused
+  MIC90          0          0          0            3            0
+  P95            0          2          1            0            0
+  P99            0          3          0            0            0
+
+MIC90 FOR THE REPORT
+  1  ECOLI, AMPICI, panel TESTPLATE1 (n = 40, A = 6, M = 0; tested 1 to
+     32 mg/L)
+     not determined                        unresolved: readings above U
+     sample MIC90 >32 (n = 40)
+     next step: Retest the 6 isolates above 32 mg/L on a panel that reaches
+     higher: MIC90 is within the panel if at least 6 of them read at or below
+     its top. At the same share (15.0%), 200 isolates would show that MIC90
+     lies above the panel.
+  2  ECOLI, TETRAC, panel TESTPLATE1 (n = 40, A = 3, M = 0; tested 2 to
+     32 mg/L)
+     not determined                        unresolved: readings above U
+     sample MIC90 32 (n = 40)
+     next step: Retest the 3 isolates above 32 mg/L on a panel that reaches
+     higher: MIC90 is within the panel if at least 3 of them read at or below
+     its top. At the same share (7.5%), 629 isolates in all would place MIC90
+     within the panel.
+  3  ECOLI, CIPROF, panel TESTPLATE1 (n = 40, A = 6, M = 0; tested 0.015 to
+     8 mg/L)
+     not determined                        unresolved: readings above U
+     sample MIC90 >8 (n = 40)
+     next step: Retest the 6 isolates above 8 mg/L on a panel that reaches
+     higher: MIC90 is within the panel if at least 6 of them read at or below
+     its top. At the same share (15.0%), 200 isolates would show that MIC90
+     lies above the panel.
+n: isolates tested; A: readings above the highest tested concentration U (>U);
+M: readings unclear at U. MIC90 is the value to report, with its 95% interval
+when it lies within the panel. Range tested gives the concentrations of each
+panel; the highest, U, is where the panel stops, not a MIC90 value. A sample
+value describes only the isolates tested.
+
+WORK LIST
+More isolates
+  1 ECOLI, AMPICI, MIC90: test 160 more isolates (200 in all) if the share
+    above 32 mg/L stays at 15.0%
+  2 ECOLI, TETRAC, MIC90: test 589 more isolates (629 in all) if the share
+    above 32 mg/L stays at 7.5%
+  2 ECOLI, TETRAC, P95: test at least 387 more isolates (427 in all) if the
+    share above 32 mg/L stays at 7.5%
+  3 ECOLI, CIPROF, MIC90: test 160 more isolates (200 in all) if the share
+    above 8 mg/L stays at 15.0%
+A wider panel
+  1 ECOLI, AMPICI, MIC90: retest the 6 isolates above 32 mg/L on a panel that
+    reaches higher
+  2 ECOLI, TETRAC, MIC90: retest the 3 isolates above 32 mg/L on a panel that
+    reaches higher
+  3 ECOLI, CIPROF, MIC90: retest the 6 isolates above 8 mg/L on a panel that
+    reaches higher
+
+==============================================================================
+2 GROUPS
+------------------------------------------------------------------------------
+Group 1 of 3: ECOLI, AMPICI, panel TESTPLATE1
+40 isolates tested; 6 read above 32 mg/L, 0 unclear at 32 mg/L (n = 40, A = 6,
+M = 0).
+Panel TESTPLATE1 tested AMPICI at 1, 2, 4, 8, 16 and 32 mg/L; U = 32 mg/L.
+Rows: 40 in the export, 0 without a reading; 0 earlier tests of an isolate
+replaced by a later test.
+
+  MIC, mg/L  ≤1  2  4  8  16  32 |  >32
+  Isolates    8  4  6  6   4   6 |    6
+
+  MIC90  not determined
+    Sample value of the 40 isolates tested: >32 mg/L (n = 40, A = 6, M = 0);
+      not the population MIC90.
+    Version 3.0.0 wording: not determined: 6 of 40 readings above 32 mg/L
+    Decision: unresolved (readings above U). Too many readings above 32 mg/L
+      to place MIC90 within the panel, too few to place it above.
+    Check: with 40 isolates, MIC90 is within the panel if at most 0 read above
+      or unclear at 32 mg/L, and above it if at least 9 read above 32 mg/L; 6
+      did.
+    Next step: Retest the 6 isolates above 32 mg/L on a panel that reaches
+      higher: MIC90 is within the panel if at least 6 of them read at or below
+      its top. At the same share (15.0%), 200 isolates would show that MIC90
+      lies above the panel.
+    Version 3.0.0 wording: more isolates or a wider panel. A panel reaching
+      higher places MIC90 within it if at least 6 of the 6 readings above 32
+      mg/L read at or below its highest concentration. At an unchanged share
+      of 15.0% (limit 10%), more isolates would not place it within the panel,
+      and 200 isolates or more would show it lies above
+  P95 and P99  >32 mg/L
+    Decision: above the panel. With 95% confidence the population P95 and P99
+      lie above 32 mg/L, the highest concentration tested, so the panel cannot
+      give their values.
+    Check: with 40 isolates, P95 is above the panel if at least 6 read above
+      32 mg/L and P99 if at least 3; 6 did.
+    Next step: None needed: report >32 mg/L.
+    Version 3.0.0 wording: only concentrations well above 32 mg/L would locate
+      it
+  What not to conclude
+    Write >32 mg/L, not 32 or a higher number.
+    MIC90 is not determined: do not report 32 mg/L or >32 mg/L as its value.
+------------------------------------------------------------------------------
+Group 2 of 3: ECOLI, TETRAC, panel TESTPLATE1
+40 isolates tested; 3 read above 32 mg/L, 0 unclear at 32 mg/L (n = 40, A = 3,
+M = 0).
+Panel TESTPLATE1 tested TETRAC at 2, 4, 8, 16 and 32 mg/L; U = 32 mg/L.
+Rows: 40 in the export, 0 without a reading; 0 earlier tests of an isolate
+replaced by a later test.
+
+  MIC, mg/L  ≤2  4  8  16  32 |  >32
+  Isolates   10  4  7   9   7 |    3
+
+  MIC90  not determined
+    Sample value of the 40 isolates tested: 32 mg/L (n = 40, A = 3, M = 0);
+      not the population MIC90.
+    Version 3.0.0 wording: not determined: 3 of 40 readings above 32 mg/L
+    Decision: unresolved (readings above U). Too many readings above 32 mg/L
+      to place MIC90 within the panel, too few to place it above.
+    Check: with 40 isolates, MIC90 is within the panel if at most 0 read above
+      or unclear at 32 mg/L, and above it if at least 9 read above 32 mg/L; 3
+      did.
+    Next step: Retest the 3 isolates above 32 mg/L on a panel that reaches
+      higher: MIC90 is within the panel if at least 3 of them read at or below
+      its top. At the same share (7.5%), 629 isolates in all would place MIC90
+      within the panel.
+    Version 3.0.0 wording: more isolates or a wider panel. A panel reaching
+      higher places MIC90 within it if at least 3 of the 3 readings above 32
+      mg/L read at or below its highest concentration. At an unchanged share
+      of 7.5%, 629 isolates or more would place it within the panel
+  P95  not determined
+    Sample value of the 40 isolates tested: >32 mg/L (n = 40, A = 3, M = 0);
+      not the population P95.
+    Version 3.0.0 wording: >32 mg/L for the 40 isolates tested; population P95
+      not determined (173 isolates needed)
+    Decision: unresolved (too few isolates). 3 of 40 readings are above
+      32 mg/L, and at least 6 are needed to place P95 above the panel; 40
+      isolates are too few to place it within the panel, whatever they read.
+    Check: within the panel needs at least 72 isolates, and with these 3
+      readings above 32 mg/L at least 173; above the panel needs at least 6
+      readings above 32 mg/L, and there are 3.
+    Projection: At an unchanged share of 7.5% (limit 5%), 427 isolates or more
+      would show P95 above the panel, while 133 more isolates are enough for
+      within the panel only if all of them read at or below 32 mg/L.
+    Next step: Test more isolates. At the same share (7.5%), 427 isolates in
+      all would show P95 above the panel; P95 can be within the panel only
+      with 173 isolates in all, all of the 133 new ones at or below 32 mg/L.
+      Or report P95 for a larger group, for example several years together. A
+      wider panel cannot help.
+    Version 3.0.0 wording: test at least 133 more isolates (enough only if all
+      of them read at or below U); a wider panel cannot help
+  P99  >32 mg/L
+    Decision: above the panel. With 95% confidence the population P99 lies
+      above 32 mg/L, the highest concentration tested, so the panel cannot
+      give its value.
+    Check: with 40 isolates, P99 is above the panel if at least 3 read above
+      32 mg/L; 3 did.
+    Next step: None needed: report >32 mg/L.
+    Version 3.0.0 wording: only concentrations well above 32 mg/L would locate
+      it
+  What not to conclude
+    Write >32 mg/L, not 32 or a higher number.
+    >32 mg/L describes the 40 isolates tested, not the population.
+    MIC90 is not determined: do not report the sample value 32 mg/L, 32 mg/L
+      or >32 mg/L as its value.
+------------------------------------------------------------------------------
+Group 3 of 3: ECOLI, CIPROF, panel TESTPLATE1
+40 isolates tested; 6 read above 8 mg/L, 0 unclear at 8 mg/L (n = 40, A = 6,
+M = 0).
+Panel TESTPLATE1 tested CIPROF at 0.015, 0.03, 0.06, 0.12, 0.25, 0.5, 1, 2, 4
+and 8 mg/L; U = 8 mg/L.
+Rows: 40 in the export, 0 without a reading; 0 earlier tests of an isolate
+replaced by a later test.
+
+  MIC, mg/L  ≤0.015  0.03  0.06  0.12  0.25  0.5  1  2  4  8 |  >8
+  Isolates        7     2     5     2     2    2  4  6  2  2 |   6
+
+  MIC90  not determined
+    Sample value of the 40 isolates tested: >8 mg/L (n = 40, A = 6, M = 0);
+      not the population MIC90.
+    Version 3.0.0 wording: not determined: 6 of 40 readings above 8 mg/L
+    Decision: unresolved (readings above U). Too many readings above 8 mg/L to
+      place MIC90 within the panel, too few to place it above.
+    Check: with 40 isolates, MIC90 is within the panel if at most 0 read above
+      or unclear at 8 mg/L, and above it if at least 9 read above 8 mg/L; 6
+      did.
+    Next step: Retest the 6 isolates above 8 mg/L on a panel that reaches
+      higher: MIC90 is within the panel if at least 6 of them read at or below
+      its top. At the same share (15.0%), 200 isolates would show that MIC90
+      lies above the panel.
+    Version 3.0.0 wording: more isolates or a wider panel. A panel reaching
+      higher places MIC90 within it if at least 6 of the 6 readings above 8
+      mg/L read at or below its highest concentration. At an unchanged share
+      of 15.0% (limit 10%), more isolates would not place it within the panel,
+      and 200 isolates or more would show it lies above
+  P95 and P99  >8 mg/L
+    Decision: above the panel. With 95% confidence the population P95 and P99
+      lie above 8 mg/L, the highest concentration tested, so the panel cannot
+      give their values.
+    Check: with 40 isolates, P95 is above the panel if at least 6 read above
+      8 mg/L and P99 if at least 3; 6 did.
+    Next step: None needed: report >8 mg/L.
+    Version 3.0.0 wording: only concentrations well above 8 mg/L would locate
+      it
+  What not to conclude
+    Write >8 mg/L, not 8 or a higher number.
+    MIC90 is not determined: do not report 8 mg/L or >8 mg/L as its value.
+
+==============================================================================
+3 PROBLEMS AND NOTES
+PROBLEMS
+None: every row was used and every reading is a concentration of its declared
+panel.
+
+NOTES
+No row was set aside: every row of the table was used.
+
+==============================================================================
+4 WHAT THE TERMS MEAN
+U    The highest tested concentration: the top well of the panel for the drug,
+     from the panel declaration (the plate layout). Panel-MIC never takes U
+     from the readings: a drug can have no reading near the top of its panel.
+n    Isolates with a reading, each isolate counted once. Rows without a
+     reading are not counted.
+A    Readings above U: growth in every well, recorded as >U (for example >32).
+M    Readings unclear at U, which may lie on either side of it: growth in the
+     top well with a skipped well below it, trailing or hazy growth at U,
+     readers or methods that disagree, or a result recorded as ≥U or as above
+     a concentration lower than U. After a re-read or retest, replace the old
+     reading in its row; do not add a row (the first row of an isolate is the
+     one counted).
+population
+     All isolates of this species from the source, region and period that the
+     sample stands for (for example all Salmonella from broiler flocks of the
+     country in 2026), not only the isolates tested.
+within the panel
+     The population percentile lies at or below U, so the panel can locate it:
+     report the sample value with its 95% interval, not U, the top of the
+     panel (at the confidence level in Settings).
+above the panel
+     The population percentile lies above U: report >U; only concentrations
+     well above U would give a value (at the confidence level in Settings).
+unresolved: too few isolates
+     Too few isolates to place the percentile within the panel, whatever they
+     read: even with no reading above U, the share of the population above U
+     could still be more than 10% for MIC90. Within the panel needs at least
+     36 isolates for MIC90, 72 for P95 and 368 for P99 at 95% confidence.
+     Report not determined; more isolates, or a larger group such as several
+     years together, can resolve it, a wider panel cannot.
+unresolved: readings above U
+     Too many readings above or unclear at U for within the panel, too few
+     above U for above it. Report not determined. More isolates or a panel
+     that reaches higher can resolve it; with unclear readings, re-read or
+     retest those isolates first.
+sample value
+     The percentile of the isolates tested: for MIC90 the lowest concentration
+     at or below which at least 90% of the readings lie. It describes the
+     isolates tested; it stands for the population only when the percentile is
+     within the panel.
+95% interval
+     The concentrations at which the population percentile can lie, given the
+     readings (distribution-free, two-sided). It ends at or below U exactly
+     when the decision is within the panel, starts above U when it is above
+     the panel, and crosses U when it is unresolved. An open end means the
+     readings set no limit on that side.
+check
+     The counts of the counting rule for this number of isolates, at the
+     confidence level and design effect in Settings: the percentile is within
+     the panel if A + M is at most the first count, and above the panel if A
+     reaches the second. Table 2 of the article lists them for its confidence
+     level and a design effect of 1; with a design effect above 1 they are the
+     counts for clustered isolates.
+independence
+     The decisions assume independent isolates that represent the population
+     described: one isolate per animal, flock or batch, sampled as planned.
+     Panel-MIC cannot check this and relies on the declaration.
+
+==============================================================================
+5 TEXT TO PASTE
+Methods:
+  From the number of isolates (n), the number of readings above the highest
+  tested concentration U (A) and the number of unclear readings at U (M),
+  MIC90, P95 and P99 were classified as within the dilution panel, above it or
+  unresolved by the exact counting rule of reference [1], at two-sided 95%
+  confidence, for isolates declared representative of the population and
+  independent. Software: reference [2].
+References:
+  [1] Kochanowski M, Żmudzki J. Counts at the highest tested concentration
+      show whether MIC90 lies within the dilution panel and whether more
+      isolates or wider panels help.
+  [2] Kochanowski M. Panel-MIC: deciding whether MIC90, P95 and P99 lie within
+      the dilution panel [software]. Version {VERSION}. Zenodo; 2026. doi:
+      10.5281/zenodo.24989737
+Results:
+  ECOLI, AMPICI, panel TESTPLATE1 (n = 40, A = 6, M = 0): MIC90 not determined
+    (6 of 40 readings above 32 mg/L).
+  ECOLI, AMPICI, panel TESTPLATE1 (n = 40, A = 6, M = 0): P95 >32 mg/L.
+  ECOLI, AMPICI, panel TESTPLATE1 (n = 40, A = 6, M = 0): P99 >32 mg/L.
+  ECOLI, TETRAC, panel TESTPLATE1 (n = 40, A = 3, M = 0): MIC90 not determined
+    (3 of 40 readings above 32 mg/L).
+  ECOLI, TETRAC, panel TESTPLATE1 (n = 40, A = 3, M = 0): P95 not determined
+    (too few isolates, 173 needed; sample value >32 mg/L).
+  ECOLI, TETRAC, panel TESTPLATE1 (n = 40, A = 3, M = 0): P99 >32 mg/L.
+  ECOLI, CIPROF, panel TESTPLATE1 (n = 40, A = 6, M = 0): MIC90 not determined
+    (6 of 40 readings above 8 mg/L).
+  ECOLI, CIPROF, panel TESTPLATE1 (n = 40, A = 6, M = 0): P95 >8 mg/L.
+  ECOLI, CIPROF, panel TESTPLATE1 (n = 40, A = 6, M = 0): P99 >8 mg/L.
+
+==============================================================================
+6 RECORD OF THE RUN
+Groups: species, drug and panel; each isolate counted once by its accession,
+  the latest test kept.
+Date: 9 December 2026
+
+------------------------------------------------------------------------------
+Decisions assume independent, representative isolates and correct readings;
+each group and percentile is tested separately. Research use, not a clinical
+interpretation.

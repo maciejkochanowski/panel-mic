@@ -1,0 +1,1 @@
+{"reference": {"thresholds": [0.125, 0.25, 0.5, 1, 2, 4, 8, 16], "counts": [12, 4, 2, 0, 1, 10, 80, 33, 19], "iid": true, "unit": "mg/L", "label": "C. jejuni, ciprofloxacin, Spain 2016"}, "percentiles": [0.9]}

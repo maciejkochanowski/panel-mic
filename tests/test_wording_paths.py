@@ -289,7 +289,7 @@ def test_report_record_exact_rule():
     assert math.isclose(r['p_inside'], float(binom_cdf(161, 6, 0.1)), rel_tol=1e-12)
     assert set(r) == {'quantile', 'p', 'confidence', 'threshold', 'unit', 'n', 'A', 'M', 'possible', 'design_effect',
                       'effective_n', 'decision', 'unresolved_type', 'verdict', 'sample', 'interval_lower',
-                      'interval_upper', 'report_as', 'next_step', 'q_bounds', 'p_above', 'p_inside'}
+                      'interval_upper', 'report_as', 'next_step', 'q_bounds', 'p_above', 'p_inside', 'advice'}
 
 
 @pytest.mark.parametrize('counts_,decision,verdict', [([20, 60, 15, 5, 0], 'within the panel', 'INSIDE'),
@@ -617,15 +617,15 @@ def test_isolates_at_share_counts_readings_exactly_for_large_n():
     assert _isolates_at_share(n, b, p, alpha, d, 'above', n + 1) == n + 1
 
 
-def test_sample_rank_allows_one_part_in_10_to_the_12():
-    """The sample percentile is X(rank), rank = ceil(n p) with an allowance of 1e-12 for the rounding of n p (oracle:
-    exact rational arithmetic on the float p). Two readings in different panel intervals: n p = 1 + 7e-13 gives
-    rank 1, n p = 1 + 1.5e-12 gives rank 2; and 100 x 0.07 = 7.000000000000001 in floating point gives rank 7."""
+def test_sample_rank_is_exact_rational_arithmetic_on_p_as_written():
+    """The sample percentile is X(rank), rank = ceil(n p) computed exactly from p as written (Fraction(str(p))), with no
+    allowance for rounding. Two readings in different panel intervals: p = 0.5 gives rank 1, and p = 0.5 plus 3.5e-13
+    (written so) gives rank 2; 100 x 0.07 = 7.000000000000001 in floating point but exactly 7 as written, so rank 7."""
     g = (1, 2, 4)
     two = Reference(g, [1, 1, 0, 0])
-    for p, label in ((0.5 + 3.5e-13, '≤1'), (0.5 + 7.5e-13, '2')):
-        rank = math.ceil(2 * Fraction(p) - Fraction(1e-12))
-        assert rank == (1 if label == '≤1' else 2)
+    for p, label in ((0.5, '\u22641'), (0.5 + 3.5e-13, '2'), (0.5 + 7.5e-13, '2')):
+        rank = math.ceil(2 * Fraction(str(p)))
+        assert rank == (1 if label == '\u22641' else 2)
         assert sample_and_interval(two, g, p)[0] == label
     assert 100 * 0.07 > 7
     hundred = tuple(range(1, 101))
@@ -670,7 +670,7 @@ def test_report_verdict_follows_the_design_effect_decision():
     assert (r['decision'], r['unresolved_type'], r['verdict']) == ('unresolved', 'readings above U', 'UNDECIDED')
     assert set(r) == {'quantile', 'p', 'confidence', 'threshold', 'unit', 'n', 'A', 'M', 'possible', 'design_effect',
                       'effective_n', 'decision', 'unresolved_type', 'verdict', 'sample', 'interval_lower',
-                      'interval_upper', 'report_as', 'next_step', 'q_bounds', 'p_above', 'p_inside'}
+                      'interval_upper', 'report_as', 'next_step', 'q_bounds', 'p_above', 'p_inside', 'advice'}
 
 
 def test_interval_by_rule_defaults_are_the_exact_rule_at_alpha_0025():

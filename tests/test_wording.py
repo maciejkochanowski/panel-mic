@@ -122,7 +122,7 @@ def test_group_line_names_strata(tmp_path, capsys):
     d.write_text(json.dumps({'P': {'TET': [1, 2, 4]}}))
     assert main(['analyse', str(p), '--panels', str(d), '--iid', '--by', 'year']) == 0
     text = capsys.readouterr().out
-    assert 'E. coli | TET | P | year=2020' in text and '{}' not in text
+    assert 'E. coli, TET, panel P, year 2020' in text and '{}' not in text
 
 
 def test_no_report_without_iid():

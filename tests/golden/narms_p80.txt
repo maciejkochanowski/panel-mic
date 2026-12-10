@@ -1,0 +1,270 @@
+Panel-MIC {VERSION} report                                         9 December 2026
+Readings: narms_batch_demo.csv, 90 rows in 3 groups
+  SHA-256 {SHA-256 of narms_batch_demo.csv}
+Panels: narms_batch_demo_panels.json
+  SHA-256 {SHA-256 of narms_batch_demo_panels.json}
+Tested, mg/L: CMV4AGNF: TET 4 8 16 32 (U 32), CIP 0.015 0.03 0.06 0.125 0.25
+  0.5 1 2 (U 2), AMP 1 2 4 8 16 32 (U 32)
+Columns: species, drug, panel, mic
+Settings: two-sided 95% confidence; design effect 1 (no clustering assumed);
+  P80 and P99.9
+Isolates: declared independent and representative; Panel-MIC cannot check this
+To reproduce: panel-mic analyse examples/lab/narms_batch_demo.csv --panels
+  examples/lab/narms_batch_demo_panels.json --percentile 0.8 --percentile
+  0.999 --independent-isolates
+Software: Panel-MIC {VERSION}; the rule and its thresholds are those of version
+  3.0.0, and the lines marked Version 3.0.0 wording repeat its words.
+
+==============================================================================
+1 SUMMARY
+3 groups analysed from 90 rows, none refused.
+
+DECISIONS
+                                       unresolved:  unresolved:
+                 within     above      too few      readings
+                 the panel  the panel  isolates     above U      refused
+  P80            1          1          0            1            0
+  P99.9          0          2          1            0            0
+
+P80 FOR THE REPORT
+  1  Salmonella, TET, panel CMV4AGNF (n = 30, A = 15, M = 0; tested 4 to
+     32 mg/L)
+     >32 mg/L                              above the panel
+  2  Salmonella, CIP, panel CMV4AGNF (n = 30, A = 0, M = 0; tested 0.015 to
+     2 mg/L)
+     0.03 mg/L (95% interval 0.03 to 0.25 mg/L)
+     within the panel
+  3  Escherichia, AMP, panel CMV4AGNF (n = 30, A = 7, M = 0; tested 1 to
+     32 mg/L)
+     not determined                        unresolved: readings above U
+     sample P80 >32 (n = 30)
+     next step: Retest the 7 isolates above 32 mg/L on a panel that reaches
+     higher: P80 is within the panel if at least 6 of them read at or below
+     its top. At the same share (23.3%), 648 isolates would show that P80 lies
+     above the panel.
+n: isolates tested; A: readings above the highest tested concentration U (>U);
+M: readings unclear at U. P80 is the value to report, with its 95% interval
+when it lies within the panel. Range tested gives the concentrations of each
+panel; the highest, U, is where the panel stops, not a P80 value. A sample
+value describes only the isolates tested.
+
+WORK LIST
+More isolates
+  2 Salmonella, CIP, P99.9: test at least 3,658 more isolates (3,688 in all)
+    if all of them read at or below 2 mg/L
+  3 Escherichia, AMP, P80: test 618 more isolates (648 in all) if the share
+    above 32 mg/L stays at 23.3%
+A wider panel
+  3 Escherichia, AMP, P80: retest the 7 isolates above 32 mg/L on a panel that
+    reaches higher
+
+==============================================================================
+2 GROUPS
+------------------------------------------------------------------------------
+Group 1 of 3: Salmonella, TET, panel CMV4AGNF
+30 isolates tested; 15 read above 32 mg/L, 0 unclear at 32 mg/L (n = 30,
+A = 15, M = 0).
+Panel CMV4AGNF tested TET at 4, 8, 16 and 32 mg/L; U = 32 mg/L.
+Rows: 30 in the table, 0 without a reading; repeated isolates not checked (no
+isolate column chosen).
+
+  MIC, mg/L  ≤4  8  16  32 |  >32
+  Isolates   15  0   0   0 |   15
+
+  P80 and P99.9  >32 mg/L
+    Decision: above the panel. With 95% confidence the population P80 and
+      P99.9 lie above 32 mg/L, the highest concentration tested, so the panel
+      cannot give their values.
+    Check: with 30 isolates, P80 is above the panel if at least 12 read above
+      32 mg/L and P99.9 if at least 2; 15 did.
+    Next step: None needed: report >32 mg/L.
+    Version 3.0.0 wording: only concentrations well above 32 mg/L would locate
+      it
+  What not to conclude
+    Write >32 mg/L, not 32 or a higher number.
+------------------------------------------------------------------------------
+Group 2 of 3: Salmonella, CIP, panel CMV4AGNF
+30 isolates tested; 0 read above 2 mg/L, 0 unclear at 2 mg/L (n = 30, A = 0,
+M = 0).
+Panel CMV4AGNF tested CIP at 0.015, 0.03, 0.06, 0.125, 0.25, 0.5, 1 and
+2 mg/L; U = 2 mg/L.
+Rows: 30 in the table, 0 without a reading; repeated isolates not checked (no
+isolate column chosen).
+
+  MIC, mg/L  ≤0.015  0.03  0.06  0.125  0.25  0.5  1  2 |  >2
+  Isolates       17     8     0      0     5    0  0  0 |   0
+
+  P80  0.03 mg/L (95% interval 0.03 to 0.25 mg/L)
+    Decision: within the panel. With 95% confidence the population P80 lies at
+      or below 2 mg/L, the highest concentration tested, so the panel can
+      locate it: the sample value estimates it and the 95% interval bounds it.
+    Check: with 30 isolates, P80 is within the panel if at most 1 read above
+      or unclear at 2 mg/L; none did.
+    Next step: none
+  P99.9  not determined
+    Sample value of the 30 isolates tested: 0.25 mg/L (n = 30, A = 0, M = 0);
+      not the population P99.9.
+    Version 3.0.0 wording: 0.25 mg/L for the 30 isolates tested; population
+      P99.9 not determined (3,688 isolates needed)
+    Decision: unresolved (too few isolates). 0 of 30 readings are above
+      2 mg/L, and at least 2 are needed to place P99.9 above the panel; 30
+      isolates are too few to place it within the panel, whatever they read.
+    Check: within the panel needs at least 3,688 isolates; above the panel
+      needs at least 2 readings above 2 mg/L, and there are none.
+    Next step: Test at least 3,658 more isolates (enough only if all of them
+      read at or below 2 mg/L), or report P99.9 for a larger group, for
+      example several years together, which then describes that larger
+      population. A wider panel cannot help.
+    Version 3.0.0 wording: test at least 3,658 more isolates (enough only if
+      all of them read at or below U); a wider panel cannot help
+  What not to conclude
+    0.25 mg/L describes the 30 isolates tested, not the population.
+    Report P80 with its 95% interval, not as 2 mg/L, the top of the panel.
+------------------------------------------------------------------------------
+Group 3 of 3: Escherichia, AMP, panel CMV4AGNF
+30 isolates tested; 7 read above 32 mg/L, 0 unclear at 32 mg/L (n = 30, A = 7,
+M = 0).
+Panel CMV4AGNF tested AMP at 1, 2, 4, 8, 16 and 32 mg/L; U = 32 mg/L.
+Rows: 30 in the table, 0 without a reading; repeated isolates not checked (no
+isolate column chosen).
+
+  MIC, mg/L  ≤1   2  4  8  16  32 |  >32
+  Isolates    1  10  9  3   0   0 |    7
+
+  P80  not determined
+    Sample value of the 30 isolates tested: >32 mg/L (n = 30, A = 7, M = 0);
+      not the population P80.
+    Version 3.0.0 wording: not determined: 7 of 30 readings above 32 mg/L
+    Decision: unresolved (readings above U). Too many readings above 32 mg/L
+      to place P80 within the panel, too few to place it above.
+    Check: with 30 isolates, P80 is within the panel if at most 1 read above
+      or unclear at 32 mg/L, and above it if at least 12 read above 32 mg/L; 7
+      did.
+    Next step: Retest the 7 isolates above 32 mg/L on a panel that reaches
+      higher: P80 is within the panel if at least 6 of them read at or below
+      its top. At the same share (23.3%), 648 isolates would show that P80
+      lies above the panel.
+    Version 3.0.0 wording: more isolates or a wider panel. A panel reaching
+      higher places P80 within it if at least 6 of the 7 readings above 32
+      mg/L read at or below its highest concentration. At an unchanged share
+      of 23.3% (limit 20%), more isolates would not place it within the panel,
+      and 648 isolates or more would show it lies above
+  P99.9  >32 mg/L
+    Decision: above the panel. With 95% confidence the population P99.9 lies
+      above 32 mg/L, the highest concentration tested, so the panel cannot
+      give its value.
+    Check: with 30 isolates, P99.9 is above the panel if at least 2 read above
+      32 mg/L; 7 did.
+    Next step: None needed: report >32 mg/L.
+    Version 3.0.0 wording: only concentrations well above 32 mg/L would locate
+      it
+  What not to conclude
+    Write >32 mg/L, not 32 or a higher number.
+    P80 is not determined: do not report 32 mg/L or >32 mg/L as its value.
+
+==============================================================================
+3 PROBLEMS AND NOTES
+PROBLEMS
+None: every row was used and every reading is a concentration of its declared
+panel.
+
+NOTES
+No row was set aside: every row of the table was used.
+
+==============================================================================
+4 WHAT THE TERMS MEAN
+U    The highest tested concentration: the top well of the panel for the drug,
+     from the panel declaration (the plate layout). Panel-MIC never takes U
+     from the readings: a drug can have no reading near the top of its panel.
+n    Isolates with a reading, each isolate counted once. Rows without a
+     reading are not counted.
+A    Readings above U: growth in every well, recorded as >U (for example >32).
+M    Readings unclear at U, which may lie on either side of it: growth in the
+     top well with a skipped well below it, trailing or hazy growth at U,
+     readers or methods that disagree, or a result recorded as ≥U or as above
+     a concentration lower than U. After a re-read or retest, replace the old
+     reading in its row; do not add a row (the first row of an isolate is the
+     one counted).
+population
+     All isolates of this species from the source, region and period that the
+     sample stands for (for example all Salmonella from broiler flocks of the
+     country in 2026), not only the isolates tested.
+within the panel
+     The population percentile lies at or below U, so the panel can locate it:
+     report the sample value with its 95% interval, not U, the top of the
+     panel (at the confidence level in Settings).
+above the panel
+     The population percentile lies above U: report >U; only concentrations
+     well above U would give a value (at the confidence level in Settings).
+unresolved: too few isolates
+     Too few isolates to place the percentile within the panel, whatever they
+     read: even with no reading above U, the share of the population above U
+     could still be more than 20% for P80. Within the panel needs at least 17
+     isolates for P80 and 3,688 for P99.9 at 95% confidence. Report not
+     determined; more isolates, or a larger group such as several years
+     together, can resolve it, a wider panel cannot.
+unresolved: readings above U
+     Too many readings above or unclear at U for within the panel, too few
+     above U for above it. Report not determined. More isolates or a panel
+     that reaches higher can resolve it; with unclear readings, re-read or
+     retest those isolates first.
+sample value
+     The percentile of the isolates tested: for MIC90 the lowest concentration
+     at or below which at least 90% of the readings lie. It describes the
+     isolates tested; it stands for the population only when the percentile is
+     within the panel.
+95% interval
+     The concentrations at which the population percentile can lie, given the
+     readings (distribution-free, two-sided). It ends at or below U exactly
+     when the decision is within the panel, starts above U when it is above
+     the panel, and crosses U when it is unresolved. An open end means the
+     readings set no limit on that side.
+check
+     The counts of the counting rule for this number of isolates, at the
+     confidence level and design effect in Settings: the percentile is within
+     the panel if A + M is at most the first count, and above the panel if A
+     reaches the second. Table 2 of the article lists them for its confidence
+     level and a design effect of 1; with a design effect above 1 they are the
+     counts for clustered isolates.
+independence
+     The decisions assume independent isolates that represent the population
+     described: one isolate per animal, flock or batch, sampled as planned.
+     Panel-MIC cannot check this and relies on the declaration.
+
+==============================================================================
+5 TEXT TO PASTE
+Methods:
+  From the number of isolates (n), the number of readings above the highest
+  tested concentration U (A) and the number of unclear readings at U (M), P80
+  and P99.9 were classified as within the dilution panel, above it or
+  unresolved by the exact counting rule of reference [1], at two-sided 95%
+  confidence, for isolates declared representative of the population and
+  independent. Software: reference [2].
+References:
+  [1] Kochanowski M, Żmudzki J. Counts at the highest tested concentration
+      show whether MIC90 lies within the dilution panel and whether more
+      isolates or wider panels help.
+  [2] Kochanowski M. Panel-MIC: deciding whether MIC90, P95 and P99 lie within
+      the dilution panel [software]. Version {VERSION}. Zenodo; 2026. doi:
+      10.5281/zenodo.24989737
+Results:
+  Salmonella, TET, panel CMV4AGNF (n = 30, A = 15, M = 0): P80 >32 mg/L.
+  Salmonella, TET, panel CMV4AGNF (n = 30, A = 15, M = 0): P99.9 >32 mg/L.
+  Salmonella, CIP, panel CMV4AGNF (n = 30, A = 0, M = 0): P80 0.03 mg/L (95%
+    interval 0.03 to 0.25 mg/L).
+  Salmonella, CIP, panel CMV4AGNF (n = 30, A = 0, M = 0): P99.9 not determined
+    (too few isolates, 3,688 needed; sample value 0.25 mg/L).
+  Escherichia, AMP, panel CMV4AGNF (n = 30, A = 7, M = 0): P80 not determined
+    (7 of 30 readings above 32 mg/L).
+  Escherichia, AMP, panel CMV4AGNF (n = 30, A = 7, M = 0): P99.9 >32 mg/L.
+
+==============================================================================
+6 RECORD OF THE RUN
+Groups: species, drug and panel; no isolate column chosen, so repeated
+  isolates were not checked.
+Date: 9 December 2026
+
+------------------------------------------------------------------------------
+Decisions assume independent, representative isolates and correct readings;
+each group and percentile is tested separately. Research use, not a clinical
+interpretation.

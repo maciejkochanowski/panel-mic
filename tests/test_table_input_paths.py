@@ -21,7 +21,34 @@ def write(tmp_path, name, text):
     return path
 
 
+NAMES = {'species': 'species: species, organism', 'drug': 'drug: drug, antimicrobial, agent, antibiotic',
+         'mic': 'MIC readings: mic, mic value, mic result, result'}
+WORDS = {'species': 'species', 'drug': 'drug', 'mic': 'MIC readings'}
+
+
+def required(missing, found, wide=False):
+    """The refusal for columns that are not in the table: what is missing, what the file has, what to do ({f} stands
+    for the file)."""
+    if wide:
+        return ('{f} has no column for the species (columns found: ' + found + '). With --wide the table needs a '
+                'species column and one column per drug.')
+    if len(missing) == 3:
+        return ('{f}: none of the first 20 rows names the columns Panel-MIC needs (row 1 holds: ' + found + '). The row '
+                'of column names needs a species, a drug and an MIC column; name a column that is not recognised with '
+                '--column ROLE=NAME.')
+    if missing == ['mic']:
+        return ('{f} has no column of MIC readings (columns found: ' + found + '). Accepted names: mic, mic value, mic '
+                'result, result. Name the column with --mic-column NAME.')
+    words = [WORDS[m] for m in missing]
+    fields = ', '.join(words[:-1]) + ' and ' + words[-1] if len(words) > 1 else words[0]
+    return ('{f} has no column for the ' + fields + ' (columns found: ' + found + '). Accepted names: '
+            + '; '.join(NAMES[m] for m in missing) + '. Name the column with --column ROLE=NAME.')
+
+
 def refused(message, call, *args, **kwargs):
+    """The refusal has exactly this message; {f} in it stands for the file given to the call."""
+    if '{f}' in message:
+        message = message.replace('{f}', str(args[0]))
     with pytest.raises(TableValidationError, match='^' + re.escape(message) + '$') as info:
         call(*args, **kwargs)
     return info.value
@@ -39,7 +66,7 @@ GRAMMAR = [
     ('1e6', ('=', 1e6, None)), ('1e-6', ('=', 1e-6, None)), ('1000000', ('=', 1e6, None)),
     ('>>5', None), ('1,024', None), ('2.048', None), ('>1,024', None), ('<=4.096 mg/L', None), ('0', None),
     ('1e7', None), ('1e-7', None), ('1000001', None), ('1e999', None), ('4/0', None), ('4/0.0', None), ('1/2/3', None),
-    ('5.', None), ('abc', None), ('', None), ('2 mm', None), ('=>2', None),
+    ('5.', None), ('abc', None), ('', None), ('2 mm', None), ('=>2', ('>=', 2.0, None)), ('= >2', None), ('> =2', None),
 ]
 
 
@@ -58,11 +85,13 @@ def test_normalise_and_missing():
     assert ti.normalise_reading(' 0,25 mg/L ') == '0.25'
     assert ti.normalise_reading('1,5.0') == '1,5.0'
     assert ti.normalise_reading('8 UG/ML') == '8'
-    for token in (None, '', '  ', 'NA', 'na', 'N/A', 'nd', 'NT', '-', '--', '–', '—', '.', 'null', 'None'):
+    for token in (None, '', '  ', 'NA', 'na', 'N/A', 'nd', 'NT', '-', '--', '–', '—', '.', 'null', 'None', 'NaN',
+                  'not tested', ' Not  tested ', 'n.t.'):
         assert ti.is_missing(token)
-    for token in ('0', '0.5', 'n', 'NaN', '---'):
+    for token in ('0', '0.5', 'n', '---', 'N.T', 'n. t.', '#N/A'):
         assert not ti.is_missing(token)
-    assert ti.MISSING_TOKENS == frozenset({'', 'na', 'n/a', 'nd', 'nt', '-', '--', '–', '—', '.', 'null', 'none'})
+    assert ti.MISSING_TOKENS == frozenset({'', 'na', 'n/a', 'nd', 'nt', '-', '--', '–', '—', '.', 'null', 'none', 'nan',
+                                           'not tested', 'n.t.'})
 
 
 def test_concentration_limits():
@@ -145,51 +174,49 @@ def test_cell_text():
 # ---------------------------------------------------------------- structure of the table
 
 def test_tabular_header_and_rows():
-    check_header(['species', 'drug', '', ''])
-    refused('the header repeats column mic, species; keep one column per name', check_header,
-            ['Species', 'mic', 'species ', 'MIC'])
-    assert checked_row(['a', 'b'], ['', ' '], 3) is None
-    assert checked_row(['a', '', 'b'], ['1', ' ', '2'], 3) == {'a': '1', 'b': '2'}
-    refused('table row 3 has 1 fields; the header has 2', checked_row, ['a', 'b'], ['1'], 3)
-    refused('table row 7 contains data in an unnamed column', checked_row, ['a', ''], ['1', 'x'], 7)
+    check_header(['species', 'drug', '', ''], 'f.csv', 1)
+    refused('f.csv: row 2 names the column mic, species more than once. Keep one column for each name.', check_header,
+            ['Species', 'mic', 'species ', 'MIC'], 'f.csv', 2)
+    assert checked_row(['a', 'b'], ['', ' '], 3, 'f.csv', 1) is None
+    assert checked_row(['a', '', 'b'], ['1', ' ', '2'], 3, 'f.csv', 1) == {'a': '1', 'b': '2'}
+    refused('f.csv, row 3: 1 fields, but row 1 names 2 columns. Check the quotes and separators of row 3.', checked_row,
+            ['a', 'b'], ['1'], 3, 'f.csv', 1)
+    refused('f.csv, row 7: a value stands in a column that has no name in row 2. Name the column or delete the value.',
+            checked_row, ['a', ''], ['1', 'x'], 7, 'f.csv', 2)
 
 
 def test_csv_dialects(tmp_path):
     tab = write(tmp_path, 'tab.csv', 'species\tdrug\tmic\nE. coli\tCIP\t1\n')
     assert ti.read_long_table(tab)[('E. coli', 'CIP', '')].readings == ['1']
-    # the sniffer cannot decide (inconsistent rows): the comma dialect is used
+    # the separator is that of the row of column names (commas): the second row has 3 fields
     bad = write(tmp_path, 'bad.csv', 'species,drug,panel,mic\nE. coli;CIP,EU,1;2\n')
-    refused('table row 2 has 3 fields; the header has 4', ti.read_long_table, bad)
+    refused('{f}, row 2: 3 fields, but row 1 names 4 columns. Check the quotes and separators of row 2.',
+            ti.read_long_table, bad)
     blank = write(tmp_path, 'blank.csv', 'species,drug,mic\n\nE. coli,CIP,1\n,,\nE. coli,CIP,2\n')
     cell = ti.read_long_table(blank)[('E. coli', 'CIP', '')]
     assert cell.readings == ['1', '2'] and cell.missing == 0
 
 
-def _sniff_window_file(tmp_path, name, closing_quote_index):
-    """A comma table whose one odd field `C;"x"` puts its closing quote at the given character index; the rest has no
-    quote. The sniffer reads it as ';'-delimited only when that quote lies inside its sample."""
-    header, filler, special = 'species,drug,mic\n', 'E. coli,CIP,1\n', 'E. coli,C;"x",1\n'
-    offset = special.index('"x"') + 2                  # index of the closing quote within the special row
-    room = closing_quote_index - offset - len(header)
-    rows, extra = divmod(room, len(filler))
-    text = header + filler * (rows - 1) + 'E' * (extra + 1) + filler[1:] + special + filler * 3
-    assert text[closing_quote_index] == '"' and text[closing_quote_index - 2:closing_quote_index] == '"x'
-    return write(tmp_path, name, text)
-
-
-def test_csv_dialect_is_sniffed_from_the_first_65536_characters(tmp_path):
-    inside = _sniff_window_file(tmp_path, 'inside.csv', 65535)
-    refused('batch input requires columns species, drug and mic; missing: species, drug, mic', ti.read_long_table, inside)
-    outside = _sniff_window_file(tmp_path, 'outside.csv', 65536)
-    cells = ti.read_long_table(outside)
-    assert cells[('E. coli', 'CIP', '')].readings == ['1'] * (len(cells[('E. coli', 'CIP', '')].readings))
-    assert cells[('E. coli', 'C;"x"', '')].readings == ['1']
+def test_the_separator_is_that_of_the_row_of_column_names(tmp_path):
+    """Tab if the row of column names holds one outside quotes, else semicolon, else comma: a tab file
+    whose header says "MIC, mg/L" is read with tabs and that column is the MIC column (the comma before the unit counts
+    as a space), and a semicolon in a quoted name does not count."""
+    tab = write(tmp_path, 't.csv', 'species\tdrug\tMIC, mg/L\nE. coli\tCIP\t1,5\n')
+    assert ti.read_long_table(tab, mic_column='MIC, mg/L')[('E. coli', 'CIP', '')].readings == ['1,5']
+    assert ti.read_long_table(tab)[('E. coli', 'CIP', '')].readings == ['1,5']
+    other = write(tmp_path, 'o.csv', 'species\tdrug\tMIC, comment\nE. coli\tCIP\t1,5\n')
+    refused('{f} has no column of MIC readings (columns found: species, drug, MIC, comment). The column MIC, comment '
+            'looks like the readings: name it with --mic-column "MIC, comment".', ti.read_long_table, other)
+    quoted = write(tmp_path, 'q.csv', '"spe;cies",drug,mic,species\nx,CIP,1,E. coli\n')
+    assert ti.read_long_table(quoted)[('E. coli', 'CIP', '')].readings == ['1']
+    spaced = write(tmp_path, 's.csv', 'species,drug,mic\nE. coli,CIP, "8"\n')
+    assert ti.read_long_table(spaced)[('E. coli', 'CIP', '')].readings == ['8']
 
 
 def test_csv_delimiters_are_comma_semicolon_and_tab_only(tmp_path):
     """A table separated by another character (here 'X') is not split by it: the comma dialect is used."""
     path = write(tmp_path, 'x.csv', 'speciesXdrugXmic\nE. coliXCIPX1\nE. coliXCIPX2\n')
-    refused('batch input requires columns species, drug and mic; missing: species, drug, mic', ti.read_long_table, path)
+    refused(required(['species', 'drug', 'mic'], 'speciesXdrugXmic'), ti.read_long_table, path)
 
 
 def test_csv_text_details(tmp_path):
@@ -203,24 +230,33 @@ def test_csv_text_details(tmp_path):
     assert list(ti.read_long_table(crlf)) == [('E.\r\ncoli', 'CIP', '')]
     empty = tmp_path / 'empty.csv'
     empty.write_bytes(b'')
-    refused('batch input requires columns species, drug and mic; missing: species, drug, mic', ti.read_long_table, empty)
-    refused('the header repeats column mic; keep one column per name', ti.read_long_table,
+    refused(required(['species', 'drug', 'mic'], 'none'), ti.read_long_table, empty)
+    refused('{f}: row 1 names the column mic more than once. Keep one column for each name.', ti.read_long_table,
             write(tmp_path, 'dup.csv', 'species,drug,mic,MIC\nE,CIP,1,2\n'))
 
 
 def test_csv_refusals(tmp_path):
-    refused('Excel .xls files are not read; save the sheet as .xlsx or CSV', ti.read_long_table, tmp_path / 'old.XLS')
+    refused('{f} is an old Excel file (.xls). Save it as .xlsx, or as "CSV UTF-8", and run again.', ti.read_long_table,
+            tmp_path / 'old.XLS')
     path = write(tmp_path, 'a.csv', 'species,drug,mic\nE. coli,CIP,1\n')
-    refused('--sheet applies to Excel input only', ti.read_long_table, path, sheet='one')
+    refused('--sheet applies to an Excel workbook (.xlsx); {f} is not one.', ti.read_long_table, path, sheet='one')
     missing = tmp_path / 'absent.csv'
-    error = refused(f'Cannot read batch input {missing}: {_os_error(missing)}', ti.read_long_table, missing)
+    error = refused('{f}: file not found. Check the name and the folder.', ti.read_long_table, missing)
     assert isinstance(error.__cause__, OSError)
     quote = write(tmp_path, 'q.csv', 'species,drug,mic\nE. coli,"CIP,1\n')
-    with pytest.raises(TableValidationError, match='^' + re.escape(f'Cannot parse batch input {quote}: ')):
-        ti.read_long_table(quote)
+    unpaired = ('{f}, row 2: a double quote is not closed, or text follows a closing quote. Put a cell that holds '
+                'quotes, separators or line breaks in double quotes, with each quote inside written twice.')
+    refused(unpaired, ti.read_long_table, quote)
+    after = write(tmp_path, 'a2.csv', 'species,drug,mic\nE. coli,"CIP"x,1\n')
+    refused(unpaired, ti.read_long_table, after)
     latin = tmp_path / 'l.csv'
     latin.write_bytes('species,drug,mic\nE. coli\xe9,CIP,1\n'.encode('latin-1'))
-    refused(f'{latin} is not UTF-8 text; save it as UTF-8 (in Excel: CSV UTF-8)', ti.read_long_table, latin)
+    refused('{f} is not UTF-8 text. In Excel use Save As, "CSV UTF-8 (Comma delimited)", and run again.',
+            ti.read_long_table, latin)
+    utf16 = tmp_path / 'u.csv'
+    utf16.write_bytes('species\tdrug\tmic\n'.encode('utf-16'))
+    refused('{f} is saved as UTF-16 text (Excel "Unicode Text"). Save it again as "CSV UTF-8" or "Text (Tab '
+            'delimited)", or paste the cells.', ti.read_long_table, utf16)
 
 
 def _os_error(path):
@@ -238,14 +274,15 @@ def test_columns_and_grouping(tmp_path):
     one, two = cells[('E. coli', 'CIP', 'P1', '2020')], cells[('E. coli', 'CIP', 'P1', '2021')]
     assert (one.readings, one.duplicates_removed, one.strata) == (['1'], 1, ('2020',))
     assert (two.readings, two.problems, two.missing) == (['>4'], {'MISSING_UNIT': 1}, 0)
-    refused("--by 'status' clashes with an output column; rename it", ti.read_long_table, path, group_by=['status'])
-    refused("--by 'MIC90' clashes with an output column; rename it", ti.read_long_table,
+    refused('--by status: the name clashes with a column of the results table. Rename the column.', ti.read_long_table,
+            path, group_by=['status'])
+    refused('--by MIC90: the name clashes with a column of the results table. Rename the column.', ti.read_long_table,
             write(tmp_path, 'r.csv', 'species,drug,mic,MIC90\nE. coli,CIP,1,a\n'), group_by=['MIC90'])
-    refused('columns species, organism all name the species; keep one of them', ti.read_long_table,
-            write(tmp_path, 'd.csv', 'species,organism,drug,mic\nE,E,CIP,1\n'))
-    refused('batch input requires columns species, drug and mic; missing: drug, mic', ti.read_long_table,
+    refused('{f}: the columns species, organism all name the species. Keep one of them, or name the right one with '
+            '--column species=NAME.', ti.read_long_table, write(tmp_path, 'd.csv', 'species,organism,drug,mic\nE,E,CIP,1\n'))
+    refused(required(['drug', 'mic'], 'species, x'), ti.read_long_table,
             write(tmp_path, 'm.csv', 'species,x\nE,1\n'))
-    refused('batch input requires columns species and one column per drug (--wide); missing: species', ti.read_long_table,
+    refused(required(['species'], 'CIP, ERY', wide=True), ti.read_long_table,
             write(tmp_path, 'w.csv', 'CIP,ERY\n1,2\n'), wide=True)
 
 
@@ -276,7 +313,8 @@ def test_every_mic_unit_column_is_checked(tmp_path, column):
     good = write(tmp_path, 'g.csv', f'species,drug,mic,{column}\nE,CIP,1,mg/L\nE,CIP,2,mcg/mL\n')
     assert ti.read_long_table(good)[('E', 'CIP', '')].readings == ['1', '2']
     bad = write(tmp_path, 'b.csv', f'species,drug,mic,{column}\nE,CIP,1,mg/L\nE,CIP,2,g/L\n')
-    refused(f"unsupported or missing MIC unit in '{column}'; use mg/L or ug/mL", ti.read_long_table, bad)
+    refused('{f}, row 3: the MIC unit in column ' + column + ' is missing or is not mg/L or µg/mL. Convert the readings '
+            'to mg/L.', ti.read_long_table, bad)
 
 
 def test_wide_tables(tmp_path):
@@ -287,9 +325,11 @@ def test_wide_tables(tmp_path):
     assert cells[('E. coli', 'CIP', 'P', '2020')].missing == 1
     chosen = ti.read_long_table(path, wide=True, drug_columns=[' ery '])
     assert sorted(chosen) == [('E. coli', 'ERY', 'P')]
-    refused('drug columns not in the input: TET, AMP', ti.read_long_table, path, wide=True, drug_columns=['TET', 'CIP', 'AMP'])
+    refused('--drug-column TET: {f} has no such column (columns found: species, panel, farm, year, CIP, ERY).',
+            ti.read_long_table, path, wide=True, drug_columns=['TET', 'CIP', 'AMP'])
     only = write(tmp_path, 'o.csv', 'species,panel,year\nE. coli,P,2020\n')
-    refused('--wide input has no drug columns', ti.read_long_table, only, wide=True, group_by=['year'])
+    refused('{f}: --wide found no column of readings of a drug. Name them with --drug-column.', ti.read_long_table,
+            only, wide=True, group_by=['year'])
     trailing = write(tmp_path, 't.csv', 'species,CIP,\nE. coli,1,\n')
     assert sorted(ti.read_long_table(trailing, wide=True)) == [('E. coli', 'CIP', '')]
 
@@ -319,14 +359,16 @@ def test_long_tables_ignore_drug_columns(tmp_path):
 def test_mic_unit_columns(tmp_path):
     ok = write(tmp_path, 'u.csv', 'species,drug,mic,mic_unit,units\nE,CIP,1,mg/L,µg/mL\nE,CIP,2,UG / ML,mcg/ml\nE,CIP,4,μg/ml,MG/L\n')
     assert ti.read_long_table(ok)[('E', 'CIP', '')].readings == ['1', '2', '4']
-    refused("unsupported or missing MIC unit in 'units'; use mg/L or ug/mL", ti.read_long_table,
-            write(tmp_path, 'v.csv', 'species,drug,mic,mic_unit,units\nE,CIP,1,mg/L,\n'))
+    refused('{f}, row 2: the MIC unit in column units is missing or is not mg/L or µg/mL. Convert the readings to mg/L.',
+            ti.read_long_table, write(tmp_path, 'v.csv', 'species,drug,mic,mic_unit,units\nE,CIP,1,mg/L,\n'))
     # a unit column named by --unit-column is the sampling unit, not a MIC unit
     sampling = write(tmp_path, 's.csv', 'species,drug,mic,unit\nE,CIP,1,farm1\nE,CIP,2,farm1\n')
     cell = ti.read_long_table(sampling, unit_column='unit')[('E', 'CIP', '')]
     assert cell.readings == ['1'] and cell.duplicates_removed == 1
-    refused("--unit-column 'farm' is not a column of the input", ti.read_long_table, sampling, unit_column='farm')
-    refused("--by 'year' is not a column of the input", ti.read_long_table, sampling, group_by=['year'])
+    refused('--isolate-column farm: {f} has no such column (columns found: species, drug, mic, unit).',
+            ti.read_long_table, sampling, unit_column='farm')
+    refused('--by year: {f} has no such column (columns found: species, drug, mic, unit).', ti.read_long_table,
+            sampling, group_by=['year'])
 
 
 def test_normalise_panels():
@@ -374,16 +416,20 @@ def test_excel_values_and_empty_rows(tmp_path):
     cell = ti.read_long_table(path)[('E. coli', 'CIP', '')]
     assert cell.readings == ['0.5', '>8', '0.3']
     assert ti.read_long_table(path, sheet='MIC')[('E. coli', 'CIP', '')].readings == ['0.5', '>8', '0.3']
-    refused(f"sheet 'other' not in {path}: ['MIC']", ti.read_long_table, path, sheet='other')
+    refused('{f} has no sheet "other" (sheets: MIC).', ti.read_long_table, path, sheet='other')
 
 
 def test_excel_formulas(tmp_path):
     header = book(tmp_path, [['species', '=CONCAT("dr","ug")', 'mic'], ['E', 'CIP', 1]], 'h.xlsx')
-    refused('table row 1 contains a formula in the header; save values', ti.read_long_table, header)
+    refused('{f}, row 1: the column names hold a formula. Write the names as text.', ti.read_long_table, header)
     unnamed = book(tmp_path, [['species', 'drug', 'mic', None], ['E', 'CIP', 1, '=1+1']], 'u.xlsx')
-    refused('table row 2 contains a formula in an unnamed column', ti.read_long_table, unnamed)
+    refused('{f}, row 2: a formula stands in a column without a name. Delete it or name the column.',
+            ti.read_long_table, unnamed)
+    beyond = book(tmp_path, [['species', 'drug', 'mic'], ['E', 'CIP', 1, '=1+1']], 'b.xlsx')
+    refused('{f}, row 2: a formula stands in a column without a name. Delete it or name the column.',
+            ti.read_long_table, beyond)
     uncached = book(tmp_path, [['species', 'drug', 'mic'], ['E', 'CIP', '=1+1']], 'c.xlsx')
-    refused('table row 2 has a formula without a cached value; recalculate the workbook and save values before analysis',
+    refused('{f}, row 2, column mic: a formula without a saved value. Open the file in Excel, save it, and run again.',
             ti.read_long_table, uncached)
     # the same formula with a cached value (as Excel saves it) is read as its value
     cached = tmp_path / 'cached.xlsx'
@@ -402,8 +448,7 @@ def test_excel_formulas(tmp_path):
 def test_excel_unreadable_and_without_openpyxl(tmp_path, monkeypatch):
     fake = tmp_path / 'fake.xlsx'
     fake.write_bytes(b'not a zip file')
-    with pytest.raises(TableValidationError, match='^' + re.escape(f'Cannot read Excel input {fake}: ')):
-        ti.read_long_table(fake)
+    refused('{f} is not an Excel workbook (.xlsx). Save the sheet as .xlsx or as "CSV UTF-8".', ti.read_long_table, fake)
     good = book(tmp_path, [['species', 'drug', 'mic'], ['E', 'CIP', 1]], 'g.xlsx')
     real = openpyxl.load_workbook
     calls = []
@@ -414,12 +459,14 @@ def test_excel_unreadable_and_without_openpyxl(tmp_path, monkeypatch):
             raise OSError('changed on disk')
         return real(*args, **kwargs)
     monkeypatch.setattr(openpyxl, 'load_workbook', second_fails)
-    refused(f'Cannot read Excel input {good}: changed on disk', ti.read_long_table, good)
+    refused('{f} cannot be read as an Excel workbook (changed on disk). Save it again as .xlsx or as "CSV UTF-8".',
+            ti.read_long_table, good)
     assert calls == [True, False]
     monkeypatch.setattr(openpyxl, 'load_workbook', real)
     assert ti.read_long_table(good)[('E', 'CIP', '')].readings == ['1']
     monkeypatch.setitem(sys.modules, 'openpyxl', None)
-    refused('Excel input needs openpyxl; install it with: pip install panel-mic[excel]', ti.read_long_table, good)
+    refused('reading or writing .xlsx needs openpyxl. Install it with: pip install "panel-mic[excel]"',
+            ti.read_long_table, good)
 
 
 def test_excel_first_sheet_empty_sheet_and_structure(tmp_path):
@@ -438,12 +485,248 @@ def test_excel_first_sheet_empty_sheet_and_structure(tmp_path):
     assert list(ti.read_long_table(path)) == [('E', 'CIP', '')]
     empty = openpyxl.Workbook()
     empty.save(tmp_path / 'empty.xlsx')
-    refused('batch input requires columns species, drug and mic; missing: species, drug, mic', ti.read_long_table,
+    refused(required(['species', 'drug', 'mic'], 'none'), ti.read_long_table,
             tmp_path / 'empty.xlsx')
-    refused('the header repeats column drug; keep one column per name', ti.read_long_table,
+    refused('{f}: row 1 names the column drug more than once. Keep one column for each name.', ti.read_long_table,
             book(tmp_path, [['species', 'drug', 'Drug', 'mic'], ['E', 'CIP', 'CIP', 1]], 'dup.xlsx'))
-    refused('table row 3 contains data in an unnamed column', ti.read_long_table,
+    refused('{f}, row 3: a value stands in a column that has no name in row 1. Name the column or delete the value.',
+            ti.read_long_table,
             book(tmp_path, [['species', 'drug', 'mic', None], ['E', 'CIP', 1, None], ['E', 'CIP', 2, 'x']], 'unnamed.xlsx'))
+    refused('{f}, row 2: a value stands in a column that has no name in row 1. Name the column or delete the value.',
+            ti.read_long_table, book(tmp_path, [['species', 'drug', 'mic'], ['E', 'CIP', 1, 'x']], 'wider.xlsx'))
+
+
+WORKSHEET = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet'
+CHARTSHEET = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/chartsheet'
+NOT_WORKBOOK = '{f} is not an Excel workbook (.xlsx). Save the sheet as .xlsx or as "CSV UTF-8".'
+
+
+def parts_of(path):
+    with zipfile.ZipFile(path) as z:
+        return {name: z.read(name) for name in z.namelist()}
+
+
+def archive(tmp_path, name, parts):
+    """A zip archive with these parts (text or bytes), compressed as Excel compresses them."""
+    path = tmp_path / name
+    with zipfile.ZipFile(path, 'w', zipfile.ZIP_DEFLATED) as z:
+        for part, data in parts.items():
+            z.writestr(part, data)
+    return path
+
+
+def central_flag(path, part, bit):
+    """Set a bit of the general-purpose flags of ``part`` in the central directory (bit 0: the part is encrypted)."""
+    data = bytearray(path.read_bytes())
+    at = data.find(b'PK\x01\x02')
+    while at >= 0:
+        length = int.from_bytes(data[at + 28:at + 30], 'little')
+        if data[at + 46:at + 46 + length] == part.encode():
+            data[at + 8] |= bit
+        at = data.find(b'PK\x01\x02', at + 4)
+    path.write_bytes(bytes(data))
+
+
+def spoil_data(path, part):
+    """Replace the compressed data of ``part`` by bytes that are no deflate stream (a reserved block type)."""
+    data = bytearray(path.read_bytes())
+    with zipfile.ZipFile(path) as z:
+        info = z.getinfo(part)
+    at = info.header_offset + 30 + int.from_bytes(data[info.header_offset + 26:info.header_offset + 28], 'little') \
+        + int.from_bytes(data[info.header_offset + 28:info.header_offset + 30], 'little')
+    data[at:at + info.compress_size] = b'\x07' * info.compress_size
+    path.write_bytes(bytes(data))
+
+
+def workbook_xml(sheets):
+    return ('<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '
+            'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>' + sheets
+            + '</sheets></workbook>')
+
+
+def relationships_xml(*items):
+    return ('<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+            + ''.join(f'<Relationship Id="{i}" Type="{t}" Target="{target}"/>' for i, t, target in items)
+            + '</Relationships>')
+
+
+def test_damaged_workbooks_give_the_words_of_the_page(tmp_path, monkeypatch, capsys):
+    """A file that is not an Excel workbook, or a damaged one, stops with the words of the calculator page (which reads
+    the archive itself and cannot give the texts of openpyxl): the readings, a panel table and the command line."""
+    from panel_mic import cli, panel_table, shared
+    text = write(tmp_path, 'bad.xlsx', 'species,drug,mic\nE,CIP,1\n')
+    noise = tmp_path / 'noise.xlsx'
+    noise.write_bytes(bytes(range(256)) * 3)
+    empty = tmp_path / 'empty.xlsx'
+    empty.write_bytes(b'')
+    good = book(tmp_path, [['species', 'drug', 'mic'], ['E', 'CIP', 1]], 'good.xlsx')
+    parts = parts_of(good)
+    truncated = tmp_path / 'truncated.xlsx'
+    truncated.write_bytes(good.read_bytes()[:len(good.read_bytes()) // 2])
+    other_zip = archive(tmp_path, 'other.xlsx', {'word/document.xml': '<w/>'})
+    for path in (text, noise, empty, truncated, other_zip):
+        refused(NOT_WORKBOOK, ti.read_long_table, path)
+        refused(NOT_WORKBOOK, panel_table.read_panel_table, path)
+    no_sheet = archive(tmp_path, 'nosheet.xlsx', {k: v for k, v in parts.items() if k != 'xl/worksheets/sheet1.xml'})
+    refused('{f} is damaged: the sheet MIC is missing. Save it again, or as "CSV UTF-8".', ti.read_long_table, no_sheet)
+    for name, changed in (('norels.xlsx', {'xl/_rels/workbook.xml.rels': None}),
+                          ('nolist.xlsx', {'xl/workbook.xml': parts['xl/workbook.xml'].replace(b'<sheet ', b'<sheetX ')}),
+                          ('cut.xlsx', {'xl/workbook.xml': parts['xl/workbook.xml'][:parts['xl/workbook.xml'].find(b'<sheets>')]})):
+        spoiled = {k: v for k, v in {**parts, **changed}.items() if v is not None}
+        refused('{f} has no worksheet.', ti.read_long_table, archive(tmp_path, name, spoiled))
+    locked = archive(tmp_path, 'locked.xlsx', parts)
+    central_flag(locked, 'xl/workbook.xml', 1)
+    refused('{f} is password protected. Save an unprotected copy as .xlsx or as "CSV UTF-8".', ti.read_long_table, locked)
+    # a sound archive that the page reads (it reads the styles with its own expressions) but openpyxl cannot open: the
+    # reason of openpyxl
+    styles = archive(tmp_path, 'styles.xlsx', {**parts, 'xl/styles.xml': '<styleSheet'})
+    with pytest.raises(TableValidationError, match='^' + re.escape(f'{styles} cannot be read as an Excel workbook (')):
+        ti.read_long_table(styles)
+    garbled = archive(tmp_path, 'garbled.xlsx', parts)
+    spoil_data(garbled, 'xl/workbook.xml')
+    refused(NOT_WORKBOOK, ti.read_long_table, garbled)
+    refused(NOT_WORKBOOK, panel_table.read_panel_table, garbled)
+    # the command line says what the page says, with the file as given
+    monkeypatch.chdir(tmp_path)
+    with pytest.raises(SystemExit) as info:
+        cli.main(['analyse', 'bad.xlsx', '--panels', 'bad.xlsx'])
+    assert info.value.code == 2
+    assert capsys.readouterr().err == 'Panel-MIC: ' + shared.message('not_workbook', file='bad.xlsx') + '\n'
+
+
+def damage(path, part, how):
+    """The archive at ``path`` with ``part`` damaged in one way (the local header at its offset, the directory entry
+    of the same name): its CRC-32 changed in both headers ('crc') or in the directory only ('crc_directory'); its data
+    replaced by bytes that are no deflate stream ('data') or their second half zeroed ('cut'); its compressed size one
+    byte short ('short'), four bytes long, so that the next header follows the stream ('long'), or beyond the end of
+    the file ('beyond'); its size one byte more ('size_up') or less ('size_down'); its name in the local header
+    ('name') or the signature of the local header ('magic') changed; its offset at the end of the file ('offset');
+    marked encrypted ('lock'); its compression method 9, which zipfile does not unpack ('method')."""
+    data = bytearray(path.read_bytes())
+    with zipfile.ZipFile(path) as z:
+        info = z.getinfo(part)
+    local = info.header_offset
+    start = local + 30 + int.from_bytes(data[local + 26:local + 28], 'little') \
+        + int.from_bytes(data[local + 28:local + 30], 'little')
+
+    def directory(offset, width, change):
+        at = data.find(b'PK\x01\x02')
+        while at >= 0:
+            length = int.from_bytes(data[at + 28:at + 30], 'little')
+            if data[at + 46:at + 46 + length] == part.encode():
+                value = int.from_bytes(data[at + offset:at + offset + width], 'little')
+                data[at + offset:at + offset + width] = change(value).to_bytes(width, 'little')
+            at = data.find(b'PK\x01\x02', at + 4)
+    if how in ('crc', 'crc_directory'):
+        directory(16, 4, lambda v: v ^ 0xFF)
+        if how == 'crc':
+            data[local + 14] ^= 0xFF
+    elif how == 'data':
+        data[start:start + info.compress_size] = b'\x07' * info.compress_size
+    elif how == 'cut':
+        half = info.compress_size // 2
+        data[start + half:start + info.compress_size] = bytes(info.compress_size - half)
+    else:
+        offset, width, change = {'short': (20, 4, lambda v: v - 1), 'long': (20, 4, lambda v: v + 4),
+                                 'beyond': (20, 4, lambda v: v + len(data)), 'size_up': (24, 4, lambda v: v + 1),
+                                 'size_down': (24, 4, lambda v: v - 1), 'offset': (42, 4, lambda v: len(data) - 10),
+                                 'lock': (8, 2, lambda v: v | 1), 'method': (10, 2, lambda v: 9),
+                                 'name': (None, 0, None), 'magic': (None, 0, None)}[how]
+        if offset is not None:
+            directory(offset, width, change)
+        if how == 'name':
+            data[local + 30] ^= 0x20
+        elif how == 'magic':
+            data[local] ^= 0x01
+        elif how == 'method':
+            data[local + 8:local + 10] = (9).to_bytes(2, 'little')
+    path.write_bytes(bytes(data))
+    return path
+
+
+DAMAGES = ('crc', 'crc_directory', 'data', 'cut', 'short', 'long', 'beyond', 'size_up', 'size_down', 'offset', 'name',
+           'magic')
+
+
+def test_a_damaged_part_stops_the_reading_with_the_words_of_the_page(tmp_path, monkeypatch, capsys):
+    """Every part of a workbook is checked as the calculator page checks it before the sheet is read, whichever part it
+    is (also one that openpyxl never opens, such as docProps/app.xml): a part whose header, data, compressed size,
+    size or CRC-32 is not the one recorded stops with not_workbook, an encrypted part with password, a compression
+    method that cannot be unpacked with compression; the readings, a panel table and the command line alike. Parts
+    compressed with bzip2 or LZMA, or stored, are read (when sound)."""
+    from panel_mic import cli, panel_table, shared
+    rows = [['species', 'drug', 'panel', 'concentrations', 'mic'], ['E', 'CIP', 'P', '1 2', 1]]
+    parts = parts_of(book(tmp_path, rows, 'good.xlsx'))
+    password = '{f} is password protected. Save an unprotected copy as .xlsx or as "CSV UTF-8".'
+    compression = '{f} uses a compression method that cannot be read here. Save the sheet as .xlsx or as "CSV UTF-8".'
+    assert shared.MESSAGES['compression'] == compression.replace('{f}', '{file}')
+    checked = 0
+    for k, part in enumerate(sorted(parts)):
+        for how, words in [(how, NOT_WORKBOOK) for how in DAMAGES] + [('lock', password), ('method', compression)]:
+            path = damage(archive(tmp_path, f'{how}{k}.xlsx', parts), part, how)
+            refused(words, ti.read_long_table, path)
+            refused(words, panel_table.read_panel_table, path)
+            checked += 1
+    assert checked == 14 * len(parts)
+
+    def stored_as(name, method):
+        path = tmp_path / name
+        with zipfile.ZipFile(path, 'w', method) as z:
+            for part, data in parts.items():
+                z.writestr(part, data)
+        return path
+    expected = ti.read_long_table(tmp_path / 'good.xlsx')
+    for method in (zipfile.ZIP_STORED, zipfile.ZIP_BZIP2, zipfile.ZIP_LZMA):
+        path = stored_as(f'method{method}.xlsx', method)
+        assert ti.read_long_table(path) == expected
+        assert panel_table.read_panel_table(path) == {'P': {'CIP': [1, 2]}}
+    # stored data longer than the size recorded; bzip2 data that cannot be unpacked, or whose CRC-32 is wrong
+    refused(NOT_WORKBOOK, ti.read_long_table, damage(stored_as('stored_long.xlsx', zipfile.ZIP_STORED),
+                                                     'xl/workbook.xml', 'long'))
+    for how in ('data', 'crc'):
+        refused(NOT_WORKBOOK, ti.read_long_table, damage(stored_as(f'bzip2_{how}.xlsx', zipfile.ZIP_BZIP2),
+                                                         'xl/worksheets/sheet1.xml', how))
+    # bzip2 parts where Python lacks its module: a method that cannot be unpacked here
+    bzip2 = stored_as('bzip2.xlsx', zipfile.ZIP_BZIP2)
+    monkeypatch.setattr(zipfile, 'bz2', None)
+    refused(compression, ti.read_long_table, bzip2)
+    monkeypatch.undo()
+    # the command line says what the page says, with the file as given
+    monkeypatch.chdir(tmp_path)
+    for name, key in (('crc_directory2.xlsx', 'not_workbook'), ('lock2.xlsx', 'password'),
+                      ('method2.xlsx', 'compression')):
+        with pytest.raises(SystemExit) as info:
+            cli.main(['analyse', name, '--panels', 'good.xlsx'])
+        assert info.value.code == 2
+        assert capsys.readouterr().err == 'Panel-MIC: ' + shared.message(key, file=name) + '\n'
+
+
+def test_the_sheets_of_a_workbook_are_found_as_the_page_finds_them(tmp_path):
+    """Worksheets in the order the workbook lists them, chart sheets left out, a target relative to xl/ or absolute,
+    the relationship as r:id or id, names with XML references; the first worksheet is read when no sheet is named."""
+    rels = relationships_xml(('rId1', CHARTSHEET, 'chartsheets/sheet1.xml'), ('rId2', WORKSHEET, 'worksheets/a.xml'),
+                             ('rId3', WORKSHEET, '/xl/worksheets/b.xml'),
+                             ('rId4', 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles',
+                              'styles.xml'))
+    sheets = ('<sheet name="Chart" sheetId="1" r:id="rId1"/><sheet name=\'A &amp; B&#x21;&#33;\' sheetId="2" r:id="rId2"/>'
+              '<sheet name="Second" sheetId="3" id="rId3" /><sheet sheetId="4" r:id="rId3"/>'
+              '<sheet name="Lost" sheetId="5" r:id="rId9"/>')
+    path = archive(tmp_path, 'listed.xlsx', {'xl/workbook.xml': '\ufeff' + workbook_xml(sheets),
+                                             'xl/_rels/workbook.xml.rels': rels, 'xl/worksheets/a.xml': '<worksheet/>'})
+    assert ti.workbook_sheets(path) == [('A & B!!', 'xl/worksheets/a.xml', True),
+                                        ('Second', 'xl/worksheets/b.xml', False)]
+    assert ti._xml_unescape('&lt;&gt;&quot;&apos;&#65;&#x42;&#1114112;&#x110000;&nbsp;') == '<>"\'AB&#1114112;&#x110000;&nbsp;'
+    refused('{f} is damaged: the sheet Second is missing. Save it again, or as "CSV UTF-8".', ti.read_long_table, path,
+            sheet='Second')
+    refused('{f} has no sheet "Chart" (sheets: A & B!!, Second).', ti.read_long_table, path, sheet='Chart')
+    # a real workbook whose first sheet is a chart sheet: its first worksheet is read
+    good = book(tmp_path, [['species', 'drug', 'mic'], ['E', 'CIP', 1]], 'good.xlsx')
+    parts = parts_of(good)
+    parts['xl/workbook.xml'] = parts['xl/workbook.xml'].replace(b'<sheets>', b'<sheets><sheet name="Chart" sheetId="9" r:id="rId9"/>')
+    parts['xl/_rels/workbook.xml.rels'] = parts['xl/_rels/workbook.xml.rels'].replace(
+        b'</Relationships>', f'<Relationship Type="{CHARTSHEET}" Target="chartsheets/sheet1.xml" Id="rId9"/></Relationships>'.encode())
+    chart_first = archive(tmp_path, 'chartfirst.xlsx', parts)
+    assert ti.read_long_table(chart_first)[('E', 'CIP', '')].readings == ['1']
 
 
 def test_excel_workbooks_are_closed(tmp_path, monkeypatch):
@@ -468,7 +751,15 @@ def test_excel_workbooks_are_closed(tmp_path, monkeypatch):
     ti.read_long_table(good)
     assert opened == [{'data_only': True, 'closed': True}, {'data_only': False, 'closed': True}]
     opened.clear()
-    refused(f"sheet 'nosuch' not in {good}: ['MIC']", ti.read_long_table, good, sheet='nosuch')
+    refused('{f} has no sheet "nosuch" (sheets: MIC).', ti.read_long_table, good, sheet='nosuch')
+    assert opened == []     # a sheet that the workbook does not list is refused before openpyxl opens it
+
+    def renamed(*args, **kwargs):
+        wb = spy(*args, **kwargs)
+        wb.worksheets[0].title = 'Other'
+        return wb
+    monkeypatch.setattr(openpyxl, 'load_workbook', renamed)
+    refused('{f} is damaged: the sheet MIC is missing. Save it again, or as "CSV UTF-8".', ti.read_long_table, good)
     assert [r['closed'] for r in opened] == [True, True]
     opened.clear()
 
@@ -477,7 +768,8 @@ def test_excel_workbooks_are_closed(tmp_path, monkeypatch):
             raise OSError('second open failed')
         return spy(*args, **kwargs)
     monkeypatch.setattr(openpyxl, 'load_workbook', second_fails)
-    refused(f'Cannot read Excel input {good}: second open failed', ti.read_long_table, good)
+    refused('{f} cannot be read as an Excel workbook (second open failed). Save it again as .xlsx or as "CSV UTF-8".',
+            ti.read_long_table, good)
     assert opened == [{'data_only': True, 'closed': True}]
 
 

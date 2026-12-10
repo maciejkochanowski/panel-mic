@@ -1,0 +1,7 @@
+species,drug,panel,isolate,source,mic
+Synthetic example,TET,DEMO,i01,demo,1
+Synthetic example,TET,DEMO,i02,demo,2
+Synthetic example,TET,DEMO,i03,demo,>4
+Synthetic example,TET,DEMO,i04,demo,>=4
+Synthetic example,TET,DEMO,i05,demo,
+Synthetic example,TET,DEMO,i05,demo,1

@@ -1,0 +1,308 @@
+Panel-MIC {VERSION} report                                         9 December 2026
+Readings: narms_batch_demo.csv, 90 rows in 3 groups
+  SHA-256 {SHA-256 of narms_batch_demo.csv}
+Panels: narms_batch_demo_panels.json
+  SHA-256 {SHA-256 of narms_batch_demo_panels.json}
+Tested, mg/L: CMV4AGNF: TET 4 8 16 32 (U 32), CIP 0.015 0.03 0.06 0.125 0.25
+  0.5 1 2 (U 2), AMP 1 2 4 8 16 32 (U 32)
+Columns: species, drug, panel, mic
+Settings: two-sided 95% confidence; design effect 1 (no clustering assumed);
+  MIC90, P95 and P99
+Isolates: declared independent and representative; Panel-MIC cannot check this
+To reproduce: panel-mic analyse examples/lab/narms_batch_demo.csv --panels
+  examples/lab/narms_batch_demo_panels.json --independent-isolates
+Software: Panel-MIC {VERSION}; the rule and its thresholds are those of version
+  3.0.0, and the lines marked Version 3.0.0 wording repeat its words.
+
+==============================================================================
+1 SUMMARY
+3 groups analysed from 90 rows, none refused.
+
+DECISIONS
+                                       unresolved:  unresolved:
+                 within     above      too few      readings
+                 the panel  the panel  isolates     above U      refused
+  MIC90          0          1          2            0            0
+  P95            0          2          1            0            0
+  P99            0          2          1            0            0
+
+MIC90 FOR THE REPORT
+  1  Salmonella, TET, panel CMV4AGNF (n = 30, A = 15, M = 0; tested 4 to
+     32 mg/L)
+     >32 mg/L                              above the panel
+  2  Salmonella, CIP, panel CMV4AGNF (n = 30, A = 0, M = 0; tested 0.015 to
+     2 mg/L)
+     not determined                        unresolved: too few isolates
+     sample MIC90 0.25 (n = 30)
+     next step: Test at least 6 more isolates (enough only if all of them read
+     at or below 2 mg/L), or report MIC90 for a larger group, for example
+     several years together, which then describes that larger population. A
+     wider panel cannot help.
+  3  Escherichia, AMP, panel CMV4AGNF (n = 30, A = 7, M = 0; tested 1 to
+     32 mg/L)
+     not determined                        unresolved: too few isolates
+     sample MIC90 >32 (n = 30)
+     next step: Test more isolates. At the same share (23.3%), 39 isolates in
+     all would show MIC90 above the panel; MIC90 can be within the panel only
+     with 141 isolates in all, all of the 111 new ones at or below 32 mg/L. Or
+     report MIC90 for a larger group, for example several years together. A
+     wider panel cannot help.
+n: isolates tested; A: readings above the highest tested concentration U (>U);
+M: readings unclear at U. MIC90 is the value to report, with its 95% interval
+when it lies within the panel. Range tested gives the concentrations of each
+panel; the highest, U, is where the panel stops, not a MIC90 value. A sample
+value describes only the isolates tested.
+
+WORK LIST
+More isolates
+  2 Salmonella, CIP, MIC90: test at least 6 more isolates (36 in all) if all
+    of them read at or below 2 mg/L
+  2 Salmonella, CIP, P95: test at least 42 more isolates (72 in all) if all of
+    them read at or below 2 mg/L
+  2 Salmonella, CIP, P99: test at least 338 more isolates (368 in all) if all
+    of them read at or below 2 mg/L
+  3 Escherichia, AMP, MIC90: test at least 9 more isolates (39 in all) if the
+    share above 32 mg/L stays at 23.3%
+
+==============================================================================
+2 GROUPS
+------------------------------------------------------------------------------
+Group 1 of 3: Salmonella, TET, panel CMV4AGNF
+30 isolates tested; 15 read above 32 mg/L, 0 unclear at 32 mg/L (n = 30,
+A = 15, M = 0).
+Panel CMV4AGNF tested TET at 4, 8, 16 and 32 mg/L; U = 32 mg/L.
+Rows: 30 in the table, 0 without a reading; repeated isolates not checked (no
+isolate column chosen).
+
+  MIC, mg/L  ≤4  8  16  32 |  >32
+  Isolates   15  0   0   0 |   15
+
+  MIC90, P95 and P99  >32 mg/L
+    Decision: above the panel. With 95% confidence the population MIC90, P95
+      and P99 lie above 32 mg/L, the highest concentration tested, so the
+      panel cannot give their values.
+    Check: with 30 isolates, MIC90 is above the panel if at least 8 read above
+      32 mg/L, P95 if at least 5 and P99 if at least 3; 15 did.
+    Next step: None needed: report >32 mg/L.
+    Version 3.0.0 wording: only concentrations well above 32 mg/L would locate
+      it
+  What not to conclude
+    Write >32 mg/L, not 32 or a higher number.
+------------------------------------------------------------------------------
+Group 2 of 3: Salmonella, CIP, panel CMV4AGNF
+30 isolates tested; 0 read above 2 mg/L, 0 unclear at 2 mg/L (n = 30, A = 0,
+M = 0).
+Panel CMV4AGNF tested CIP at 0.015, 0.03, 0.06, 0.125, 0.25, 0.5, 1 and
+2 mg/L; U = 2 mg/L.
+Rows: 30 in the table, 0 without a reading; repeated isolates not checked (no
+isolate column chosen).
+
+  MIC, mg/L  ≤0.015  0.03  0.06  0.125  0.25  0.5  1  2 |  >2
+  Isolates       17     8     0      0     5    0  0  0 |   0
+
+  MIC90  not determined
+    Sample value of the 30 isolates tested: 0.25 mg/L (n = 30, A = 0, M = 0);
+      not the population MIC90.
+    Version 3.0.0 wording: 0.25 mg/L for the 30 isolates tested; population
+      MIC90 not determined (36 isolates needed)
+    Decision: unresolved (too few isolates). 0 of 30 readings are above
+      2 mg/L, and at least 8 are needed to place MIC90 above the panel; 30
+      isolates are too few to place it within the panel, whatever they read.
+    Check: within the panel needs at least 36 isolates; above the panel needs
+      at least 8 readings above 2 mg/L, and there are none.
+    Next step: Test at least 6 more isolates (enough only if all of them read
+      at or below 2 mg/L), or report MIC90 for a larger group, for example
+      several years together, which then describes that larger population. A
+      wider panel cannot help.
+    Version 3.0.0 wording: test at least 6 more isolates (enough only if all
+      of them read at or below U); a wider panel cannot help
+  P95  not determined
+    Sample value of the 30 isolates tested: 0.25 mg/L (n = 30, A = 0, M = 0);
+      not the population P95.
+    Version 3.0.0 wording: 0.25 mg/L for the 30 isolates tested; population
+      P95 not determined (72 isolates needed)
+    Decision: unresolved (too few isolates). 0 of 30 readings are above
+      2 mg/L, and at least 5 are needed to place P95 above the panel; 30
+      isolates are too few to place it within the panel, whatever they read.
+    Check: within the panel needs at least 72 isolates; above the panel needs
+      at least 5 readings above 2 mg/L, and there are none.
+    Next step: Test at least 42 more isolates (enough only if all of them read
+      at or below 2 mg/L), or report P95 for a larger group, for example
+      several years together, which then describes that larger population. A
+      wider panel cannot help.
+    Version 3.0.0 wording: test at least 42 more isolates (enough only if all
+      of them read at or below U); a wider panel cannot help
+  P99  not determined
+    Sample value of the 30 isolates tested: 0.25 mg/L (n = 30, A = 0, M = 0);
+      not the population P99.
+    Version 3.0.0 wording: 0.25 mg/L for the 30 isolates tested; population
+      P99 not determined (368 isolates needed)
+    Decision: unresolved (too few isolates). 0 of 30 readings are above
+      2 mg/L, and at least 3 are needed to place P99 above the panel; 30
+      isolates are too few to place it within the panel, whatever they read.
+    Check: within the panel needs at least 368 isolates; above the panel needs
+      at least 3 readings above 2 mg/L, and there are none.
+    Next step: Test at least 338 more isolates (enough only if all of them
+      read at or below 2 mg/L), or report P99 for a larger group, for example
+      several years together, which then describes that larger population. A
+      wider panel cannot help.
+    Version 3.0.0 wording: test at least 338 more isolates (enough only if all
+      of them read at or below U); a wider panel cannot help
+  What not to conclude
+    0.25 mg/L describes the 30 isolates tested, not the population.
+------------------------------------------------------------------------------
+Group 3 of 3: Escherichia, AMP, panel CMV4AGNF
+30 isolates tested; 7 read above 32 mg/L, 0 unclear at 32 mg/L (n = 30, A = 7,
+M = 0).
+Panel CMV4AGNF tested AMP at 1, 2, 4, 8, 16 and 32 mg/L; U = 32 mg/L.
+Rows: 30 in the table, 0 without a reading; repeated isolates not checked (no
+isolate column chosen).
+
+  MIC, mg/L  ≤1   2  4  8  16  32 |  >32
+  Isolates    1  10  9  3   0   0 |    7
+
+  MIC90  not determined
+    Sample value of the 30 isolates tested: >32 mg/L (n = 30, A = 7, M = 0);
+      not the population MIC90.
+    Version 3.0.0 wording: >32 mg/L for the 30 isolates tested; population
+      MIC90 not determined (141 isolates needed)
+    Decision: unresolved (too few isolates). 7 of 30 readings are above
+      32 mg/L, and at least 8 are needed to place MIC90 above the panel; 30
+      isolates are too few to place it within the panel, whatever they read.
+    Check: within the panel needs at least 36 isolates, and with these 7
+      readings above 32 mg/L at least 141; above the panel needs at least 8
+      readings above 32 mg/L, and there are 7.
+    Projection: At an unchanged share of 23.3% (limit 10%), 39 isolates or
+      more would show MIC90 above the panel, while 111 more isolates are
+      enough for within the panel only if all of them read at or below
+      32 mg/L.
+    Next step: Test more isolates. At the same share (23.3%), 39 isolates in
+      all would show MIC90 above the panel; MIC90 can be within the panel only
+      with 141 isolates in all, all of the 111 new ones at or below 32 mg/L.
+      Or report MIC90 for a larger group, for example several years together.
+      A wider panel cannot help.
+    Version 3.0.0 wording: test at least 111 more isolates (enough only if all
+      of them read at or below U); a wider panel cannot help
+  P95 and P99  >32 mg/L
+    Decision: above the panel. With 95% confidence the population P95 and P99
+      lie above 32 mg/L, the highest concentration tested, so the panel cannot
+      give their values.
+    Check: with 30 isolates, P95 is above the panel if at least 5 read above
+      32 mg/L and P99 if at least 3; 7 did.
+    Next step: None needed: report >32 mg/L.
+    Version 3.0.0 wording: only concentrations well above 32 mg/L would locate
+      it
+  What not to conclude
+    Write >32 mg/L, not 32 or a higher number.
+    >32 mg/L describes the 30 isolates tested, not the population.
+
+==============================================================================
+3 PROBLEMS AND NOTES
+PROBLEMS
+None: every row was used and every reading is a concentration of its declared
+panel.
+
+NOTES
+No row was set aside: every row of the table was used.
+
+==============================================================================
+4 WHAT THE TERMS MEAN
+U    The highest tested concentration: the top well of the panel for the drug,
+     from the panel declaration (the plate layout). Panel-MIC never takes U
+     from the readings: a drug can have no reading near the top of its panel.
+n    Isolates with a reading, each isolate counted once. Rows without a
+     reading are not counted.
+A    Readings above U: growth in every well, recorded as >U (for example >32).
+M    Readings unclear at U, which may lie on either side of it: growth in the
+     top well with a skipped well below it, trailing or hazy growth at U,
+     readers or methods that disagree, or a result recorded as ≥U or as above
+     a concentration lower than U. After a re-read or retest, replace the old
+     reading in its row; do not add a row (the first row of an isolate is the
+     one counted).
+population
+     All isolates of this species from the source, region and period that the
+     sample stands for (for example all Salmonella from broiler flocks of the
+     country in 2026), not only the isolates tested.
+within the panel
+     The population percentile lies at or below U, so the panel can locate it:
+     report the sample value with its 95% interval, not U, the top of the
+     panel (at the confidence level in Settings).
+above the panel
+     The population percentile lies above U: report >U; only concentrations
+     well above U would give a value (at the confidence level in Settings).
+unresolved: too few isolates
+     Too few isolates to place the percentile within the panel, whatever they
+     read: even with no reading above U, the share of the population above U
+     could still be more than 10% for MIC90. Within the panel needs at least
+     36 isolates for MIC90, 72 for P95 and 368 for P99 at 95% confidence.
+     Report not determined; more isolates, or a larger group such as several
+     years together, can resolve it, a wider panel cannot.
+unresolved: readings above U
+     Too many readings above or unclear at U for within the panel, too few
+     above U for above it. Report not determined. More isolates or a panel
+     that reaches higher can resolve it; with unclear readings, re-read or
+     retest those isolates first.
+sample value
+     The percentile of the isolates tested: for MIC90 the lowest concentration
+     at or below which at least 90% of the readings lie. It describes the
+     isolates tested; it stands for the population only when the percentile is
+     within the panel.
+95% interval
+     The concentrations at which the population percentile can lie, given the
+     readings (distribution-free, two-sided). It ends at or below U exactly
+     when the decision is within the panel, starts above U when it is above
+     the panel, and crosses U when it is unresolved. An open end means the
+     readings set no limit on that side.
+check
+     The counts of the counting rule for this number of isolates, at the
+     confidence level and design effect in Settings: the percentile is within
+     the panel if A + M is at most the first count, and above the panel if A
+     reaches the second. Table 2 of the article lists them for its confidence
+     level and a design effect of 1; with a design effect above 1 they are the
+     counts for clustered isolates.
+independence
+     The decisions assume independent isolates that represent the population
+     described: one isolate per animal, flock or batch, sampled as planned.
+     Panel-MIC cannot check this and relies on the declaration.
+
+==============================================================================
+5 TEXT TO PASTE
+Methods:
+  From the number of isolates (n), the number of readings above the highest
+  tested concentration U (A) and the number of unclear readings at U (M),
+  MIC90, P95 and P99 were classified as within the dilution panel, above it or
+  unresolved by the exact counting rule of reference [1], at two-sided 95%
+  confidence, for isolates declared representative of the population and
+  independent. Software: reference [2].
+References:
+  [1] Kochanowski M, Żmudzki J. Counts at the highest tested concentration
+      show whether MIC90 lies within the dilution panel and whether more
+      isolates or wider panels help.
+  [2] Kochanowski M. Panel-MIC: deciding whether MIC90, P95 and P99 lie within
+      the dilution panel [software]. Version {VERSION}. Zenodo; 2026. doi:
+      10.5281/zenodo.24989737
+Results:
+  Salmonella, TET, panel CMV4AGNF (n = 30, A = 15, M = 0): MIC90 >32 mg/L.
+  Salmonella, TET, panel CMV4AGNF (n = 30, A = 15, M = 0): P95 >32 mg/L.
+  Salmonella, TET, panel CMV4AGNF (n = 30, A = 15, M = 0): P99 >32 mg/L.
+  Salmonella, CIP, panel CMV4AGNF (n = 30, A = 0, M = 0): MIC90 not determined
+    (too few isolates, 36 needed; sample value 0.25 mg/L).
+  Salmonella, CIP, panel CMV4AGNF (n = 30, A = 0, M = 0): P95 not determined
+    (too few isolates, 72 needed; sample value 0.25 mg/L).
+  Salmonella, CIP, panel CMV4AGNF (n = 30, A = 0, M = 0): P99 not determined
+    (too few isolates, 368 needed; sample value 0.25 mg/L).
+  Escherichia, AMP, panel CMV4AGNF (n = 30, A = 7, M = 0): MIC90 not
+    determined (too few isolates, 141 needed; sample value >32 mg/L).
+  Escherichia, AMP, panel CMV4AGNF (n = 30, A = 7, M = 0): P95 >32 mg/L.
+  Escherichia, AMP, panel CMV4AGNF (n = 30, A = 7, M = 0): P99 >32 mg/L.
+
+==============================================================================
+6 RECORD OF THE RUN
+Groups: species, drug and panel; no isolate column chosen, so repeated
+  isolates were not checked.
+Date: 9 December 2026
+
+------------------------------------------------------------------------------
+Decisions assume independent, representative isolates and correct readings;
+each group and percentile is tested separately. Research use, not a clinical
+interpretation.

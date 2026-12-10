@@ -36,7 +36,8 @@ where = ["src"]
 [tool.setuptools.dynamic]
 version = {attr = "panel_mic._version.__version__"}
 [tool.setuptools.package-data]
-panel_mic = ["py.typed"]
+panel_mic = ["py.typed", "examples/*.md", "examples/lab/*.csv", "examples/lab/*.json", "examples/json/*.json",
+             "reference/*.csv", "reference/*.R"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src", "."]

@@ -63,7 +63,7 @@ def test_excel_sheets(tmp_path, capsys):
     assert (cell['drug'], cell['n'], cell['status']) == ('ERY', 40, 'ANALYSED')
     with pytest.raises(SystemExit) as exc:
         main(['analyse', str(tmp_path/'lab.xlsx'), '--panels', str(panels), '--iid', '--sheet', 'nosuch'])
-    assert exc.value.code == 2 and "sheet 'nosuch' not in" in capsys.readouterr().err
+    assert exc.value.code == 2 and 'has no sheet "nosuch" (sheets: first, second).' in capsys.readouterr().err
 
 
 @pytest.mark.parametrize('name,content,options,message', [
@@ -80,12 +80,12 @@ def test_refused_cohorts_stay_in_the_output(tmp_path, capsys, name, content, opt
 
 
 @pytest.mark.parametrize('name,content,options,message', [
-    ('unit.csv', 'species,drug,panel,mic,mic_unit\n'+'C. jejuni,CIP,EU,1,mm\n'*40, ('--iid',), "unsupported or missing MIC unit in 'mic_unit'"),
-    ('cols.csv', 'species,panel,mic\nC. jejuni,EU,1\n', ('--iid',), 'missing: drug'),
-    ('latin1.csv', 'species,drug,panel,mic\nE. coli\xe9,CIP,EU,1\n'.encode('latin-1'), ('--iid',), 'is not UTF-8 text'),
+    ('unit.csv', 'species,drug,panel,mic,mic_unit\n'+'C. jejuni,CIP,EU,1,mm\n'*40, ('--iid',), ', row 2: the MIC unit in column mic_unit is missing or is not mg/L or µg/mL.'),
+    ('cols.csv', 'species,panel,mic\nC. jejuni,EU,1\n', ('--iid',), 'has no column for the drug (columns found: species, panel, mic). Accepted names: drug: drug, antimicrobial'),
+    ('latin1.csv', 'species,drug,panel,mic\nE. coli\xe9,CIP,EU,1\n'.encode('latin-1'), ('--iid',), 'is not UTF-8 text. In Excel use Save As'),
     ('dup.csv', 'species,drug,antimicrobial,panel,mic\nE. coli,CIP,CIP,EU,1\n', ('--iid',), 'all name the drug'),
-    ('by.csv', 'species,drug,panel,mic,year\nE. coli,CIP,EU,1,2020\n', ('--iid', '--by', 'nosuch'), "--by 'nosuch' is not a column"),
-    ('unitcol.csv', 'species,drug,panel,mic\nE. coli,CIP,EU,1\n', ('--iid', '--unit-column', 'farm'), "--unit-column 'farm' is not a column"),
+    ('by.csv', 'species,drug,panel,mic,year\nE. coli,CIP,EU,1,2020\n', ('--iid', '--by', 'nosuch'), '--by nosuch: '),
+    ('unitcol.csv', 'species,drug,panel,mic\nE. coli,CIP,EU,1\n', ('--iid', '--unit-column', 'farm'), '--isolate-column farm: '),
     ('twice.csv', 'species,drug,panel,mic,year\nE. coli,CIP,EU,1,2020\n', ('--by', 'year', '--by', 'YEAR'), 'duplicate grouping columns'),
     ('wide.csv', 'species,panel,CIP\nE. coli,EU,1\n', ('--wide',), '--wide requires explicit --drug-column'),
     ('long.csv', 'species,drug,panel,mic\nE. coli,CIP,EU,1\n', ('--drug-column', 'CIP'), '--drug-column requires --wide'),

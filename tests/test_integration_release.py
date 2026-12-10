@@ -51,8 +51,8 @@ def test_no_inference_without_iid(tmp_path,capsys):
     from panel_mic.cli import main
     p=tmp_path/'r.json';p.write_text(json.dumps({'reference':{'thresholds':[1],'counts':[36,0]}}))
     assert main(['analyse',str(p)])==0
-    msg=capsys.readouterr().out
-    assert 'no decision without the --iid declaration' in msg and 'Report as' not in msg
+    msg=' '.join(capsys.readouterr().out.split())
+    assert 'Declare that the isolates are independent and representative' in msg and 'Version 3.0.0 wording:' not in msg
 
 
 def test_wide_excel_matches_csv(tmp_path):
@@ -114,9 +114,10 @@ def test_text_and_table_use_the_decision_words(tmp_path,capsys):
     d=tmp_path/'panels.json'; d.write_text(json.dumps({'EU':{'CIP':[0.12,0.25,0.5,1,2,4,8,16]}}))
     t=tmp_path/'out.tsv'
     assert main(['analyse',str(p),'--panels',str(d),'--iid','--percentile','.9','--table',str(t)])==0
-    text=capsys.readouterr().out
-    assert 'MIC90 unresolved (readings above U) at 16 mg/L (n = 161, A = 19, M = 0)' in text
-    assert 'Report as: not determined: 19 of 161 readings above 16 mg/L' in text
+    text=' '.join(capsys.readouterr().out.split())
+    assert '161 isolates tested; 19 read above 16 mg/L, 0 unclear at 16 mg/L (n = 161, A = 19, M = 0)' in text
+    assert 'MIC90 not determined' in text and 'Decision: unresolved (readings above U)' in text
+    assert 'Version 3.0.0 wording: not determined: 19 of 161 readings above 16 mg/L' in text
     head,row=[line.split('\t') for line in t.read_text(encoding='utf-8').splitlines()[:2]]
     cell=dict(zip(head,row))
     assert (cell['A'],cell['M'],cell['possible'],cell['verdict'],cell['decision'],cell['unresolved_type'])==('19','0','19','UNDECIDED','unresolved','readings above U')
@@ -139,4 +140,4 @@ def test_removed_commands_are_refused(tmp_path,capsys):
     p=tmp_path/'r.json'; p.write_text('{"reference":{"thresholds":[1],"counts":[36,0],"iid":true}}')
     for op in ('assess-upper','design-upper','frontier-upper','diagnose-upper','protocol-assurance','batch','plan','design'):
         with pytest.raises(SystemExit) as e:main([op,str(p)])
-        assert e.value.code==2 and 'invalid choice' in capsys.readouterr().err
+        assert e.value.code==2 and 'is not a command' in capsys.readouterr().err

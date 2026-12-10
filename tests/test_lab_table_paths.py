@@ -111,7 +111,7 @@ def test_analyse_table_record(tmp_path):
     assert out['input'] == {'filename': 'lab.csv', 'sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
                             'panel_map_sha256': hashlib.sha256(json.dumps(panels, sort_keys=True).encode()).hexdigest(),
                             'unit_column': None, 'sheet': None, 'wide': False, 'drug_columns': None, 'group_by': [],
-                            'mic_unit': 'mg/L (ug/mL equivalent)'}
+                            'mic_unit': 'mg/L (ug/mL equivalent)', 'title_rows': 0, 'swin': None}
     assert out['scope'] == ('Each group and percentile is tested separately, without correction for multiple testing. '
                             'Independence is a user declaration.')
     cip, ery = out['cells']
@@ -196,20 +196,20 @@ def test_analyse_table_strata(tmp_path):
     ({'group_by': ['year', ' YEAR ']}, 'duplicate grouping columns'),
     ({'wide': True, 'drug_columns': ['CIP', 'cip']}, 'duplicate drug columns'),
     ({'panels': {'P': [1]}}, '--panels must map each panel name to an object of drug -> concentrations'),
-    ({'group_by': ['nosuch']}, "--by 'nosuch' is not a column of the input"),
+    ({'group_by': ['nosuch']}, '--by nosuch: {path} has no such column (columns found: species, drug, panel, year, mic).'),
 ])
 def test_analyse_table_refusals(tmp_path, kwargs, message):
     path = write(tmp_path, 'species,drug,panel,year,mic\nE. coli,CIP,P,2020,1\n')
     args = dict(panels={'P': {'CIP': [1, 2]}})
     args.update(kwargs)
     panels = args.pop('panels')
-    with pytest.raises(ValidationError, match='^' + re.escape(message) + '$'):
+    with pytest.raises(ValidationError, match='^' + re.escape(message.replace('{path}', str(path))) + '$'):
         analyse_table(path, panels, **args)
 
 
 def test_analyse_table_empty_and_missing_only(tmp_path):
     empty = write(tmp_path, 'species,drug,panel,mic\n', 'empty.csv')
-    with pytest.raises(ValidationError, match='^no data rows$'):
+    with pytest.raises(ValidationError, match='^' + re.escape(f'{empty}: the table has no rows of readings.') + '$'):
         analyse_table(empty, {'P': {'CIP': [1, 2]}})
     only_missing = write(tmp_path, 'species,drug,panel,mic\nE. coli,CIP,P,NA\nE. coli,CIP,P,\n', 'm.csv')
     (c,) = analyse_table(only_missing, {'P': {'CIP': [1, 2]}}, iid=True)['cells']

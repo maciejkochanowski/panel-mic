@@ -1,0 +1,228 @@
+Panel-MIC {VERSION} report                                         9 December 2026
+Readings: narms_batch_demo.csv, 90 rows in 3 groups
+  SHA-256 {SHA-256 of narms_batch_demo.csv}
+Panels: narms_batch_demo_panels.json
+  SHA-256 {SHA-256 of narms_batch_demo_panels.json}
+Tested, mg/L: CMV4AGNF: TET 4 8 16 32 (U 32), CIP 0.015 0.03 0.06 0.125 0.25
+  0.5 1 2 (U 2), AMP 1 2 4 8 16 32 (U 32)
+Columns: species, drug, panel, mic
+Settings: two-sided 95% confidence; design effect 1 (no clustering assumed);
+  MIC90, P95 and P99
+Isolates: not declared independent; the report gives counts and sample values,
+  no decisions
+To reproduce: panel-mic analyse examples/lab/narms_batch_demo.csv --panels
+  examples/lab/narms_batch_demo_panels.json
+Software: Panel-MIC {VERSION}; the rule and its thresholds are those of version
+  3.0.0, and the lines marked Version 3.0.0 wording repeat its words.
+
+==============================================================================
+1 SUMMARY
+3 groups from 90 rows, none refused. No decisions: the isolates were not
+declared independent and representative.
+
+MIC90 FOR THE REPORT
+  1  Salmonella, TET, panel CMV4AGNF (n = 30, A = 15, M = 0; tested 4 to
+     32 mg/L)
+     no decision                           independence not declared
+     sample MIC90 >32 (n = 30)
+     next step: Declare that the isolates are independent and representative,
+     if they are.
+  2  Salmonella, CIP, panel CMV4AGNF (n = 30, A = 0, M = 0; tested 0.015 to
+     2 mg/L)
+     no decision                           independence not declared
+     sample MIC90 0.25 (n = 30)
+     next step: Declare that the isolates are independent and representative,
+     if they are.
+  3  Escherichia, AMP, panel CMV4AGNF (n = 30, A = 7, M = 0; tested 1 to
+     32 mg/L)
+     no decision                           independence not declared
+     sample MIC90 >32 (n = 30)
+     next step: Declare that the isolates are independent and representative,
+     if they are.
+
+WORK LIST
+Declare independence
+  1 Salmonella, TET, MIC90, P95 and P99: declare that the isolates are
+    independent and representative, if they are
+  2 Salmonella, CIP, MIC90, P95 and P99: declare that the isolates are
+    independent and representative, if they are
+  3 Escherichia, AMP, MIC90, P95 and P99: declare that the isolates are
+    independent and representative, if they are
+
+All groups: without the declaration that the isolates are independent and
+representative, no statement about the population is made; a sample value
+describes only the isolates tested.
+
+==============================================================================
+2 GROUPS
+------------------------------------------------------------------------------
+Group 1 of 3: Salmonella, TET, panel CMV4AGNF
+30 isolates tested; 15 read above 32 mg/L, 0 unclear at 32 mg/L (n = 30,
+A = 15, M = 0).
+Panel CMV4AGNF tested TET at 4, 8, 16 and 32 mg/L; U = 32 mg/L.
+Rows: 30 in the table, 0 without a reading; repeated isolates not checked (no
+isolate column chosen).
+
+  MIC, mg/L  ≤4  8  16  32 |  >32
+  Isolates   15  0   0   0 |   15
+
+  MIC90, P95 and P99  no decision
+    Sample value of the 30 isolates tested: >32 mg/L (n = 30, A = 15, M = 0);
+      not the population MIC90.
+    Next step: Declare that the isolates are independent and representative,
+      if they are (--independent-isolates on the command line, the
+      independence box on the page).
+  What not to conclude
+    Without the declaration a sample value describes only the isolates tested.
+------------------------------------------------------------------------------
+Group 2 of 3: Salmonella, CIP, panel CMV4AGNF
+30 isolates tested; 0 read above 2 mg/L, 0 unclear at 2 mg/L (n = 30, A = 0,
+M = 0).
+Panel CMV4AGNF tested CIP at 0.015, 0.03, 0.06, 0.125, 0.25, 0.5, 1 and
+2 mg/L; U = 2 mg/L.
+Rows: 30 in the table, 0 without a reading; repeated isolates not checked (no
+isolate column chosen).
+
+  MIC, mg/L  ≤0.015  0.03  0.06  0.125  0.25  0.5  1  2 |  >2
+  Isolates       17     8     0      0     5    0  0  0 |   0
+
+  MIC90, P95 and P99  no decision
+    Sample value of the 30 isolates tested: 0.25 mg/L (n = 30, A = 0, M = 0);
+      not the population MIC90.
+    Next step: Declare that the isolates are independent and representative,
+      if they are (--independent-isolates on the command line, the
+      independence box on the page).
+  What not to conclude
+    Without the declaration a sample value describes only the isolates tested.
+------------------------------------------------------------------------------
+Group 3 of 3: Escherichia, AMP, panel CMV4AGNF
+30 isolates tested; 7 read above 32 mg/L, 0 unclear at 32 mg/L (n = 30, A = 7,
+M = 0).
+Panel CMV4AGNF tested AMP at 1, 2, 4, 8, 16 and 32 mg/L; U = 32 mg/L.
+Rows: 30 in the table, 0 without a reading; repeated isolates not checked (no
+isolate column chosen).
+
+  MIC, mg/L  ≤1   2  4  8  16  32 |  >32
+  Isolates    1  10  9  3   0   0 |    7
+
+  MIC90, P95 and P99  no decision
+    Sample value of the 30 isolates tested: >32 mg/L (n = 30, A = 7, M = 0);
+      not the population MIC90.
+    Next step: Declare that the isolates are independent and representative,
+      if they are (--independent-isolates on the command line, the
+      independence box on the page).
+  What not to conclude
+    Without the declaration a sample value describes only the isolates tested.
+
+==============================================================================
+3 PROBLEMS AND NOTES
+PROBLEMS
+None: every row was used and every reading is a concentration of its declared
+panel.
+
+NOTES
+No row was set aside: every row of the table was used.
+
+==============================================================================
+4 WHAT THE TERMS MEAN
+U    The highest tested concentration: the top well of the panel for the drug,
+     from the panel declaration (the plate layout). Panel-MIC never takes U
+     from the readings: a drug can have no reading near the top of its panel.
+n    Isolates with a reading, each isolate counted once. Rows without a
+     reading are not counted.
+A    Readings above U: growth in every well, recorded as >U (for example >32).
+M    Readings unclear at U, which may lie on either side of it: growth in the
+     top well with a skipped well below it, trailing or hazy growth at U,
+     readers or methods that disagree, or a result recorded as ≥U or as above
+     a concentration lower than U. After a re-read or retest, replace the old
+     reading in its row; do not add a row (the first row of an isolate is the
+     one counted).
+population
+     All isolates of this species from the source, region and period that the
+     sample stands for (for example all Salmonella from broiler flocks of the
+     country in 2026), not only the isolates tested.
+within the panel
+     The population percentile lies at or below U, so the panel can locate it:
+     report the sample value with its 95% interval, not U, the top of the
+     panel (at the confidence level in Settings).
+above the panel
+     The population percentile lies above U: report >U; only concentrations
+     well above U would give a value (at the confidence level in Settings).
+unresolved: too few isolates
+     Too few isolates to place the percentile within the panel, whatever they
+     read: even with no reading above U, the share of the population above U
+     could still be more than 10% for MIC90. Within the panel needs at least
+     36 isolates for MIC90, 72 for P95 and 368 for P99 at 95% confidence.
+     Report not determined; more isolates, or a larger group such as several
+     years together, can resolve it, a wider panel cannot.
+unresolved: readings above U
+     Too many readings above or unclear at U for within the panel, too few
+     above U for above it. Report not determined. More isolates or a panel
+     that reaches higher can resolve it; with unclear readings, re-read or
+     retest those isolates first.
+sample value
+     The percentile of the isolates tested: for MIC90 the lowest concentration
+     at or below which at least 90% of the readings lie. It describes the
+     isolates tested; it stands for the population only when the percentile is
+     within the panel.
+95% interval
+     The concentrations at which the population percentile can lie, given the
+     readings (distribution-free, two-sided). It ends at or below U exactly
+     when the decision is within the panel, starts above U when it is above
+     the panel, and crosses U when it is unresolved. An open end means the
+     readings set no limit on that side.
+check
+     The counts of the counting rule for this number of isolates, at the
+     confidence level and design effect in Settings: the percentile is within
+     the panel if A + M is at most the first count, and above the panel if A
+     reaches the second. Table 2 of the article lists them for its confidence
+     level and a design effect of 1; with a design effect above 1 they are the
+     counts for clustered isolates.
+independence
+     The decisions assume independent isolates that represent the population
+     described: one isolate per animal, flock or batch, sampled as planned.
+     Panel-MIC cannot check this and relies on the declaration.
+
+==============================================================================
+5 TEXT TO PASTE
+Methods:
+  No methods sentence: no decision was made.
+Results:
+  Salmonella, TET, panel CMV4AGNF (n = 30, A = 15, M = 0): MIC90 no decision
+    (independence not declared); sample value >32 mg/L is not a result for the
+    population.
+  Salmonella, TET, panel CMV4AGNF (n = 30, A = 15, M = 0): P95 no decision
+    (independence not declared); sample value >32 mg/L is not a result for the
+    population.
+  Salmonella, TET, panel CMV4AGNF (n = 30, A = 15, M = 0): P99 no decision
+    (independence not declared); sample value >32 mg/L is not a result for the
+    population.
+  Salmonella, CIP, panel CMV4AGNF (n = 30, A = 0, M = 0): MIC90 no decision
+    (independence not declared); sample value 0.25 mg/L is not a result for
+    the population.
+  Salmonella, CIP, panel CMV4AGNF (n = 30, A = 0, M = 0): P95 no decision
+    (independence not declared); sample value 0.25 mg/L is not a result for
+    the population.
+  Salmonella, CIP, panel CMV4AGNF (n = 30, A = 0, M = 0): P99 no decision
+    (independence not declared); sample value 0.25 mg/L is not a result for
+    the population.
+  Escherichia, AMP, panel CMV4AGNF (n = 30, A = 7, M = 0): MIC90 no decision
+    (independence not declared); sample value >32 mg/L is not a result for the
+    population.
+  Escherichia, AMP, panel CMV4AGNF (n = 30, A = 7, M = 0): P95 no decision
+    (independence not declared); sample value >32 mg/L is not a result for the
+    population.
+  Escherichia, AMP, panel CMV4AGNF (n = 30, A = 7, M = 0): P99 no decision
+    (independence not declared); sample value >32 mg/L is not a result for the
+    population.
+
+==============================================================================
+6 RECORD OF THE RUN
+Groups: species, drug and panel; no isolate column chosen, so repeated
+  isolates were not checked.
+Date: 9 December 2026
+
+------------------------------------------------------------------------------
+Decisions assume independent, representative isolates and correct readings;
+each group and percentile is tested separately. Research use, not a clinical
+interpretation.

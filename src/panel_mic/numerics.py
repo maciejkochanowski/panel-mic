@@ -221,7 +221,7 @@ def cp_upper(k,n,alpha):
 
     The result is the smallest float u with P(X <= k; n, u) <= alpha, every
     comparison exact (_extreme, from the inverse seed; at most 126 comparisons).
-    A rounded beta quantile, even with one added ULP, is not a certificate.
+    A rounded beta quantile, even with one added ULP, is not a proof.
     Above n = 10000 a comparison can stay unresolved near an exact tie; it then
     counts as not proven, and the result is the smallest proven bound, valid but
     possibly above the smallest valid float. For k = n, or outside the directed

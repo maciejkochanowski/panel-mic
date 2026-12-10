@@ -1,0 +1,131 @@
+case,context,text,interpretation,outcome,operator,value,second,why
+1,table,"""0.5""",null,reading,=,0.5,,
+2,table,"""8""",null,reading,=,8.0,,
+3,table,"""0.015""",null,reading,=,0.015,,
+4,table,"""0,5""",null,reading,=,0.5,,
+5,table,"""0,5 mg/L""",null,reading,=,0.5,,
+6,table,"""0.5mg/l""",null,reading,=,0.5,,
+7,table,"""0.5 \u00b5g/mL""",null,reading,=,0.5,,
+8,table,"""0.5 \u03bcg/ml""",null,reading,=,0.5,,
+9,table,"""0.5 ug/ml""",null,reading,=,0.5,,
+10,table,"""0.5 mcg/mL""",null,reading,=,0.5,,
+11,table,"""<=0.25""",null,reading,<=,0.25,,
+12,table,"""<= 0.25""",null,reading,<=,0.25,,
+13,table,"""\u22640.25""",null,reading,<=,0.25,,
+14,table,"""=<0.25""",null,reading,<=,0.25,,
+15,table,"""<0.25""",null,reading,<=,0.25,,
+16,table,""">16""",null,reading,>,16.0,,
+17,table,"""> 16""",null,reading,>,16.0,,
+18,table,""">=16""",null,reading,>=,16.0,,
+19,table,"""\u226516""",null,reading,>=,16.0,,
+20,table,"""=>16""",null,reading,>=,16.0,,
+21,table,"""=> 16""",null,reading,>=,16.0,,
+22,table,"""=8""",null,reading,=,8.0,,
+23,table,""" =       8""",null,reading,=,8.0,,
+24,table,"""<=    0.25""",null,reading,<=,0.25,,
+25,table,""">      16""",null,reading,>,16.0,,
+26,table,"""4/2""",null,reading,=,4.0,2.0,
+27,table,"""4 / 76""",null,reading,=,4.0,76.0,
+28,table,"""<=0.5/9.5""",null,reading,<=,0.5,9.5,
+29,table,"""=>2/38""",null,reading,>=,2.0,38.0,
+30,table,""".5""",null,reading,=,0.5,,
+31,table,"""5.""",null,refused,,,,text
+32,table,"""1e-3""",null,reading,=,0.001,,
+33,table,"""1E+3""",null,reading,=,1000.0,,
+34,table,"""0.000001""",null,reading,=,1e-06,,
+35,table,"""1000000""",null,reading,=,1000000.0,,
+36,table,"""0.0000001""",null,refused,,,,range
+37,table,"""2000000""",null,refused,,,,range
+38,table,"""4/0""",null,refused,,,,second
+39,table,"""1,024""",null,refused,,,,ambiguous
+40,table,"""1.024""",null,refused,,,,ambiguous
+41,table,"""2.048""",null,refused,,,,ambiguous
+42,table,""">=1,024""",null,refused,,,,ambiguous
+43,table,"""=>1,024""",null,refused,,,,ambiguous
+44,table,"""""",null,missing,,,,
+45,table,""" """,null,missing,,,,
+46,table,"""NA""",null,missing,,,,
+47,table,"""na""",null,missing,,,,
+48,table,"""N/A""",null,missing,,,,
+49,table,"""n/a""",null,missing,,,,
+50,table,"""ND""",null,missing,,,,
+51,table,"""NT""",null,missing,,,,
+52,table,"""nt""",null,missing,,,,
+53,table,"""-""",null,missing,,,,
+54,table,"""--""",null,missing,,,,
+55,table,"""\u2013""",null,missing,,,,
+56,table,"""\u2014""",null,missing,,,,
+57,table,""".""",null,missing,,,,
+58,table,"""null""",null,missing,,,,
+59,table,"""NULL""",null,missing,,,,
+60,table,"""None""",null,missing,,,,
+61,table,"""nan""",null,missing,,,,
+62,table,"""NaN""",null,missing,,,,
+63,table,"""NAN""",null,missing,,,,
+64,table,""" NaN """,null,missing,,,,
+65,table,"""not tested""",null,missing,,,,
+66,table,"""Not tested""",null,missing,,,,
+67,table,"""NOT TESTED""",null,missing,,,,
+68,table,"""not  tested""",null,missing,,,,
+69,table,"""not\ttested""",null,missing,,,,
+70,table,"""n.t.""",null,missing,,,,
+71,table,"""N.T.""",null,missing,,,,
+72,table,"""N.T""",null,refused,,,,text
+73,table,"""n. t.""",null,refused,,,,text
+74,table,"""#N/A""",null,refused,,,,excel_error
+75,table,"""#n/a""",null,refused,,,,excel_error
+76,table,""" #N/A """,null,refused,,,,excel_error
+77,table,"""#VALUE!""",null,refused,,,,excel_error
+78,table,"""#DIV/0!""",null,refused,,,,excel_error
+79,table,"""#REF!""",null,refused,,,,excel_error
+80,table,"""#NAME?""",null,refused,,,,excel_error
+81,table,"""#NUM!""",null,refused,,,,excel_error
+82,table,"""#NULL!""",null,refused,,,,excel_error
+83,table,"""#SPILL!""",null,refused,,,,excel_error
+84,table,"""#CALC!""",null,refused,,,,excel_error
+85,table,"""R""",null,refused,,,,interpretation
+86,table,"""r""",null,refused,,,,interpretation
+87,table,"""S""",null,refused,,,,interpretation
+88,table,"""s""",null,refused,,,,interpretation
+89,table,"""I""",null,refused,,,,interpretation
+90,table,"""i""",null,refused,,,,interpretation
+91,table,"""SDD""",null,refused,,,,interpretation
+92,table,"""sdd""",null,refused,,,,interpretation
+93,table,"""NS""",null,refused,,,,interpretation
+94,table,"""Resistant""",null,refused,,,,interpretation
+95,table,"""susceptible""",null,refused,,,,interpretation
+96,table,"""INTERMEDIATE""",null,refused,,,,interpretation
+97,table,"""SUSC""",null,refused,,,,text
+98,table,"""RESIST""",null,refused,,,,text
+99,table,"""2016-01-04""",null,refused,,,,date
+100,table,"""2016-01-04 00:00:00""",null,refused,,,,date
+101,table,"""?4""",null,refused,,,,lost_sign
+102,table,"""? 0.5""",null,refused,,,,lost_sign
+103,table,"""abc""",null,refused,,,,text
+104,table,"""4/""",null,refused,,,,text
+105,table,"""> =16""",null,refused,,,,text
+106,table,"""= >16""",null,refused,,,,text
+107,table,"""=  -""",null,refused,,,,text
+108,table,"""=       -""",null,refused,,,,text
+109,table,"""1/2""",null,reading,=,1.0,2.0,
+110,table,"""0.5 (S)""",null,refused,,,,text
+111,table,"""R (>16)""",null,refused,,,,text
+112,table,"""\u00a00.5\u00a0""",null,reading,=,0.5,,
+113,table,"""0.5\u2009""",null,reading,=,0.5,,
+114,table,"""\u0660.\u0665""",null,refused,,,,text
+115,table,"""\uff11\uff16""",null,refused,,,,text
+116,swin,"""""","""NOMIC""",missing,,,,
+117,swin,"""   ""","""NOMIC""",missing,,,,
+118,swin,""" =       -""","""NOMIC""",missing,,,,
+119,swin,"""=       -""","""SUSC""",missing,,,,
+120,swin,""" =       8""","""SUSC""",reading,=,8.0,,
+121,swin,""" =       8""","""NOMIC""",missing,,,,
+122,swin,"""<=    0.25""","""SUSC""",reading,<=,0.25,,
+123,swin,""">      16""","""RESIST""",reading,>,16.0,,
+124,swin,"""=>      16""","""RESIST""",reading,>=,16.0,,
+125,swin,"""NT""","""NOINTP""",missing,,,,
+126,swin,"""nan""","""""",missing,,,,
+127,swin,"""R""","""RESIST""",refused,,,,interpretation
+128,swin,"""-""","""NOINTP""",missing,,,,
+129,swin,"""=""","""NOINTP""",missing,,,,
+130,swin,""" =       8""","""nomic""",missing,,,,

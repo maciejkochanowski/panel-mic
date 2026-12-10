@@ -1,0 +1,4 @@
+panel,drug,concentrations (mg/L)
+CMV4AGNF,TET,4 8 16 32
+CMV4AGNF,CIP,0.015 0.03 0.06 0.125 0.25 0.5 1 2
+CMV4AGNF,AMP,1 2 4 8 16 32

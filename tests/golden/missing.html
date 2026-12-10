@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel-MIC report: missing.csv, 9 December 2026</title>
+<style>
+body{margin:0;background:#fff}
+@media screen{body{padding:12mm 6mm}}
+.pm-report{font-family:Arial,"Liberation Sans",Helvetica,sans-serif;color:#000;background:#fff;font-size:9pt;line-height:1.35;max-width:178mm;margin:0 auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pm-report *{color:#000;box-sizing:border-box}
+.pm-report h1{font-size:18pt;line-height:1.15;margin:0;font-weight:bold}
+.pm-report h2{font-size:12.5pt;line-height:1.2;margin:5mm 0 1.8mm;padding:0 0 1.2mm;border:0;border-bottom:0.8pt solid #000;break-after:avoid}
+.pm-report h3{font-size:10pt;line-height:1.25;margin:3.2mm 0 1mm;padding:0;border:0;break-after:avoid}
+.pm-report h4{font-size:9.5pt;line-height:1.25;margin:2.4mm 0 0.8mm;padding:0;border:0;break-after:avoid}
+.pm-report p{margin:1mm 0}
+.pm-report i{font-style:italic}
+.pm-titlerow{display:flex;justify-content:space-between;align-items:baseline;gap:6mm}
+.pm-date{text-align:right;margin:0;font-size:9.5pt;line-height:1.35}
+.pm-sub{font-size:10pt;margin:1.2mm 0 2.4mm}
+table.pm-meta{border-collapse:collapse;margin:0 0 1mm;font-size:8.5pt}
+table.pm-meta th{text-align:left;font-weight:bold;padding:0.25mm 5mm 0.25mm 0;vertical-align:top;white-space:nowrap}
+table.pm-meta td{padding:0.25mm 0;vertical-align:top;overflow-wrap:anywhere}
+.pm-sentence{font-size:10pt;margin:0 0 1mm}
+table.pm-t{border-collapse:collapse;width:100%;font-size:8.5pt;margin:1.2mm 0 1mm}
+table.pm-t th{text-align:left;vertical-align:bottom;font-weight:bold;border-top:1pt solid #000;border-bottom:0.6pt solid #000;padding:0.9mm 1.4mm;line-height:1.2}
+table.pm-t td{vertical-align:top;padding:0.8mm 1.4mm;border-bottom:0.4pt solid #8c8c8c;line-height:1.28}
+table.pm-t tbody tr:last-child td{border-bottom:1pt solid #000}
+table.pm-t .num{text-align:right;white-space:nowrap}
+table.pm-t th.numh{text-align:right;vertical-align:bottom}
+table.pm-t td p{margin:0 0 0.6mm}
+table.pm-t td p:last-child{margin-bottom:0}
+.pm-report tr{break-inside:avoid}
+.pm-val{font-weight:bold}
+.pm-small{font-size:8.5pt}
+table.pm-lead{table-layout:fixed}
+col.pm-l-num{width:6mm}
+col.pm-l-group{width:41mm}
+col.pm-l-tested{width:19mm}
+col.pm-l-n{width:10mm}
+col.pm-l-a{width:9mm}
+col.pm-l-m{width:9mm}
+col.pm-l-value{width:28mm}
+col.pm-l-interval{width:21mm}
+table.pm-lead tbody{break-inside:avoid}
+table.pm-lead tr.pm-has-next td{border-bottom:0}
+table.pm-lead tr.pm-next td{padding-top:0;font-size:8pt}
+table.pm-lead tbody tr:last-child td{border-bottom:0.4pt solid #8c8c8c}
+table.pm-lead tbody:last-child tr:last-child td{border-bottom:1pt solid #000}
+.pm-nw{white-space:nowrap}
+.pm-sw{display:inline-block;width:5mm;height:2.2mm;border:0.6pt solid #000;vertical-align:0.2mm;margin-right:1.4mm}
+.pm-sw-within{background:#d2d8e3}
+.pm-sw-above{background:#e2e2e2}
+.pm-sw-unresolved{background:#fff;border-width:0.9pt}
+.pm-cap{font-size:8pt;line-height:1.3;margin:0.8mm 0 1.6mm}
+table.pm-ov{border-collapse:collapse;width:100%;font-size:9pt;margin:1.5mm 0 1mm}
+table.pm-ov th{text-align:left;vertical-align:bottom;font-weight:bold;border-top:1pt solid #000;border-bottom:0.6pt solid #000;padding:1.2mm 1.6mm}
+table.pm-ov td{vertical-align:middle;padding:0.6mm 1.6mm;border-bottom:0.4pt solid #8c8c8c}
+table.pm-ov tbody tr:last-child td{border-bottom:1pt solid #000}
+table.pm-ov td.pm-strip{padding:0 1.6mm;line-height:0}
+table.pm-ov svg{display:block}
+.pm-work{margin:2mm 0;break-inside:avoid}
+.pm-work ul{margin:0.6mm 0 1.6mm;padding-left:4.2mm}
+.pm-work li{margin:0.4mm 0}
+.pm-dont{border-left:1.5pt solid #000;padding:0.4mm 0 0.6mm 3.5mm;margin:2.4mm 0 1mm;break-inside:avoid}
+.pm-dont p{margin:0 0 0.8mm;font-weight:bold}
+.pm-dont ul{margin:0;padding-left:4.2mm}
+.pm-dont li{margin:0.4mm 0}
+.pm-key{display:grid;grid-template-columns:1fr;gap:0.6mm;font-size:8pt;line-height:1.28;margin:1.5mm 0 2mm}
+.pm-key div{display:flex;align-items:center;gap:2.4mm}
+.pm-key svg{flex:none}
+.pm-group{border-top:0.8pt solid #000;padding-top:2mm;margin-top:3.5mm}
+.pm-group h3{margin:0 0 1.4mm;font-size:11pt}
+.pm-gtop{display:grid;grid-template-columns:auto 1fr;gap:2mm 5mm;align-items:start;break-inside:avoid;break-after:avoid}
+.pm-gtop p{margin:0 0 1mm}
+.pm-fig{display:block;max-width:100%;height:auto;margin:0}
+.pm-figcap{font-size:8pt;line-height:1.3}
+table.pm-pct{table-layout:fixed}
+table.pm-pct tbody{break-inside:avoid}
+table.pm-pct tr.pm-has-next td{border-bottom:0}
+table.pm-pct tr.pm-next td{padding-top:0}
+table.pm-pct tbody tr:last-child td{border-bottom:0.4pt solid #8c8c8c}
+table.pm-pct tbody:last-child tr:last-child td{border-bottom:1pt solid #000}
+table.pm-pct td:first-child{font-weight:bold}
+col.pm-c-q{width:16mm}
+col.pm-c-r{width:44mm}
+col.pm-c-n{width:52mm}
+.pm-full{border-left:1.2pt solid #000;padding-left:2mm;margin-top:1.4mm}
+.pm-msg{margin:1mm 0 1mm 5mm}
+dl.pm-terms{display:grid;grid-template-columns:38mm 1fr;gap:1mm 4mm;margin:1.6mm 0;font-size:8pt;line-height:1.3}
+dl.pm-terms dt{font-weight:bold}
+dl.pm-terms dd{margin:0}
+.pm-paste{border:0.75pt solid #000;padding:2mm 3mm;margin:1.6mm 0;font-size:8.5pt}
+.pm-paste p{margin:0.7mm 0}
+.pm-paste .pm-label{font-weight:bold;margin-top:2mm}
+.pm-paste .pm-label:first-child{margin-top:0}
+.pm-rec p{margin:0.7mm 0}
+.pm-hash{font-size:8.5pt;overflow-wrap:anywhere}
+.pm-note{margin-top:5mm;padding-top:1.6mm;border-top:0.6pt solid #000}
+@media screen and (max-width:190mm){table.pm-t,table.pm-ov{display:block;overflow-x:auto}}
+@page{size:A4;margin:9mm 12mm 11mm;@bottom-left{content:"Panel-MIC report";font-family:Arial,"Liberation Sans",Helvetica,sans-serif;font-size:8pt;color:#000}@bottom-right{content:"Page " counter(page) " of " counter(pages);font-family:Arial,"Liberation Sans",Helvetica,sans-serif;font-size:8pt;color:#000}}
+@media print{
+.pm-report{max-width:none;font-size:8.5pt;line-height:1.25}
+table.pm-t th.numh{white-space:nowrap}
+.pm-report h1{font-size:15pt}
+.pm-report h2{font-size:11pt;margin:2mm 0 0.8mm;padding:0 0 0.5mm}
+.pm-report h3{font-size:9.5pt;margin:1.2mm 0 0.4mm}
+.pm-report h4{font-size:8.5pt;margin:0.8mm 0 0.2mm}
+.pm-report p{margin:0.5mm 0}
+.pm-date{font-size:8.5pt}
+.pm-sub{font-size:9pt;margin:0.5mm 0 1mm}
+table.pm-meta{font-size:8pt}
+table.pm-meta th,table.pm-meta td{padding-top:0.1mm;padding-bottom:0.1mm;line-height:1.12}
+table.pm-meta tr:nth-child(-n+2) br{display:none}
+.pm-hash{font-size:7.5pt}
+table.pm-meta tr:nth-child(-n+2) .pm-hash{margin-left:3mm}
+.pm-sentence{font-size:9pt}
+.pm-small{font-size:7.5pt}
+table.pm-t{font-size:8pt;margin:0.8mm 0 0.6mm}
+table.pm-t th{padding:0.4mm 1.1mm;line-height:1.15}
+table.pm-t td{padding:0.3mm 1.1mm;line-height:1.12}
+table.pm-t td p{margin:0 0 0.4mm}
+col.pm-l-group{width:40mm}
+col.pm-l-tested{width:20mm}
+col.pm-l-n{width:9mm}
+col.pm-l-a{width:8mm}
+col.pm-l-m{width:8mm}
+col.pm-l-value{width:37mm}
+col.pm-l-interval{width:21mm}
+table.pm-lead tr.pm-next td{font-size:7.5pt}
+.pm-cap{font-size:7.5pt;line-height:1.12;margin:0.4mm 0 0.8mm}
+table.pm-ov{font-size:8pt;margin:0.8mm 0 0.6mm}
+table.pm-ov th{padding:0.5mm 1.1mm}
+table.pm-ov td{padding:0.2mm 1.1mm;line-height:1.15}
+.pm-ovfig{zoom:.9}
+.pm-work{margin:1mm 0;font-size:8pt;line-height:1.12;columns:2;column-gap:6mm}
+.pm-work>h3{column-span:all}
+.pm-work ul{margin:0.2mm 0 0.6mm}
+.pm-work li{margin:0 0 0.2mm;break-inside:avoid}
+.pm-report section>p:has(+.pm-key){break-after:avoid}
+.pm-key{grid-template-columns:1fr 1fr;gap:0.2mm 4mm;font-size:7.5pt;line-height:1.15;margin:0.6mm 0 1mm;break-inside:avoid}
+.pm-key svg{zoom:.75}
+.pm-group{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto 1fr auto;column-gap:5mm;margin-top:1.2mm;padding-top:0.8mm}
+.pm-group>h3{grid-column:1;grid-row:1;font-size:9.5pt;margin:0 0 0.6mm}
+.pm-group>p{grid-column:1/-1}
+.pm-gtop{display:contents}
+.pm-fig{zoom:.8;grid-column:2;grid-row:1/span 3;break-inside:avoid}
+.pm-gtop>div{grid-column:1;grid-row:2}
+.pm-gtop p{margin:0 0 0.6mm}
+.pm-group>.pm-dont{grid-column:1;grid-row:3;align-self:start;margin:0.8mm 0 0}
+.pm-group>table.pm-pct{grid-column:1/-1;grid-row:4}
+.pm-group>*,.pm-gtop>*{align-self:start}
+table.pm-pct{font-size:7.5pt}
+table.pm-pct td{line-height:1.1;padding-top:0.35mm;padding-bottom:0.35mm}
+col.pm-c-q{width:14mm}
+col.pm-c-r{width:40mm}
+col.pm-c-n{width:46mm}
+.pm-full{margin-top:0.6mm}
+.pm-dont li{margin:0.1mm 0}
+.pm-msg{margin:0.4mm 0 0.4mm 4mm}
+dl.pm-terms{display:block;font-size:7.5pt;line-height:1.12;margin:1mm 0}
+dl.pm-terms dt{float:left;clear:left;margin-right:2mm}
+dl.pm-terms dd{margin:0 0 0.2mm}
+.pm-paste{font-size:7.5pt;padding:1mm 2mm;line-height:1.12;margin:1mm 0}
+.pm-paste p{margin:0.15mm 0}
+.pm-paste .pm-label{margin-top:0.8mm}
+.pm-rec p{margin:0.3mm 0}
+.pm-note{margin-top:1mm;padding-top:0.6mm}
+}
+</style>
+</head>
+<body>
+<div class="pm-report">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="pm-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#fff"/><line x1="0" y1="0" x2="0" y2="5" stroke="#000" stroke-width="1.4"/></pattern></defs></svg>
+<header>
+<div class="pm-titlerow"><h1>Panel-MIC report</h1><p class="pm-date">9 December 2026<br>Panel-MIC {VERSION}</p></div>
+<p class="pm-sub">Whether MIC90, P95 and P99 lie within the dilution panel, decided at the highest tested concentration U</p><table class="pm-meta">
+<tr><th scope="row">Readings</th><td>missing.csv, 382 rows in 4 groups<br><span class="pm-hash">SHA-256 {SHA-256 of missing.csv}</span></td></tr>
+<tr><th scope="row">Panels</th><td>narms_batch_demo_panels.json<br><span class="pm-hash">SHA-256 {SHA-256 of narms_batch_demo_panels.json}</span></td></tr>
+<tr><th scope="row">Tested, mg/L</th><td>CMV4AGNF: TET 4 8 16 32 (U 32), CIP 0.015 0.03 0.06 0.125 0.25 0.5 1 2 (U 2), AMP 1 2 4 8 16 32 (U 32)</td></tr>
+<tr><th scope="row">Columns</th><td>species, drug, panel, mic</td></tr>
+<tr><th scope="row">Settings</th><td>two-sided 95% confidence; design effect 1 (no clustering assumed); MIC90, P95 and P99</td></tr>
+<tr><th scope="row">Isolates</th><td>declared independent and representative; Panel-MIC cannot check this</td></tr>
+<tr><th scope="row">To reproduce</th><td>panel-mic analyse tests/golden/inputs/missing.csv --panels examples/lab/narms_batch_demo_panels.json --independent-isolates</td></tr>
+<tr><th scope="row">Software</th><td>Panel-MIC {VERSION}; the rule and its thresholds are those of version 3.0.0, and the lines marked Version 3.0.0 wording repeat its words.</td></tr>
+</table></header>
+<section><h2>1 Summary</h2><p class="pm-sentence">4 groups analysed from 382 rows, none refused.</p>
+<h3>Decisions</h3><table class="pm-t"><thead><tr><th>Percentile</th>
+<th class="numh">within the panel</th>
+<th class="numh">above the panel</th>
+<th class="numh">unresolved: too few isolates</th>
+<th class="numh">unresolved: readings above U</th>
+<th class="numh">refused</th>
+</tr></thead><tbody>
+<tr><td><b>MIC90</b></td><td class="num">3</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><td><b>P95</b></td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">0</td></tr>
+<tr><td><b>P99</b></td><td class="num">0</td><td class="num">2</td><td class="num">2</td><td class="num">0</td><td class="num">0</td></tr>
+</tbody></table>
+<h3>MIC90 for the report</h3><table class="pm-t pm-lead"><colgroup><col class="pm-l-num"><col class="pm-l-group"><col class="pm-l-tested"><col class="pm-l-n"><col class="pm-l-a"><col class="pm-l-m"><col class="pm-l-value"><col class="pm-l-interval"><col></colgroup><thead><tr>
+<th class="numh">#</th>
+<th>Group</th>
+<th>Range tested, mg/L</th>
+<th class="numh">n</th>
+<th class="numh">A</th>
+<th class="numh">M</th>
+<th>MIC90, mg/L</th>
+<th>95% interval, mg/L</th>
+<th>Decision</th>
+</tr></thead>
+<tbody><tr><td class="num">1</td><td><i>Salmonella</i>, TET, panel CMV4AGNF</td><td class="pm-nw">4 to 32</td><td class="num">100</td><td class="num">4</td><td class="num">0</td><td><p class="pm-val">8</p></td><td class="pm-nw">8</td><td><span class="pm-nw"><span class="pm-sw pm-sw-within"></span>within the panel</span></td></tr>
+</tbody>
+<tbody><tr><td class="num">2</td><td><i>Salmonella</i>, CIP, panel CMV4AGNF</td><td class="pm-nw">0.015 to 2</td><td class="num">31</td><td class="num">8</td><td class="num">1</td><td><p class="pm-val">&gt;2</p></td><td class="pm-nw"></td><td><span class="pm-nw"><span class="pm-sw pm-sw-above"></span>above the panel</span></td></tr>
+</tbody>
+<tbody><tr><td class="num">3</td><td><i>Salmonella</i>, AMP, panel CMV4AGNF</td><td class="pm-nw">1 to 32</td><td class="num">40</td><td class="num">0</td><td class="num">0</td><td><p class="pm-val">2</p></td><td class="pm-nw">2</td><td><span class="pm-nw"><span class="pm-sw pm-sw-within"></span>within the panel</span></td></tr>
+</tbody>
+<tbody><tr><td class="num">4</td><td><i>E. coli</i>, TET, panel CMV4AGNF</td><td class="pm-nw">4 to 32</td><td class="num">200</td><td class="num">0</td><td class="num">0</td><td><p class="pm-val">8</p></td><td class="pm-nw">8</td><td><span class="pm-nw"><span class="pm-sw pm-sw-within"></span>within the panel</span></td></tr>
+</tbody>
+</table>
+<p class="pm-cap">n: isolates tested; A: readings above the highest tested concentration U (&gt;U); M: readings unclear at U. MIC90 is the value to report, with its 95% interval when it lies within the panel. Range tested gives the concentrations of each panel; the highest, U, is where the panel stops, not a MIC90 value. A sample value describes only the isolates tested.</p>
+<h3>Where the population MIC90 can lie</h3><table class="pm-ov"><thead><tr><th class="num">#</th><th>Group</th><th>The 95% interval on each panel, aligned at U</th><th>Decision</th><th>95% interval, mg/L</th></tr></thead><tbody>
+<tr><td class="num">1</td><td><i>Salmonella</i>, TET</td><td class="pm-strip"><svg class="pm-ovfig" width="220" height="32" viewBox="0 0 220 32" role="img" aria-label="95% interval of the population MIC90 of Salmonella, TET" font-family="Arial, Helvetica, sans-serif" fill="#000"><line x1="98" y1="9" x2="186" y2="9" stroke="#000" stroke-width="0.8"/><line x1="109" y1="5" x2="109" y2="13" stroke="#000" stroke-width="0.8"/><line x1="131" y1="5" x2="131" y2="13" stroke="#000" stroke-width="0.8"/><line x1="153" y1="5" x2="153" y2="13" stroke="#000" stroke-width="0.8"/><line x1="175" y1="5" x2="175" y2="13" stroke="#000" stroke-width="0.8"/><rect x="122" y="4" width="18" height="10" fill="#d2d8e3" stroke="#000" stroke-width="1"/><path d="M126 22L136 22L131 14Z" fill="#000"/><text x="99" y="30" font-size="9.5" text-anchor="start">4</text><text x="184" y="30" font-size="9.5" text-anchor="end">32</text><line x1="186" y1="0" x2="186" y2="32" stroke="#000" stroke-width="1.2" stroke-dasharray="4 3"/></svg></td><td><span class="pm-nw"><span class="pm-sw pm-sw-within"></span>within the panel</span></td><td>8</td></tr>
+<tr><td class="num">2</td><td><i>Salmonella</i>, CIP</td><td class="pm-strip"><svg class="pm-ovfig" width="220" height="32" viewBox="0 0 220 32" role="img" aria-label="95% interval of the population MIC90 of Salmonella, CIP" font-family="Arial, Helvetica, sans-serif" fill="#000"><line x1="10" y1="9" x2="186" y2="9" stroke="#000" stroke-width="0.8"/><line x1="21" y1="5" x2="21" y2="13" stroke="#000" stroke-width="0.8"/><line x1="43" y1="5" x2="43" y2="13" stroke="#000" stroke-width="0.8"/><line x1="65" y1="5" x2="65" y2="13" stroke="#000" stroke-width="0.8"/><line x1="87" y1="5" x2="87" y2="13" stroke="#000" stroke-width="0.8"/><line x1="109" y1="5" x2="109" y2="13" stroke="#000" stroke-width="0.8"/><line x1="131" y1="5" x2="131" y2="13" stroke="#000" stroke-width="0.8"/><line x1="153" y1="5" x2="153" y2="13" stroke="#000" stroke-width="0.8"/><line x1="175" y1="5" x2="175" y2="13" stroke="#000" stroke-width="0.8"/><rect x="188" y="4" width="18" height="10" fill="#e2e2e2" stroke="#000" stroke-width="1"/><path d="M206 4L214 9L206 14Z" fill="#000"/><path d="M192 22L202 22L197 14Z" fill="#000"/><text x="11" y="30" font-size="9.5" text-anchor="start">0.015</text><text x="184" y="30" font-size="9.5" text-anchor="end">2</text><line x1="186" y1="0" x2="186" y2="32" stroke="#000" stroke-width="1.2" stroke-dasharray="4 3"/></svg></td><td><span class="pm-nw"><span class="pm-sw pm-sw-above"></span>above the panel</span></td><td>&gt;2</td></tr>
+<tr><td class="num">3</td><td><i>Salmonella</i>, AMP</td><td class="pm-strip"><svg class="pm-ovfig" width="220" height="32" viewBox="0 0 220 32" role="img" aria-label="95% interval of the population MIC90 of Salmonella, AMP" font-family="Arial, Helvetica, sans-serif" fill="#000"><line x1="54" y1="9" x2="186" y2="9" stroke="#000" stroke-width="0.8"/><line x1="65" y1="5" x2="65" y2="13" stroke="#000" stroke-width="0.8"/><line x1="87" y1="5" x2="87" y2="13" stroke="#000" stroke-width="0.8"/><line x1="109" y1="5" x2="109" y2="13" stroke="#000" stroke-width="0.8"/><line x1="131" y1="5" x2="131" y2="13" stroke="#000" stroke-width="0.8"/><line x1="153" y1="5" x2="153" y2="13" stroke="#000" stroke-width="0.8"/><line x1="175" y1="5" x2="175" y2="13" stroke="#000" stroke-width="0.8"/><rect x="78" y="4" width="18" height="10" fill="#d2d8e3" stroke="#000" stroke-width="1"/><path d="M82 22L92 22L87 14Z" fill="#000"/><text x="55" y="30" font-size="9.5" text-anchor="start">1</text><text x="184" y="30" font-size="9.5" text-anchor="end">32</text><line x1="186" y1="0" x2="186" y2="32" stroke="#000" stroke-width="1.2" stroke-dasharray="4 3"/></svg></td><td><span class="pm-nw"><span class="pm-sw pm-sw-within"></span>within the panel</span></td><td>2</td></tr>
+<tr><td class="num">4</td><td><i>E. coli</i>, TET</td><td class="pm-strip"><svg class="pm-ovfig" width="220" height="32" viewBox="0 0 220 32" role="img" aria-label="95% interval of the population MIC90 of E. coli, TET" font-family="Arial, Helvetica, sans-serif" fill="#000"><line x1="98" y1="9" x2="186" y2="9" stroke="#000" stroke-width="0.8"/><line x1="109" y1="5" x2="109" y2="13" stroke="#000" stroke-width="0.8"/><line x1="131" y1="5" x2="131" y2="13" stroke="#000" stroke-width="0.8"/><line x1="153" y1="5" x2="153" y2="13" stroke="#000" stroke-width="0.8"/><line x1="175" y1="5" x2="175" y2="13" stroke="#000" stroke-width="0.8"/><rect x="122" y="4" width="18" height="10" fill="#d2d8e3" stroke="#000" stroke-width="1"/><path d="M126 22L136 22L131 14Z" fill="#000"/><text x="99" y="30" font-size="9.5" text-anchor="start">4</text><text x="184" y="30" font-size="9.5" text-anchor="end">32</text><line x1="186" y1="0" x2="186" y2="32" stroke="#000" stroke-width="1.2" stroke-dasharray="4 3"/></svg></td><td><span class="pm-nw"><span class="pm-sw pm-sw-within"></span>within the panel</span></td><td>8</td></tr>
+</tbody></table>
+<p class="pm-cap">Each box is the 95% interval of the population MIC90 on the panel of its group (ticks: tested concentrations), drawn with the top of every panel, U, at the dashed line: within the panel when the box ends left of the line, above when it lies right of it, unresolved when it crosses it. Triangle: sample value; arrow: the interval reaches the end of the panel or has no limit on that side.</p>
+<div class="pm-work"><h3>Work list</h3>
+<h4>Read the missing readings</h4><ul><li>1 <i>Salmonella</i>, TET, MIC90: read or retest the 4 isolates without a reading before reporting</li><li>3 <i>Salmonella</i>, AMP, MIC90: read or retest the 2 isolates without a reading before reporting</li></ul>
+<h4>More isolates</h4><ul><li>1 <i>Salmonella</i>, TET, P95: test 1,904 more isolates (2,004 in all) if the share above 32 mg/L stays at 4.0%</li><li>3 <i>Salmonella</i>, AMP, P95: test at least 32 more isolates (72 in all) if all of them read at or below 32 mg/L</li><li>3 <i>Salmonella</i>, AMP, P99: test at least 328 more isolates (368 in all) if all of them read at or below 32 mg/L</li><li>4 <i>E. coli</i>, TET, P99: test at least 168 more isolates (368 in all) if all of them read at or below 32 mg/L</li></ul>
+<h4>A wider panel</h4><ul><li>1 <i>Salmonella</i>, TET, P95: retest the 4 isolates above 32 mg/L on a panel that reaches higher</li></ul>
+</div>
+</section>
+<section><h2>2 Groups</h2>
+<p><b>How to read the figures</b></p><div class="pm-key">
+<div><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect x="5" y="2" width="12" height="13" fill="#fff" stroke="#000" stroke-width="1"/></svg><span>Isolates inhibited at this concentration; the lowest column holds the readings at or below it.</span></div>
+<div><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><line x1="11" y1="0" x2="11" y2="16" stroke="#000" stroke-width="1.2" stroke-dasharray="4 3"/></svg><span>U, the highest tested concentration: the top of the panel.</span></div>
+<div><svg width="58" height="16" viewBox="0 0 58 16" aria-hidden="true"><rect x="1" y="3" width="16" height="10" fill="#d2d8e3" stroke="#000" stroke-width="1"/><rect x="21" y="3" width="16" height="10" fill="#e2e2e2" stroke="#000" stroke-width="1"/><rect x="41" y="3" width="16" height="10" fill="#fff" stroke="#000" stroke-width="1"/></svg><span>Interval of each percentile: within the panel, above it, unresolved.</span></div>
+<div><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect x="5" y="2" width="12" height="13" fill="#404040" stroke="#000" stroke-width="1"/></svg><span>A: readings above U (growth in every well), on the &gt;U column.</span></div>
+<div><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect x="5" y="2" width="12" height="13" fill="url(#pm-hatch)" stroke="#000" stroke-width="1"/></svg><span>M: unclear readings at U, which may lie on either side of U.</span></div>
+<div><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect x="2" y="2" width="18" height="7" fill="#fff" stroke="#000" stroke-width="1"/><path d="M6 15L16 15L11 9Z" fill="#000"/></svg><span>Sample value of the isolates tested (triangle, as in Fig 1 of reference [1]).</span></div>
+<div><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect x="2" y="3" width="10" height="10" fill="#fff" stroke="#000" stroke-width="1"/><path d="M12 3L20 8L12 13Z" fill="#000"/></svg><span>The interval reaches the end of the panel, or has no limit on that side.</span></div>
+</div>
+<article class="pm-group"><h3>1  <i>Salmonella</i>, TET, panel CMV4AGNF</h3>
+<div class="pm-gtop"><svg class="pm-fig" width="396" height="220" viewBox="0 0 396 220" role="img" aria-label="MIC distribution of Salmonella, TET, panel CMV4AGNF with the 95% interval of MIC90, P95 and P99" font-family="Arial, Helvetica, sans-serif" fill="#000"><text x="198" y="31" font-size="10.5" text-anchor="end">Isolates</text><text x="222" y="31" font-size="10.5" text-anchor="middle">0</text><text x="258" y="31" font-size="10.5" text-anchor="middle">96</text><text x="294" y="31" font-size="10.5" text-anchor="middle">0</text><text x="330" y="31" font-size="10.5" text-anchor="middle">0</text><text x="366" y="31" font-size="10.5" text-anchor="middle">4</text><text x="348" y="13" font-size="10.5" text-anchor="middle">U = 32 mg/L</text><rect x="204" y="40" width="180" height="88" fill="none" stroke="#000" stroke-width="1"/><line x1="200" y1="128" x2="204" y2="128" stroke="#000" stroke-width="1"/><text x="197" y="132" font-size="10" text-anchor="end">0</text><line x1="200" y1="99" x2="204" y2="99" stroke="#000" stroke-width="1"/><text x="197" y="103" font-size="10" text-anchor="end">50</text><line x1="200" y1="70" x2="204" y2="70" stroke="#000" stroke-width="1"/><text x="197" y="74" font-size="10" text-anchor="end">100</text><line x1="200" y1="40" x2="204" y2="40" stroke="#000" stroke-width="1"/><text x="197" y="44" font-size="10" text-anchor="end">150</text><text x="222" y="143" font-size="10.5" text-anchor="middle">≤4</text><rect x="247" y="72" width="22" height="56" fill="#fff" stroke="#000" stroke-width="1"/><text x="258" y="143" font-size="10.5" text-anchor="middle">8</text><text x="294" y="143" font-size="10.5" text-anchor="middle">16</text><text x="330" y="143" font-size="10.5" text-anchor="middle">32</text><rect x="355" y="126" width="22" height="2" fill="#404040" stroke="#000" stroke-width="1"/><text x="366" y="143" font-size="10.5" text-anchor="middle">&gt;32</text><text x="198" y="143" font-size="10.5" text-anchor="end">mg/L</text><line x1="348" y1="18" x2="348" y2="218" stroke="#000" stroke-width="1.2" stroke-dasharray="4 3"/><text x="190" y="163" font-size="10.5" text-anchor="end">MIC90</text><rect x="242" y="154" width="32" height="10" fill="#d2d8e3" stroke="#000" stroke-width="1"/><path d="M253 172L263 172L258 164Z" fill="#000"/><text x="190" y="185" font-size="10.5" text-anchor="end">P95</text><rect x="242" y="176" width="140" height="10" fill="#ffffff" stroke="#000" stroke-width="1"/><path d="M382 176L390 181L382 186Z" fill="#000"/><path d="M253 194L263 194L258 186Z" fill="#000"/><text x="190" y="207" font-size="10.5" text-anchor="end">P99</text><rect x="350" y="198" width="32" height="10" fill="#e2e2e2" stroke="#000" stroke-width="1"/><path d="M382 198L390 203L382 208Z" fill="#000"/><path d="M361 216L371 216L366 208Z" fill="#000"/></svg><div><p>100 isolates tested; 4 read above 32 mg/L, 0 unclear at 32 mg/L (n = 100, A = 4, M = 0).</p><p>Panel CMV4AGNF tested TET at 4, 8, 16 and 32 mg/L; U = 32 mg/L.</p><p>Rows: 104 in the table, 4 without a reading; repeated isolates not checked (no isolate column chosen).</p><p>Missing readings: 4, not counted in n. MIC90: If read, they could change the decision: read or retest them before reporting. P95: Reading them adds them to n. P99: Whatever they read, the decision stays above the panel.</p></div></div>
+<table class="pm-t pm-pct"><colgroup><col class="pm-c-q"><col class="pm-c-r"><col><col class="pm-c-n"></colgroup><thead><tr><th>Percentile</th><th>Report</th><th>Decision and check</th><th>Next step</th></tr></thead>
+<tbody><tr><td>MIC90</td><td><p class="pm-val">8 mg/L (95% interval 8 to 8 mg/L)</p></td><td><p><span class="pm-sw pm-sw-within"></span><b>within the panel</b></p><p>With 95% confidence the population MIC90 lies at or below 32 mg/L, the highest concentration tested, so the panel can locate it: the sample value estimates it and the 95% interval bounds it.</p><p>Check: with 100 isolates, MIC90 is within the panel if at most 4 read above or unclear at 32 mg/L; 4 did.</p></td><td><p><b>none</b></p></td></tr>
+</tbody>
+<tbody><tr class="pm-has-next"><td>P95</td><td><p class="pm-val">not determined</p><p>Sample value of the 100 isolates tested: 8 mg/L (n = 100, A = 4, M = 0); not the population P95.</p><p>Version 3.0.0 wording: not determined: 4 of 100 readings above 32 mg/L</p></td><td><p><span class="pm-sw pm-sw-unresolved"></span><b>unresolved: readings above U</b></p><p>Too many readings above 32 mg/L to place P95 within the panel, too few to place it above.</p><p>Check: with 100 isolates, P95 is within the panel if at most 0 read above or unclear at 32 mg/L, and above it if at least 11 read above 32 mg/L; 4 did.</p></td><td><p><b>Retest the 4 isolates above 32 mg/L on a panel that reaches higher: P95 is within the panel if at least 4 of them read at or below its top. At the same share (4.0%), 2,004 isolates in all would place P95 within the panel.</b></p></td></tr>
+<tr class="pm-next"><td></td><td colspan="3"><p class="pm-full">Version 3.0.0 wording: more isolates or a wider panel. A panel reaching higher places P95 within it if at least 4 of the 4 readings above 32 mg/L read at or below its highest concentration. At an unchanged share of 4.0%, 2,004 isolates or more would place it within the panel</p></td></tr>
+</tbody>
+<tbody><tr class="pm-has-next"><td>P99</td><td><p class="pm-val">&gt;32 mg/L</p></td><td><p><span class="pm-sw pm-sw-above"></span><b>above the panel</b></p><p>With 95% confidence the population P99 lies above 32 mg/L, the highest concentration tested, so the panel cannot give its value.</p><p>Check: with 100 isolates, P99 is above the panel if at least 4 read above 32 mg/L; 4 did.</p></td><td><p><b>None needed: report &gt;32 mg/L.</b></p></td></tr>
+<tr class="pm-next"><td></td><td colspan="3"><p class="pm-full">Version 3.0.0 wording: only concentrations well above 32 mg/L would locate it</p></td></tr>
+</tbody>
+</table>
+<div class="pm-dont"><p>What not to conclude</p><ul><li>Write &gt;32 mg/L, not 32 or a higher number.</li><li>P95 is not determined: do not report the sample value 8 mg/L, 32 mg/L or &gt;32 mg/L as its value.</li><li>Report MIC90 with its 95% interval, not as 32 mg/L, the top of the panel.</li></ul></div></article>
+<article class="pm-group"><h3>2  <i>Salmonella</i>, CIP, panel CMV4AGNF</h3>
+<div class="pm-gtop"><svg class="pm-fig" width="396" height="220" viewBox="0 0 396 220" role="img" aria-label="MIC distribution of Salmonella, CIP, panel CMV4AGNF with the 95% interval of MIC90, P95 and P99" font-family="Arial, Helvetica, sans-serif" fill="#000"><text x="54" y="31" font-size="10.5" text-anchor="end">Isolates</text><text x="78" y="31" font-size="10.5" text-anchor="middle">0</text><text x="114" y="31" font-size="10.5" text-anchor="middle">0</text><text x="150" y="31" font-size="10.5" text-anchor="middle">0</text><text x="186" y="31" font-size="10.5" text-anchor="middle">0</text><text x="222" y="31" font-size="10.5" text-anchor="middle">22</text><text x="258" y="31" font-size="10.5" text-anchor="middle">0</text><text x="294" y="31" font-size="10.5" text-anchor="middle">0</text><text x="330" y="31" font-size="10.5" text-anchor="middle">0</text><text x="353" y="31" font-size="10.5" text-anchor="start">8 + 1</text><text x="348" y="13" font-size="10.5" text-anchor="middle">U = 2 mg/L</text><rect x="60" y="40" width="324" height="88" fill="none" stroke="#000" stroke-width="1"/><line x1="56" y1="128" x2="60" y2="128" stroke="#000" stroke-width="1"/><text x="53" y="132" font-size="10" text-anchor="end">0</text><line x1="56" y1="111" x2="60" y2="111" stroke="#000" stroke-width="1"/><text x="53" y="115" font-size="10" text-anchor="end">5</text><line x1="56" y1="93" x2="60" y2="93" stroke="#000" stroke-width="1"/><text x="53" y="97" font-size="10" text-anchor="end">10</text><line x1="56" y1="76" x2="60" y2="76" stroke="#000" stroke-width="1"/><text x="53" y="80" font-size="10" text-anchor="end">15</text><line x1="56" y1="58" x2="60" y2="58" stroke="#000" stroke-width="1"/><text x="53" y="62" font-size="10" text-anchor="end">20</text><line x1="56" y1="40" x2="60" y2="40" stroke="#000" stroke-width="1"/><text x="53" y="44" font-size="10" text-anchor="end">25</text><text x="78" y="143" font-size="10.5" text-anchor="middle">≤0.015</text><text x="114" y="143" font-size="10.5" text-anchor="middle">0.03</text><text x="150" y="143" font-size="10.5" text-anchor="middle">0.06</text><text x="186" y="143" font-size="10.5" text-anchor="middle">0.125</text><rect x="211" y="51" width="22" height="77" fill="#fff" stroke="#000" stroke-width="1"/><text x="222" y="143" font-size="10.5" text-anchor="middle">0.25</text><text x="258" y="143" font-size="10.5" text-anchor="middle">0.5</text><text x="294" y="143" font-size="10.5" text-anchor="middle">1</text><text x="330" y="143" font-size="10.5" text-anchor="middle">2</text><rect x="355" y="100" width="22" height="28" fill="#404040" stroke="#000" stroke-width="1"/><rect x="355" y="97" width="22" height="3" fill="url(#pm-hatch)" stroke="#000" stroke-width="1"/><text x="366" y="143" font-size="10.5" text-anchor="middle">&gt;2</text><text x="54" y="143" font-size="10.5" text-anchor="end">mg/L</text><line x1="348" y1="18" x2="348" y2="218" stroke="#000" stroke-width="1.2" stroke-dasharray="4 3"/><text x="46" y="163" font-size="10.5" text-anchor="end">MIC90</text><rect x="350" y="154" width="32" height="10" fill="#e2e2e2" stroke="#000" stroke-width="1"/><path d="M382 154L390 159L382 164Z" fill="#000"/><path d="M361 172L371 172L366 164Z" fill="#000"/><text x="46" y="185" font-size="10.5" text-anchor="end">P95</text><rect x="350" y="176" width="32" height="10" fill="#e2e2e2" stroke="#000" stroke-width="1"/><path d="M382 176L390 181L382 186Z" fill="#000"/><path d="M361 194L371 194L366 186Z" fill="#000"/><text x="46" y="207" font-size="10.5" text-anchor="end">P99</text><rect x="350" y="198" width="32" height="10" fill="#e2e2e2" stroke="#000" stroke-width="1"/><path d="M382 198L390 203L382 208Z" fill="#000"/><path d="M361 216L371 216L366 208Z" fill="#000"/></svg><div><p>31 isolates tested; 8 read above 2 mg/L, 1 unclear at 2 mg/L (n = 31, A = 8, M = 1).</p><p>Panel CMV4AGNF tested CIP at 0.015, 0.03, 0.06, 0.125, 0.25, 0.5, 1 and 2 mg/L; U = 2 mg/L.</p><p>Rows: 35 in the table, 4 without a reading; repeated isolates not checked (no isolate column chosen).</p><p>Missing readings: 4, not counted in n. Whatever they read, the decision stays above the panel.</p><p class="pm-figcap">The unclear reading may lie at 2 or &gt;2 mg/L.</p></div></div>
+<table class="pm-t pm-pct"><colgroup><col class="pm-c-q"><col class="pm-c-r"><col><col class="pm-c-n"></colgroup><thead><tr><th>Percentile</th><th>Report</th><th>Decision and check</th><th>Next step</th></tr></thead>
+<tbody><tr class="pm-has-next"><td>MIC90, P95 and P99</td><td><p class="pm-val">&gt;2 mg/L</p></td><td><p><span class="pm-sw pm-sw-above"></span><b>above the panel</b></p><p>With 95% confidence the population MIC90, P95 and P99 lie above 2 mg/L, the highest concentration tested, so the panel cannot give their values.</p><p>Check: with 31 isolates, MIC90 is above the panel if at least 8 read above 2 mg/L, P95 if at least 5 and P99 if at least 3; 8 did.</p></td><td><p><b>None needed: report &gt;2 mg/L.</b></p></td></tr>
+<tr class="pm-next"><td></td><td colspan="3"><p class="pm-full">Version 3.0.0 wording: only concentrations well above 2 mg/L would locate it</p></td></tr>
+</tbody>
+</table>
+<div class="pm-dont"><p>What not to conclude</p><ul><li>Write &gt;2 mg/L, not 2 or a higher number.</li></ul></div></article>
+<article class="pm-group"><h3>3  <i>Salmonella</i>, AMP, panel CMV4AGNF</h3>
+<div class="pm-gtop"><svg class="pm-fig" width="396" height="220" viewBox="0 0 396 220" role="img" aria-label="MIC distribution of Salmonella, AMP, panel CMV4AGNF with the 95% interval of MIC90, P95 and P99" font-family="Arial, Helvetica, sans-serif" fill="#000"><text x="126" y="31" font-size="10.5" text-anchor="end">Isolates</text><text x="150" y="31" font-size="10.5" text-anchor="middle">0</text><text x="186" y="31" font-size="10.5" text-anchor="middle">40</text><text x="222" y="31" font-size="10.5" text-anchor="middle">0</text><text x="258" y="31" font-size="10.5" text-anchor="middle">0</text><text x="294" y="31" font-size="10.5" text-anchor="middle">0</text><text x="330" y="31" font-size="10.5" text-anchor="middle">0</text><text x="366" y="31" font-size="10.5" text-anchor="middle">0</text><text x="348" y="13" font-size="10.5" text-anchor="middle">U = 32 mg/L</text><rect x="132" y="40" width="252" height="88" fill="none" stroke="#000" stroke-width="1"/><line x1="128" y1="128" x2="132" y2="128" stroke="#000" stroke-width="1"/><text x="125" y="132" font-size="10" text-anchor="end">0</text><line x1="128" y1="111" x2="132" y2="111" stroke="#000" stroke-width="1"/><text x="125" y="115" font-size="10" text-anchor="end">10</text><line x1="128" y1="93" x2="132" y2="93" stroke="#000" stroke-width="1"/><text x="125" y="97" font-size="10" text-anchor="end">20</text><line x1="128" y1="76" x2="132" y2="76" stroke="#000" stroke-width="1"/><text x="125" y="80" font-size="10" text-anchor="end">30</text><line x1="128" y1="58" x2="132" y2="58" stroke="#000" stroke-width="1"/><text x="125" y="62" font-size="10" text-anchor="end">40</text><line x1="128" y1="40" x2="132" y2="40" stroke="#000" stroke-width="1"/><text x="125" y="44" font-size="10" text-anchor="end">50</text><text x="150" y="143" font-size="10.5" text-anchor="middle">≤1</text><rect x="175" y="58" width="22" height="70" fill="#fff" stroke="#000" stroke-width="1"/><text x="186" y="143" font-size="10.5" text-anchor="middle">2</text><text x="222" y="143" font-size="10.5" text-anchor="middle">4</text><text x="258" y="143" font-size="10.5" text-anchor="middle">8</text><text x="294" y="143" font-size="10.5" text-anchor="middle">16</text><text x="330" y="143" font-size="10.5" text-anchor="middle">32</text><text x="366" y="143" font-size="10.5" text-anchor="middle">&gt;32</text><text x="126" y="143" font-size="10.5" text-anchor="end">mg/L</text><line x1="348" y1="18" x2="348" y2="218" stroke="#000" stroke-width="1.2" stroke-dasharray="4 3"/><text x="118" y="163" font-size="10.5" text-anchor="end">MIC90</text><rect x="170" y="154" width="32" height="10" fill="#d2d8e3" stroke="#000" stroke-width="1"/><path d="M181 172L191 172L186 164Z" fill="#000"/><text x="118" y="185" font-size="10.5" text-anchor="end">P95</text><rect x="170" y="176" width="212" height="10" fill="#ffffff" stroke="#000" stroke-width="1"/><path d="M382 176L390 181L382 186Z" fill="#000"/><path d="M181 194L191 194L186 186Z" fill="#000"/><text x="118" y="207" font-size="10.5" text-anchor="end">P99</text><rect x="170" y="198" width="212" height="10" fill="#ffffff" stroke="#000" stroke-width="1"/><path d="M382 198L390 203L382 208Z" fill="#000"/><path d="M181 216L191 216L186 208Z" fill="#000"/></svg><div><p>40 isolates tested; 0 read above 32 mg/L, 0 unclear at 32 mg/L (n = 40, A = 0, M = 0).</p><p>Panel CMV4AGNF tested AMP at 1, 2, 4, 8, 16 and 32 mg/L; U = 32 mg/L.</p><p>Rows: 42 in the table, 2 without a reading; repeated isolates not checked (no isolate column chosen).</p><p>Missing readings: 2, not counted in n. MIC90: If read, they could change the decision: read or retest them before reporting. P95 and P99: Reading them adds them to n.</p></div></div>
+<table class="pm-t pm-pct"><colgroup><col class="pm-c-q"><col class="pm-c-r"><col><col class="pm-c-n"></colgroup><thead><tr><th>Percentile</th><th>Report</th><th>Decision and check</th><th>Next step</th></tr></thead>
+<tbody><tr><td>MIC90</td><td><p class="pm-val">2 mg/L (95% interval 2 to 2 mg/L)</p></td><td><p><span class="pm-sw pm-sw-within"></span><b>within the panel</b></p><p>With 95% confidence the population MIC90 lies at or below 32 mg/L, the highest concentration tested, so the panel can locate it: the sample value estimates it and the 95% interval bounds it.</p><p>Check: with 40 isolates, MIC90 is within the panel if at most 0 read above or unclear at 32 mg/L; none did.</p></td><td><p><b>none</b></p></td></tr>
+</tbody>
+<tbody><tr class="pm-has-next"><td>P95</td><td><p class="pm-val">not determined</p><p>Sample value of the 40 isolates tested: 2 mg/L (n = 40, A = 0, M = 0); not the population P95.</p><p>Version 3.0.0 wording: 2 mg/L for the 40 isolates tested; population P95 not determined (72 isolates needed)</p></td><td><p><span class="pm-sw pm-sw-unresolved"></span><b>unresolved: too few isolates</b></p><p>0 of 40 readings are above 32 mg/L, and at least 6 are needed to place P95 above the panel; 40 isolates are too few to place it within the panel, whatever they read.</p><p>Check: within the panel needs at least 72 isolates; above the panel needs at least 6 readings above 32 mg/L, and there are none.</p></td><td><p><b>Test at least 32 more isolates (enough only if all of them read at or below 32 mg/L), or report P95 for a larger group, for example several years together, which then describes that larger population. A wider panel cannot help.</b></p></td></tr>
+<tr class="pm-next"><td></td><td colspan="3"><p class="pm-full">Version 3.0.0 wording: test at least 32 more isolates (enough only if all of them read at or below U); a wider panel cannot help</p></td></tr>
+</tbody>
+<tbody><tr class="pm-has-next"><td>P99</td><td><p class="pm-val">not determined</p><p>Sample value of the 40 isolates tested: 2 mg/L (n = 40, A = 0, M = 0); not the population P99.</p><p>Version 3.0.0 wording: 2 mg/L for the 40 isolates tested; population P99 not determined (368 isolates needed)</p></td><td><p><span class="pm-sw pm-sw-unresolved"></span><b>unresolved: too few isolates</b></p><p>0 of 40 readings are above 32 mg/L, and at least 3 are needed to place P99 above the panel; 40 isolates are too few to place it within the panel, whatever they read.</p><p>Check: within the panel needs at least 368 isolates; above the panel needs at least 3 readings above 32 mg/L, and there are none.</p></td><td><p><b>Test at least 328 more isolates (enough only if all of them read at or below 32 mg/L), or report P99 for a larger group, for example several years together, which then describes that larger population. A wider panel cannot help.</b></p></td></tr>
+<tr class="pm-next"><td></td><td colspan="3"><p class="pm-full">Version 3.0.0 wording: test at least 328 more isolates (enough only if all of them read at or below U); a wider panel cannot help</p></td></tr>
+</tbody>
+</table>
+<div class="pm-dont"><p>What not to conclude</p><ul><li>2 mg/L describes the 40 isolates tested, not the population.</li><li>Report MIC90 with its 95% interval, not as 32 mg/L, the top of the panel.</li></ul></div></article>
+<article class="pm-group"><h3>4  <i>E. coli</i>, TET, panel CMV4AGNF</h3>
+<div class="pm-gtop"><svg class="pm-fig" width="396" height="220" viewBox="0 0 396 220" role="img" aria-label="MIC distribution of E. coli, TET, panel CMV4AGNF with the 95% interval of MIC90, P95 and P99" font-family="Arial, Helvetica, sans-serif" fill="#000"><text x="198" y="31" font-size="10.5" text-anchor="end">Isolates</text><text x="222" y="31" font-size="10.5" text-anchor="middle">0</text><text x="258" y="31" font-size="10.5" text-anchor="middle">200</text><text x="294" y="31" font-size="10.5" text-anchor="middle">0</text><text x="330" y="31" font-size="10.5" text-anchor="middle">0</text><text x="366" y="31" font-size="10.5" text-anchor="middle">0</text><text x="348" y="13" font-size="10.5" text-anchor="middle">U = 32 mg/L</text><rect x="204" y="40" width="180" height="88" fill="none" stroke="#000" stroke-width="1"/><line x1="200" y1="128" x2="204" y2="128" stroke="#000" stroke-width="1"/><text x="197" y="132" font-size="10" text-anchor="end">0</text><line x1="200" y1="111" x2="204" y2="111" stroke="#000" stroke-width="1"/><text x="197" y="115" font-size="10" text-anchor="end">50</text><line x1="200" y1="93" x2="204" y2="93" stroke="#000" stroke-width="1"/><text x="197" y="97" font-size="10" text-anchor="end">100</text><line x1="200" y1="76" x2="204" y2="76" stroke="#000" stroke-width="1"/><text x="197" y="80" font-size="10" text-anchor="end">150</text><line x1="200" y1="58" x2="204" y2="58" stroke="#000" stroke-width="1"/><text x="197" y="62" font-size="10" text-anchor="end">200</text><line x1="200" y1="40" x2="204" y2="40" stroke="#000" stroke-width="1"/><text x="197" y="44" font-size="10" text-anchor="end">250</text><text x="222" y="143" font-size="10.5" text-anchor="middle">≤4</text><rect x="247" y="58" width="22" height="70" fill="#fff" stroke="#000" stroke-width="1"/><text x="258" y="143" font-size="10.5" text-anchor="middle">8</text><text x="294" y="143" font-size="10.5" text-anchor="middle">16</text><text x="330" y="143" font-size="10.5" text-anchor="middle">32</text><text x="366" y="143" font-size="10.5" text-anchor="middle">&gt;32</text><text x="198" y="143" font-size="10.5" text-anchor="end">mg/L</text><line x1="348" y1="18" x2="348" y2="218" stroke="#000" stroke-width="1.2" stroke-dasharray="4 3"/><text x="190" y="163" font-size="10.5" text-anchor="end">MIC90</text><rect x="242" y="154" width="32" height="10" fill="#d2d8e3" stroke="#000" stroke-width="1"/><path d="M253 172L263 172L258 164Z" fill="#000"/><text x="190" y="185" font-size="10.5" text-anchor="end">P95</text><rect x="242" y="176" width="32" height="10" fill="#d2d8e3" stroke="#000" stroke-width="1"/><path d="M253 194L263 194L258 186Z" fill="#000"/><text x="190" y="207" font-size="10.5" text-anchor="end">P99</text><rect x="242" y="198" width="140" height="10" fill="#ffffff" stroke="#000" stroke-width="1"/><path d="M382 198L390 203L382 208Z" fill="#000"/><path d="M253 216L263 216L258 208Z" fill="#000"/></svg><div><p>200 isolates tested; 0 read above 32 mg/L, 0 unclear at 32 mg/L (n = 200, A = 0, M = 0).</p><p>Panel CMV4AGNF tested TET at 4, 8, 16 and 32 mg/L; U = 32 mg/L.</p><p>Rows: 201 in the table, 1 without a reading; repeated isolates not checked (no isolate column chosen).</p><p>Missing readings: 1, not counted in n. MIC90 and P95: Whatever they read, the decision stays within the panel. The value to report and its interval can still change when they are read. P99: Reading them adds them to n.</p></div></div>
+<table class="pm-t pm-pct"><colgroup><col class="pm-c-q"><col class="pm-c-r"><col><col class="pm-c-n"></colgroup><thead><tr><th>Percentile</th><th>Report</th><th>Decision and check</th><th>Next step</th></tr></thead>
+<tbody><tr><td>MIC90 and P95</td><td><p class="pm-val">8 mg/L (95% interval 8 to 8 mg/L)</p></td><td><p><span class="pm-sw pm-sw-within"></span><b>within the panel</b></p><p>With 95% confidence the population MIC90 and P95 lie at or below 32 mg/L, the highest concentration tested, so the panel can locate them: the sample values estimate them and the 95% intervals bound them.</p><p>Check: with 200 isolates, MIC90 is within the panel if at most 11 read above or unclear at 32 mg/L and P95 if at most 3; none did.</p></td><td><p><b>none</b></p></td></tr>
+</tbody>
+<tbody><tr class="pm-has-next"><td>P99</td><td><p class="pm-val">not determined</p><p>Sample value of the 200 isolates tested: 8 mg/L (n = 200, A = 0, M = 0); not the population P99.</p><p>Version 3.0.0 wording: 8 mg/L for the 200 isolates tested; population P99 not determined (368 isolates needed)</p></td><td><p><span class="pm-sw pm-sw-unresolved"></span><b>unresolved: too few isolates</b></p><p>0 of 200 readings are above 32 mg/L, and at least 6 are needed to place P99 above the panel; 200 isolates are too few to place it within the panel, whatever they read.</p><p>Check: within the panel needs at least 368 isolates; above the panel needs at least 6 readings above 32 mg/L, and there are none.</p></td><td><p><b>Test at least 168 more isolates (enough only if all of them read at or below 32 mg/L), or report P99 for a larger group, for example several years together, which then describes that larger population. A wider panel cannot help.</b></p></td></tr>
+<tr class="pm-next"><td></td><td colspan="3"><p class="pm-full">Version 3.0.0 wording: test at least 168 more isolates (enough only if all of them read at or below U); a wider panel cannot help</p></td></tr>
+</tbody>
+</table>
+<div class="pm-dont"><p>What not to conclude</p><ul><li>8 mg/L describes the 200 isolates tested, not the population.</li><li>Report MIC90 and P95 with its 95% interval, not as 32 mg/L, the top of the panel.</li></ul></div></article>
+</section>
+<section><h2>3 Problems and notes</h2><h3>Problems</h3>
+<p>None: no group was refused.</p>
+<h3>Notes</h3>
+<p><b><i>Salmonella</i>, TET, panel CMV4AGNF:</b></p>
+<p class="pm-msg">Rows 102, 103, 104 and 105: no reading, not counted in n.</p>
+<p><b><i>Salmonella</i>, CIP, panel CMV4AGNF:</b></p>
+<p class="pm-msg">Rows 136, 137, 138 and 139: no reading, not counted in n.</p>
+<p><b><i>Salmonella</i>, AMP, panel CMV4AGNF:</b></p>
+<p class="pm-msg">Rows 181 and 182: no reading, not counted in n.</p>
+<p><b><i>E. coli</i>, TET, panel CMV4AGNF:</b></p>
+<p class="pm-msg">Row 383: no reading, not counted in n.</p>
+</section>
+<section><h2>4 What the terms mean</h2><dl class="pm-terms">
+<dt>U</dt><dd>The highest tested concentration: the top well of the panel for the drug, from the panel declaration (the plate layout). Panel-MIC never takes U from the readings: a drug can have no reading near the top of its panel.</dd>
+<dt>n</dt><dd>Isolates with a reading, each isolate counted once. Rows without a reading are not counted.</dd>
+<dt>A</dt><dd>Readings above U: growth in every well, recorded as &gt;U (for example &gt;32).</dd>
+<dt>M</dt><dd>Readings unclear at U, which may lie on either side of it: growth in the top well with a skipped well below it, trailing or hazy growth at U, readers or methods that disagree, or a result recorded as ≥U or as above a concentration lower than U. After a re-read or retest, replace the old reading in its row; do not add a row (the first row of an isolate is the one counted).</dd>
+<dt>missing readings</dt><dd>Rows with no reading: an empty cell, NA, NT, not tested and similar, and in a Sensititre export also &quot;=  -&quot; and NOMIC. They are not counted in n. Where a group has such rows, the report checks whether reading them could change a decision by counting them as readings unclear at U, the least favourable case for both decisions.</dd>
+<dt>population</dt><dd>All isolates of this species from the source, region and period that the sample stands for (for example all Salmonella from broiler flocks of the country in 2026), not only the isolates tested.</dd>
+<dt>within the panel</dt><dd>The population percentile lies at or below U, so the panel can locate it: report the sample value with its 95% interval, not U, the top of the panel (at the confidence level in Settings).</dd>
+<dt>above the panel</dt><dd>The population percentile lies above U: report &gt;U; only concentrations well above U would give a value (at the confidence level in Settings).</dd>
+<dt>unresolved: too few isolates</dt><dd>Too few isolates to place the percentile within the panel, whatever they read: even with no reading above U, the share of the population above U could still be more than 10% for MIC90. Within the panel needs at least 36 isolates for MIC90, 72 for P95 and 368 for P99 at 95% confidence. Report not determined; more isolates, or a larger group such as several years together, can resolve it, a wider panel cannot.</dd>
+<dt>unresolved: readings above U</dt><dd>Too many readings above or unclear at U for within the panel, too few above U for above it. Report not determined. More isolates or a panel that reaches higher can resolve it; with unclear readings, re-read or retest those isolates first.</dd>
+<dt>sample value</dt><dd>The percentile of the isolates tested: for MIC90 the lowest concentration at or below which at least 90% of the readings lie. It describes the isolates tested; it stands for the population only when the percentile is within the panel.</dd>
+<dt>95% interval</dt><dd>The concentrations at which the population percentile can lie, given the readings (distribution-free, two-sided). It ends at or below U exactly when the decision is within the panel, starts above U when it is above the panel, and crosses U when it is unresolved. An open end means the readings set no limit on that side.</dd>
+<dt>check</dt><dd>The counts of the counting rule for this number of isolates, at the confidence level and design effect in Settings: the percentile is within the panel if A + M is at most the first count, and above the panel if A reaches the second. Table 2 of the article lists them for its confidence level and a design effect of 1; with a design effect above 1 they are the counts for clustered isolates.</dd>
+<dt>independence</dt><dd>The decisions assume independent isolates that represent the population described: one isolate per animal, flock or batch, sampled as planned. Panel-MIC cannot check this and relies on the declaration.</dd>
+</dl></section>
+<section><h2>5 Text to paste</h2>
+<div class="pm-paste"><p class="pm-label">Methods</p><p>From the number of isolates (n), the number of readings above the highest tested concentration U (A) and the number of unclear readings at U (M), MIC90, P95 and P99 were classified as within the dilution panel, above it or unresolved by the exact counting rule of reference [1], at two-sided 95% confidence, for isolates declared representative of the population and independent. Software: reference [2].</p>
+<p class="pm-label">References</p>
+<p>[1] Kochanowski M, Żmudzki J. Counts at the highest tested concentration show whether MIC90 lies within the dilution panel and whether more isolates or wider panels help.</p>
+<p>[2] Kochanowski M. Panel-MIC: deciding whether MIC90, P95 and P99 lie within the dilution panel [software]. Version {VERSION}. Zenodo; 2026. doi: 10.5281/zenodo.24989737</p>
+<p class="pm-label">Results</p>
+<p><i>Salmonella</i>, TET, panel CMV4AGNF (n = 100, A = 4, M = 0): MIC90 8 mg/L (95% interval 8 to 8 mg/L).</p>
+<p><i>Salmonella</i>, TET, panel CMV4AGNF (n = 100, A = 4, M = 0): P95 not determined (4 of 100 readings above 32 mg/L).</p>
+<p><i>Salmonella</i>, TET, panel CMV4AGNF (n = 100, A = 4, M = 0): P99 &gt;32 mg/L.</p>
+<p><i>Salmonella</i>, CIP, panel CMV4AGNF (n = 31, A = 8, M = 1): MIC90 &gt;2 mg/L.</p>
+<p><i>Salmonella</i>, CIP, panel CMV4AGNF (n = 31, A = 8, M = 1): P95 &gt;2 mg/L.</p>
+<p><i>Salmonella</i>, CIP, panel CMV4AGNF (n = 31, A = 8, M = 1): P99 &gt;2 mg/L.</p>
+<p><i>Salmonella</i>, AMP, panel CMV4AGNF (n = 40, A = 0, M = 0): MIC90 2 mg/L (95% interval 2 to 2 mg/L).</p>
+<p><i>Salmonella</i>, AMP, panel CMV4AGNF (n = 40, A = 0, M = 0): P95 not determined (too few isolates, 72 needed; sample value 2 mg/L).</p>
+<p><i>Salmonella</i>, AMP, panel CMV4AGNF (n = 40, A = 0, M = 0): P99 not determined (too few isolates, 368 needed; sample value 2 mg/L).</p>
+<p><i>E. coli</i>, TET, panel CMV4AGNF (n = 200, A = 0, M = 0): MIC90 8 mg/L (95% interval 8 to 8 mg/L).</p>
+<p><i>E. coli</i>, TET, panel CMV4AGNF (n = 200, A = 0, M = 0): P95 8 mg/L (95% interval 8 to 8 mg/L).</p>
+<p><i>E. coli</i>, TET, panel CMV4AGNF (n = 200, A = 0, M = 0): P99 not determined (too few isolates, 368 needed; sample value 8 mg/L).</p>
+</div>
+</section>
+<section class="pm-rec"><h2>6 Record of the run</h2>
+<p>Groups: species, drug and panel; no isolate column chosen, so repeated isolates were not checked.</p>
+<p>Date: 9 December 2026</p>
+<p class="pm-note">Decisions assume independent, representative isolates and correct readings; each group and percentile is tested separately. Research use, not a clinical interpretation.</p></section></div>
+</body>
+</html>
