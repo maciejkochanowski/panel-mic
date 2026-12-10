@@ -97,7 +97,7 @@ Every report, on the page, in the HTML file or as text, has the same parts in th
 | Settings | confidence, design effect, the percentiles |
 | Isolates | whether independence was declared |
 | To reproduce | the command that gives this report again |
-| Software | the version of Panel-MIC; the rule and its thresholds are those of version 3.0.0, the version of the article, and the lines marked "Version 3.0.0 wording" repeat its words |
+| Software | the version of Panel-MIC (the article uses 3.1.0); the rule and its thresholds are unchanged since version 3.0.0, and the lines marked "Version 3.0.0 wording" repeat the words of version 3.0.0, which are those of Table 4 of the article |
 
 ### 1 Summary
 
@@ -563,7 +563,7 @@ panel-mic analyse examples/json/table4_within_spain_2016_STR.json --percentile 0
 ...
 ```
 
-At D = 1.65 the streptomycin MIC90 is still within the panel, but its interval widens to 1 to 4 mg/L; at D = 3.69 it becomes unresolved. At D = 1.65 the MIC90 of 161 isolates is within the panel when at most 6 readings are above or unclear at U, and above it when at least 28 are above U; at D = 3.69 the numbers are 1 and 35. The thresholds and the numbers of isolates in the next steps are still isolates to test, not effective isolates.
+At D = 1.65 the streptomycin MIC90 is still within the panel, but its interval widens to 1 to 4 mg/L; from D = 1.8 it is unresolved, and so it is at D = 3.69. At D = 1.65 the MIC90 of 161 isolates is within the panel when at most 6 readings are above or unclear at U, and above it when at least 28 are above U; at D = 3.69 the numbers are 1 and 35. The thresholds and the numbers of isolates in the next steps are still isolates to test, not effective isolates.
 
 To estimate D, take the number of isolates nᵢ from each cluster i and the intra-cluster correlation ρ: D = 1 + (Σnᵢ²/n − 1)ρ. Twenty isolates from twenty farms give D = 1, and twenty from four farms, five from each, give D = 1 + 4ρ. In the NARMS retail-meat data of the article, clustering by state gave a median design effect of 1.65.
 

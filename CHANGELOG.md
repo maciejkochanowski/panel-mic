@@ -1,6 +1,6 @@
 # Changes
 
-## 3.1.0 (unreleased)
+## 3.1.0 (2026-12-10)
 
 The decisions, the thresholds, the sample values, the intervals and the words of `report_as` and `next_step` are those of 3.0.0, apart from the corrections listed below. This was checked against the 3.0.0 wheel on 913 inputs: generated tables and workbooks, JSON requests, `certify` on 3,000 random counts, the examples, the five requests of Table 4 and the commands of the guide. What changed is how the results are presented, how the input is given and how problems are explained.
 
@@ -16,6 +16,7 @@ The decisions, the thresholds, the sample values, the intervals and the words of
 - Rows without a reading. Each group that has them gets a line in the report and a column in the workbook's Report sheet that says what reading them could do: the decision stays within or above the panel whatever they read, or it changes only if at least c of the k read above U (for a result within the panel) or at or below U (for a result above it), with the share of the isolates already read that did, for example "Missing readings: 4, not counted in n. The decision changes only if at least 1 of the 4 read above 32 mg/L; of the 100 isolates read, 4.0% did." An unclear reading at U counts against the decision. c is checked by recomputing the decision: it holds with c - 1 such readings and changes with c. The numbers are in the JSON as `missing_worst_case` of each group (`results[].change`: `direction`, `c`, `k`, `n`, `U`, `unit`, `share`).
 - New keys, none removed or changed: `advice` in each result (the numbers behind the report and the next step), `problems` and `notes` in each group, `title_rows` in `input`.
 - Examples: `examples/lab/narms_excel_export.csv` (the readings of `narms_batch_demo.csv` as a laboratory system exports them on Windows), and panel tables next to the JSON declarations (`narms_batch_demo_panels.csv`, `ambiguous_panels.csv`).
+- The CRyPTIC example of Table 4 (`table4_unclear_cryptic_ETH.json`, ethionamide, UKMYC6, laboratory 10) follows the definition of the article's sensitivity analysis: low-quality readings at U or above U count as unclear (M = 50, before 82 with readings at U/2 included). The decision is unresolved, as before.
 - The user guide, the README and docs/API.md describe 3.1.0, and `tools/guide_images.py` makes the new screenshots.
 
 ### Corrected behaviours of 3.0.0

@@ -24,7 +24,7 @@ Every key of 3.0.0 keeps its value. `report()` adds `advice` when independence i
 | `need`, `extra` | too few isolates: isolates needed in all, and still to test |
 | `reread` | unclear readings decide: how many of the M unclear readings may read above U with the percentile still within the panel |
 | `wider` | readings above U: how many of the readings above or unclear at U must read at or below the top of a wider panel |
-| `share`, `share_below_limit`, `share_within`, `share_above` | readings above U: the share A/n, whether it is below the limit 1 − p, and the numbers of isolates at that share that would place the percentile within or above the panel |
+| `share`, `share_below_limit`, `share_within`, `share_above` | readings above U: the share (A + M)/n of readings above or unclear at U, whether it is below the limit 1 − p, and the numbers of isolates at that share that would place the percentile within or above the panel |
 | `projection` | too few isolates with readings above U: `{share, above}`, the fewest isolates from which an unchanged share A/n would show the percentile above the panel; else `None` |
 
 Numbers that do not apply to the result are `None`.

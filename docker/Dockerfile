@@ -22,7 +22,7 @@ ENV PIP_NO_CACHE_DIR=1 \
     PYTHONUNBUFFERED=1
 COPY docker/requirements.txt /tmp/requirements.txt
 COPY dist/panel_mic-3.1.0-py3-none-any.whl /tmp/
-RUN echo "61bb05baa49cc789643ef28688f3ba250b867320c69123b3a9ada9588dfdfff5  /tmp/panel_mic-3.1.0-py3-none-any.whl" | sha256sum -c - \
+RUN echo "d87e181ec869616c15cb142bef7cf39ab7508202d0ec0f7b2590d28584f1ccec  /tmp/panel_mic-3.1.0-py3-none-any.whl" | sha256sum -c - \
  && python -m pip install --no-deps --require-hashes --only-binary=:all: -r /tmp/requirements.txt \
  && python -m pip install --no-deps --no-index /tmp/panel_mic-3.1.0-py3-none-any.whl \
  && python -m pip check \
@@ -37,7 +37,7 @@ RUN apt-get update \
 COPY docker/requirements-test.txt /tmp/requirements-test.txt
 RUN python -m pip install --no-deps --require-hashes --only-binary=:all: -r /tmp/requirements-test.txt
 COPY dist/panel_mic-3.1.0.tar.gz /tmp/
-RUN echo "2b76a580b51c660958940c1c8dde7bc952536f3e35eec7de654278bc214e6969  /tmp/panel_mic-3.1.0.tar.gz" | sha256sum -c - \
+RUN echo "9a20b457b61eabcfa4dd7b6f2faaba4e5f299b15e1f438c3ee1e35ca2457a8de  /tmp/panel_mic-3.1.0.tar.gz" | sha256sum -c - \
  && mkdir /release \
  && tar -xzf /tmp/panel_mic-3.1.0.tar.gz -C /release --strip-components=1 \
  && rm /tmp/panel_mic-3.1.0.tar.gz
