@@ -190,15 +190,23 @@ def _n_min(p, alpha, d, limit=NMAX):
 
 # ---------------------------------------------------------------- rows without a reading
 
-#: The sentence of each outcome of the worst-case check of the rows without a reading.
+#: The sentence of each outcome of the worst-case check of the rows without a reading (could_change: by the direction of
+#: its change, with the numbers).
 MISSING_SENTENCES = {'stays_within': ('missing.stays_within', 'missing.stays_within.value'),
-                     'stays_above': ('missing.stays_above',), 'could_change': ('missing.could_change',),
-                     'unresolved': ('missing.unresolved',), 'no_decision': ('missing.unresolved',)}
+                     'stays_above': ('missing.stays_above',), 'unresolved': ('missing.unresolved',),
+                     'no_decision': ('missing.unresolved',)}
+MISSING_CHANGE = {'above': 'missing.could_change.within', 'at_or_below': 'missing.could_change.above'}
 
 
-def missing_sentence(outcome):
-    """The sentence of one outcome of the worst-case check (missing_worst_case of a cell)."""
-    return T['join.space'].join(T[key] for key in MISSING_SENTENCES[outcome])
+def missing_sentence(result):
+    """The sentence of one result of the worst-case check (a result of missing_worst_case of a cell): for an outcome
+    could_change how many of the k must read above U (or at or below U) to change the decision, and the share of the
+    n isolates read that did."""
+    if result['outcome'] == 'could_change':
+        c = result['change']
+        return _t(MISSING_CHANGE[c['direction']], c=c['c'], k=c['k'], n=c['n'], u=_u_text([c['U']], c['unit']),
+                  share=c['share']['text'])
+    return T['join.space'].join(T[key] for key in MISSING_SENTENCES[result['outcome']])
 
 
 def missing_line(check):
@@ -207,7 +215,7 @@ def missing_line(check):
     the order of first appearance, each after its percentiles ("MIC90 and P95: ...")."""
     order, by_sentence = [], {}
     for r in sorted(check['results'], key=lambda r: r['p']):
-        sentence = missing_sentence(r['outcome'])
+        sentence = missing_sentence(r)
         if sentence not in by_sentence:
             by_sentence[sentence] = []
             order.append(sentence)
@@ -222,7 +230,7 @@ def missing_line(check):
 def missing_row_text(check, quantile):
     """The text of the workbook's Missing readings column for one percentile of a group."""
     r = next(r for r in check['results'] if r['quantile'] == quantile)
-    return _t('missing.head', k=check['k']) + T['join.space'] + missing_sentence(r['outcome'])
+    return _t('missing.head', k=check['k']) + T['join.space'] + missing_sentence(r)
 
 
 # ---------------------------------------------------------------- the distribution of a group

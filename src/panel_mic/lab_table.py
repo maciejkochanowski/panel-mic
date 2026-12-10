@@ -14,7 +14,7 @@ from .errors import ValidationError, PanelMICError
 from .request import analyze, percentiles, DEFAULT_PERCENTILES
 from .models import grid as validate_grid
 from .report import missing_line
-from .wording import check_design_effect, count_decision
+from .wording import _B, _W, check_design_effect, count_decision
 from . import messages, shared
 from .shared import message
 from . import table_input as old
@@ -32,9 +32,9 @@ def missing_worst_case(row, alpha, design_effect):
     """What reading the k rows without a reading of an analysed group could do to its decisions, or None
     when there are none. Counting them as readings unclear at U, (n + k, A, M + k), is the least favourable case for
     both decisions: a decision that holds there holds whatever they read. Per result: the decision, the worst-case
-    decision and its type, and the outcome stays_within, stays_above, could_change, unresolved (the decision is
-    unresolved; the worst case is recorded) or no_decision (independence not declared). ``line`` is the line of the
-    report."""
+    decision and its type, the outcome stays_within, stays_above, could_change, unresolved (the decision is
+    unresolved; the worst case is recorded) or no_decision (independence not declared), and ``change``: for
+    could_change the numbers of missing_change, else None. ``line`` is the line of the report."""
     k = row['missing_readings']
     if not k or row['status'] == 'REFUSED':
         return None
@@ -44,19 +44,43 @@ def missing_worst_case(row, alpha, design_effect):
         raise ArithmeticError('the results of one group disagree in n, A or M')
     out = []
     for r in results:
-        decision, kind, outcome = r['decision'], None, 'no_decision'
+        decision, kind, outcome, change = r['decision'], None, 'no_decision', None
         worst = None
         if decision is not None:
             worst, kind = count_decision(n + k, a, m + k, r['p'], alpha, design_effect)
             if decision == 'unresolved':
                 outcome = 'unresolved'
+            elif worst == decision:
+                outcome = STAYS[decision]
             else:
-                outcome = STAYS[decision] if worst == decision else 'could_change'
+                outcome = 'could_change'
+                change = missing_change(decision, n, a, m, k, r['p'], alpha, design_effect, r['threshold'], r['unit'])
         out.append({'quantile': r['quantile'], 'p': r['p'], 'decision': decision, 'worst_case_decision': worst,
-                    'worst_case_unresolved_type': kind, 'outcome': outcome})
+                    'worst_case_unresolved_type': kind, 'outcome': outcome, 'change': change})
     check = {'k': k, 'n': n + k, 'A': a, 'M': m + k, 'results': out}
     check['line'] = missing_line(check)
     return check
+
+
+def missing_change(decision, n, a, m, k, p, alpha, d, u, unit):
+    """How many of the k isolates without a reading must read against a decision ('within the panel' or 'above the
+    panel') that reading them could change, with n isolates read, a of them above U and m unclear at U:
+    {direction, c, k, n, U, unit, share}. Within: c of the k read above U (unclear counts as above), c = W(n + k) -
+    (A + M) + 1, share (A + M)/n, direction 'above'. Above: c of the k read at or below U (unclear counts as at or
+    below), c = A + k - B(n + k) + 1, share (n - A)/n, direction 'at_or_below'. ``share`` is the exact fraction
+    {numerator, denominator} and its text in the report. c is checked by recomputing the decision: it holds with
+    c - 1 of the k against it and changes with c."""
+    if decision == 'within the panel':
+        direction, c, x = 'above', _W(n + k, p, alpha, d) - (a + m) + 1, a + m
+        held = [count_decision(n + k, a, m + j, p, alpha, d)[0] for j in (c - 1, c)]
+    else:
+        direction, c, x = 'at_or_below', a + k - _B(n + k, p, alpha, d) + 1, n - a
+        held = [count_decision(n + k, a + k - j, m + j, p, alpha, d)[0] for j in (c - 1, c)]
+    if not 1 <= c <= k or held[0] != decision or held[1] == decision:
+        raise ArithmeticError('the count that changes the decision does not hold on recomputation')
+    return {'direction': direction, 'c': c, 'k': k, 'n': n, 'U': u, 'unit': unit,
+            'share': {'numerator': x, 'denominator': n, 'text': shared.fill(shared.REPORT_TEMPLATES['missing.share'],
+                                                                            {'share': x / n})}}
 
 
 def _from_cell(cell, code, text):

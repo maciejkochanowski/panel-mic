@@ -513,7 +513,9 @@ def test_rows_without_a_reading_give_the_same_files(tmp_path, monkeypatch):
     assert any(shared.REPORT_TEMPLATES['work.missing'] in got['text'] for got in cli_out if 'text' in got)
 
 
-OUTCOME_SENTENCES = [shared.REPORT_TEMPLATES[k] for k in ('missing.stays_within', 'missing.stays_above', 'missing.could_change', 'missing.unresolved')]
+#: the fixed sentences of the outcomes, and for could change the fixed start of its sentences (both directions)
+OUTCOME_SENTENCES = [shared.REPORT_TEMPLATES[k] for k in ('missing.stays_within', 'missing.stays_above', 'missing.unresolved')] + [
+    shared.REPORT_TEMPLATES['missing.could_change.within'].split('{')[0]]
 SWIN_DATA = Path(__file__).resolve().parent / 'data' / 'swin'
 #: the public AMRgen export (staph_ast_sesititre.csv, GPL-3.0), never copied into this repository: read where it lies,
 #: named by the environment variable PANEL_MIC_PUBLIC_SWIN; the tests that use it are skipped without it

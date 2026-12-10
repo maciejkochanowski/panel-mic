@@ -2017,15 +2017,25 @@ function worstCase(k, results, alpha, d) {
   for (const r of results) if (r.n !== n || r.A !== a || r.M !== m) throw new Error('the results of a group differ in n, A or M');
   const check = { k, n: n + k, A: a, M: m + k, results: [] };
   for (const r of results) {
-    const out = { quantile: r.quantile, p: r.p, decision: r.decision, worst_case_decision: null, worst_case_unresolved_type: null, outcome: 'no_decision' };
+    const out = { quantile: r.quantile, p: r.p, decision: r.decision, worst_case_decision: null, worst_case_unresolved_type: null, outcome: 'no_decision', change: null };
     if (r.decision !== null) {
       [out.worst_case_decision, out.worst_case_unresolved_type] = countDecision(n + k, a, m + k, r.p, alpha, d);
       out.outcome = r.decision === VERDICT_WORDS.unresolved ? 'unresolved' : r.decision === out.worst_case_decision ? (r.decision === VERDICT_WORDS.within ? 'stays_within' : 'stays_above') : 'could_change';
+      if (out.outcome === 'could_change') out.change = missingChange(r.decision, n, a, m, k, r.p, alpha, d, r.threshold, r.unit);
     }
     check.results.push(out);
   }
   check.line = missingLine(check);
   return check;
+}
+// lab_table.missing_change: how many of the k must read against a decision that reading them could change (within:
+// above U, c = W(n + k) - (A + M) + 1; above: at or below U, c = A + k - B(n + k) + 1), checked by recomputation
+function missingChange(decision, n, a, m, k, p, alpha, d, u, unit) {
+  const t = table(Number(p), String(alpha), d === undefined ? 1 : d), within = decision === VERDICT_WORDS.within;
+  const c = within ? t.within[n + k] - (a + m) + 1 : a + k - t.above[n + k] + 1, x = within ? a + m : n - a;
+  const held = [c - 1, c].map((j) => (within ? countDecision(n + k, a, m + j, p, alpha, d) : countDecision(n + k, a + k - j, m + j, p, alpha, d))[0]);
+  if (c < 1 || c > k || held[0] !== decision || held[1] === decision) throw new Error('the count that changes the decision does not hold on recomputation');
+  return { direction: within ? 'above' : 'at_or_below', c, k, n, U: u, unit, share: { numerator: x, denominator: n, text: tpl('missing.share', { share: x / n }) } };
 }
 function resultsFor(ref, ps, alpha, d, iid, label) {
   const g = ref.series, top = g[g.length - 1], n = ref.intervals.length;
@@ -2528,16 +2538,17 @@ function joinWords(items, last) {
 }
 // the line about the rows without a reading of a group (report.missing_line): the sentence of each outcome,
 // one for all percentiles, or one per set of percentiles with the same sentence
-function missingSentence(outcome) {
+function missingSentence(r) {
+  const outcome = r.outcome, c = r.change;
   if (outcome === 'stays_within') return T['missing.stays_within'] + T['join.space'] + T['missing.stays_within.value'];
   if (outcome === 'stays_above') return T['missing.stays_above'];
-  if (outcome === 'could_change') return T['missing.could_change'];
+  if (outcome === 'could_change') return tpl(c.direction === 'above' ? 'missing.could_change.within' : 'missing.could_change.above', { c: c.c, k: c.k, n: c.n, u: uText([c.U], c.unit), share: c.share.text });
   return T['missing.unresolved'];
 }
 function missingLine(check) {
   const sentences = new Map();
   for (const r of check.results.slice().sort((x, y) => x.p - y.p)) {
-    const s = missingSentence(r.outcome);
+    const s = missingSentence(r);
     if (!sentences.has(s)) sentences.set(s, []);
     sentences.get(s).push(r.quantile);
   }
@@ -2546,7 +2557,7 @@ function missingLine(check) {
   return head + T['join.space'] + [...sentences].map(([text, qs]) => tpl('missing.for', { qs: joinWords(qs), text })).join(T['join.space']);
 }
 // the text of the column Missing readings of the Report sheet for one result (report.missing_row_text)
-const missingRowText = (check, r) => tpl('missing.head', { k: check.k }) + T['join.space'] + missingSentence(r.outcome);
+const missingRowText = (check, r) => tpl('missing.head', { k: check.k }) + T['join.space'] + missingSentence(r);
 const g6 = (x) => fmtG(x, 6);
 const cp = (s) => Array.from(String(s));
 const ljust = (s, w) => s + ' '.repeat(Math.max(0, w - codeLength(s)));

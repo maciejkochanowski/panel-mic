@@ -130,14 +130,47 @@ def test_the_line_about_missing_readings_is_that_of_the_report(tmp_path):
         for _ in range(60):
             ps = rng.sample([0.9, 0.95, 0.99], size)
             k = rng.choice([1, 2, 17, 1234])
-            checks.append({'k': k, 'n': 40 + k, 'A': 3, 'M': 1 + k,
-                           'results': [{'quantile': names[p], 'p': p, 'decision': None, 'worst_case_decision': None,
-                                        'worst_case_unresolved_type': None, 'outcome': rng.choice(OUTCOMES)} for p in ps]})
+            results = [{'quantile': names[p], 'p': p, 'decision': None, 'worst_case_decision': None,
+                        'worst_case_unresolved_type': None, 'outcome': rng.choice(OUTCOMES), 'change': None} for p in ps]
+            for r in results:
+                if r['outcome'] == 'could_change':
+                    x = rng.randint(0, 40)
+                    r['change'] = {'direction': rng.choice(['above', 'at_or_below']), 'c': rng.randint(1, k), 'k': k,
+                                   'n': 40, 'U': rng.choice([0.25, 2.0, 32.0, 1024.0]), 'unit': 'mg/L',
+                                   'share': {'numerator': x, 'denominator': 40,
+                                             'text': shared.fill(shared.REPORT_TEMPLATES['missing.share'], {'share': x / 40})}}
+            checks.append({'k': k, 'n': 40 + k, 'A': 3, 'M': 1 + k, 'results': results})
     page = node_json('readings_and_swin.js', {'lines': checks}, tmp_path)['lines']
     for check, got in zip(checks, page):
         assert got['line'] == report.missing_line(check), check
         assert got['rows'] == [report.missing_row_text(check, r['quantile']) for r in check['results']], check
     assert any(' and ' in got['line'] and ': ' in got['line'] for got in page)
+
+
+def test_the_count_that_changes_a_decision_is_that_of_the_package(tmp_path):
+    """The page's worst case of the rows without a reading (worstCase) equals lab_table.missing_worst_case over a grid
+    of n, k, A and M, percentiles, confidence and design effects: outcomes, the count c, the share and the line, for
+    decisions within and above the panel that reading them could change."""
+    cases, want = [], []
+    for d in (1, 1.65):
+        for p in (0.9, 0.95, 0.99):
+            for alpha in ('0.025', '0.05'):
+                for n in (5, 13, 20, 36, 60, 150):
+                    for k in (1, 3, 10):
+                        for a in sorted({0, 1, n // 10, n // 5, n // 3} & set(range(n + 1))):
+                            for m in (0, 2):
+                                main = wording.count_decision(n, a, m, p, float(alpha), d)[0]
+                                results = [{'quantile': wording.name(p), 'p': p, 'n': n, 'A': a, 'M': m, 'decision': main,
+                                            'threshold': 2.0, 'unit': 'mg/L'}]
+                                cases.append([k, results, alpha, d])
+                                want.append(lab_table.missing_worst_case({'missing_readings': k, 'status': 'ANALYSED',
+                                                                          'results': results}, float(alpha), d))
+    page = node_json('readings_and_swin.js', {'worst': cases}, tmp_path)['worst']
+    assert len(page) == len(want) > 1000
+    differ = [(c, w, g) for c, w, g in zip(cases, want, page) if g != w]
+    assert not differ, differ[:3]
+    directions = {r['change']['direction'] for w in want for r in w['results'] if r['change']}
+    assert directions == {'above', 'at_or_below'}
 
 
 def table_with_missing(path, groups):

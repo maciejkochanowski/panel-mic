@@ -87,7 +87,8 @@ def test_the_worst_case_holds_for_every_way_the_missing_rows_could_read():
             p, alpha = rng.choice([0.9, 0.95, 0.99]), rng.choice([0.025, 0.05])
             main = count_decision(n, a, m, p, alpha, d)[0]
             row = {'missing_readings': k, 'status': 'ANALYSED',
-                   'results': [{'quantile': 'Q', 'p': p, 'n': n, 'A': a, 'M': m, 'decision': main}]}
+                   'results': [{'quantile': 'Q', 'p': p, 'n': n, 'A': a, 'M': m, 'decision': main, 'threshold': 1.0,
+                                'unit': 'mg/L'}]}
             check = missing_worst_case(row, alpha, d)
             outcome = check['results'][0]['outcome']
             completions = {count_decision(n + j, a + x, m + y, p, alpha, d)[0]
@@ -102,6 +103,80 @@ def test_the_worst_case_holds_for_every_way_the_missing_rows_could_read():
             else:
                 assert outcome == 'unresolved' and main == 'unresolved'
                 assert check['results'][0]['worst_case_decision'] == 'unresolved'
+
+
+@pytest.mark.parametrize('d', [1, 1.65, 3.69])
+def test_the_count_that_changes_a_decision(d):
+    """Over a grid of n, k, A and M, for every percentile and confidence and both directions: a decision that reading
+    the k rows could change holds while fewer than c of them read against it, whichever way those c - 1 read, and no
+    longer holds from c on (within: against is above or unclear at U; above: against is at or below U, unclear
+    included); the share is that of the n isolates read; and every c from 1 to k occurs."""
+    sizes = (1, 2, 3, 5, 8, 13, 20, 30, 36, 45, 60, 90, 150, 250)
+    seen = {'above': set(), 'at_or_below': set()}
+    for p in (0.9, 0.95, 0.99):
+        for alpha in (0.025, 0.05):
+            for n in sizes:
+                for k in (1, 2, 4, 7):
+                    for a in sorted({0, 1, 2, 3, n // 10, n // 5, n // 3, n // 2, n} & set(range(n + 1))):
+                        for m in sorted({0, 1, 2, 4} & set(range(n - a + 1))):
+                            main = count_decision(n, a, m, p, alpha, d)[0]
+                            if main == 'unresolved':
+                                continue
+                            row = {'missing_readings': k, 'status': 'ANALYSED',
+                                   'results': [{'quantile': 'Q', 'p': p, 'n': n, 'A': a, 'M': m, 'decision': main,
+                                                'threshold': 2.0, 'unit': 'mg/L'}]}
+                            r = missing_worst_case(row, alpha, d)['results'][0]
+                            if r['outcome'] != 'could_change':
+                                assert r['change'] is None
+                                continue
+                            change = r['change']
+                            c = change['c']
+                            assert 1 <= c <= k and (change['k'], change['n'], change['U']) == (k, n, 2.0)
+                            if main == 'within the panel':
+                                assert change['direction'] == 'above'
+                                assert c == _W(n + k, p, alpha, d) - (a + m) + 1
+                                assert (change['share']['numerator'], change['share']['denominator']) == (a + m, n)
+                                # j of the k against: x above U and j - x unclear; the other k - j at or below U
+                                held = {j: {count_decision(n + k, a + x, m + j - x, p, alpha, d)[0]
+                                            for x in range(j + 1)} for j in range(k + 1)}
+                            else:
+                                assert change['direction'] == 'at_or_below'
+                                assert c == a + k - _B(n + k, p, alpha, d) + 1
+                                assert (change['share']['numerator'], change['share']['denominator']) == (n - a, n)
+                                # j of the k against: y unclear at U and j - y at or below; the other k - j above U
+                                held = {j: {count_decision(n + k, a + k - j, m + y, p, alpha, d)[0]
+                                            for y in range(j + 1)} for j in range(k + 1)}
+                            assert all(held[j] == {main} for j in range(c)), (n, k, a, m, p, alpha, c)
+                            assert all(main not in held[j] for j in range(c, k + 1)), (n, k, a, m, p, alpha, c)
+                            assert change['share']['text'] == shared.percent_one_decimal(
+                                change['share']['numerator'] / n)
+                            seen[change['direction']].add(c)
+    assert seen['above'] and seen['at_or_below']
+    if d == 1:
+        assert seen['above'] >= {1, 2, 3, 4} and seen['at_or_below'] >= {1, 2, 4}
+
+
+def test_a_count_that_does_not_recompute_is_refused(monkeypatch):
+    row = {'missing_readings': 4, 'status': 'ANALYSED',
+           'results': [{'quantile': 'MIC90', 'p': 0.9, 'n': 100, 'A': 4, 'M': 0, 'decision': 'within the panel',
+                        'threshold': 32.0, 'unit': 'mg/L'}]}
+    assert missing_worst_case(row, .025, 1)['results'][0]['change']['c'] == 1
+    monkeypatch.setattr(lab_table, '_W', lambda *a: 5)
+    with pytest.raises(ArithmeticError, match='does not hold on recomputation'):
+        missing_worst_case(row, .025, 1)
+
+
+def test_the_line_of_a_decision_above_the_panel_that_could_change():
+    row = {'missing_readings': 10, 'status': 'ANALYSED',
+           'results': [{'quantile': 'MIC90', 'p': 0.9, 'n': 20, 'A': 6, 'M': 0, 'decision': 'above the panel',
+                        'threshold': 2.0, 'unit': 'mg/L'}]}
+    check = missing_worst_case(row, .025, 1)
+    assert (_B(20, 0.9, .025, 1), _B(30, 0.9, .025, 1)) == (6, 8)   # c = A + k - B(n + k) + 1 = 6 + 10 - 8 + 1
+    assert check['results'][0]['change'] == {'direction': 'at_or_below', 'c': 9, 'k': 10, 'n': 20, 'U': 2.0,
+                                             'unit': 'mg/L',
+                                             'share': {'numerator': 14, 'denominator': 20, 'text': '70.0%'}}
+    assert check['line'] == ('Missing readings: 10, not counted in n. The decision changes only if at least 9 of the '
+                             '10 read at or below 2\xa0mg/L; of the 20 isolates read, 70.0% did.')
 
 
 def test_lemma_2_on_the_tables():
@@ -126,9 +201,13 @@ def test_the_cell_key_and_its_line(tmp_path):
     assert (check['k'], check['n'], check['A'], check['M']) == (4, 104, 4, 4)
     assert [r['quantile'] for r in check['results']] == ['P99', 'MIC90', 'P95']
     assert list(check['results'][0]) == ['quantile', 'p', 'decision', 'worst_case_decision',
-                                         'worst_case_unresolved_type', 'outcome']
+                                         'worst_case_unresolved_type', 'outcome', 'change']
     outcomes = {r['quantile']: r['outcome'] for r in check['results']}
     assert outcomes['MIC90'] == 'could_change'                       # W(100) = 4 = A; W(104) = 4 < A + M + k = 8
+    mic90 = next(r for r in check['results'] if r['quantile'] == 'MIC90')
+    assert mic90['change'] == {'direction': 'above', 'c': 1, 'k': 4, 'n': 100, 'U': 32, 'unit': 'mg/L',
+                               'share': {'numerator': 4, 'denominator': 100, 'text': '4.0%'}}
+    assert all(r['change'] is None for r in check['results'] if r['outcome'] != 'could_change')
     assert check['line'] == missing_line(check)
     head = 'Missing readings: 4, not counted in n.'
     assert check['line'].startswith(head + ' MIC90')
@@ -138,9 +217,14 @@ def test_the_cell_key_and_its_line(tmp_path):
 
 
 def test_the_line_merges_percentiles_with_the_same_sentence():
+    def change(direction, c):
+        return {'direction': direction, 'c': c, 'k': 3, 'n': 40, 'U': 32.0, 'unit': 'mg/L',
+                'share': {'numerator': 3, 'denominator': 40, 'text': '7.5%'}}
+
     def check(*outcomes):
         names = ['MIC90', 'P95', 'P99']
-        return {'k': 3, 'results': [{'quantile': q, 'p': p, 'outcome': o}
+        return {'k': 3, 'results': [{'quantile': q, 'p': p, 'outcome': o if isinstance(o, str) else 'could_change',
+                                     'change': None if isinstance(o, str) else change(*o)}
                                     for q, p, o in zip(names, (0.9, 0.95, 0.99), outcomes)]}
     within = ('Whatever they read, the decision stays within the panel. The value to report and its interval can '
               'still change when they are read.')
@@ -149,9 +233,15 @@ def test_the_line_merges_percentiles_with_the_same_sentence():
     assert missing_line(check('unresolved', 'stays_above', 'no_decision')) == (
         'Missing readings: 3, not counted in n. MIC90 and P99: Reading them adds them to n. P95: Whatever they read, '
         'the decision stays above the panel.')
-    assert missing_line(check('could_change', 'could_change', 'stays_above')) == (
-        'Missing readings: 3, not counted in n. MIC90 and P95: If read, they could change the decision: read or retest '
-        'them before reporting. P99: Whatever they read, the decision stays above the panel.')
+    assert missing_line(check(('above', 2), ('above', 2), 'stays_above')) == (
+        'Missing readings: 3, not counted in n. MIC90 and P95: The decision changes only if at least 2 of the 3 read '
+        'above 32\xa0mg/L; of the 40 isolates read, 7.5% did. P99: Whatever they read, the decision stays above the '
+        'panel.')
+    assert missing_line(check(('above', 1), ('above', 2), ('at_or_below', 3))) == (
+        'Missing readings: 3, not counted in n. MIC90: The decision changes only if at least 1 of the 3 read above '
+        '32\xa0mg/L; of the 40 isolates read, 7.5% did. P95: The decision changes only if at least 2 of the 3 read '
+        'above 32\xa0mg/L; of the 40 isolates read, 7.5% did. P99: The decision changes only if at least 3 of the 3 '
+        'read at or below 32\xa0mg/L; of the 40 isolates read, 7.5% did.')
 
 
 def test_no_decision_refused_and_disagreeing_groups(tmp_path):
@@ -193,8 +283,8 @@ def test_the_report_shows_the_line_the_term_and_the_work(tmp_path):
     assert header[-1] == 'Missing readings'
     column = header.index('Missing readings') + 1
     values = [sheet.cell(row=r, column=column).value for r in range(2, sheet.max_row + 1)]
-    assert values[0] == ('Missing readings: 4, not counted in n. If read, they could change the decision: read or '
-                         'retest them before reporting.')
+    assert values[0] == ('Missing readings: 4, not counted in n. The decision changes only if at least 1 of the 4 '
+                         'read above 32\xa0mg/L; of the 100 isolates read, 4.0% did.')
     assert values[3:] == [None, None, None]
     clean = build_report(analyse_table(table(tmp_path, rows[:100], 'clean.csv'), PANELS, iid=True), CONTEXT)
     assert 'missing readings' not in [t for t, _ in clean['terms']]

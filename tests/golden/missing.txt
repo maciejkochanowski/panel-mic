@@ -72,9 +72,10 @@ A = 4, M = 0).
 Panel CMV4AGNF tested TET at 4, 8, 16 and 32 mg/L; U = 32 mg/L.
 Rows: 104 in the table, 4 without a reading; repeated isolates not checked (no
 isolate column chosen).
-Missing readings: 4, not counted in n. MIC90: If read, they could change the
-decision: read or retest them before reporting. P95: Reading them adds them to
-n. P99: Whatever they read, the decision stays above the panel.
+Missing readings: 4, not counted in n. MIC90: The decision changes only if at
+least 1 of the 4 read above 32 mg/L; of the 100 isolates read, 4.0% did. P95:
+Reading them adds them to n. P99: Whatever they read, the decision stays above
+the panel.
 
   MIC, mg/L  ≤4   8  16  32 |  >32
   Isolates    0  96   0   0 |    4
@@ -150,9 +151,9 @@ M = 0).
 Panel CMV4AGNF tested AMP at 1, 2, 4, 8, 16 and 32 mg/L; U = 32 mg/L.
 Rows: 42 in the table, 2 without a reading; repeated isolates not checked (no
 isolate column chosen).
-Missing readings: 2, not counted in n. MIC90: If read, they could change the
-decision: read or retest them before reporting. P95 and P99: Reading them adds
-them to n.
+Missing readings: 2, not counted in n. MIC90: The decision changes only if at
+least 1 of the 2 read above 32 mg/L; of the 40 isolates read, 0.0% did. P95
+and P99: Reading them adds them to n.
 
   MIC, mg/L  ≤1   2  4  8  16  32 |  >32
   Isolates    0  40  0  0   0   0 |    0

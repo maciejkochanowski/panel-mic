@@ -467,6 +467,12 @@ Synthetic example, TET, panel DEMO, source demo:
 
 Isolate i05 has two rows. With `--isolate-column isolate` only its first row is used, and that row is empty, so i05 counts as a missing reading and its second row is set aside. Panel-MIC picks the first row before it looks at the reading, so the choice cannot favour one result over another. If a re-read or a retest gives a new reading, replace the old reading in its row; do not add a row. `>=4` on a panel ending at 4 is unclear, hence M = 1.
 
+Each group with rows without a reading gets a line about them in its section of the report. Panel-MIC asks what those isolates could do to the decision once they are read, and the line gives one of three answers:
+
+- The decision holds whatever they read: "Missing readings: 4, not counted in n. Whatever they read, the decision stays above the panel." For a result within the panel the line adds that the value to report and its interval can still change when they are read.
+- The decision could change. The line says how many of them would have to read against it, and how often that happened among the isolates already read: "Missing readings: 4, not counted in n. The decision changes only if at least 1 of the 4 read above 32 mg/L; of the 100 isolates read, 4.0% did." For a result within the panel the count is of readings above U; for a result above the panel it is of readings at or below U ("read at or below 2 mg/L"). An unclear reading at U counts against the decision either way. The share is the proportion of the isolates already read that read that way: if it is small and the count is large, the change is unlikely, but the decision is only safe once they are read. Read or retest them before you report; the work list names them.
+- The result is unresolved: "Reading them adds them to n."
+
 ### Without the independence declaration
 
 Without `--independent-isolates` you get the counts and the sample values, but no decision:

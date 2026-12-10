@@ -370,3 +370,14 @@ def test_the_documents_refuse_a_forbidden_word(result):
     bad = dict(result, version='certif' + 'ied')
     with pytest.raises(ValueError, match='forbidden'):
         maker.documents(bad)
+
+
+def test_reference_rows_with_cr_line_ends():
+    """A reference file whose lines end in CR alone (an old Mac editor) gives the same rows as with CR LF or LF: the
+    CSV reader gets the text with its line ends untouched (newline='')."""
+    data = selftest.reference_bytes(shared.SELFTEST['notation']['file'])
+    lf = data.replace(b'\r\n', b'\n')
+    rows = selftest._rows(lf, selftest.NOTATION_HEADER)
+    assert rows is not None and len(rows) == 130
+    assert selftest._rows(lf.replace(b'\n', b'\r'), selftest.NOTATION_HEADER) == rows
+    assert selftest._rows(lf.replace(b'\n', b'\r\n'), selftest.NOTATION_HEADER) == rows

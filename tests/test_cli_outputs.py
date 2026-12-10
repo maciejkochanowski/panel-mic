@@ -622,3 +622,24 @@ def test_a_column_that_may_name_the_isolates_is_named_on_standard_error(folder, 
     code, out, err = run(capsys, 'analyse', str(lab), '--panels', str(panels_json(folder)), '--iid',
                          '--isolate-column', 'Isolate ID')
     assert code == 0 and 'not used' not in err and 'Row 32, isolate PL-10: not used.' in joined(out)
+
+
+def test_the_workbook_is_written_with_zip64_allowed(monkeypatch):
+    """A workbook member larger than 2 GiB needs ZIP64; a lower ZIP64 limit stands for such a member, so a writer
+    without allowZip64 refuses (zipfile.LargeZipFile) where this one writes the workbook."""
+    import zipfile
+    monkeypatch.setattr(zipfile, 'ZIP64_LIMIT', 1000)
+    data = outputs._saved(outputs.workbook())
+    assert data[:2] == b'PK' and len(data) > 1000
+
+
+def test_output_is_utf8_on_a_stream_with_another_encoding(monkeypatch):
+    """Standard output whose encoding is not UTF-8 (a console or pipe in another code page) is switched to UTF-8, so
+    that the first <= or >= of a report does not stop the run."""
+    out = io.TextIOWrapper(io.BytesIO(), encoding='ascii')
+    monkeypatch.setattr(sys, 'stdout', out)
+    assert main(['analyse', str(ROOT / 'src/panel_mic/examples/json/table4_within_spain_2016_STR.json'),
+                 '--percentile', '0.9']) == 0
+    out.flush()
+    assert out.encoding.lower().replace('-', '') == 'utf8'
+    assert '≤' in out.buffer.getvalue().decode('utf-8')

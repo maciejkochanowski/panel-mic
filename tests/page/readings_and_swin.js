@@ -1,12 +1,13 @@
 // node readings_and_swin.js PAGE.html INPUT.json: the page's functions for written readings, rows without a reading and
 // Sensititre SWIN exports on lists of inputs, for comparison with the package: {tokens: [text], decisions: [[n, a, m,
-// p, alpha, d]], letters: [position], decode: [path], lines: [check], detect: [{path} | {text}], pasted: [{text,
-// panels, options}], reports: [{path, panels, options, context}]} -> the same keys with the page's answers.
+// p, alpha, d]], letters: [position], decode: [path], lines: [check], worst: [[k, results, alpha, d]], detect: [{path} |
+// {text}], pasted: [{text, panels, options}], reports: [{path, panels, options, context}]} -> the same keys with the
+// page's answers.
 const fs = require('fs');
 const { load } = require('./loader.js');
 const { get } = load(process.argv[2]);
 // functions and constants of the page's scripts (const declarations are not properties of the context)
-const ctx = Object.fromEntries(['tokenKey', 'isMissing', 'parseReading', 'whyUnreadable', 'countDecision', 'letters', 'swinDecode', 'swinDetect', 'swinRows',
+const ctx = Object.fromEntries(['tokenKey', 'isMissing', 'parseReading', 'whyUnreadable', 'countDecision', 'worstCase', 'letters', 'swinDecode', 'swinDetect', 'swinRows',
   'missingLine', 'missingRowText', 'textSource', 'analyseReadings', 'columnsLine', 'reportModel', 'reportText', 'reportHTML', 'reportDocument',
   'leadTableText', 'pasteText', 'resultsXlsx', 'resultsCsvText'].map((name) => [name, get(name)]));
 const input = JSON.parse(fs.readFileSync(process.argv[3], 'utf8'));
@@ -21,6 +22,7 @@ out.decisions = (input.decisions || []).map(([n, a, m, p, alpha, d]) => ctx.coun
 out.letters = (input.letters || []).map((k) => ctx.letters(k));
 out.decode = (input.decode || []).map((path) => ctx.swinDecode(new Uint8Array(fs.readFileSync(path))));
 out.lines = (input.lines || []).map((check) => ({ line: ctx.missingLine(check), rows: check.results.map((r) => ctx.missingRowText(check, r)) }));
+out.worst = (input.worst || []).map(([k, results, alpha, d]) => ctx.worstCase(k, results, alpha, d));
 // whether a text is a SWIN export, and its layout, separator, first record and time column; or the whole-file error of
 // its records (swinRows)
 out.detect = (input.detect || []).map((c) => {

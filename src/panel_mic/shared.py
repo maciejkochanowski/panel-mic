@@ -724,7 +724,13 @@ REPORT_TEMPLATES = {
     'missing.stays_within': 'Whatever they read, the decision stays within the panel.',
     'missing.stays_within.value': 'The value to report and its interval can still change when they are read.',
     'missing.stays_above': 'Whatever they read, the decision stays above the panel.',
-    'missing.could_change': 'If read, they could change the decision: read or retest them before reporting.',
+    # a decision that reading them could change: how many of the k must read against it (c), and the share of the n
+    # isolates read that did (missing.share); unclear at U counts as above U for within, as at or below U for above
+    'missing.could_change.within': ('The decision changes only if at least {c:int} of the {k:int} read above {u}; of '
+                                    'the {n:int} isolates read, {share} did.'),
+    'missing.could_change.above': ('The decision changes only if at least {c:int} of the {k:int} read at or below {u}; '
+                                   'of the {n:int} isolates read, {share} did.'),
+    'missing.share': '{share:pct1}',
     'missing.unresolved': 'Reading them adds them to n.',
     'missing.for': '{qs}: {text}',
     'refused.line': 'Refused: no decision for this group. See 3 Problems and notes.',
