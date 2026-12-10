@@ -34,7 +34,7 @@ def test_table4_examples(name):
     if step is not None:
         assert r['next_step'] == step
     if 'unclear' in name:
-        assert r['next_step'].startswith('re-read or retest the 82 isolates with unclear readings')
+        assert r['next_step'].startswith('re-read or retest the 50 isolates with unclear readings')
 
 
 # Phrases of the calculator page (S1 File), recorded by running its script in Node: n, A, M, p, alpha, U.

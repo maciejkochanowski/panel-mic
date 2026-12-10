@@ -107,7 +107,7 @@ def table4_groups(folder, labels=False):
     """The five groups of Table 4 of the article (the examples json/table4_*.json) as one table of readings, with their
     panels: 1,283 readings. With ``labels`` each group is named as its request is (species "Table 4", the drug the
     label of the request, for example "M. tuberculosis, ethionamide, UKMYC6, laboratory 10 (low-quality readings at
-    U/2, U or above U unclear)", panel T4), so the names are long and wrap in the tables."""
+    or above U counted as unclear)", panel T4), so the names are long and wrap in the tables."""
     rows, panels = ['species,drug,panel,mic'], {}
     groups = [('within_spain_2016_STR', 'Campylobacter jejuni', 'STR'),
               ('above_spain_2016_NAL', 'Campylobacter jejuni', 'NAL'),

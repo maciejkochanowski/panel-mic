@@ -16,11 +16,11 @@ Software: Panel-MIC {VERSION}; the rule and its thresholds are those of version
 
 MIC90 FOR THE REPORT
   1  M. tuberculosis, ethionamide, UKMYC6, laboratory 10 (low-quality readings
-     at U/2, U or above U unclear) (n = 767, A = 48, M = 82; tested 0.25 to
-     8 mg/L)
+     at or above U counted as unclear) (n = 767, A = 48, M = 50; tested 0.25
+     to 8 mg/L)
      not determined                        unresolved: readings above U
      no sample value (n = 767)
-     next step: Re-read or retest the 82 isolates with unclear readings; MIC90
+     next step: Re-read or retest the 50 isolates with unclear readings; MIC90
      is within the panel if at most 12 of them read above 8 mg/L. Replace the
      old reading in its row; do not add a row.
 n: isolates tested; A: readings above the highest tested concentration U (>U);
@@ -32,41 +32,41 @@ value describes only the isolates tested.
 WORK LIST
 Re-read or retest unclear readings
   1 M. tuberculosis, ethionamide, UKMYC6, laboratory 10 (low-quality readings
-    at U/2, U or above U unclear), MIC90: re-read or retest the 82 unclear
+    at or above U counted as unclear), MIC90: re-read or retest the 50 unclear
     readings
 
 ==============================================================================
 2 GROUPS
 ------------------------------------------------------------------------------
 Group 1 of 1: M. tuberculosis, ethionamide, UKMYC6, laboratory 10 (low-quality
-  readings at U/2, U or above U unclear)
-767 isolates tested; 48 read above 8 mg/L, 82 unclear at 8 mg/L (n = 767,
-A = 48, M = 82).
+  readings at or above U counted as unclear)
+767 isolates tested; 48 read above 8 mg/L, 50 unclear at 8 mg/L (n = 767,
+A = 48, M = 50).
 Tested at 0.25, 0.5, 1, 2, 4 and 8 mg/L; U = 8 mg/L.
 Counts as given in the request table4_unclear_cryptic_ETH.json.
 
   MIC, mg/L  ≤0.25  0.5  1  2  4  8 |  >8  unclear
-  Isolates                          |  48       82
-  The 82 unclear readings may lie at 4, 8 or >8 mg/L.
-  637 readings at or below 8 mg/L are given together, not per concentration.
+  Isolates                          |  48       50
+  The 50 unclear readings may lie at 8 or >8 mg/L.
+  669 readings at or below 8 mg/L are given together, not per concentration.
 
   MIC90  not determined
-    Sample value: none; it depends on the 82 unclear readings (n = 767,
-      A = 48, M = 82).
+    Sample value: none; it depends on the 50 unclear readings (n = 767,
+      A = 48, M = 50).
     Version 3.0.0 wording: within only after the unclear readings are resolved
     Decision: unresolved (readings above U). Whether MIC90 lies within the
-      panel depends on the 82 unclear readings at 8 mg/L.
+      panel depends on the 50 unclear readings at 8 mg/L.
     Check: with 767 isolates, MIC90 is within the panel if at most 60 read
       above or unclear at 8 mg/L, and above it if at least 94 read above
-      8 mg/L; 48 read above and 82 were unclear.
-    Next step: Re-read or retest the 82 isolates with unclear readings; MIC90
+      8 mg/L; 48 read above and 50 were unclear.
+    Next step: Re-read or retest the 50 isolates with unclear readings; MIC90
       is within the panel if at most 12 of them read above 8 mg/L. Replace the
       old reading in its row; do not add a row.
-    Version 3.0.0 wording: re-read or retest the 82 isolates with unclear
+    Version 3.0.0 wording: re-read or retest the 50 isolates with unclear
       readings; MIC90 is within the panel if at most 12 of them read above 8
       mg/L
   What not to conclude
-    Do not count the 82 unclear readings as above or at or below 8 mg/L until
+    Do not count the 50 unclear readings as above or at or below 8 mg/L until
       they are re-read or retested.
 
 ==============================================================================
@@ -152,8 +152,8 @@ References:
       10.5281/zenodo.24989737
 Results:
   M. tuberculosis, ethionamide, UKMYC6, laboratory 10 (low-quality readings at
-    U/2, U or above U unclear) (n = 767, A = 48, M = 82): MIC90 not determined
-    until the 82 unclear readings are resolved.
+    or above U counted as unclear) (n = 767, A = 48, M = 50): MIC90 not
+    determined until the 50 unclear readings are resolved.
 
 ==============================================================================
 6 RECORD OF THE RUN

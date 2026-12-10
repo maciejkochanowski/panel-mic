@@ -4456,7 +4456,7 @@ function downloadThresholds() {
   }
   save('counting_rule_thresholds_n1-' + NMAX + '.csv', lines);
 }
-const EXAMPLE = 'group,n,A,M,U\nC. jejuni streptomycin Spain 2016,161,6,0,16\nC. jejuni nalidixic acid Spain 2016,161,119,0,64\nC. jejuni ciprofloxacin Spain 2016,161,19,0,16\nE. faecium chloramphenicol NARMS 2007 pork chops,33,0,0,32\nM. tuberculosis ethionamide UKMYC6 laboratory 10,767,48,82,8';
+const EXAMPLE = 'group,n,A,M,U\nC. jejuni streptomycin Spain 2016,161,6,0,16\nC. jejuni nalidixic acid Spain 2016,161,119,0,64\nC. jejuni ciprofloxacin Spain 2016,161,19,0,16\nE. faecium chloramphenicol NARMS 2007 pork chops,33,0,0,32\nM. tuberculosis ethionamide UKMYC6 laboratory 10,767,48,50,8';
 
 const passed = selfCheck();
 $('selfcheck').textContent = passed

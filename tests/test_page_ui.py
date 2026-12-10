@@ -430,7 +430,7 @@ def test_the_counts_sections_give_the_value_the_rank_recipe_and_the_short_action
     assert page.locator('#single .sw.within').count() == 1
     page.click('#example')
     many = page.inner_text('#many')
-    assert 'Re-read or retest the 82 isolates with unclear readings' in many
+    assert 'Re-read or retest the 50 isolates with unclear readings' in many
     assert 'Test at least 3 more isolates' in many
     assert page.locator('#many i').count() == 5          # species in italics
     assert page.is_enabled('#download') and page.is_enabled('#copytsv')

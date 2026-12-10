@@ -35,7 +35,7 @@ docker run --rm panel-mic:3.1.0 analyse /usr/share/doc/panel-mic/examples/json/t
 
 ## What was checked
 
-The build installs the release wheel `panel_mic-3.1.0-py3-none-any.whl` (SHA-256 a141a2cea44db8cfc225592848a11d5555360feb7c8c913d7e415a56db460a09) and the libraries in `requirements.txt`, each checked by its SHA-256, and runs the tests of the release source (`panel_mic-3.1.0.tar.gz`, SHA-256 629b189e642d67e1a32ca4cdf2e66793df9bf31da162b96e3898e47dce9af429) against them. The image is produced only if 1,200 tests pass and none fails. The other 18 are skipped, because they need what the image does not hold: Playwright and Chrome, which drive the calculator page in a browser, LibreOffice, mpmath, and the public AMRgen export, which is GPL-3.0 and never copied into the release. Their report is kept in the image:
+The build installs the release wheel `panel_mic-3.1.0-py3-none-any.whl` (SHA-256 61bb05baa49cc789643ef28688f3ba250b867320c69123b3a9ada9588dfdfff5) and the libraries in `requirements.txt`, each checked by its SHA-256, and runs the tests of the release source (`panel_mic-3.1.0.tar.gz`, SHA-256 2b76a580b51c660958940c1c8dde7bc952536f3e35eec7de654278bc214e6969) against them. The image is produced only if 1,209 tests pass and none fails. The other 19 are skipped, because they need what the image does not hold: Playwright and Chrome, which drive the calculator page in a browser, LibreOffice, mpmath, the public AMRgen export, which is GPL-3.0 and never copied into the release, and a git checkout, which the check of `SOURCE_MANIFEST.json` needs (the image tests the unpacked source release). Their report is kept in the image:
 
 ```
 docker run --rm --entrypoint cat panel-mic:3.1.0 /usr/share/doc/panel-mic/test-report.txt

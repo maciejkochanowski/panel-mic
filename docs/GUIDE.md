@@ -539,7 +539,7 @@ Ciprofloxacin (`table4_readings_above_U_spain_2016_CIP.json`; n = 161, A = 19), 
 
 ### Unresolved because of unclear readings
 
-Ethionamide, CRyPTIC laboratory 10 (`table4_unclear_cryptic_ETH.json`; n = 767, A = 48, M = 82). The 48 definite readings above 8 mg/L are few enough on their own; the 82 unclear ones decide. Panel-MIC labels the result unresolved (readings above U), because unclear readings count against a decision until they are resolved. Report MIC90 as not determined, then re-read or retest those 82 isolates: MIC90 is within the panel if at most 12 of them read above 8 mg/L.
+Ethionamide, CRyPTIC laboratory 10 (`table4_unclear_cryptic_ETH.json`; n = 767, A = 48, M = 50). The 48 definite readings above 8 mg/L are few enough on their own; the 50 unclear ones decide. Panel-MIC labels the result unresolved (readings above U), because unclear readings count against a decision until they are resolved. Report MIC90 as not determined, then re-read or retest those 50 isolates: MIC90 is within the panel if at most 12 of them read above 8 mg/L.
 
 Whatever the outcome, give n and U with the result, and state the confidence level and any design effect in your methods. The text to paste at the end of each report does this for you.
 

@@ -75,7 +75,7 @@ TABLE4 = [('table4_within_spain_2016_STR.json', 'within', '2 mg/L (95% interval 
            'larger group, for example several years together, which then describes that larger population. A wider '
            'panel cannot help.'),
           ('table4_unclear_cryptic_ETH.json', 'unclear', 'not determined',
-           'Re-read or retest the 82 isolates with unclear readings; MIC90 is within the panel if at most 12 of them '
+           'Re-read or retest the 50 isolates with unclear readings; MIC90 is within the panel if at most 12 of them '
            'read above 8 mg/L. Replace the old reading in its row; do not add a row.')]
 
 
@@ -497,7 +497,7 @@ def test_figures_pooled_box_overview_and_arrows():
     _, model = request_report(doc)
     g = model['groups'][0]
     svg = figure_svg(g, model['kmax'], model['level'])
-    assert 'stroke-dasharray="3 2"' in svg and '637 readings, not given per concentration' in svg
+    assert 'stroke-dasharray="3 2"' in svg and '669 readings, not given per concentration' in svg
     narrow = dict(g, dist=dict(g['dist'], pooled=[[0, 1, 30]], covered=[0, 1]))
     assert '30 readings, not given per concentration' in figure_svg(narrow, model['kmax'], model['level'])
     row = dict(model['summary']['overview'][0], k=2, labels=['≤1', '2', '>2'],
