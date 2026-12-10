@@ -1,15 +1,17 @@
 # syntax=docker/dockerfile:1
 #
-# Panel-MIC 3.0.0 with every dependency fixed.
+# Panel-MIC 3.1.0 with every dependency fixed.
 #
 # Build from the root of the repository, with the two release files in dist/:
-#   dist/panel_mic-3.0.0-py3-none-any.whl
-#   dist/panel_mic-3.0.0.tar.gz
-#   docker build -f docker/Dockerfile -t panel-mic:3.0.0 .
+#   dist/panel_mic-3.1.0-py3-none-any.whl
+#   dist/panel_mic-3.1.0.tar.gz
+#   docker build -f docker/Dockerfile -t panel-mic:3.1.0 .
 #
 # The build installs the released wheel, checked by its SHA-256, and runs the full
 # test suite of the released source against it. The image is not produced unless
-# all 659 tests pass.
+# 1,200 tests pass, none fails, and the 18 skipped are only those that need what the
+# image does not hold: Playwright, Chrome or Chromium, LibreOffice, mpmath, or the public
+# AMRgen export (GPL-3.0, never copied into the release; PANEL_MIC_PUBLIC_SWIN).
 
 ARG BASE=python:3.12.14-slim-trixie@sha256:f77ac9e44ae96ef2c90b8053ea08c31f8be030f824196b0ae4db6d462c84e51f
 
@@ -18,12 +20,12 @@ ENV PIP_NO_CACHE_DIR=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1 \
     PYTHONUNBUFFERED=1
 COPY docker/requirements.txt /tmp/requirements.txt
-COPY dist/panel_mic-3.0.0-py3-none-any.whl /tmp/
-RUN echo "226dc48d2fef0fa02834bd0c3cd6596dd5ee70a95443293c0e6cd5698752b867  /tmp/panel_mic-3.0.0-py3-none-any.whl" | sha256sum -c - \
+COPY dist/panel_mic-3.1.0-py3-none-any.whl /tmp/
+RUN echo "a141a2cea44db8cfc225592848a11d5555360feb7c8c913d7e415a56db460a09  /tmp/panel_mic-3.1.0-py3-none-any.whl" | sha256sum -c - \
  && python -m pip install --no-deps --require-hashes --only-binary=:all: -r /tmp/requirements.txt \
- && python -m pip install --no-deps --no-index /tmp/panel_mic-3.0.0-py3-none-any.whl \
+ && python -m pip install --no-deps --no-index /tmp/panel_mic-3.1.0-py3-none-any.whl \
  && python -m pip check \
- && rm /tmp/panel_mic-3.0.0-py3-none-any.whl /tmp/requirements.txt
+ && rm /tmp/panel_mic-3.1.0-py3-none-any.whl /tmp/requirements.txt
 
 FROM base AS test
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
@@ -33,21 +35,23 @@ RUN apt-get update \
  && rm -rf /var/lib/apt/lists/*
 COPY docker/requirements-test.txt /tmp/requirements-test.txt
 RUN python -m pip install --no-deps --require-hashes --only-binary=:all: -r /tmp/requirements-test.txt
-COPY dist/panel_mic-3.0.0.tar.gz /tmp/
-RUN echo "4222f86ab58711e7e9bf3229f5c1f2d39799bde390105e126fc7563da1b1363e  /tmp/panel_mic-3.0.0.tar.gz" | sha256sum -c - \
+COPY dist/panel_mic-3.1.0.tar.gz /tmp/
+RUN echo "629b189e642d67e1a32ca4cdf2e66793df9bf31da162b96e3898e47dce9af429  /tmp/panel_mic-3.1.0.tar.gz" | sha256sum -c - \
  && mkdir /release \
- && tar -xzf /tmp/panel_mic-3.0.0.tar.gz -C /release --strip-components=1 \
- && rm -rf /release/src /tmp/panel_mic-3.0.0.tar.gz
+ && tar -xzf /tmp/panel_mic-3.1.0.tar.gz -C /release --strip-components=1 \
+ && rm /tmp/panel_mic-3.1.0.tar.gz
 WORKDIR /release
-# src/ is removed above, so the tests import the installed wheel.
+# pythonpath=. keeps src/ off the import path, so the tests import the installed wheel;
+# they still read the example and reference files of src/.
 RUN python -c "import panel_mic; assert '/site-packages/' in panel_mic.__file__, panel_mic.__file__; print('Panel-MIC', panel_mic.__version__, 'from', panel_mic.__file__)" \
- && python -m pytest -p no:cacheprovider -rs | tee /test-report.txt \
- && grep -q "659 passed" /test-report.txt \
- && ! grep -Eq "[0-9]+ (skipped|failed|errors?)" /test-report.txt
+ && python -m pytest -p no:cacheprovider -o pythonpath=. -rs | tee /test-report.txt \
+ && grep -q "1200 passed, 18 skipped" /test-report.txt \
+ && ! grep -Eq "[0-9]+ (failed|errors?)" /test-report.txt \
+ && ! grep "^SKIPPED" /test-report.txt | grep -Ev "playwright|Chrome or Chromium|LibreOffice|mpmath|PANEL_MIC_PUBLIC_SWIN"
 
 FROM base AS runtime
 LABEL org.opencontainers.image.title="Panel-MIC" \
-      org.opencontainers.image.version="3.0.0" \
+      org.opencontainers.image.version="3.1.0" \
       org.opencontainers.image.description="Deciding whether MIC90, P95 and P99 lie within the dilution panel, from the counts at the highest tested concentration" \
       org.opencontainers.image.authors="Maciej Kochanowski <maciej.kochanowski@piwet.pulawy.pl>" \
       org.opencontainers.image.licenses="MIT" \

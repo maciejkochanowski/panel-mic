@@ -9,7 +9,7 @@ import pytest
 from scipy.special import betainc
 from scipy.stats import binom
 
-from page_support import PAGE, ROOT, PAGE_DIR, NODE, needs_node, node_json, run_node
+from page_support import PAGE, PAGE_3_0_0, ROOT, PAGE_DIR, NODE, needs_node, node_json, run_node
 from panel_mic import wording
 
 pytestmark = needs_node
@@ -30,6 +30,8 @@ def words_cases(rng, count):
 
 
 def old_page(tmp_path):
+    if PAGE_3_0_0.is_file():
+        return PAGE_3_0_0
     run = subprocess.run(['git', '-C', str(ROOT), 'show', 'v3.0.0:docs/index.html'], capture_output=True, text=True, encoding='utf-8')
     if run.returncode != 0:
         pytest.skip('the tag v3.0.0 is not available')

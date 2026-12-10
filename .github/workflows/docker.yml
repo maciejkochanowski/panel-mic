@@ -19,20 +19,20 @@ jobs:
         arch: [amd64, arm64]
     env:
       GH_TOKEN: ${{ github.token }}
-      IMAGE: panel-mic:3.0.0
+      IMAGE: panel-mic:3.1.0
       PLATFORM: linux/${{ matrix.arch }}
-      OUT: panel-mic_3.0.0_docker_linux-${{ matrix.arch }}.tar.gz
+      OUT: panel-mic_3.1.0_docker_linux-${{ matrix.arch }}.tar.gz
     steps:
       - uses: actions/checkout@v4
       - name: Download the release files
         run: |
           mkdir dist
-          gh release download v3.0.0 --pattern 'panel_mic-3.0.0*' --dir dist
+          gh release download v3.1.0 --pattern 'panel_mic-3.1.0*' --dir dist
           sha256sum dist/*
       - uses: docker/setup-qemu-action@v3
         if: matrix.arch == 'arm64'
       - uses: docker/setup-buildx-action@v3
-      - name: Build the image (runs the 659 tests)
+      - name: Build the image (runs the tests)
         run: docker buildx build --platform "$PLATFORM" --file docker/Dockerfile --tag "$IMAGE" --load --progress plain .
       - name: Save the image
         run: |
@@ -43,7 +43,7 @@ jobs:
           docker image rm "$IMAGE"
           docker load --input "$OUT"
           docker run --rm --platform "$PLATFORM" "$IMAGE" --version | tee version.txt
-          grep -qx "panel-mic 3.0.0" version.txt
+          grep -qx "panel-mic 3.1.0" version.txt
           mkdir check
           for f in examples/json/table4_*.json; do
             docker run --rm --platform "$PLATFORM" -v "$PWD/examples:/data/examples:ro" "$IMAGE" analyse "$f" > "check/$(basename "$f" .json).txt"
@@ -61,7 +61,7 @@ jobs:
           retention-days: 30
       - name: Attach the image to the release
         if: github.event_name == 'release'
-        run: gh release upload v3.0.0 "$OUT" "$OUT.sha256" --clobber
+        run: gh release upload v3.1.0 "$OUT" "$OUT.sha256" --clobber
 
   compare:
     needs: image
@@ -76,9 +76,9 @@ jobs:
       - name: Run the examples without Docker
         run: |
           mkdir dist native
-          gh release download v3.0.0 --pattern 'panel_mic-3.0.0-py3-none-any.whl' --dir dist
+          gh release download v3.1.0 --pattern 'panel_mic-3.1.0-py3-none-any.whl' --dir dist
           python -m pip install --no-deps --require-hashes --only-binary=:all: -r docker/requirements.txt
-          python -m pip install --no-deps --no-index dist/panel_mic-3.0.0-py3-none-any.whl
+          python -m pip install --no-deps --no-index dist/panel_mic-3.1.0-py3-none-any.whl
           for f in examples/json/table4_*.json; do
             panel-mic analyse "$f" > "native/$(basename "$f" .json).txt"
           done

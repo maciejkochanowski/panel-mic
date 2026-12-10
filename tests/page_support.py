@@ -11,6 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 PAGE_DIR = ROOT / 'tests' / 'page'
 #: the page under test; PANEL_MIC_PAGE points the tests at another copy (a development build)
 PAGE = Path(os.environ.get('PANEL_MIC_PAGE', ROOT / 'docs' / 'index.html'))
+#: docs/index.html of the tag v3.0.0, kept so that the comparisons with 3.0.0 also run outside a git checkout (the sdist)
+PAGE_3_0_0 = ROOT / 'tests' / 'data' / 'index_3_0_0.html'
 
 NODE = shutil.which('node')
 needs_node = pytest.mark.skipif(NODE is None, reason='Node.js is required to run the page scripts')

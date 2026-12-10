@@ -9,7 +9,7 @@ import sys
 
 import pytest
 
-from page_support import PAGE, ROOT, needs_node, run_node
+from page_support import PAGE, PAGE_3_0_0, ROOT, needs_node, run_node
 
 PAGE_TEXT = PAGE.read_text(encoding='utf-8')
 #: SHA-256 of the text of <script id="rule"> in the page of version 3.0.0 (docs/index.html at the tag v3.0.0)
@@ -23,6 +23,8 @@ def rule_block(text):
 
 
 def old_page():
+    if PAGE_3_0_0.is_file():
+        return PAGE_3_0_0.read_text(encoding='utf-8')
     run = subprocess.run(['git', '-C', str(ROOT), 'show', 'v3.0.0:docs/index.html'], capture_output=True, text=True, encoding='utf-8')
     if run.returncode != 0:
         pytest.skip('the tag v3.0.0 is not available')

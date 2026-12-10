@@ -8,7 +8,7 @@ recursive-include src/panel_mic/reference *.csv *.R
 recursive-include docs *.md *.txt *.html *.png
 recursive-include tools *.py
 recursive-include examples *.py *.json *.csv *.xlsx *.tsv *.md
-recursive-include tests *.py *.txt *.csv
+recursive-include tests *.py *.txt *.csv *.js *.html
 prune audit
 prune data
 prune figures

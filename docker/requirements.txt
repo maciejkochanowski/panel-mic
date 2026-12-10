@@ -1,4 +1,4 @@
-# Dependencies of Panel-MIC 3.0.0 in the Docker image, fixed to the versions of the
+# Dependencies of Panel-MIC 3.1.0 in the Docker image, fixed to the versions of the
 # Linux test run of the release (Python 3.12.14, SciPy 1.18.1, NumPy 2.5.5) and openpyxl 3.1.5.
 # pip installs them with --require-hashes, so only these exact files can be installed.
 numpy==2.5.5 \

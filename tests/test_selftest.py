@@ -348,8 +348,12 @@ def test_the_notation_reference_comes_from_an_oracle_that_imports_nothing_of_pan
 def test_the_generated_documents_are_current(result):
     maker = tool('make_validation')
     validation, readings = maker.documents(result)
+    def fixed(text):
+        # the end of the paragraph on installed files depends on the installation of this run (editable or from a wheel)
+        return [line.split(' is found. ')[0] if line.startswith('Installed files. ') else line for line in maker._compared(text)]
+
     for path, text in ((ROOT / 'docs' / 'VALIDATION.md', validation), (ROOT / 'docs' / 'READINGS.md', readings)):
-        assert maker._compared(path.read_text(encoding='utf-8')) == maker._compared(text), path.name
+        assert fixed(path.read_text(encoding='utf-8')) == fixed(text), path.name
     assert '| "=>2/38" | MIC ≥2/38 mg/L |' in readings
     assert '| "␣=␣␣␣␣␣␣␣8", interpretation SUSC | MIC 8 mg/L |' in readings
     assert '| (empty cell), interpretation NOMIC | no reading (not counted in n) |' in readings
