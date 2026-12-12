@@ -1,5 +1,11 @@
 # Changes
 
+## After 3.1.0 (tests only, no change to the package)
+
+- The tests run on Windows: `.gitattributes` keeps the bytes of `docs/` (the page) as stored, the messages that name a path are compared with the path as the system writes it, and the golden reports and the reports of the guide, which hold the line To reproduce as a POSIX system writes it, are compared on Linux and macOS only. The output of the page scripts is read as UTF-8, and `tests/data/` is kept as stored.
+- On Windows, openpyxl writes a sheet through et_xmlfile, which opens its temporary file in text mode, so a line end inside a cell of the command line's workbook is stored as CR LF. A reading that holds a CR LF (a line end inside a quoted field, copied into the sheets Problems and Report as it was read) then shows one more line end than in the workbook of the page. The decisions and every other cell are the same; the test compares these cells on Windows with each run of line ends as one.
+- A JSON panel file whose text ends just after a `\uXXXX` escape (`"\u0041`): Python 3.11, 3.12 and the earlier releases of 3.13 say that the escape is invalid, as the page does; later releases of 3.13 say that the string is unterminated. Both refuse the file. The test that the page reads JSON panel files as the command line does uses this file only where the two say the same.
+
 ## 3.1.0 (2026-12-10)
 
 The decisions, the thresholds, the sample values, the intervals and the words of `report_as` and `next_step` are those of 3.0.0, apart from the corrections listed below. This was checked against the 3.0.0 wheel on 913 inputs: generated tables and workbooks, JSON requests, `certify` on 3,000 random counts, the examples, the five requests of Table 4 and the commands of the guide. What changed is how the results are presented, how the input is given and how problems are explained.

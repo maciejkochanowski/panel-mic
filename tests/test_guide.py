@@ -1,4 +1,5 @@
 """docs/GUIDE.md: its commands run and print what it shows, and its tables name the real columns, options and reasons."""
+import os
 import re
 import shlex
 import shutil
@@ -35,12 +36,18 @@ def folder(tmp_path, monkeypatch):
 @pytest.mark.parametrize('code,shown', RUNS)
 def test_commands_print_what_the_guide_shows(code, shown, folder, capsys):
     """A shown output is the whole output, its first lines when it ends with '...', or, when it also starts with
-    '...', lines that appear together somewhere in the output."""
+    '...', lines that appear together somewhere in the output. The guide shows the outputs of a POSIX system: on
+    Windows a listed path is compared with / for \\, and a report (its line To reproduce writes the paths with
+    backslashes, in quotes) is not compared."""
+    if os.name == 'nt' and shown is not None and 'To reproduce:' in shown:
+        pytest.skip('the report of the guide holds the line To reproduce as a POSIX system writes it')
     for line in code.strip().splitlines():
         assert line.startswith('panel-mic ')
         assert main(shlex.split(line)[1:]) == 0
     if shown is not None:
         out, want = capsys.readouterr().out.splitlines(), shown.rstrip('\n').splitlines()
+        if os.name == 'nt':
+            out = [line.replace('\\', '/') for line in out]
         head, tail = want[0] == '...', want[-1] == '...'
         want = want[head:len(want) - tail]
         if head:

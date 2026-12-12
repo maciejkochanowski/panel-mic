@@ -20,7 +20,8 @@ needs_node = pytest.mark.skipif(NODE is None, reason='Node.js is required to run
 
 def run_node(script, *args, timeout=900):
     """Run tests/page/SCRIPT with the page and return its standard output."""
-    run = subprocess.run([NODE, str(PAGE_DIR / script), str(PAGE), *map(str, args)], capture_output=True, text=True, timeout=timeout)
+    run = subprocess.run([NODE, str(PAGE_DIR / script), str(PAGE), *map(str, args)], capture_output=True, text=True, encoding='utf-8',
+                         timeout=timeout)
     assert run.returncode == 0, run.stderr[-3000:]
     return run.stdout
 

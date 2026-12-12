@@ -214,7 +214,8 @@ def test_output_files_are_refused_before_anything_is_written(folder, capsys):
     code, _, err = run(capsys, *base, '--open')
     assert err == 'Panel-MIC: --open opens the report; add --report FILE.html.\n'
     code, _, err = run(capsys, *base, '--report', 'nowhere/r.html')
-    assert err == 'Panel-MIC: the folder of --report nowhere/r.html does not exist. Create it or choose another folder.\n'
+    assert err == (f'Panel-MIC: the folder of --report {Path("nowhere/r.html")} does not exist. Create it or choose another '
+                   'folder.\n')
 
 
 def test_no_file_is_left_behind_when_one_cannot_be_written(folder, capsys, monkeypatch):
@@ -346,7 +347,7 @@ def test_examples_command(folder, capsys):
     assert code == 2 and err == (f'Panel-MIC: {Path("try/README.md")} already exists, and Panel-MIC never overwrites a '
                                  'file; nothing was copied.\n')
     code, _, err = run(capsys, 'examples', 'no/such/folder')
-    assert code == 2 and err.startswith('Panel-MIC: the folder that would hold no/such/folder does not exist.')
+    assert code == 2 and err.startswith(f'Panel-MIC: the folder that would hold {Path("no/such/folder")} does not exist.')
     (folder / 'file').write_text('x')
     code, _, err = run(capsys, 'examples', 'file')
     assert code == 2 and err == 'Panel-MIC: file is a file, not a folder. Choose a folder for the examples.\n'

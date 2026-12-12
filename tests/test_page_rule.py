@@ -36,7 +36,7 @@ def old_page(tmp_path):
     if run.returncode != 0:
         pytest.skip('the tag v3.0.0 is not available')
     path = tmp_path / 'index_3_0_0.html'
-    path.write_text(run.stdout, encoding='utf-8')
+    path.write_text(run.stdout, encoding='utf-8', newline='')
     return path
 
 

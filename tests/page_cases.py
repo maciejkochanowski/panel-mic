@@ -115,6 +115,15 @@ def page_json_reader():
     return json.loads(re.search(r'const JSON_READER = (\{.*?\});\n', PAGE.read_text(encoding='utf-8')).group(1))
 
 
+def python_json_message(text):
+    """The words of the JSON error that this Python gives for a text (None when it reads it)."""
+    try:
+        json.loads(text)
+    except json.JSONDecodeError as exc:
+        return exc.msg
+    return None
+
+
 def json_panel_files():
     """Panel files as bytes: some read as they are, some refused by the command line for their encoding, their JSON or
     a key given twice in one object."""
@@ -133,7 +142,7 @@ def json_panel_files():
         'comma_object': '{"P1": {"TET": [1]} "P2": {}}', 'extra': good + ' {}', 'value': '{"P1": {"TET": [1, -]}}', 'point': '{"P1": {"TET": [.5]}}',
         'leading_zero': '{"P1": {"TET": [01]}}', 'exponent': '{"P1": {"TET": [1e]}}', 'word': '{"P1": nul}', 'unterminated': '{"P1',
         'unterminated_escape': '{"P1\\', 'control': '{"P\t1": {}}', 'escape': '{"P\\x1": {}}', 'unicode': '{"P\\u00G1": {}}',
-        'unicode_short': '{"P1": "\\u004', 'unicode_end': '"\\u0041', 'pair_bad': '{"\\ud835\\udcz1": {}}', 'second_bom': '\ufeff' + good,
+        'unicode_short': '{"P1": "\\u004', 'pair_bad': '{"\\ud835\\udcz1": {}}', 'second_bom': '\ufeff' + good,
         'line_three': '{\r\n  "P1": {\r\n    "TET": [1 2]\r\n  }\r\n}', 'astral_column': '{"\U0001d4df\U0001d4df": [1 2]}',
         'cr_line': '{\r"P1":\r x}', 'not_an_object': '[1, 2]', 'drugs_not_an_object': '{"P1": [1, 2]}',
     }
@@ -143,6 +152,11 @@ def json_panel_files():
     files['utf16be'] = b'\xfe\xff' + good.encode('utf-16-be')
     files['latin1'] = '{"Pé": {"TET": [1]}}'.encode('latin-1')
     files['bad_bytes'] = good.encode('utf-8')[:10] + b'\xc3' + good.encode('utf-8')[10:]
+    if python_json_message('"\\u0041') == page_json_reader()['unicode']:
+        # a string that ends just after a \\uXXXX escape: the page says that the escape is invalid, as Python 3.11,
+        # 3.12 and the earlier releases of 3.13 do; later releases of 3.13 say that the string is unterminated. Both
+        # refuse the file.
+        files['unicode_end'] = b'"\\u0041'
     if page_json_reader()['comma_object'] == (None if sys.version_info < (3, 13) else 'Illegal trailing comma before end of object'):
         # where Python reports a comma before } or ] changed in 3.13; the page says what the Python that built it says
         files['trailing_object'] = b'{"P1": {"TET": [1, 2]},\n}'

@@ -238,7 +238,7 @@ def test_page_thresholds_match_the_package_for_every_n(tmp_path):
         "}\n"
         "process.stdout.write(JSON.stringify(out));\n", encoding='utf-8')
     run = subprocess.run([node, str(script), str(ROOT / 'docs' / 'index.html'), json.dumps(list(DS))],
-                         capture_output=True, text=True, check=True)
+                         capture_output=True, text=True, encoding='utf-8', check=True)
     tables = json.loads(run.stdout)
     assert len(tables) == 6 * len(DS)
     for key, t in tables.items():

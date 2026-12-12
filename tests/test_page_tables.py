@@ -417,7 +417,7 @@ def test_json_panel_files_read_like_the_command_line(tmp_path, monkeypatch):
     out = node_json('json.js', cases, tmp_path)
     for case, want, got in zip(cases, wanted, out):
         assert got == want, (case['file'], want, got)
-    assert sum('value' in w for w in wanted) == 8 and len(wanted) >= 45
+    assert sum('value' in w for w in wanted) == 8 and len(wanted) >= 44
 
 
 def test_line_ends_in_workbook_text_read_like_the_package(tmp_path):
@@ -433,7 +433,11 @@ def test_line_ends_in_workbook_text_read_like_the_package(tmp_path):
     path = tmp_path / 'lines.xlsx'
     book.save(path)
     parts = zip_parts(path)
-    sheet = parts['xl/worksheets/sheet1.xml'].replace(b'a\r\n\r\nb', b'a&#13;&#10;b', 1)
+    # openpyxl writes LF as the platform writes a line end in text (CR LF on Windows, so CR CR LF for CR LF); the
+    # cells are written here as openpyxl writes them on Linux and macOS
+    plain = parts['xl/worksheets/sheet1.xml'].replace(b'\r\r\n', b'\r\n')
+    path = zip_of(tmp_path / 'lines_plain.xlsx', dict(parts, **{'xl/worksheets/sheet1.xml': plain}))
+    sheet = plain.replace(b'a\r\n\r\nb', b'a&#13;&#10;b', 1)
     kept = zip_of(tmp_path / 'kept.xlsx', dict(parts, **{'xl/worksheets/sheet1.xml': sheet}))
     cases = [{'path': str(path), 'kind': 'xlsx', 'accept': 'long'}, {'path': str(path), 'kind': 'xlsx'}, {'path': kept, 'kind': 'xlsx', 'accept': 'long'}]
     checked, errors = compare_tables(cases, tmp_path)

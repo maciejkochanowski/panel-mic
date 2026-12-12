@@ -1,6 +1,7 @@
 """report.py: the one model of a report and its three outputs (text, HTML fragment, HTML document), built from the
 3.0.0 fields, advice, problems and notes, with the words of shared.py."""
 import json
+import os
 import re
 from pathlib import Path
 
@@ -430,8 +431,8 @@ def test_shell_quoting_passes_every_value_unchanged():
             assert quoted.startswith("'") and (any(c in shared.SHELL_SINGLE for c in value) or '\\\\' in value)
     assert shared.shell_option('--by', '-x') == '--by=-x' and shared.shell_option('--by', 'x y') == '--by "x y"'
     sh = shutil.which('sh')
-    if sh is None:
-        pytest.skip('no POSIX shell')
+    if sh is None or os.name == 'nt':
+        pytest.skip('no POSIX shell (the sh of Git for Windows gets its arguments through the Windows command line)')
     script = 'printf "%s\\0" ' + ' '.join(shared.shell_quote(v) for v in SHELL_VALUES)
     out = subprocess.run([sh, '-c', script], capture_output=True, check=True).stdout.decode('utf-8')
     assert out.split('\0')[:-1] == SHELL_VALUES
