@@ -1,0 +1,203 @@
+{
+ "settings": {
+  "rho": 0.031,
+  "p": 0.9,
+  "alpha": 0.025,
+  "model_A_C": "logit-normal",
+  "implemented": "B from 1 + 1.2 (D - 1)"
+ },
+ "A": {
+  "20": {
+   "k_max": 500,
+   "old_max_pct": 2.4708902212290003,
+   "old_k_above_alpha": [],
+   "new_max_pct": 2.0592052938396743
+  },
+  "100": {
+   "k_max": 100,
+   "old_max_pct": 2.60652644472689,
+   "old_k_above_alpha": [
+    3,
+    5,
+    8,
+    10
+   ],
+   "new_max_pct": 1.9209137046574047
+  },
+  "500": {
+   "k_max": 20,
+   "old_max_pct": 2.668653972533419,
+   "old_k_above_alpha": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    10,
+    15,
+    20
+   ],
+   "new_max_pct": 1.9517683401580321
+  }
+ },
+ "B": {
+  "D = 1 | model 2": {
+   "groups": 5347,
+   "above_alpha": 3865,
+   "above_alpha_pct": 72.2835234711053,
+   "max_ratio": 6.915594392084993
+  },
+  "D = 1 | model 1": {
+   "groups": 5347,
+   "above_alpha": 3832,
+   "above_alpha_pct": 71.66635496540115,
+   "max_ratio": 7.05565736470025
+  },
+  "W and B from D | model 2": {
+   "groups": 5347,
+   "above_alpha": 663,
+   "above_alpha_pct": 12.399476341873948,
+   "max_ratio": 1.0650452970954283
+  },
+  "W and B from D | model 1": {
+   "groups": 5347,
+   "above_alpha": 0,
+   "above_alpha_pct": 0.0,
+   "max_ratio": 0.9847558252780771
+  },
+  "implemented: W from D, B from 1 + 1.2 (D \u2212 1) | model 2": {
+   "groups": 5347,
+   "above_alpha": 0,
+   "above_alpha_pct": 0.0,
+   "max_ratio": 0.9443286488394316
+  },
+  "implemented: W from D, B from 1 + 1.2 (D \u2212 1) | model 1": {
+   "groups": 5347,
+   "above_alpha": 0,
+   "above_alpha_pct": 0.0,
+   "max_ratio": 0.9418834975372001
+  }
+ },
+ "C": {
+  "20": {
+   "max_pct": 2.303366352337933
+  },
+  "100": {
+   "max_pct": 2.074843703165548
+  },
+  "500": {
+   "max_pct": 1.5571858015521518
+  },
+  "all_rows_D_true": {
+   "rows": 144744,
+   "above_alpha": 0,
+   "max_ratio": 0.9986525173839637
+  }
+ },
+ "implemented_all_rows": {
+  "rows": 404472,
+  "base_variants": [
+   "est031",
+   "true"
+  ],
+  "grids": [
+   "equal",
+   "equal_offgrid",
+   "narms",
+   "narms_offrho"
+  ],
+  "above_alpha": 0,
+  "max_ratio": 0.9987504617477155,
+  "note": "every row of the implemented rule in cluster_remedy2.csv.gz: D from the true rho and, for the NARMS structures at rho = 0.033, D from 0.031 (est031)"
+ },
+ "implemented_rows_D_from_true_rho": {
+  "rows": 340308,
+  "base_variants": [
+   "true"
+  ],
+  "grids": [
+   "equal",
+   "equal_offgrid",
+   "narms",
+   "narms_offrho"
+  ],
+  "above_alpha": 0,
+  "max_ratio": 0.9987504617477155,
+  "note": "the subset with D from the true rho (base variant true), from which the panels are drawn"
+ },
+ "implemented_rows_plotted": {
+  "A": 38,
+  "B": 10694,
+  "C": 38,
+  "note": "rows of the implemented rule drawn in each panel"
+ },
+ "D_alone_all_grid_rows": {
+  "rows": 144744,
+  "above_alpha": 4267,
+  "max_ratio": 1.2014854996865676
+ },
+ "texts": [
+  "\u03b1",
+  "A",
+  "Clusters (k)",
+  "$\\mathdefault{10^{-1}}$",
+  "$\\mathdefault{10^{0}}$",
+  "$\\mathdefault{10^{1}}$",
+  "$\\mathdefault{10^{2}}$",
+  "$\\mathdefault{10^{3}}$",
+  "False \"above\" error (%)",
+  "$\\mathdefault{0.0}$",
+  "$\\mathdefault{0.5}$",
+  "$\\mathdefault{1.0}$",
+  "$\\mathdefault{1.5}$",
+  "$\\mathdefault{2.0}$",
+  "$\\mathdefault{2.5}$",
+  "$\\mathdefault{3.0}$",
+  "\u03b1",
+  "B",
+  "Larger error / \u03b1",
+  "$\\mathdefault{0.0}$",
+  "$\\mathdefault{0.5}$",
+  "$\\mathdefault{1.0}$",
+  "$\\mathdefault{1.5}$",
+  "$\\mathdefault{2.0}$",
+  "NARMS groups exceeding (%)",
+  "$\\mathdefault{0}$",
+  "$\\mathdefault{20}$",
+  "$\\mathdefault{40}$",
+  "$\\mathdefault{60}$",
+  "$\\mathdefault{80}$",
+  "$\\mathdefault{100}$",
+  "\u03b1",
+  "C",
+  "Clusters (k)",
+  "$\\mathdefault{10^{-1}}$",
+  "$\\mathdefault{10^{0}}$",
+  "$\\mathdefault{10^{1}}$",
+  "$\\mathdefault{10^{2}}$",
+  "$\\mathdefault{10^{3}}$",
+  "False \"within\" error (%)",
+  "$\\mathdefault{0.0}$",
+  "$\\mathdefault{0.5}$",
+  "$\\mathdefault{1.0}$",
+  "$\\mathdefault{1.5}$",
+  "$\\mathdefault{2.0}$",
+  "$\\mathdefault{2.5}$",
+  "$\\mathdefault{3.0}$",
+  "D = 1 (no correction)",
+  "20 isolates per cluster",
+  "logit-normal clusters",
+  "W and B from D",
+  "100 isolates per cluster",
+  "beta-binomial clusters (B only)",
+  "implemented: W from D, B from 1 + 1.2 (D \u2212 1)",
+  "500 isolates per cluster"
+ ],
+ "image": {
+  "dpi": 450,
+  "font_pt_min": 8.0,
+  "font_pt_max": 9.0
+ }
+}

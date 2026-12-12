@@ -1,0 +1,690 @@
+{
+ "Fig2": {
+  "legend_texts": [
+   "NARMS (USA)",
+   "Spain (EU)",
+   "CRyPTIC"
+  ],
+  "max_font_pt": 9.0,
+  "min_font_pt": 8.0,
+  "panels": [
+   {
+    "data": [
+     {
+      "kind": "line",
+      "n": 262,
+      "sha256": "b4864d7c7799d553c98f7a9805d15fa00b41f156d666a2474bc7dd0a67ed0d93"
+     },
+     {
+      "kind": "line",
+      "n": 262,
+      "sha256": "04e15ebe517dab61b5ee601b49e904cf41501b0cb902bee8f0979538a0ccbeb3"
+     },
+     {
+      "kind": "line",
+      "n": 2,
+      "sha256": "efc514be429bacba968c2c4bbcc16fa57e9c38b902824d0f361c430cfcfde4dc"
+     },
+     {
+      "kind": "FillBetweenPolyCollection",
+      "n": 913,
+      "sha256": "cd6a771d1d21a85cd7bcc9571aae7acf2544a6861c0770c22b6bc883cf2421a1"
+     },
+     {
+      "kind": "FillBetweenPolyCollection",
+      "n": 1049,
+      "sha256": "b27e19fec1304ca9c51b98b7608d78ecba59fdecbc40bf678c99d5ae18f7b55e"
+     },
+     {
+      "kind": "PathCollection",
+      "n": 5347,
+      "sha256": "e9ec3ca5115b2ea633f28e60d9abea7ecfbda7f78e0072ee1f9548cc697df338"
+     },
+     {
+      "kind": "PathCollection",
+      "n": 34,
+      "sha256": "818396915b91a5f882d438e25e6e3f05a165ac7da2ae4dc6c6ac0bcc27adc411"
+     },
+     {
+      "kind": "PathCollection",
+      "n": 208,
+      "sha256": "93a60447946975f62fe83e18b2ad33033bbccc13a83ff080314bfdea91668cf9"
+     }
+    ],
+    "texts": [
+     "36",
+     "above",
+     "unresolved",
+     "within",
+     "A",
+     "$\\mathdefault{10^{0}}$",
+     "$\\mathdefault{10^{1}}$",
+     "$\\mathdefault{10^{2}}$",
+     "$\\mathdefault{10^{3}}$",
+     "$\\mathdefault{10^{4}}$",
+     "$\\mathdefault{0}$",
+     "$\\mathdefault{10}$",
+     "$\\mathdefault{20}$",
+     "$\\mathdefault{30}$",
+     "$\\mathdefault{40}$",
+     "$\\mathdefault{50}$"
+    ],
+    "title": "MIC90",
+    "xlabel": "Isolates in group (n)",
+    "xlim": [
+     2.0,
+     2000.0
+    ],
+    "xscale": "log",
+    "ylabel": "Readings above U or unclear (%)",
+    "ylim": [
+     0.0,
+     50.0
+    ],
+    "yscale": "linear"
+   },
+   {
+    "data": [
+     {
+      "kind": "line",
+      "n": 262,
+      "sha256": "3b0bce5d5773337e4d17f553d92020bbcac7c979ba88fa89f0529b8749a043b7"
+     },
+     {
+      "kind": "line",
+      "n": 262,
+      "sha256": "39346a1885ace199ce5563cdf5c73ab4e2001b07a5c5b5f3e759374ad2675a80"
+     },
+     {
+      "kind": "line",
+      "n": 2,
+      "sha256": "16600bceb28a4268bc7aa5c2a36fde36434ff29b9151043214cc76d2827be0f2"
+     },
+     {
+      "kind": "FillBetweenPolyCollection",
+      "n": 773,
+      "sha256": "3c8c1b6278ce90570572b72b08ae537701b13d387ceb76644328d86edb3df534"
+     },
+     {
+      "kind": "FillBetweenPolyCollection",
+      "n": 1049,
+      "sha256": "b6221a4f980efca044f395a39e5f46a1ce7f77195df30acc27cb9fc394a8e6bb"
+     },
+     {
+      "kind": "PathCollection",
+      "n": 5347,
+      "sha256": "e9ec3ca5115b2ea633f28e60d9abea7ecfbda7f78e0072ee1f9548cc697df338"
+     },
+     {
+      "kind": "PathCollection",
+      "n": 34,
+      "sha256": "818396915b91a5f882d438e25e6e3f05a165ac7da2ae4dc6c6ac0bcc27adc411"
+     },
+     {
+      "kind": "PathCollection",
+      "n": 208,
+      "sha256": "93a60447946975f62fe83e18b2ad33033bbccc13a83ff080314bfdea91668cf9"
+     }
+    ],
+    "texts": [
+     "72",
+     "B",
+     "$\\mathdefault{10^{0}}$",
+     "$\\mathdefault{10^{1}}$",
+     "$\\mathdefault{10^{2}}$",
+     "$\\mathdefault{10^{3}}$",
+     "$\\mathdefault{10^{4}}$"
+    ],
+    "title": "P95",
+    "xlabel": "Isolates in group (n)",
+    "xlim": [
+     2.0,
+     2000.0
+    ],
+    "xscale": "log",
+    "ylabel": "",
+    "ylim": [
+     0.0,
+     50.0
+    ],
+    "yscale": "linear"
+   },
+   {
+    "data": [
+     {
+      "kind": "line",
+      "n": 262,
+      "sha256": "44b3b4d46a50c86a643fdc87c22f7ada0722cc86058584e8bd194129f930f3ae"
+     },
+     {
+      "kind": "line",
+      "n": 262,
+      "sha256": "c1901d4c5a07be0dae82a6601e370821c5ab1bb57f5106bf8ec26804faaaf9c2"
+     },
+     {
+      "kind": "line",
+      "n": 2,
+      "sha256": "28f84a3c1939c91c9878838dc2241403febbf818e593c86ecae7a5c6a0ef3eea"
+     },
+     {
+      "kind": "FillBetweenPolyCollection",
+      "n": 393,
+      "sha256": "f2550115ecab33f87ab3e37da82b1a31dff43e442407c5863c333d613e158704"
+     },
+     {
+      "kind": "FillBetweenPolyCollection",
+      "n": 1049,
+      "sha256": "e9cd8187713097b62264ec1dc09a25a98191fc7606fc9a0bef5f96aaae9d7f13"
+     },
+     {
+      "kind": "PathCollection",
+      "n": 5347,
+      "sha256": "e9ec3ca5115b2ea633f28e60d9abea7ecfbda7f78e0072ee1f9548cc697df338"
+     },
+     {
+      "kind": "PathCollection",
+      "n": 34,
+      "sha256": "818396915b91a5f882d438e25e6e3f05a165ac7da2ae4dc6c6ac0bcc27adc411"
+     },
+     {
+      "kind": "PathCollection",
+      "n": 208,
+      "sha256": "93a60447946975f62fe83e18b2ad33033bbccc13a83ff080314bfdea91668cf9"
+     }
+    ],
+    "texts": [
+     "368",
+     "C",
+     "$\\mathdefault{10^{0}}$",
+     "$\\mathdefault{10^{1}}$",
+     "$\\mathdefault{10^{2}}$",
+     "$\\mathdefault{10^{3}}$",
+     "$\\mathdefault{10^{4}}$"
+    ],
+    "title": "P99",
+    "xlabel": "Isolates in group (n)",
+    "xlim": [
+     2.0,
+     2000.0
+    ],
+    "xscale": "log",
+    "ylabel": "",
+    "ylim": [
+     0.0,
+     50.0
+    ],
+    "yscale": "linear"
+   }
+  ]
+ },
+ "Fig3": {
+  "legend_texts": [
+   "within the panel",
+   "unresolved: too few isolates",
+   "unresolved: readings above U",
+   "above the panel",
+   "as reported",
+   "unclear readings counted"
+  ],
+  "max_font_pt": 9.0,
+  "min_font_pt": 8.0,
+  "panels": [
+   {
+    "data": [
+     {
+      "kind": "bars",
+      "n": 36,
+      "sha256": "7d7c461ebf3ac6f8b6985c809ee5b5b34060aeb891846c9942e736b67a1cea29"
+     }
+    ],
+    "texts": [
+     "44",
+     "28",
+     "9",
+     "19",
+     "30",
+     "33",
+     "11",
+     "25",
+     "59",
+     "38",
+     "56",
+     "21",
+     "24",
+     "47",
+     "21",
+     "32",
+     "53",
+     "47",
+     "67",
+     "9",
+     "19",
+     "50",
+     "11",
+     "11",
+     "28",
+     "20",
+     "17",
+     "17",
+     "46",
+     "A",
+     "$\\mathdefault{0}$",
+     "$\\mathdefault{20}$",
+     "$\\mathdefault{40}$",
+     "$\\mathdefault{60}$",
+     "$\\mathdefault{80}$",
+     "$\\mathdefault{100}$",
+     "NARMS  MIC90",
+     "NARMS  P95",
+     "NARMS  P99",
+     "Spain  MIC90",
+     "Spain  P95",
+     "Spain  P99",
+     "CRyPTIC  MIC90",
+     "CRyPTIC  P95",
+     "CRyPTIC  P99"
+    ],
+    "title": "",
+    "xlabel": "Groups (%)",
+    "xlim": [
+     0.0,
+     100.0
+    ],
+    "xscale": "linear",
+    "ylabel": "",
+    "ylim": [
+     -10.5,
+     0.7
+    ],
+    "yscale": "linear"
+   },
+   {
+    "data": [
+     {
+      "kind": "line",
+      "n": 1,
+      "sha256": "aba9bd7253d07e8d0bc07aa73d3e6215bac12f5d01af252472a4d0840f2d1459"
+     },
+     {
+      "kind": "line",
+      "n": 1,
+      "sha256": "cf00ddff4b2d18bae1a421eb4a00ea28eb98dd7061b6088905327be9b77590b2"
+     },
+     {
+      "kind": "line",
+      "n": 1,
+      "sha256": "f61bb796aebb395601ea54955e91c7c8528763389652c69f6404fa79e03ea82d"
+     },
+     {
+      "kind": "line",
+      "n": 1,
+      "sha256": "0fb6e997d8821beb0f4ff7ff76c1f61cbb95d21d19ef5dc10539e25afd4dc26f"
+     },
+     {
+      "kind": "line",
+      "n": 1,
+      "sha256": "687531f1cdde83071829f47fcf7361b6dd555009b31970d6f772e874d12e9555"
+     },
+     {
+      "kind": "line",
+      "n": 1,
+      "sha256": "d40b090e2e32054c5d64187c2d4a27b13cd05acb3da084b50b5b45a248767a93"
+     },
+     {
+      "kind": "line",
+      "n": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+     },
+     {
+      "kind": "line",
+      "n": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+     }
+    ],
+    "texts": [
+     "140",
+     "132",
+     "103",
+     "96",
+     "41",
+     "31",
+     "B",
+     "$\\mathdefault{0}$",
+     "$\\mathdefault{25}$",
+     "$\\mathdefault{50}$",
+     "$\\mathdefault{75}$",
+     "$\\mathdefault{100}$",
+     "$\\mathdefault{125}$",
+     "$\\mathdefault{150}$",
+     "$\\mathdefault{175}$",
+     "MIC90",
+     "P95",
+     "P99"
+    ],
+    "title": "",
+    "xlabel": "CRyPTIC groups with percentile in panel",
+    "xlim": [
+     0.0,
+     160.0
+    ],
+    "xscale": "linear",
+    "ylabel": "",
+    "ylim": [
+     2.6,
+     -0.6
+    ],
+    "yscale": "linear"
+   },
+   {
+    "data": [
+     {
+      "kind": "line",
+      "n": 7,
+      "sha256": "491d1b74890df220c49603533bcf394d4b0e44205538e1ca61f4577032bd33b1"
+     },
+     {
+      "kind": "line",
+      "n": 7,
+      "sha256": "48dc7dca3e5895b7a99cce4961a9968de5a9dfbd5f8c10e6d7bf71fa6b803dbb"
+     },
+     {
+      "kind": "line",
+      "n": 7,
+      "sha256": "4769699dbdc2bad613f671d3daadca7cbf6b7896d6eb836d9cd9ef6ee5d6d11c"
+     }
+    ],
+    "texts": [
+     "2% above U",
+     "4% above U",
+     "6% above U",
+     "n = 170",
+     "C",
+     "$\\mathdefault{0}$",
+     "$\\mathdefault{1}$",
+     "$\\mathdefault{2}$",
+     "$\\mathdefault{3}$",
+     "$\\mathdefault{4}$",
+     "$\\mathdefault{5}$",
+     "$\\mathdefault{6}$",
+     "$\\mathdefault{0}$",
+     "$\\mathdefault{20}$",
+     "$\\mathdefault{40}$",
+     "$\\mathdefault{60}$",
+     "$\\mathdefault{80}$",
+     "$\\mathdefault{100}$"
+    ],
+    "title": "",
+    "xlabel": "Unclear readings at the top well",
+    "xlim": [
+     -0.3,
+     6.3
+    ],
+    "xscale": "linear",
+    "ylabel": "MIC90 confirmed in panel (%)",
+    "ylim": [
+     0.0,
+     100.0
+    ],
+    "yscale": "linear"
+   }
+  ]
+ },
+ "Fig4": {
+  "legend_texts": [
+   "NARMS",
+   "CRyPTIC"
+  ],
+  "max_font_pt": 9.0,
+  "min_font_pt": 8.0,
+  "panels": [
+   {
+    "data": [
+     {
+      "kind": "line",
+      "n": 5,
+      "sha256": "ed34ed6cb757ea4656b34efb2c21dd6ebcd9850a4422318d8786237c2c715051"
+     },
+     {
+      "kind": "line",
+      "n": 5,
+      "sha256": "48b23dee4038cb6e7e6ea699df07a2cd0fa559798711bfd611c555f84ef89908"
+     },
+     {
+      "kind": "line",
+      "n": 5,
+      "sha256": "a0fd66649d67cf8d3cd7b0936ae37f1cec4afe4ad68626f16fc99f040cb6163c"
+     },
+     {
+      "kind": "line",
+      "n": 5,
+      "sha256": "24f05063b3790903fa53aada78bd31e9a09acc3632f3bbcd2c9f969300381efc"
+     },
+     {
+      "kind": "line",
+      "n": 4,
+      "sha256": "c1a70b007ee9e2628e40cef210ff6ee8491521c6918a86b597621d9417a53ae6"
+     },
+     {
+      "kind": "line",
+      "n": 4,
+      "sha256": "58674f0bc0e995d17359a011f2779709dda7bd0833e14c5991b4f1267df4a963"
+     },
+     {
+      "kind": "line",
+      "n": 4,
+      "sha256": "fbd93a23ddf87d2fd5837d7a5ed74c28e0ae7e7df348a277737681bb129ca9ab"
+     },
+     {
+      "kind": "line",
+      "n": 4,
+      "sha256": "9feddaca17c35791110f7760b75a9737956ee7c27d50d26aa2176d2a3968a583"
+     }
+    ],
+    "texts": [
+     ">U replaced by U",
+     "sample percentile",
+     "rule: single wrong category",
+     "rule: interval misses the category",
+     "A",
+     "36",
+     "50",
+     "100",
+     "170",
+     "300",
+     "0.1",
+     "1",
+     "10",
+     "100"
+    ],
+    "title": "",
+    "xlabel": "Isolates tested (n)",
+    "xlim": [
+     30.0,
+     340.0
+    ],
+    "xscale": "log",
+    "ylabel": "Wrong MIC90 category (%)",
+    "ylim": [
+     0.03,
+     100.0
+    ],
+    "yscale": "log"
+   },
+   {
+    "data": [
+     {
+      "kind": "line",
+      "n": 5,
+      "sha256": "87650c7f4e6628cc1c77677713bd22dd2552a5dfeff658226b2b49b1273d7d94"
+     },
+     {
+      "kind": "line",
+      "n": 4,
+      "sha256": "c3b0f07b12e81104b1857f02644a1f0d3ebb8e42c9138d0887f8a982a3b64cae"
+     }
+    ],
+    "texts": [
+     "B",
+     "36",
+     "50",
+     "100",
+     "170",
+     "300",
+     "$\\mathdefault{0}$",
+     "$\\mathdefault{20}$",
+     "$\\mathdefault{40}$",
+     "$\\mathdefault{60}$",
+     "$\\mathdefault{80}$",
+     "$\\mathdefault{100}$"
+    ],
+    "title": "",
+    "xlabel": "Isolates tested (n)",
+    "xlim": [
+     30.0,
+     340.0
+    ],
+    "xscale": "log",
+    "ylabel": "Rule gives the population\ncategory alone (%)",
+    "ylim": [
+     0.0,
+     100.0
+    ],
+    "yscale": "linear"
+   }
+  ]
+ },
+ "Fig5": {
+  "legend_texts": [
+   "all groups, virtual ceilings",
+   "real panel changes",
+   "stayed outside",
+   "entered the panel",
+   "minimum share required"
+  ],
+  "max_font_pt": 9.0,
+  "min_font_pt": 8.0,
+  "panels": [
+   {
+    "data": [
+     {
+      "kind": "line",
+      "n": 3,
+      "sha256": "aecd2e46d63697f63b1ea447bbe0dcdf83903dcc4112622c548da575f6d5dada"
+     },
+     {
+      "kind": "line",
+      "n": 2,
+      "sha256": "03af1f08c38814c89b5445c1ce4cfa5054bfebcfdcb270916398193f808c3f07"
+     },
+     {
+      "kind": "line",
+      "n": 3,
+      "sha256": "72291654d807e3efa808c81b34bab950bd61d7b5642447e68af138d7d1719e42"
+     },
+     {
+      "kind": "line",
+      "n": 3,
+      "sha256": "f4deb99a43f740f0b60026dd39cd6cf0a69284874a3fba1152c745eb08bfceb2"
+     },
+     {
+      "kind": "line",
+      "n": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+     },
+     {
+      "kind": "line",
+      "n": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+     }
+    ],
+    "texts": [
+     "184/536",
+     "349/622",
+     "286/468",
+     "6/7",
+     "4/5",
+     "39/1082",
+     "272/1330",
+     "1022/2134",
+     "0/8",
+     "0/1",
+     "4/6",
+     "unresolved,\n36 or more isolates",
+     "above the panel",
+     "A",
+     "+1",
+     "+2",
+     "+3",
+     "$\\mathdefault{\u221220}$",
+     "$\\mathdefault{0}$",
+     "$\\mathdefault{20}$",
+     "$\\mathdefault{40}$",
+     "$\\mathdefault{60}$",
+     "$\\mathdefault{80}$",
+     "$\\mathdefault{100}$",
+     "$\\mathdefault{120}$"
+    ],
+    "title": "",
+    "xlabel": "Doubling dilutions added",
+    "xlim": [
+     0.55,
+     3.95
+    ],
+    "xscale": "linear",
+    "ylabel": "MIC90 within the panel after extension (%)",
+    "ylim": [
+     -4.0,
+     104.0
+    ],
+    "yscale": "linear"
+   },
+   {
+    "data": [
+     {
+      "kind": "line",
+      "n": 284,
+      "sha256": "c97472bef98051932a63292b72f2955ccf31f625db81e7e3a0255c1b6412998b"
+     },
+     {
+      "kind": "PathCollection",
+      "n": 1043,
+      "sha256": "023317e274deb36324b8af314f4b16fdd20ce0f8bb4950934ff8f87d42d22e7f"
+     },
+     {
+      "kind": "PathCollection",
+      "n": 39,
+      "sha256": "715cf76d116524abc08e4d5e7ef5cd1744a057e7a67c74263b8b22d30b802199"
+     }
+    ],
+    "texts": [
+     "B",
+     "$\\mathdefault{10^{1}}$",
+     "$\\mathdefault{10^{2}}$",
+     "$\\mathdefault{10^{3}}$",
+     "$\\mathdefault{10^{4}}$",
+     "$\\mathdefault{\u221220}$",
+     "$\\mathdefault{0}$",
+     "$\\mathdefault{20}$",
+     "$\\mathdefault{40}$",
+     "$\\mathdefault{60}$",
+     "$\\mathdefault{80}$",
+     "$\\mathdefault{100}$",
+     "$\\mathdefault{120}$"
+    ],
+    "title": "",
+    "xlabel": "Isolates in group (n)",
+    "xlim": [
+     30.0,
+     2000.0
+    ],
+    "xscale": "log",
+    "ylabel": "Readings above U in the added dilution (%)",
+    "ylim": [
+     -3.0,
+     103.0
+    ],
+    "yscale": "linear"
+   }
+  ]
+ }
+}

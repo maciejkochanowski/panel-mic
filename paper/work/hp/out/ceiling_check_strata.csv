@@ -1,0 +1,409 @@
+programme,ceiling,drug,organism,stratum,ceiling_mg_L,old_plate,new_plate,old_above,old_n,new_above,new_n
+CRyPTIC,extended,AMI,M. tuberculosis,site.03,8.0,UKMYC5,UKMYC6,10,92,37,988
+CRyPTIC,extended,AMI,M. tuberculosis,site.05,8.0,UKMYC5,UKMYC6,107,1039,39,1580
+CRyPTIC,extended,AMI,M. tuberculosis,site.06,8.0,UKMYC5,UKMYC6,28,516,46,781
+CRyPTIC,extended,AMI,M. tuberculosis,site.08,8.0,UKMYC5,UKMYC6,2,642,1,638
+CRyPTIC,extended,AMI,M. tuberculosis,site.10,8.0,UKMYC5,UKMYC6,83,764,118,712
+CRyPTIC,extended,AMI,M. tuberculosis,site.14,8.0,UKMYC5,UKMYC6,1,61,1,263
+CRyPTIC,extended,EMB,M. tuberculosis,site.03,8.0,UKMYC5,UKMYC6,0,93,24,986
+CRyPTIC,extended,EMB,M. tuberculosis,site.05,8.0,UKMYC5,UKMYC6,104,1038,40,1559
+CRyPTIC,extended,EMB,M. tuberculosis,site.06,8.0,UKMYC5,UKMYC6,23,533,35,804
+CRyPTIC,extended,EMB,M. tuberculosis,site.08,8.0,UKMYC5,UKMYC6,8,643,49,619
+CRyPTIC,extended,EMB,M. tuberculosis,site.10,8.0,UKMYC5,UKMYC6,43,772,86,769
+CRyPTIC,extended,EMB,M. tuberculosis,site.14,8.0,UKMYC5,UKMYC6,0,62,6,268
+CRyPTIC,extended,INH,M. tuberculosis,site.03,1.6,UKMYC5,UKMYC6,31,93,253,985
+CRyPTIC,extended,INH,M. tuberculosis,site.05,1.6,UKMYC5,UKMYC6,248,1036,258,1539
+CRyPTIC,extended,INH,M. tuberculosis,site.06,1.6,UKMYC5,UKMYC6,273,527,305,778
+CRyPTIC,extended,INH,M. tuberculosis,site.08,1.6,UKMYC5,UKMYC6,87,639,247,633
+CRyPTIC,extended,INH,M. tuberculosis,site.10,1.6,UKMYC5,UKMYC6,195,759,305,755
+CRyPTIC,extended,INH,M. tuberculosis,site.14,1.6,UKMYC5,UKMYC6,4,61,75,264
+CRyPTIC,extended,LZD,M. tuberculosis,site.03,2.0,UKMYC5,UKMYC6,0,93,6,998
+CRyPTIC,extended,LZD,M. tuberculosis,site.05,2.0,UKMYC5,UKMYC6,0,1040,0,1578
+CRyPTIC,extended,LZD,M. tuberculosis,site.06,2.0,UKMYC5,UKMYC6,3,532,6,806
+CRyPTIC,extended,LZD,M. tuberculosis,site.08,2.0,UKMYC5,UKMYC6,0,642,1,635
+CRyPTIC,extended,LZD,M. tuberculosis,site.10,2.0,UKMYC5,UKMYC6,7,762,13,759
+CRyPTIC,extended,LZD,M. tuberculosis,site.14,2.0,UKMYC5,UKMYC6,0,62,2,270
+CRyPTIC,extended,RIF,M. tuberculosis,site.03,4.0,UKMYC5,UKMYC6,65,92,332,988
+CRyPTIC,extended,RIF,M. tuberculosis,site.05,4.0,UKMYC5,UKMYC6,410,1038,399,1553
+CRyPTIC,extended,RIF,M. tuberculosis,site.06,4.0,UKMYC5,UKMYC6,324,529,302,793
+CRyPTIC,extended,RIF,M. tuberculosis,site.08,4.0,UKMYC5,UKMYC6,23,641,175,627
+CRyPTIC,extended,RIF,M. tuberculosis,site.10,4.0,UKMYC5,UKMYC6,237,764,323,755
+CRyPTIC,extended,RIF,M. tuberculosis,site.14,4.0,UKMYC5,UKMYC6,3,62,65,265
+CRyPTIC,unchanged,ETH,M. tuberculosis,site.03,8.0,UKMYC5,UKMYC6,16,91,38,995
+CRyPTIC,unchanged,ETH,M. tuberculosis,site.05,8.0,UKMYC5,UKMYC6,78,1035,124,1581
+CRyPTIC,unchanged,ETH,M. tuberculosis,site.06,8.0,UKMYC5,UKMYC6,35,530,80,805
+CRyPTIC,unchanged,ETH,M. tuberculosis,site.08,8.0,UKMYC5,UKMYC6,33,639,33,636
+CRyPTIC,unchanged,ETH,M. tuberculosis,site.10,8.0,UKMYC5,UKMYC6,67,731,48,767
+CRyPTIC,unchanged,ETH,M. tuberculosis,site.14,8.0,UKMYC5,UKMYC6,0,61,25,270
+CRyPTIC,unchanged,KAN,M. tuberculosis,site.03,16.0,UKMYC5,UKMYC6,12,90,42,996
+CRyPTIC,unchanged,KAN,M. tuberculosis,site.05,16.0,UKMYC5,UKMYC6,112,1032,44,1579
+CRyPTIC,unchanged,KAN,M. tuberculosis,site.06,16.0,UKMYC5,UKMYC6,28,522,49,803
+CRyPTIC,unchanged,KAN,M. tuberculosis,site.08,16.0,UKMYC5,UKMYC6,1,643,1,638
+CRyPTIC,unchanged,KAN,M. tuberculosis,site.10,16.0,UKMYC5,UKMYC6,86,751,108,770
+CRyPTIC,unchanged,KAN,M. tuberculosis,site.14,16.0,UKMYC5,UKMYC6,1,61,1,265
+CRyPTIC,unchanged,LEV,M. tuberculosis,site.03,8.0,UKMYC5,UKMYC6,1,93,3,997
+CRyPTIC,unchanged,LEV,M. tuberculosis,site.05,8.0,UKMYC5,UKMYC6,20,1036,16,1585
+CRyPTIC,unchanged,LEV,M. tuberculosis,site.06,8.0,UKMYC5,UKMYC6,8,533,22,808
+CRyPTIC,unchanged,LEV,M. tuberculosis,site.08,8.0,UKMYC5,UKMYC6,0,640,2,637
+CRyPTIC,unchanged,LEV,M. tuberculosis,site.10,8.0,UKMYC5,UKMYC6,28,760,16,748
+CRyPTIC,unchanged,LEV,M. tuberculosis,site.14,8.0,UKMYC5,UKMYC6,0,59,0,266
+CRyPTIC,unchanged,MXF,M. tuberculosis,site.03,4.0,UKMYC5,UKMYC6,4,91,14,997
+CRyPTIC,unchanged,MXF,M. tuberculosis,site.05,4.0,UKMYC5,UKMYC6,40,1038,40,1583
+CRyPTIC,unchanged,MXF,M. tuberculosis,site.06,4.0,UKMYC5,UKMYC6,10,534,29,805
+CRyPTIC,unchanged,MXF,M. tuberculosis,site.08,4.0,UKMYC5,UKMYC6,3,643,3,637
+CRyPTIC,unchanged,MXF,M. tuberculosis,site.10,4.0,UKMYC5,UKMYC6,51,763,63,769
+CRyPTIC,unchanged,MXF,M. tuberculosis,site.14,4.0,UKMYC5,UKMYC6,0,61,3,265
+CRyPTIC,unchanged,RFB,M. tuberculosis,site.03,2.0,UKMYC5,UKMYC6,26,93,290,993
+CRyPTIC,unchanged,RFB,M. tuberculosis,site.05,2.0,UKMYC5,UKMYC6,206,1038,254,1562
+CRyPTIC,unchanged,RFB,M. tuberculosis,site.06,2.0,UKMYC5,UKMYC6,239,525,269,782
+CRyPTIC,unchanged,RFB,M. tuberculosis,site.08,2.0,UKMYC5,UKMYC6,10,642,168,634
+CRyPTIC,unchanged,RFB,M. tuberculosis,site.10,2.0,UKMYC5,UKMYC6,149,763,193,782
+CRyPTIC,unchanged,RFB,M. tuberculosis,site.14,2.0,UKMYC5,UKMYC6,3,59,63,266
+NARMS,extended,AMI,E. coli,Retail Chickens|2003->2004,4.0,CMV7CNCD,CMV1AGNF,13,396,12,399
+NARMS,extended,AMI,E. coli,Retail Ground Beef|2003->2004,4.0,CMV7CNCD,CMV1AGNF,3,310,7,338
+NARMS,extended,AMI,E. coli,Retail Ground Turkey|2003->2004,4.0,CMV7CNCD,CMV1AGNF,6,333,9,375
+NARMS,extended,AMI,E. coli,Retail Pork Chops|2003->2004,4.0,CMV7CNCD,CMV1AGNF,13,218,4,232
+NARMS,extended,AMI,Salmonella,Retail Chickens|2003->2004,4.0,CMV7CNCD,CMV1AGNF,0,83,0,157
+NARMS,extended,AMI,Salmonella,Retail Ground Beef|2003->2004,4.0,CMV7CNCD,CMV1AGNF,0,10,0,14
+NARMS,extended,AMI,Salmonella,Retail Ground Turkey|2003->2004,4.0,CMV7CNCD,CMV1AGNF,0,114,0,142
+NARMS,extended,AMI,Salmonella,Retail Pork Chops|2003->2004,4.0,CMV7CNCD,CMV1AGNF,0,5,0,11
+NARMS,extended,FOX,E. coli,Retail Chickens|2003->2004,16.0,CMV7CNCD,CMV1AGNF,37,396,33,399
+NARMS,extended,FOX,E. coli,Retail Ground Beef|2003->2004,16.0,CMV7CNCD,CMV1AGNF,1,310,4,338
+NARMS,extended,FOX,E. coli,Retail Ground Turkey|2003->2004,16.0,CMV7CNCD,CMV1AGNF,4,333,17,375
+NARMS,extended,FOX,E. coli,Retail Pork Chops|2003->2004,16.0,CMV7CNCD,CMV1AGNF,5,218,5,232
+NARMS,extended,FOX,Salmonella,Retail Chickens|2003->2004,16.0,CMV7CNCD,CMV1AGNF,21,83,39,157
+NARMS,extended,FOX,Salmonella,Retail Ground Beef|2003->2004,16.0,CMV7CNCD,CMV1AGNF,4,10,2,14
+NARMS,extended,FOX,Salmonella,Retail Ground Turkey|2003->2004,16.0,CMV7CNCD,CMV1AGNF,3,114,7,142
+NARMS,extended,FOX,Salmonella,Retail Pork Chops|2003->2004,16.0,CMV7CNCD,CMV1AGNF,1,5,0,11
+NARMS,extended,AZI,E. coli,Retail Chickens|2014->2016,16.0,CMV3AGNF,CMV4AGNF,1,317,0,211
+NARMS,extended,AZI,E. coli,Retail Ground Beef|2014->2016,16.0,CMV3AGNF,CMV4AGNF,0,205,0,174
+NARMS,extended,AZI,E. coli,Retail Ground Turkey|2014->2016,16.0,CMV3AGNF,CMV4AGNF,0,397,2,331
+NARMS,extended,AZI,E. coli,Retail Pork Chops|2014->2016,16.0,CMV3AGNF,CMV4AGNF,0,205,0,137
+NARMS,extended,AZI,Salmonella,Retail Chickens|2014->2016,16.0,CMV3AGNF,CMV4AGNF,0,143,0,241
+NARMS,extended,AZI,Salmonella,Retail Ground Beef|2014->2016,16.0,CMV3AGNF,CMV4AGNF,0,13,0,8
+NARMS,extended,AZI,Salmonella,Retail Ground Turkey|2014->2016,16.0,CMV3AGNF,CMV4AGNF,0,86,0,152
+NARMS,extended,AZI,Salmonella,Retail Pork Chops|2014->2016,16.0,CMV3AGNF,CMV4AGNF,0,20,0,18
+NARMS,extended,CHL,E. faecalis,Retail Chickens|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,204,2,53
+NARMS,extended,CHL,E. faecalis,Retail Ground Beef|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,277,2,270
+NARMS,extended,CHL,E. faecalis,Retail Ground Turkey|2012->2018,32.0,CMV3AGPF,CMV4AGP,1,384,0,114
+NARMS,extended,CHL,E. faecalis,Retail Pork Chops|2012->2018,32.0,CMV3AGPF,CMV4AGP,6,350,6,261
+NARMS,extended,CHL,E. faecium,Retail Chickens|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,235,0,47
+NARMS,extended,CHL,E. faecium,Retail Ground Beef|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,91,0,65
+NARMS,extended,CHL,E. faecium,Retail Ground Turkey|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,73,0,19
+NARMS,extended,CHL,E. faecium,Retail Pork Chops|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,52,0,57
+NARMS,extended,CHL,E. hirae,Retail Chickens|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,10,0,7
+NARMS,extended,CHL,E. hirae,Retail Ground Beef|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,57,0,32
+NARMS,extended,CHL,E. hirae,Retail Pork Chops|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,5,0,2
+NARMS,extended,CIP,E. faecalis,Retail Chickens|2012->2018,4.0,CMV3AGPF,CMV4AGP,0,204,0,53
+NARMS,extended,CIP,E. faecalis,Retail Ground Beef|2012->2018,4.0,CMV3AGPF,CMV4AGP,0,277,0,270
+NARMS,extended,CIP,E. faecalis,Retail Ground Turkey|2012->2018,4.0,CMV3AGPF,CMV4AGP,0,384,0,114
+NARMS,extended,CIP,E. faecalis,Retail Pork Chops|2012->2018,4.0,CMV3AGPF,CMV4AGP,0,350,0,261
+NARMS,extended,CIP,E. faecium,Retail Chickens|2012->2018,4.0,CMV3AGPF,CMV4AGP,11,235,3,47
+NARMS,extended,CIP,E. faecium,Retail Ground Beef|2012->2018,4.0,CMV3AGPF,CMV4AGP,0,91,2,65
+NARMS,extended,CIP,E. faecium,Retail Ground Turkey|2012->2018,4.0,CMV3AGPF,CMV4AGP,4,73,0,19
+NARMS,extended,CIP,E. faecium,Retail Pork Chops|2012->2018,4.0,CMV3AGPF,CMV4AGP,0,52,0,57
+NARMS,extended,CIP,E. hirae,Retail Chickens|2012->2018,4.0,CMV3AGPF,CMV4AGP,0,10,0,7
+NARMS,extended,CIP,E. hirae,Retail Ground Beef|2012->2018,4.0,CMV3AGPF,CMV4AGP,0,57,0,32
+NARMS,extended,CIP,E. hirae,Retail Pork Chops|2012->2018,4.0,CMV3AGPF,CMV4AGP,0,5,0,2
+NARMS,extended,NIT,E. faecalis,Retail Chickens|2012->2018,64.0,CMV3AGPF,CMV4AGP,0,204,0,53
+NARMS,extended,NIT,E. faecalis,Retail Ground Beef|2012->2018,64.0,CMV3AGPF,CMV4AGP,0,277,0,270
+NARMS,extended,NIT,E. faecalis,Retail Ground Turkey|2012->2018,64.0,CMV3AGPF,CMV4AGP,0,384,0,114
+NARMS,extended,NIT,E. faecalis,Retail Pork Chops|2012->2018,64.0,CMV3AGPF,CMV4AGP,1,350,0,261
+NARMS,extended,NIT,E. faecium,Retail Chickens|2012->2018,64.0,CMV3AGPF,CMV4AGP,86,235,0,47
+NARMS,extended,NIT,E. faecium,Retail Ground Beef|2012->2018,64.0,CMV3AGPF,CMV4AGP,20,91,0,65
+NARMS,extended,NIT,E. faecium,Retail Ground Turkey|2012->2018,64.0,CMV3AGPF,CMV4AGP,29,73,0,19
+NARMS,extended,NIT,E. faecium,Retail Pork Chops|2012->2018,64.0,CMV3AGPF,CMV4AGP,3,52,0,57
+NARMS,extended,NIT,E. hirae,Retail Chickens|2012->2018,64.0,CMV3AGPF,CMV4AGP,1,10,0,7
+NARMS,extended,NIT,E. hirae,Retail Ground Beef|2012->2018,64.0,CMV3AGPF,CMV4AGP,1,57,0,32
+NARMS,extended,NIT,E. hirae,Retail Pork Chops|2012->2018,64.0,CMV3AGPF,CMV4AGP,0,5,0,2
+NARMS,unchanged,AMC,E. coli,Retail Chickens|2014->2016,32.0,CMV3AGNF,CMV4AGNF,15,317,4,211
+NARMS,unchanged,AMP,E. coli,Retail Chickens|2014->2016,32.0,CMV3AGNF,CMV4AGNF,55,317,31,211
+NARMS,unchanged,AXO,E. coli,Retail Chickens|2014->2016,64.0,CMV3AGNF,CMV4AGNF,0,317,0,211
+NARMS,unchanged,CHL,E. coli,Retail Chickens|2014->2016,32.0,CMV3AGNF,CMV4AGNF,0,317,3,211
+NARMS,unchanged,CIP,E. coli,Retail Chickens|2014->2016,4.0,CMV3AGNF,CMV4AGNF,0,317,0,211
+NARMS,unchanged,COT,E. coli,Retail Chickens|2014->2016,4.0,CMV3AGNF,CMV4AGNF,16,317,7,211
+NARMS,unchanged,FIS,E. coli,Retail Chickens|2014->2016,256.0,CMV3AGNF,CMV4AGNF,141,317,74,211
+NARMS,unchanged,FOX,E. coli,Retail Chickens|2014->2016,32.0,CMV3AGNF,CMV4AGNF,19,317,12,211
+NARMS,unchanged,GEN,E. coli,Retail Chickens|2014->2016,16.0,CMV3AGNF,CMV4AGNF,90,317,39,211
+NARMS,unchanged,NAL,E. coli,Retail Chickens|2014->2016,32.0,CMV3AGNF,CMV4AGNF,4,317,7,211
+NARMS,unchanged,STR,E. coli,Retail Chickens|2014->2016,64.0,CMV3AGNF,CMV4AGNF,63,317,27,211
+NARMS,unchanged,TET,E. coli,Retail Chickens|2014->2016,32.0,CMV3AGNF,CMV4AGNF,129,317,83,211
+NARMS,unchanged,AMC,E. coli,Retail Ground Beef|2014->2016,32.0,CMV3AGNF,CMV4AGNF,1,205,0,174
+NARMS,unchanged,AMP,E. coli,Retail Ground Beef|2014->2016,32.0,CMV3AGNF,CMV4AGNF,9,205,11,174
+NARMS,unchanged,AXO,E. coli,Retail Ground Beef|2014->2016,64.0,CMV3AGNF,CMV4AGNF,0,205,0,174
+NARMS,unchanged,CHL,E. coli,Retail Ground Beef|2014->2016,32.0,CMV3AGNF,CMV4AGNF,1,205,9,174
+NARMS,unchanged,CIP,E. coli,Retail Ground Beef|2014->2016,4.0,CMV3AGNF,CMV4AGNF,0,205,0,174
+NARMS,unchanged,COT,E. coli,Retail Ground Beef|2014->2016,4.0,CMV3AGNF,CMV4AGNF,2,205,2,174
+NARMS,unchanged,FIS,E. coli,Retail Ground Beef|2014->2016,256.0,CMV3AGNF,CMV4AGNF,16,205,17,174
+NARMS,unchanged,FOX,E. coli,Retail Ground Beef|2014->2016,32.0,CMV3AGNF,CMV4AGNF,1,205,1,174
+NARMS,unchanged,GEN,E. coli,Retail Ground Beef|2014->2016,16.0,CMV3AGNF,CMV4AGNF,1,205,0,174
+NARMS,unchanged,NAL,E. coli,Retail Ground Beef|2014->2016,32.0,CMV3AGNF,CMV4AGNF,0,205,0,174
+NARMS,unchanged,STR,E. coli,Retail Ground Beef|2014->2016,64.0,CMV3AGNF,CMV4AGNF,7,205,9,174
+NARMS,unchanged,TET,E. coli,Retail Ground Beef|2014->2016,32.0,CMV3AGNF,CMV4AGNF,40,205,36,174
+NARMS,unchanged,AMC,E. coli,Retail Ground Turkey|2014->2016,32.0,CMV3AGNF,CMV4AGNF,13,397,4,331
+NARMS,unchanged,AMP,E. coli,Retail Ground Turkey|2014->2016,32.0,CMV3AGNF,CMV4AGNF,226,397,169,331
+NARMS,unchanged,AXO,E. coli,Retail Ground Turkey|2014->2016,64.0,CMV3AGNF,CMV4AGNF,1,397,1,331
+NARMS,unchanged,CHL,E. coli,Retail Ground Turkey|2014->2016,32.0,CMV3AGNF,CMV4AGNF,14,397,11,331
+NARMS,unchanged,CIP,E. coli,Retail Ground Turkey|2014->2016,4.0,CMV3AGNF,CMV4AGNF,0,397,3,331
+NARMS,unchanged,COT,E. coli,Retail Ground Turkey|2014->2016,4.0,CMV3AGNF,CMV4AGNF,10,397,14,331
+NARMS,unchanged,FIS,E. coli,Retail Ground Turkey|2014->2016,256.0,CMV3AGNF,CMV4AGNF,178,397,134,331
+NARMS,unchanged,FOX,E. coli,Retail Ground Turkey|2014->2016,32.0,CMV3AGNF,CMV4AGNF,15,397,11,331
+NARMS,unchanged,GEN,E. coli,Retail Ground Turkey|2014->2016,16.0,CMV3AGNF,CMV4AGNF,84,397,62,331
+NARMS,unchanged,NAL,E. coli,Retail Ground Turkey|2014->2016,32.0,CMV3AGNF,CMV4AGNF,6,397,14,331
+NARMS,unchanged,STR,E. coli,Retail Ground Turkey|2014->2016,64.0,CMV3AGNF,CMV4AGNF,132,397,76,331
+NARMS,unchanged,TET,E. coli,Retail Ground Turkey|2014->2016,32.0,CMV3AGNF,CMV4AGNF,278,397,233,331
+NARMS,unchanged,AMC,E. coli,Retail Pork Chops|2014->2016,32.0,CMV3AGNF,CMV4AGNF,4,205,0,137
+NARMS,unchanged,AMP,E. coli,Retail Pork Chops|2014->2016,32.0,CMV3AGNF,CMV4AGNF,24,205,20,137
+NARMS,unchanged,AXO,E. coli,Retail Pork Chops|2014->2016,64.0,CMV3AGNF,CMV4AGNF,0,205,0,137
+NARMS,unchanged,CHL,E. coli,Retail Pork Chops|2014->2016,32.0,CMV3AGNF,CMV4AGNF,2,205,4,137
+NARMS,unchanged,CIP,E. coli,Retail Pork Chops|2014->2016,4.0,CMV3AGNF,CMV4AGNF,1,205,0,137
+NARMS,unchanged,COT,E. coli,Retail Pork Chops|2014->2016,4.0,CMV3AGNF,CMV4AGNF,5,205,7,137
+NARMS,unchanged,FIS,E. coli,Retail Pork Chops|2014->2016,256.0,CMV3AGNF,CMV4AGNF,16,205,19,137
+NARMS,unchanged,FOX,E. coli,Retail Pork Chops|2014->2016,32.0,CMV3AGNF,CMV4AGNF,6,205,0,137
+NARMS,unchanged,GEN,E. coli,Retail Pork Chops|2014->2016,16.0,CMV3AGNF,CMV4AGNF,4,205,2,137
+NARMS,unchanged,NAL,E. coli,Retail Pork Chops|2014->2016,32.0,CMV3AGNF,CMV4AGNF,1,205,0,137
+NARMS,unchanged,STR,E. coli,Retail Pork Chops|2014->2016,64.0,CMV3AGNF,CMV4AGNF,11,205,12,137
+NARMS,unchanged,TET,E. coli,Retail Pork Chops|2014->2016,32.0,CMV3AGNF,CMV4AGNF,86,205,60,137
+NARMS,unchanged,AMC,Salmonella,Retail Chickens|2014->2016,32.0,CMV3AGNF,CMV4AGNF,17,143,13,241
+NARMS,unchanged,AMP,Salmonella,Retail Chickens|2014->2016,32.0,CMV3AGNF,CMV4AGNF,28,143,39,241
+NARMS,unchanged,AXO,Salmonella,Retail Chickens|2014->2016,64.0,CMV3AGNF,CMV4AGNF,0,143,0,241
+NARMS,unchanged,CHL,Salmonella,Retail Chickens|2014->2016,32.0,CMV3AGNF,CMV4AGNF,6,143,6,241
+NARMS,unchanged,CIP,Salmonella,Retail Chickens|2014->2016,4.0,CMV3AGNF,CMV4AGNF,0,143,0,241
+NARMS,unchanged,COT,Salmonella,Retail Chickens|2014->2016,4.0,CMV3AGNF,CMV4AGNF,0,143,5,241
+NARMS,unchanged,FIS,Salmonella,Retail Chickens|2014->2016,256.0,CMV3AGNF,CMV4AGNF,44,143,47,241
+NARMS,unchanged,FOX,Salmonella,Retail Chickens|2014->2016,32.0,CMV3AGNF,CMV4AGNF,6,143,9,241
+NARMS,unchanged,GEN,Salmonella,Retail Chickens|2014->2016,16.0,CMV3AGNF,CMV4AGNF,6,143,5,241
+NARMS,unchanged,NAL,Salmonella,Retail Chickens|2014->2016,32.0,CMV3AGNF,CMV4AGNF,1,143,5,241
+NARMS,unchanged,STR,Salmonella,Retail Chickens|2014->2016,64.0,CMV3AGNF,CMV4AGNF,20,143,20,241
+NARMS,unchanged,TET,Salmonella,Retail Chickens|2014->2016,32.0,CMV3AGNF,CMV4AGNF,68,143,109,241
+NARMS,unchanged,AMC,Salmonella,Retail Ground Beef|2014->2016,32.0,CMV3AGNF,CMV4AGNF,5,13,1,8
+NARMS,unchanged,AMP,Salmonella,Retail Ground Beef|2014->2016,32.0,CMV3AGNF,CMV4AGNF,5,13,1,8
+NARMS,unchanged,AXO,Salmonella,Retail Ground Beef|2014->2016,64.0,CMV3AGNF,CMV4AGNF,0,13,0,8
+NARMS,unchanged,CHL,Salmonella,Retail Ground Beef|2014->2016,32.0,CMV3AGNF,CMV4AGNF,5,13,2,8
+NARMS,unchanged,CIP,Salmonella,Retail Ground Beef|2014->2016,4.0,CMV3AGNF,CMV4AGNF,0,13,0,8
+NARMS,unchanged,COT,Salmonella,Retail Ground Beef|2014->2016,4.0,CMV3AGNF,CMV4AGNF,0,13,1,8
+NARMS,unchanged,FIS,Salmonella,Retail Ground Beef|2014->2016,256.0,CMV3AGNF,CMV4AGNF,5,13,2,8
+NARMS,unchanged,FOX,Salmonella,Retail Ground Beef|2014->2016,32.0,CMV3AGNF,CMV4AGNF,5,13,1,8
+NARMS,unchanged,GEN,Salmonella,Retail Ground Beef|2014->2016,16.0,CMV3AGNF,CMV4AGNF,1,13,0,8
+NARMS,unchanged,NAL,Salmonella,Retail Ground Beef|2014->2016,32.0,CMV3AGNF,CMV4AGNF,1,13,1,8
+NARMS,unchanged,STR,Salmonella,Retail Ground Beef|2014->2016,64.0,CMV3AGNF,CMV4AGNF,4,13,2,8
+NARMS,unchanged,TET,Salmonella,Retail Ground Beef|2014->2016,32.0,CMV3AGNF,CMV4AGNF,5,13,2,8
+NARMS,unchanged,AMC,Salmonella,Retail Ground Turkey|2014->2016,32.0,CMV3AGNF,CMV4AGNF,3,86,5,152
+NARMS,unchanged,AMP,Salmonella,Retail Ground Turkey|2014->2016,32.0,CMV3AGNF,CMV4AGNF,23,86,36,152
+NARMS,unchanged,AXO,Salmonella,Retail Ground Turkey|2014->2016,64.0,CMV3AGNF,CMV4AGNF,0,86,2,152
+NARMS,unchanged,CHL,Salmonella,Retail Ground Turkey|2014->2016,32.0,CMV3AGNF,CMV4AGNF,2,86,3,152
+NARMS,unchanged,CIP,Salmonella,Retail Ground Turkey|2014->2016,4.0,CMV3AGNF,CMV4AGNF,0,86,0,152
+NARMS,unchanged,COT,Salmonella,Retail Ground Turkey|2014->2016,4.0,CMV3AGNF,CMV4AGNF,0,86,2,152
+NARMS,unchanged,FIS,Salmonella,Retail Ground Turkey|2014->2016,256.0,CMV3AGNF,CMV4AGNF,23,86,53,152
+NARMS,unchanged,FOX,Salmonella,Retail Ground Turkey|2014->2016,32.0,CMV3AGNF,CMV4AGNF,4,86,5,152
+NARMS,unchanged,GEN,Salmonella,Retail Ground Turkey|2014->2016,16.0,CMV3AGNF,CMV4AGNF,16,86,18,152
+NARMS,unchanged,NAL,Salmonella,Retail Ground Turkey|2014->2016,32.0,CMV3AGNF,CMV4AGNF,0,86,2,152
+NARMS,unchanged,STR,Salmonella,Retail Ground Turkey|2014->2016,64.0,CMV3AGNF,CMV4AGNF,10,86,38,152
+NARMS,unchanged,TET,Salmonella,Retail Ground Turkey|2014->2016,32.0,CMV3AGNF,CMV4AGNF,50,86,65,152
+NARMS,unchanged,AMC,Salmonella,Retail Pork Chops|2014->2016,32.0,CMV3AGNF,CMV4AGNF,0,20,1,18
+NARMS,unchanged,AMP,Salmonella,Retail Pork Chops|2014->2016,32.0,CMV3AGNF,CMV4AGNF,4,20,2,18
+NARMS,unchanged,AXO,Salmonella,Retail Pork Chops|2014->2016,64.0,CMV3AGNF,CMV4AGNF,0,20,0,18
+NARMS,unchanged,CHL,Salmonella,Retail Pork Chops|2014->2016,32.0,CMV3AGNF,CMV4AGNF,1,20,2,18
+NARMS,unchanged,CIP,Salmonella,Retail Pork Chops|2014->2016,4.0,CMV3AGNF,CMV4AGNF,0,20,0,18
+NARMS,unchanged,COT,Salmonella,Retail Pork Chops|2014->2016,4.0,CMV3AGNF,CMV4AGNF,1,20,0,18
+NARMS,unchanged,FIS,Salmonella,Retail Pork Chops|2014->2016,256.0,CMV3AGNF,CMV4AGNF,6,20,3,18
+NARMS,unchanged,FOX,Salmonella,Retail Pork Chops|2014->2016,32.0,CMV3AGNF,CMV4AGNF,0,20,1,18
+NARMS,unchanged,GEN,Salmonella,Retail Pork Chops|2014->2016,16.0,CMV3AGNF,CMV4AGNF,1,20,0,18
+NARMS,unchanged,NAL,Salmonella,Retail Pork Chops|2014->2016,32.0,CMV3AGNF,CMV4AGNF,1,20,1,18
+NARMS,unchanged,STR,Salmonella,Retail Pork Chops|2014->2016,64.0,CMV3AGNF,CMV4AGNF,7,20,2,18
+NARMS,unchanged,TET,Salmonella,Retail Pork Chops|2014->2016,32.0,CMV3AGNF,CMV4AGNF,11,20,6,18
+NARMS,unchanged,DAP,E. faecalis,Retail Chickens|2012->2018,16.0,CMV3AGPF,CMV4AGP,0,204,0,53
+NARMS,unchanged,ERY,E. faecalis,Retail Chickens|2012->2018,8.0,CMV3AGPF,CMV4AGP,70,204,14,53
+NARMS,unchanged,GEN,E. faecalis,Retail Chickens|2012->2018,1024.0,CMV3AGPF,CMV4AGP,52,204,4,53
+NARMS,unchanged,LZD,E. faecalis,Retail Chickens|2012->2018,8.0,CMV3AGPF,CMV4AGP,0,204,0,53
+NARMS,unchanged,QDA,E. faecalis,Retail Chickens|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,204,0,53
+NARMS,unchanged,STR,E. faecalis,Retail Chickens|2012->2018,2048.0,CMV3AGPF,CMV4AGP,33,204,2,53
+NARMS,unchanged,TET,E. faecalis,Retail Chickens|2012->2018,32.0,CMV3AGPF,CMV4AGP,106,204,27,53
+NARMS,unchanged,TGC,E. faecalis,Retail Chickens|2012->2018,0.5,CMV3AGPF,CMV4AGP,0,204,0,53
+NARMS,unchanged,VAN,E. faecalis,Retail Chickens|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,204,0,53
+NARMS,unchanged,DAP,E. faecalis,Retail Ground Beef|2012->2018,16.0,CMV3AGPF,CMV4AGP,0,277,0,270
+NARMS,unchanged,ERY,E. faecalis,Retail Ground Beef|2012->2018,8.0,CMV3AGPF,CMV4AGP,0,277,2,270
+NARMS,unchanged,GEN,E. faecalis,Retail Ground Beef|2012->2018,1024.0,CMV3AGPF,CMV4AGP,0,277,0,270
+NARMS,unchanged,LZD,E. faecalis,Retail Ground Beef|2012->2018,8.0,CMV3AGPF,CMV4AGP,0,277,0,270
+NARMS,unchanged,QDA,E. faecalis,Retail Ground Beef|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,277,0,270
+NARMS,unchanged,STR,E. faecalis,Retail Ground Beef|2012->2018,2048.0,CMV3AGPF,CMV4AGP,2,277,6,270
+NARMS,unchanged,TET,E. faecalis,Retail Ground Beef|2012->2018,32.0,CMV3AGPF,CMV4AGP,55,277,64,270
+NARMS,unchanged,TGC,E. faecalis,Retail Ground Beef|2012->2018,0.5,CMV3AGPF,CMV4AGP,0,277,0,270
+NARMS,unchanged,VAN,E. faecalis,Retail Ground Beef|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,277,0,270
+NARMS,unchanged,DAP,E. faecalis,Retail Ground Turkey|2012->2018,16.0,CMV3AGPF,CMV4AGP,0,384,0,114
+NARMS,unchanged,ERY,E. faecalis,Retail Ground Turkey|2012->2018,8.0,CMV3AGPF,CMV4AGP,142,384,34,114
+NARMS,unchanged,GEN,E. faecalis,Retail Ground Turkey|2012->2018,1024.0,CMV3AGPF,CMV4AGP,124,384,22,114
+NARMS,unchanged,LZD,E. faecalis,Retail Ground Turkey|2012->2018,8.0,CMV3AGPF,CMV4AGP,0,384,0,114
+NARMS,unchanged,QDA,E. faecalis,Retail Ground Turkey|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,384,0,114
+NARMS,unchanged,STR,E. faecalis,Retail Ground Turkey|2012->2018,2048.0,CMV3AGPF,CMV4AGP,77,384,11,114
+NARMS,unchanged,TET,E. faecalis,Retail Ground Turkey|2012->2018,32.0,CMV3AGPF,CMV4AGP,333,384,85,114
+NARMS,unchanged,TGC,E. faecalis,Retail Ground Turkey|2012->2018,0.5,CMV3AGPF,CMV4AGP,0,384,0,114
+NARMS,unchanged,VAN,E. faecalis,Retail Ground Turkey|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,384,0,114
+NARMS,unchanged,DAP,E. faecalis,Retail Pork Chops|2012->2018,16.0,CMV3AGPF,CMV4AGP,0,350,0,261
+NARMS,unchanged,ERY,E. faecalis,Retail Pork Chops|2012->2018,8.0,CMV3AGPF,CMV4AGP,17,350,17,261
+NARMS,unchanged,GEN,E. faecalis,Retail Pork Chops|2012->2018,1024.0,CMV3AGPF,CMV4AGP,3,350,1,261
+NARMS,unchanged,LZD,E. faecalis,Retail Pork Chops|2012->2018,8.0,CMV3AGPF,CMV4AGP,0,350,0,261
+NARMS,unchanged,QDA,E. faecalis,Retail Pork Chops|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,350,0,261
+NARMS,unchanged,STR,E. faecalis,Retail Pork Chops|2012->2018,2048.0,CMV3AGPF,CMV4AGP,10,350,14,261
+NARMS,unchanged,TET,E. faecalis,Retail Pork Chops|2012->2018,32.0,CMV3AGPF,CMV4AGP,272,350,182,261
+NARMS,unchanged,TGC,E. faecalis,Retail Pork Chops|2012->2018,0.5,CMV3AGPF,CMV4AGP,0,350,0,261
+NARMS,unchanged,VAN,E. faecalis,Retail Pork Chops|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,350,0,261
+NARMS,unchanged,DAP,E. faecium,Retail Chickens|2012->2018,16.0,CMV3AGPF,CMV4AGP,0,235,0,47
+NARMS,unchanged,ERY,E. faecium,Retail Chickens|2012->2018,8.0,CMV3AGPF,CMV4AGP,49,235,9,47
+NARMS,unchanged,GEN,E. faecium,Retail Chickens|2012->2018,1024.0,CMV3AGPF,CMV4AGP,13,235,0,47
+NARMS,unchanged,LZD,E. faecium,Retail Chickens|2012->2018,8.0,CMV3AGPF,CMV4AGP,0,235,0,47
+NARMS,unchanged,QDA,E. faecium,Retail Chickens|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,235,0,47
+NARMS,unchanged,STR,E. faecium,Retail Chickens|2012->2018,2048.0,CMV3AGPF,CMV4AGP,6,235,0,47
+NARMS,unchanged,TET,E. faecium,Retail Chickens|2012->2018,32.0,CMV3AGPF,CMV4AGP,128,235,19,47
+NARMS,unchanged,TGC,E. faecium,Retail Chickens|2012->2018,0.5,CMV3AGPF,CMV4AGP,0,235,0,47
+NARMS,unchanged,VAN,E. faecium,Retail Chickens|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,235,0,47
+NARMS,unchanged,DAP,E. faecium,Retail Ground Beef|2012->2018,16.0,CMV3AGPF,CMV4AGP,0,91,0,65
+NARMS,unchanged,ERY,E. faecium,Retail Ground Beef|2012->2018,8.0,CMV3AGPF,CMV4AGP,2,91,0,65
+NARMS,unchanged,GEN,E. faecium,Retail Ground Beef|2012->2018,1024.0,CMV3AGPF,CMV4AGP,0,91,0,65
+NARMS,unchanged,LZD,E. faecium,Retail Ground Beef|2012->2018,8.0,CMV3AGPF,CMV4AGP,0,91,0,65
+NARMS,unchanged,QDA,E. faecium,Retail Ground Beef|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,91,0,65
+NARMS,unchanged,STR,E. faecium,Retail Ground Beef|2012->2018,2048.0,CMV3AGPF,CMV4AGP,0,91,2,65
+NARMS,unchanged,TET,E. faecium,Retail Ground Beef|2012->2018,32.0,CMV3AGPF,CMV4AGP,21,91,12,65
+NARMS,unchanged,TGC,E. faecium,Retail Ground Beef|2012->2018,0.5,CMV3AGPF,CMV4AGP,0,91,0,65
+NARMS,unchanged,VAN,E. faecium,Retail Ground Beef|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,91,0,65
+NARMS,unchanged,DAP,E. faecium,Retail Ground Turkey|2012->2018,16.0,CMV3AGPF,CMV4AGP,0,73,0,19
+NARMS,unchanged,ERY,E. faecium,Retail Ground Turkey|2012->2018,8.0,CMV3AGPF,CMV4AGP,17,73,4,19
+NARMS,unchanged,GEN,E. faecium,Retail Ground Turkey|2012->2018,1024.0,CMV3AGPF,CMV4AGP,7,73,0,19
+NARMS,unchanged,LZD,E. faecium,Retail Ground Turkey|2012->2018,8.0,CMV3AGPF,CMV4AGP,0,73,0,19
+NARMS,unchanged,QDA,E. faecium,Retail Ground Turkey|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,73,0,19
+NARMS,unchanged,STR,E. faecium,Retail Ground Turkey|2012->2018,2048.0,CMV3AGPF,CMV4AGP,10,73,1,19
+NARMS,unchanged,TET,E. faecium,Retail Ground Turkey|2012->2018,32.0,CMV3AGPF,CMV4AGP,57,73,8,19
+NARMS,unchanged,TGC,E. faecium,Retail Ground Turkey|2012->2018,0.5,CMV3AGPF,CMV4AGP,0,73,0,19
+NARMS,unchanged,VAN,E. faecium,Retail Ground Turkey|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,73,0,19
+NARMS,unchanged,DAP,E. faecium,Retail Pork Chops|2012->2018,16.0,CMV3AGPF,CMV4AGP,0,52,0,57
+NARMS,unchanged,ERY,E. faecium,Retail Pork Chops|2012->2018,8.0,CMV3AGPF,CMV4AGP,1,52,2,57
+NARMS,unchanged,GEN,E. faecium,Retail Pork Chops|2012->2018,1024.0,CMV3AGPF,CMV4AGP,0,52,0,57
+NARMS,unchanged,LZD,E. faecium,Retail Pork Chops|2012->2018,8.0,CMV3AGPF,CMV4AGP,0,52,0,57
+NARMS,unchanged,QDA,E. faecium,Retail Pork Chops|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,52,0,57
+NARMS,unchanged,STR,E. faecium,Retail Pork Chops|2012->2018,2048.0,CMV3AGPF,CMV4AGP,0,52,0,57
+NARMS,unchanged,TET,E. faecium,Retail Pork Chops|2012->2018,32.0,CMV3AGPF,CMV4AGP,16,52,19,57
+NARMS,unchanged,TGC,E. faecium,Retail Pork Chops|2012->2018,0.5,CMV3AGPF,CMV4AGP,0,52,0,57
+NARMS,unchanged,VAN,E. faecium,Retail Pork Chops|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,52,0,57
+NARMS,unchanged,DAP,E. hirae,Retail Chickens|2012->2018,16.0,CMV3AGPF,CMV4AGP,0,10,0,7
+NARMS,unchanged,ERY,E. hirae,Retail Chickens|2012->2018,8.0,CMV3AGPF,CMV4AGP,1,10,0,7
+NARMS,unchanged,GEN,E. hirae,Retail Chickens|2012->2018,1024.0,CMV3AGPF,CMV4AGP,2,10,0,7
+NARMS,unchanged,LZD,E. hirae,Retail Chickens|2012->2018,8.0,CMV3AGPF,CMV4AGP,0,10,0,7
+NARMS,unchanged,QDA,E. hirae,Retail Chickens|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,10,0,7
+NARMS,unchanged,STR,E. hirae,Retail Chickens|2012->2018,2048.0,CMV3AGPF,CMV4AGP,0,10,0,7
+NARMS,unchanged,TET,E. hirae,Retail Chickens|2012->2018,32.0,CMV3AGPF,CMV4AGP,8,10,2,7
+NARMS,unchanged,TGC,E. hirae,Retail Chickens|2012->2018,0.5,CMV3AGPF,CMV4AGP,0,10,0,7
+NARMS,unchanged,VAN,E. hirae,Retail Chickens|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,10,0,7
+NARMS,unchanged,DAP,E. hirae,Retail Ground Beef|2012->2018,16.0,CMV3AGPF,CMV4AGP,0,57,0,32
+NARMS,unchanged,ERY,E. hirae,Retail Ground Beef|2012->2018,8.0,CMV3AGPF,CMV4AGP,8,57,3,32
+NARMS,unchanged,GEN,E. hirae,Retail Ground Beef|2012->2018,1024.0,CMV3AGPF,CMV4AGP,0,57,0,32
+NARMS,unchanged,LZD,E. hirae,Retail Ground Beef|2012->2018,8.0,CMV3AGPF,CMV4AGP,0,57,0,32
+NARMS,unchanged,QDA,E. hirae,Retail Ground Beef|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,57,0,32
+NARMS,unchanged,STR,E. hirae,Retail Ground Beef|2012->2018,2048.0,CMV3AGPF,CMV4AGP,0,57,0,32
+NARMS,unchanged,TET,E. hirae,Retail Ground Beef|2012->2018,32.0,CMV3AGPF,CMV4AGP,23,57,7,32
+NARMS,unchanged,TGC,E. hirae,Retail Ground Beef|2012->2018,0.5,CMV3AGPF,CMV4AGP,0,57,0,32
+NARMS,unchanged,VAN,E. hirae,Retail Ground Beef|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,57,0,32
+NARMS,unchanged,DAP,E. hirae,Retail Pork Chops|2012->2018,16.0,CMV3AGPF,CMV4AGP,0,5,0,2
+NARMS,unchanged,ERY,E. hirae,Retail Pork Chops|2012->2018,8.0,CMV3AGPF,CMV4AGP,1,5,0,2
+NARMS,unchanged,GEN,E. hirae,Retail Pork Chops|2012->2018,1024.0,CMV3AGPF,CMV4AGP,0,5,0,2
+NARMS,unchanged,LZD,E. hirae,Retail Pork Chops|2012->2018,8.0,CMV3AGPF,CMV4AGP,0,5,0,2
+NARMS,unchanged,QDA,E. hirae,Retail Pork Chops|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,5,0,2
+NARMS,unchanged,STR,E. hirae,Retail Pork Chops|2012->2018,2048.0,CMV3AGPF,CMV4AGP,0,5,0,2
+NARMS,unchanged,TET,E. hirae,Retail Pork Chops|2012->2018,32.0,CMV3AGPF,CMV4AGP,3,5,0,2
+NARMS,unchanged,TGC,E. hirae,Retail Pork Chops|2012->2018,0.5,CMV3AGPF,CMV4AGP,0,5,0,2
+NARMS,unchanged,VAN,E. hirae,Retail Pork Chops|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,5,0,2
+NARMS,unchanged,AMC,E. coli,Retail Chickens|2003->2004,32.0,CMV7CNCD,CMV1AGNF,37,396,11,399
+NARMS,unchanged,AMP,E. coli,Retail Chickens|2003->2004,32.0,CMV7CNCD,CMV1AGNF,98,396,66,399
+NARMS,unchanged,AXO,E. coli,Retail Chickens|2003->2004,64.0,CMV7CNCD,CMV1AGNF,0,396,0,399
+NARMS,unchanged,CHL,E. coli,Retail Chickens|2003->2004,32.0,CMV7CNCD,CMV1AGNF,0,396,6,399
+NARMS,unchanged,CIP,E. coli,Retail Chickens|2003->2004,4.0,CMV7CNCD,CMV1AGNF,0,396,0,399
+NARMS,unchanged,COT,E. coli,Retail Chickens|2003->2004,4.0,CMV7CNCD,CMV1AGNF,28,396,17,399
+NARMS,unchanged,GEN,E. coli,Retail Chickens|2003->2004,16.0,CMV7CNCD,CMV1AGNF,74,396,80,399
+NARMS,unchanged,KAN,E. coli,Retail Chickens|2003->2004,64.0,CMV7CNCD,CMV1AGNF,25,396,27,399
+NARMS,unchanged,NAL,E. coli,Retail Chickens|2003->2004,32.0,CMV7CNCD,CMV1AGNF,15,396,27,399
+NARMS,unchanged,STR,E. coli,Retail Chickens|2003->2004,64.0,CMV7CNCD,CMV1AGNF,162,396,174,399
+NARMS,unchanged,TET,E. coli,Retail Chickens|2003->2004,32.0,CMV7CNCD,CMV1AGNF,163,396,177,399
+NARMS,unchanged,TIO,E. coli,Retail Chickens|2003->2004,8.0,CMV7CNCD,CMV1AGNF,11,396,6,399
+NARMS,unchanged,AMC,E. coli,Retail Ground Beef|2003->2004,32.0,CMV7CNCD,CMV1AGNF,2,310,1,338
+NARMS,unchanged,AMP,E. coli,Retail Ground Beef|2003->2004,32.0,CMV7CNCD,CMV1AGNF,16,310,17,338
+NARMS,unchanged,AXO,E. coli,Retail Ground Beef|2003->2004,64.0,CMV7CNCD,CMV1AGNF,0,310,0,338
+NARMS,unchanged,CHL,E. coli,Retail Ground Beef|2003->2004,32.0,CMV7CNCD,CMV1AGNF,3,310,11,338
+NARMS,unchanged,CIP,E. coli,Retail Ground Beef|2003->2004,4.0,CMV7CNCD,CMV1AGNF,0,310,0,338
+NARMS,unchanged,COT,E. coli,Retail Ground Beef|2003->2004,4.0,CMV7CNCD,CMV1AGNF,1,310,2,338
+NARMS,unchanged,GEN,E. coli,Retail Ground Beef|2003->2004,16.0,CMV7CNCD,CMV1AGNF,1,310,2,338
+NARMS,unchanged,KAN,E. coli,Retail Ground Beef|2003->2004,64.0,CMV7CNCD,CMV1AGNF,9,310,8,338
+NARMS,unchanged,NAL,E. coli,Retail Ground Beef|2003->2004,32.0,CMV7CNCD,CMV1AGNF,3,310,2,338
+NARMS,unchanged,STR,E. coli,Retail Ground Beef|2003->2004,64.0,CMV7CNCD,CMV1AGNF,17,310,24,338
+NARMS,unchanged,TET,E. coli,Retail Ground Beef|2003->2004,32.0,CMV7CNCD,CMV1AGNF,66,310,64,338
+NARMS,unchanged,TIO,E. coli,Retail Ground Beef|2003->2004,8.0,CMV7CNCD,CMV1AGNF,0,310,3,338
+NARMS,unchanged,AMC,E. coli,Retail Ground Turkey|2003->2004,32.0,CMV7CNCD,CMV1AGNF,5,333,3,375
+NARMS,unchanged,AMP,E. coli,Retail Ground Turkey|2003->2004,32.0,CMV7CNCD,CMV1AGNF,118,333,122,375
+NARMS,unchanged,AXO,E. coli,Retail Ground Turkey|2003->2004,64.0,CMV7CNCD,CMV1AGNF,0,333,0,375
+NARMS,unchanged,CHL,E. coli,Retail Ground Turkey|2003->2004,32.0,CMV7CNCD,CMV1AGNF,10,333,3,375
+NARMS,unchanged,CIP,E. coli,Retail Ground Turkey|2003->2004,4.0,CMV7CNCD,CMV1AGNF,1,333,3,375
+NARMS,unchanged,COT,E. coli,Retail Ground Turkey|2003->2004,4.0,CMV7CNCD,CMV1AGNF,23,333,14,375
+NARMS,unchanged,GEN,E. coli,Retail Ground Turkey|2003->2004,16.0,CMV7CNCD,CMV1AGNF,64,333,63,375
+NARMS,unchanged,KAN,E. coli,Retail Ground Turkey|2003->2004,64.0,CMV7CNCD,CMV1AGNF,55,333,59,375
+NARMS,unchanged,NAL,E. coli,Retail Ground Turkey|2003->2004,32.0,CMV7CNCD,CMV1AGNF,39,333,38,375
+NARMS,unchanged,STR,E. coli,Retail Ground Turkey|2003->2004,64.0,CMV7CNCD,CMV1AGNF,123,333,115,375
+NARMS,unchanged,TET,E. coli,Retail Ground Turkey|2003->2004,32.0,CMV7CNCD,CMV1AGNF,255,333,252,375
+NARMS,unchanged,TIO,E. coli,Retail Ground Turkey|2003->2004,8.0,CMV7CNCD,CMV1AGNF,0,333,2,375
+NARMS,unchanged,AMC,E. coli,Retail Pork Chops|2003->2004,32.0,CMV7CNCD,CMV1AGNF,5,218,2,232
+NARMS,unchanged,AMP,E. coli,Retail Pork Chops|2003->2004,32.0,CMV7CNCD,CMV1AGNF,29,218,33,232
+NARMS,unchanged,AXO,E. coli,Retail Pork Chops|2003->2004,64.0,CMV7CNCD,CMV1AGNF,0,218,0,232
+NARMS,unchanged,CHL,E. coli,Retail Pork Chops|2003->2004,32.0,CMV7CNCD,CMV1AGNF,4,218,7,232
+NARMS,unchanged,CIP,E. coli,Retail Pork Chops|2003->2004,4.0,CMV7CNCD,CMV1AGNF,0,218,0,232
+NARMS,unchanged,COT,E. coli,Retail Pork Chops|2003->2004,4.0,CMV7CNCD,CMV1AGNF,6,218,9,232
+NARMS,unchanged,GEN,E. coli,Retail Pork Chops|2003->2004,16.0,CMV7CNCD,CMV1AGNF,2,218,3,232
+NARMS,unchanged,KAN,E. coli,Retail Pork Chops|2003->2004,64.0,CMV7CNCD,CMV1AGNF,19,218,19,232
+NARMS,unchanged,NAL,E. coli,Retail Pork Chops|2003->2004,32.0,CMV7CNCD,CMV1AGNF,1,218,0,232
+NARMS,unchanged,STR,E. coli,Retail Pork Chops|2003->2004,64.0,CMV7CNCD,CMV1AGNF,28,218,29,232
+NARMS,unchanged,TET,E. coli,Retail Pork Chops|2003->2004,32.0,CMV7CNCD,CMV1AGNF,95,218,116,232
+NARMS,unchanged,TIO,E. coli,Retail Pork Chops|2003->2004,8.0,CMV7CNCD,CMV1AGNF,0,218,0,232
+NARMS,unchanged,AMC,Salmonella,Retail Chickens|2003->2004,32.0,CMV7CNCD,CMV1AGNF,21,83,39,157
+NARMS,unchanged,AMP,Salmonella,Retail Chickens|2003->2004,32.0,CMV7CNCD,CMV1AGNF,28,83,48,157
+NARMS,unchanged,AXO,Salmonella,Retail Chickens|2003->2004,64.0,CMV7CNCD,CMV1AGNF,0,83,0,157
+NARMS,unchanged,CHL,Salmonella,Retail Chickens|2003->2004,32.0,CMV7CNCD,CMV1AGNF,2,83,3,157
+NARMS,unchanged,CIP,Salmonella,Retail Chickens|2003->2004,4.0,CMV7CNCD,CMV1AGNF,0,83,0,157
+NARMS,unchanged,COT,Salmonella,Retail Chickens|2003->2004,4.0,CMV7CNCD,CMV1AGNF,0,83,0,157
+NARMS,unchanged,GEN,Salmonella,Retail Chickens|2003->2004,16.0,CMV7CNCD,CMV1AGNF,3,83,3,157
+NARMS,unchanged,KAN,Salmonella,Retail Chickens|2003->2004,64.0,CMV7CNCD,CMV1AGNF,4,83,18,157
+NARMS,unchanged,NAL,Salmonella,Retail Chickens|2003->2004,32.0,CMV7CNCD,CMV1AGNF,1,83,0,157
+NARMS,unchanged,STR,Salmonella,Retail Chickens|2003->2004,64.0,CMV7CNCD,CMV1AGNF,10,83,18,157
+NARMS,unchanged,TET,Salmonella,Retail Chickens|2003->2004,32.0,CMV7CNCD,CMV1AGNF,22,83,73,157
+NARMS,unchanged,TIO,Salmonella,Retail Chickens|2003->2004,8.0,CMV7CNCD,CMV1AGNF,21,83,39,157
+NARMS,unchanged,AMC,Salmonella,Retail Ground Beef|2003->2004,32.0,CMV7CNCD,CMV1AGNF,4,10,2,14
+NARMS,unchanged,AMP,Salmonella,Retail Ground Beef|2003->2004,32.0,CMV7CNCD,CMV1AGNF,4,10,3,14
+NARMS,unchanged,AXO,Salmonella,Retail Ground Beef|2003->2004,64.0,CMV7CNCD,CMV1AGNF,0,10,0,14
+NARMS,unchanged,CHL,Salmonella,Retail Ground Beef|2003->2004,32.0,CMV7CNCD,CMV1AGNF,4,10,2,14
+NARMS,unchanged,CIP,Salmonella,Retail Ground Beef|2003->2004,4.0,CMV7CNCD,CMV1AGNF,0,10,0,14
+NARMS,unchanged,COT,Salmonella,Retail Ground Beef|2003->2004,4.0,CMV7CNCD,CMV1AGNF,0,10,1,14
+NARMS,unchanged,GEN,Salmonella,Retail Ground Beef|2003->2004,16.0,CMV7CNCD,CMV1AGNF,0,10,0,14
+NARMS,unchanged,KAN,Salmonella,Retail Ground Beef|2003->2004,64.0,CMV7CNCD,CMV1AGNF,0,10,0,14
+NARMS,unchanged,NAL,Salmonella,Retail Ground Beef|2003->2004,32.0,CMV7CNCD,CMV1AGNF,0,10,0,14
+NARMS,unchanged,STR,Salmonella,Retail Ground Beef|2003->2004,64.0,CMV7CNCD,CMV1AGNF,4,10,2,14
+NARMS,unchanged,TET,Salmonella,Retail Ground Beef|2003->2004,32.0,CMV7CNCD,CMV1AGNF,4,10,2,14
+NARMS,unchanged,TIO,Salmonella,Retail Ground Beef|2003->2004,8.0,CMV7CNCD,CMV1AGNF,4,10,2,14
+NARMS,unchanged,AMC,Salmonella,Retail Ground Turkey|2003->2004,32.0,CMV7CNCD,CMV1AGNF,3,114,7,142
+NARMS,unchanged,AMP,Salmonella,Retail Ground Turkey|2003->2004,32.0,CMV7CNCD,CMV1AGNF,33,114,29,142
+NARMS,unchanged,AXO,Salmonella,Retail Ground Turkey|2003->2004,64.0,CMV7CNCD,CMV1AGNF,0,114,0,142
+NARMS,unchanged,CHL,Salmonella,Retail Ground Turkey|2003->2004,32.0,CMV7CNCD,CMV1AGNF,1,114,4,142
+NARMS,unchanged,CIP,Salmonella,Retail Ground Turkey|2003->2004,4.0,CMV7CNCD,CMV1AGNF,0,114,0,142
+NARMS,unchanged,COT,Salmonella,Retail Ground Turkey|2003->2004,4.0,CMV7CNCD,CMV1AGNF,0,114,0,142
+NARMS,unchanged,GEN,Salmonella,Retail Ground Turkey|2003->2004,16.0,CMV7CNCD,CMV1AGNF,9,114,16,142
+NARMS,unchanged,KAN,Salmonella,Retail Ground Turkey|2003->2004,64.0,CMV7CNCD,CMV1AGNF,15,114,16,142
+NARMS,unchanged,NAL,Salmonella,Retail Ground Turkey|2003->2004,32.0,CMV7CNCD,CMV1AGNF,5,114,0,142
+NARMS,unchanged,STR,Salmonella,Retail Ground Turkey|2003->2004,64.0,CMV7CNCD,CMV1AGNF,29,114,19,142
+NARMS,unchanged,TET,Salmonella,Retail Ground Turkey|2003->2004,32.0,CMV7CNCD,CMV1AGNF,45,114,73,142
+NARMS,unchanged,TIO,Salmonella,Retail Ground Turkey|2003->2004,8.0,CMV7CNCD,CMV1AGNF,3,114,7,142
+NARMS,unchanged,AMC,Salmonella,Retail Pork Chops|2003->2004,32.0,CMV7CNCD,CMV1AGNF,1,5,0,11
+NARMS,unchanged,AMP,Salmonella,Retail Pork Chops|2003->2004,32.0,CMV7CNCD,CMV1AGNF,2,5,1,11
+NARMS,unchanged,AXO,Salmonella,Retail Pork Chops|2003->2004,64.0,CMV7CNCD,CMV1AGNF,0,5,0,11
+NARMS,unchanged,CHL,Salmonella,Retail Pork Chops|2003->2004,32.0,CMV7CNCD,CMV1AGNF,2,5,2,11
+NARMS,unchanged,CIP,Salmonella,Retail Pork Chops|2003->2004,4.0,CMV7CNCD,CMV1AGNF,0,5,0,11
+NARMS,unchanged,COT,Salmonella,Retail Pork Chops|2003->2004,4.0,CMV7CNCD,CMV1AGNF,0,5,0,11
+NARMS,unchanged,GEN,Salmonella,Retail Pork Chops|2003->2004,16.0,CMV7CNCD,CMV1AGNF,0,5,0,11
+NARMS,unchanged,KAN,Salmonella,Retail Pork Chops|2003->2004,64.0,CMV7CNCD,CMV1AGNF,0,5,1,11
+NARMS,unchanged,NAL,Salmonella,Retail Pork Chops|2003->2004,32.0,CMV7CNCD,CMV1AGNF,0,5,0,11
+NARMS,unchanged,STR,Salmonella,Retail Pork Chops|2003->2004,64.0,CMV7CNCD,CMV1AGNF,1,5,3,11
+NARMS,unchanged,TET,Salmonella,Retail Pork Chops|2003->2004,32.0,CMV7CNCD,CMV1AGNF,4,5,4,11
+NARMS,unchanged,TIO,Salmonella,Retail Pork Chops|2003->2004,8.0,CMV7CNCD,CMV1AGNF,1,5,0,11

@@ -1,0 +1,299 @@
+# Reruns the analysis of the article (folder paper/, S2 File) with reproduce.py and keeps the reports.
+# Author: Maciej Kochanowski. Licence: MIT.
+#
+# Every command runs in paper/ (defaults.run.working-directory); the paths given to actions are written from the
+# root of the repository (paper/...). The workflow runs on changes to paper/ or to this file, by hand, and when a
+# release whose tag starts with paper- is published; the releases of the package (tags v*) do not start it.
+#
+# What runs
+#   standard  python reproduce.py in its standard mode (the full pipeline of README.md and the preflight of the
+#             clustered-sampling study), on Ubuntu 24.04 and on Windows Server 2022, with the same steps.
+#             uv, pinned in tools/requirements_uv.txt and installed with pip --require-hashes, installs the two
+#             interpreters (Python 3.13.18 for the analysis, 3.13.15 for the clustered-sampling study) and the
+#             two environments from their lock files, again with --require-hashes. The Panel-MIC wheel of
+#             paper/ is checked against the manifest before it is installed. The interpreter of the
+#             analysis environment runs the driver; the other one is passed with --cluster-python.
+#   docker    builds the target "analysis" of the Dockerfile and runs the same command inside the image.
+#   release   only when a release with a tag paper-* is published: attaches the reports of the jobs above to it.
+#
+# --fetch-assets (the checks of the clustered-sampling study on its eight stored outputs, which are release assets
+# of the release paper-v1.0.0, fetch.RELEASE_TAG) is added only when a release paper-* is published, or by hand
+# with the input fetch_assets. On a push or a pull request it is not added, so these runs do not depend on a
+# release that may not exist yet; the four steps that need the outputs are then reported as not rerun.
+#
+# What does not run here: the clustered-sampling study itself (--mode full-cluster, about 29 core-hours).
+#
+# Exit status of the driver: 0 nothing differs and no step failed; 1 an output differs or a step failed;
+# 2 wrong call or environment; 3 a download the run needed failed. Any status other than 0 fails the job.
+# The report is uploaded in every case.
+#
+# The raw CRyPTIC files are kept in the cache under a key made of their SHA-256 values. The first run
+# downloads them through the driver, which accepts a file only when its size and SHA-256 are the recorded ones.
+#
+# Line ends: paper/.gitattributes tells Git not to convert any file of paper/, so the checkout holds the
+# stored bytes on both systems.
+#
+# No secrets are used. The token of the run can read the repository; only the job "release" may write, and
+# only to attach files to the release. Every action is pinned by its commit.
+
+name: reproduce
+
+on:
+  push:
+    branches: [main]
+    paths: ['paper/**', '.github/workflows/reproduce.yml']
+  pull_request:
+    paths: ['paper/**', '.github/workflows/reproduce.yml']
+  workflow_dispatch:
+    inputs:
+      fetch_assets:
+        description: 'Also check the clustered-sampling study on its stored outputs (needs the release paper-v1.0.0)'
+        type: boolean
+        default: false
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reproduce-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+    working-directory: paper
+
+env:
+  # '--fetch-assets' for a published release paper-* or when asked by hand, else empty
+  FETCH_ASSETS: ${{ ((github.event_name == 'release' && startsWith(github.event.release.tag_name, 'paper-')) || (github.event_name == 'workflow_dispatch' && inputs.fetch_assets)) && '--fetch-assets' || '' }}
+  PIP_DISABLE_PIP_VERSION_CHECK: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONIOENCODING: utf-8
+
+jobs:
+  standard:
+    name: standard run (${{ matrix.os }})
+    if: github.event_name != 'release' || startsWith(github.event.release.tag_name, 'paper-')
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    env:
+      REPORT_DIR: reports/${{ matrix.os }}
+      PYTHON_ANALYSIS: '3.13.18'
+      PYTHON_CLUSTER: '3.13.15'
+      PYTHON_PAGE: '3.12.13'
+      UV_PYTHON_PREFERENCE: only-managed
+      UV_NO_PROGRESS: '1'
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Liberation Sans (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends fonts-liberation
+          dpkg-query --show fonts-liberation
+
+      - name: uv, pinned and checked by hash
+        run: |
+          # The Python that the runner brings is used for this one installation only.
+          boot=""
+          for c in python3 python; do
+            if "$c" -c 'import sys; sys.exit(sys.version_info < (3, 8))' 2>/dev/null \
+                && "$c" -m pip --version >/dev/null 2>&1; then
+              boot="$c"; break
+            fi
+          done
+          if [ -z "$boot" ]; then echo "no Python with pip found to install uv with" >&2; exit 1; fi
+          "$boot" --version
+          # Forward slashes only, so that the same path is good for the shell and for Windows programs.
+          tmp="${RUNNER_TEMP//\\//}"
+          "$boot" -m pip install --require-hashes --only-binary=:all: --no-deps \
+            --target "$tmp/uv-tool" -r tools/requirements_uv.txt
+          uv="$tmp/uv-tool/bin/uv"
+          if [ -f "$uv.exe" ]; then uv="$uv.exe"; fi
+          "$uv" --version
+          echo "UV=$uv" >> "$GITHUB_ENV"
+          echo "ENV_DIR=$tmp" >> "$GITHUB_ENV"
+
+      - name: The three interpreters and the three environments
+        run: |
+          "$UV" python install --no-bin "$PYTHON_ANALYSIS" "$PYTHON_CLUSTER" "$PYTHON_PAGE"
+          "$UV" venv --python "$PYTHON_ANALYSIS" "$ENV_DIR/env-analysis"
+          "$UV" venv --python "$PYTHON_CLUSTER" "$ENV_DIR/env-cluster"
+          "$UV" venv --python "$PYTHON_PAGE" "$ENV_DIR/env-page"
+          environment() {
+            # $1 name of the variable for the later steps, $2 folder of the environment, $3 version asked for
+            py="$ENV_DIR/$2/bin/python"
+            if [ ! -f "$py" ]; then py="$ENV_DIR/$2/Scripts/python.exe"; fi
+            # The job stops here when the interpreter is not exactly the version asked for.
+            "$py" tools/ci.py check-python "$3"
+            echo "$1=$py" >> "$GITHUB_ENV"
+          }
+          environment PY_ANALYSIS env-analysis "$PYTHON_ANALYSIS"
+          environment PY_CLUSTER env-cluster "$PYTHON_CLUSTER"
+          environment PY_PAGE env-page "$PYTHON_PAGE"
+
+      - name: Install the analysis environment
+        run: |
+          "$PY_ANALYSIS" tools/ci.py check-wheel
+          "$UV" pip install --python "$PY_ANALYSIS" --require-hashes --only-binary :all: \
+            -r requirements_analysis.lock.txt
+          "$UV" pip install --python "$PY_ANALYSIS" --no-deps --no-index ./panel_mic-3.1.0-py3-none-any.whl
+          "$UV" pip check --python "$PY_ANALYSIS"
+
+      - name: Install the environment of the clustered-sampling study
+        run: |
+          "$UV" pip install --python "$PY_CLUSTER" --require-hashes --only-binary :all: \
+            -r requirements_cluster.lock.txt
+          "$UV" pip install --python "$PY_CLUSTER" --no-deps --no-index ./panel_mic-3.1.0-py3-none-any.whl
+          "$UV" pip check --python "$PY_CLUSTER"
+
+      - name: Install the environment that builds S1 File
+        run: |
+          "$UV" pip install --python "$PY_PAGE" --require-hashes --only-binary :all: \
+            -r requirements_page.lock.txt
+          "$UV" pip install --python "$PY_PAGE" --no-deps --no-index ./panel_mic-3.1.0-py3-none-any.whl
+          "$UV" pip check --python "$PY_PAGE"
+
+      - name: Key of the raw CRyPTIC files
+        id: cryptic
+        run: |
+          key="$("$PY_ANALYSIS" tools/ci.py cryptic-cache-key)"
+          echo "key=$key" >> "$GITHUB_OUTPUT"
+
+      - name: Raw CRyPTIC files from the cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: paper/cryptic_raw
+          key: ${{ steps.cryptic.outputs.key }}
+          enableCrossOsArchive: true
+
+      - name: Rerun the analysis
+        run: |
+          mkdir -p cryptic_raw
+          # $FETCH_ASSETS is empty or --fetch-assets (see the top of this file); left unquoted on purpose
+          "$PY_ANALYSIS" reproduce.py --out "$REPORT_DIR" --cryptic-dir cryptic_raw --cluster-python "$PY_CLUSTER" \
+            --page-python "$PY_PAGE" $FETCH_ASSETS
+
+      - name: Tests of the comparison rules
+        if: ${{ !cancelled() }}
+        run: |
+          "$PY_CLUSTER" -m pytest tests -p no:cacheprovider
+
+      - name: Report in the summary of the job
+        if: always()
+        run: |
+          if [ -f "$REPORT_DIR/report.md" ]; then
+            cat "$REPORT_DIR/report.md" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No report was written." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload the report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: reproduce-report-${{ matrix.os }}
+          path: paper/${{ env.REPORT_DIR }}
+          retention-days: 90
+          if-no-files-found: warn
+
+  docker:
+    name: standard run (Docker image)
+    if: github.event_name != 'release' || startsWith(github.event.release.tag_name, 'paper-')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      REPORT_DIR: reports/docker
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Key of the raw CRyPTIC files
+        id: cryptic
+        run: |
+          key="$(python3 tools/ci.py cryptic-cache-key)"
+          echo "key=$key" >> "$GITHUB_OUTPUT"
+
+      - name: Raw CRyPTIC files from the cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: paper/cryptic_raw
+          key: ${{ steps.cryptic.outputs.key }}
+          enableCrossOsArchive: true
+
+      - name: Build the image
+        run: |
+          docker build --platform linux/amd64 --target analysis --tag panel-mic-paper:analysis .
+
+      - name: Rerun the analysis in the image
+        run: |
+          # The command of paper/README.md, with the folder of the raw CRyPTIC files mounted as well.
+          mkdir -p "$REPORT_DIR" cryptic_raw
+          docker run --rm --user "$(id -u):$(id -g)" \
+            --volume "$PWD/$REPORT_DIR:/report" \
+            --volume "$PWD/cryptic_raw:/cryptic" \
+            panel-mic-paper:analysis $FETCH_ASSETS
+
+      - name: Report in the summary of the job
+        if: always()
+        run: |
+          if [ -f "$REPORT_DIR/report.md" ]; then
+            cat "$REPORT_DIR/report.md" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No report was written." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload the report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: reproduce-report-docker
+          path: paper/${{ env.REPORT_DIR }}
+          retention-days: 90
+          if-no-files-found: warn
+
+  release:
+    name: attach the reports to the release
+    if: github.event_name == 'release' && startsWith(github.event.release.tag_name, 'paper-')
+    needs: [standard, docker]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - name: Download the reports of this run
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: reproduce-report-*
+          path: artifacts
+
+      - name: Attach them to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          cd artifacts
+          for d in reproduce-report-*; do
+            cp "$d/report.md" "../$d.md"
+            cp "$d/report.json" "../$d.json"
+            zip --quiet --recurse-paths "../$d.zip" "$d"
+          done
+          cd ..
+          ls -l reproduce-report-*
+          gh release upload "$TAG" reproduce-report-*.md reproduce-report-*.json reproduce-report-*.zip --clobber

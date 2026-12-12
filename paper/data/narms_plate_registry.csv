@@ -1,0 +1,186 @@
+plate,drug,L,U,source_ids,basis
+CMV7CNCD,AMI,0.5,4.0,U3a;43;03one;03two;old03num,FDA retail report plate name and endpoint displays; cross-check table in CDC 2003. Retail TET upper = 32.
+CMV7CNCD,AMC,1.0,32.0,U3a;43;03one;03two;old03num,FDA retail report plate name and endpoint displays; cross-check table in CDC 2003. Retail TET upper = 32.
+CMV7CNCD,AMP,1.0,32.0,U3a;43;03one;03two;old03num,FDA retail report plate name and endpoint displays; cross-check table in CDC 2003. Retail TET upper = 32.
+CMV7CNCD,FOX,0.5,16.0,U3a;43;03one;03two;old03num,FDA retail report plate name and endpoint displays; cross-check table in CDC 2003. Retail TET upper = 32.
+CMV7CNCD,TIO,0.12,8.0,U3a;43;03one;03two;old03num,FDA retail report plate name and endpoint displays; cross-check table in CDC 2003. Retail TET upper = 32.
+CMV7CNCD,AXO,0.25,64.0,U3a;43;03one;03two;old03num,FDA retail report plate name and endpoint displays; cross-check table in CDC 2003. Retail TET upper = 32.
+CMV7CNCD,CHL,2.0,32.0,U3a;43;03one;03two;old03num,FDA retail report plate name and endpoint displays; cross-check table in CDC 2003. Retail TET upper = 32.
+CMV7CNCD,CIP,0.015,4.0,U3a;43;03one;03two;old03num,FDA retail report plate name and endpoint displays; cross-check table in CDC 2003. Retail TET upper = 32.
+CMV7CNCD,GEN,0.25,16.0,U3a;43;03one;03two;old03num,FDA retail report plate name and endpoint displays; cross-check table in CDC 2003. Retail TET upper = 32.
+CMV7CNCD,KAN,8.0,64.0,U3a;43;03one;03two;old03num,FDA retail report plate name and endpoint displays; cross-check table in CDC 2003. Retail TET upper = 32.
+CMV7CNCD,NAL,0.5,32.0,U3a;43;03one;03two;old03num,FDA retail report plate name and endpoint displays; cross-check table in CDC 2003. Retail TET upper = 32.
+CMV7CNCD,STR,32.0,64.0,U3a;43;03one;03two;old03num,FDA retail report plate name and endpoint displays; cross-check table in CDC 2003. Retail TET upper = 32.
+CMV7CNCD,TET,4.0,32.0,U3a;43;03one;03two;old03num,FDA retail report plate name and endpoint displays; cross-check table in CDC 2003. Retail TET upper = 32.
+CMV7CNCD,COT,0.12,4.0,U3a;43;03one;03two;old03num,FDA retail report plate name and endpoint displays; cross-check table in CDC 2003. Retail TET upper = 32.
+CMV7CNCD,CEP,2.0,32.0,U3a;43;03one;03two;old03num,FDA retail report plate name and endpoint displays; cross-check table in CDC 2003. Retail TET upper = 32.
+CMV7CNCD,SMX,16.0,512.0,U3a;43;03one;03two;old03num,FDA retail report plate name and endpoint displays; cross-check table in CDC 2003. Retail TET upper = 32.
+CMV1AGNF,AMI,0.5,64.0,fda1plate;old04num;U7a,Manufacturer map and 2004 executive appendix agree on CIP 4 and TIO 8. The 2007 retail summary lists smaller maxima for those two. See sensitivity.
+CMV1AGNF,AMC,1.0,32.0,fda1plate;old04num;U7a,Manufacturer map and 2004 executive appendix agree on CIP 4 and TIO 8. The 2007 retail summary lists smaller maxima for those two. See sensitivity.
+CMV1AGNF,AMP,1.0,32.0,fda1plate;old04num;U7a,Manufacturer map and 2004 executive appendix agree on CIP 4 and TIO 8. The 2007 retail summary lists smaller maxima for those two. See sensitivity.
+CMV1AGNF,FOX,0.5,32.0,fda1plate;old04num;U7a,Manufacturer map and 2004 executive appendix agree on CIP 4 and TIO 8. The 2007 retail summary lists smaller maxima for those two. See sensitivity.
+CMV1AGNF,TIO,0.12,8.0,fda1plate;old04num;U7a,Manufacturer map and 2004 executive appendix agree on CIP 4 and TIO 8. The 2007 retail summary lists smaller maxima for those two. See sensitivity.
+CMV1AGNF,AXO,0.25,64.0,fda1plate;old04num;U7a,Manufacturer map and 2004 executive appendix agree on CIP 4 and TIO 8. The 2007 retail summary lists smaller maxima for those two. See sensitivity.
+CMV1AGNF,CHL,2.0,32.0,fda1plate;old04num;U7a,Manufacturer map and 2004 executive appendix agree on CIP 4 and TIO 8. The 2007 retail summary lists smaller maxima for those two. See sensitivity.
+CMV1AGNF,CIP,0.015,4.0,fda1plate;old04num;U7a,Manufacturer map and 2004 executive appendix agree on CIP 4 and TIO 8. The 2007 retail summary lists smaller maxima for those two. See sensitivity.
+CMV1AGNF,GEN,0.25,16.0,fda1plate;old04num;U7a,Manufacturer map and 2004 executive appendix agree on CIP 4 and TIO 8. The 2007 retail summary lists smaller maxima for those two. See sensitivity.
+CMV1AGNF,KAN,8.0,64.0,fda1plate;old04num;U7a,Manufacturer map and 2004 executive appendix agree on CIP 4 and TIO 8. The 2007 retail summary lists smaller maxima for those two. See sensitivity.
+CMV1AGNF,NAL,0.5,32.0,fda1plate;old04num;U7a,Manufacturer map and 2004 executive appendix agree on CIP 4 and TIO 8. The 2007 retail summary lists smaller maxima for those two. See sensitivity.
+CMV1AGNF,STR,32.0,64.0,fda1plate;old04num;U7a,Manufacturer map and 2004 executive appendix agree on CIP 4 and TIO 8. The 2007 retail summary lists smaller maxima for those two. See sensitivity.
+CMV1AGNF,FIS,16.0,256.0,fda1plate;old04num;U7a,Manufacturer map and 2004 executive appendix agree on CIP 4 and TIO 8. The 2007 retail summary lists smaller maxima for those two. See sensitivity.
+CMV1AGNF,TET,4.0,32.0,fda1plate;old04num;U7a,Manufacturer map and 2004 executive appendix agree on CIP 4 and TIO 8. The 2007 retail summary lists smaller maxima for those two. See sensitivity.
+CMV1AGNF,COT,0.12,4.0,fda1plate;old04num;U7a,Manufacturer map and 2004 executive appendix agree on CIP 4 and TIO 8. The 2007 retail summary lists smaller maxima for those two. See sensitivity.
+CMV2AGNF,AMC,1.0,32.0,U12b;cd15,FDA 2012 retail tested concentration range plus dated plate registry.
+CMV2AGNF,AMP,1.0,32.0,U12b;cd15,FDA 2012 retail tested concentration range plus dated plate registry.
+CMV2AGNF,FOX,0.5,32.0,U12b;cd15,FDA 2012 retail tested concentration range plus dated plate registry.
+CMV2AGNF,TIO,0.12,8.0,U12b;cd15,FDA 2012 retail tested concentration range plus dated plate registry.
+CMV2AGNF,AXO,0.25,64.0,U12b;cd15,FDA 2012 retail tested concentration range plus dated plate registry.
+CMV2AGNF,CHL,2.0,32.0,U12b;cd15,FDA 2012 retail tested concentration range plus dated plate registry.
+CMV2AGNF,CIP,0.015,4.0,U12b;cd15,FDA 2012 retail tested concentration range plus dated plate registry.
+CMV2AGNF,GEN,0.25,16.0,U12b;cd15,FDA 2012 retail tested concentration range plus dated plate registry.
+CMV2AGNF,KAN,8.0,64.0,U12b;cd15,FDA 2012 retail tested concentration range plus dated plate registry.
+CMV2AGNF,NAL,0.5,32.0,U12b;cd15,FDA 2012 retail tested concentration range plus dated plate registry.
+CMV2AGNF,STR,32.0,64.0,U12b;cd15,FDA 2012 retail tested concentration range plus dated plate registry.
+CMV2AGNF,FIS,16.0,256.0,U12b;cd15,FDA 2012 retail tested concentration range plus dated plate registry.
+CMV2AGNF,TET,4.0,32.0,U12b;cd15,FDA 2012 retail tested concentration range plus dated plate registry.
+CMV2AGNF,COT,0.12,4.0,U12b;cd15,FDA 2012 retail tested concentration range plus dated plate registry.
+CMV2AGNF,AZI,0.12,16.0,U12b;cd15,FDA 2012 retail tested concentration range plus dated plate registry.
+CMV3AGNF,AMC,1.0,32.0,G3phys,Manufacturer plate map.
+CMV3AGNF,AMP,1.0,32.0,G3phys,Manufacturer plate map.
+CMV3AGNF,FOX,0.5,32.0,G3phys,Manufacturer plate map.
+CMV3AGNF,TIO,0.12,8.0,G3phys,Manufacturer plate map.
+CMV3AGNF,AXO,0.25,64.0,G3phys,Manufacturer plate map.
+CMV3AGNF,CHL,2.0,32.0,G3phys,Manufacturer plate map.
+CMV3AGNF,CIP,0.015,4.0,G3phys,Manufacturer plate map.
+CMV3AGNF,GEN,0.25,16.0,G3phys,Manufacturer plate map.
+CMV3AGNF,NAL,0.5,32.0,G3phys,Manufacturer plate map.
+CMV3AGNF,STR,2.0,64.0,G3phys,Manufacturer plate map.
+CMV3AGNF,FIS,16.0,256.0,G3phys,Manufacturer plate map.
+CMV3AGNF,TET,4.0,32.0,G3phys,Manufacturer plate map.
+CMV3AGNF,COT,0.12,4.0,G3phys,Manufacturer plate map.
+CMV3AGNF,AZI,0.12,16.0,G3phys,Manufacturer plate map.
+CMV4AGNF,AMC,1.0,32.0,GN4w;cd15,Manufacturer plate map.
+CMV4AGNF,AMP,1.0,32.0,GN4w;cd15,Manufacturer plate map.
+CMV4AGNF,FOX,0.5,32.0,GN4w;cd15,Manufacturer plate map.
+CMV4AGNF,AXO,0.25,64.0,GN4w;cd15,Manufacturer plate map.
+CMV4AGNF,CHL,2.0,32.0,GN4w;cd15,Manufacturer plate map.
+CMV4AGNF,CIP,0.015,4.0,GN4w;cd15,Manufacturer plate map.
+CMV4AGNF,GEN,0.25,16.0,GN4w;cd15,Manufacturer plate map.
+CMV4AGNF,NAL,0.5,32.0,GN4w;cd15,Manufacturer plate map.
+CMV4AGNF,STR,2.0,64.0,GN4w;cd15,Manufacturer plate map.
+CMV4AGNF,FIS,16.0,256.0,GN4w;cd15,Manufacturer plate map.
+CMV4AGNF,TET,4.0,32.0,GN4w;cd15,Manufacturer plate map.
+CMV4AGNF,COT,0.12,4.0,GN4w;cd15,Manufacturer plate map.
+CMV4AGNF,AZI,0.25,32.0,GN4w;cd15,Manufacturer plate map.
+CMV4AGNF,MER,0.06,4.0,GN4w;cd15,Manufacturer plate map.
+CMV5AGNF,AMC,1.0,32.0,GN5w;cd15,Manufacturer plate map.
+CMV5AGNF,AMP,1.0,32.0,GN5w;cd15,Manufacturer plate map.
+CMV5AGNF,FOX,1.0,32.0,GN5w;cd15,Manufacturer plate map.
+CMV5AGNF,AXO,0.25,64.0,GN5w;cd15,Manufacturer plate map.
+CMV5AGNF,CHL,2.0,32.0,GN5w;cd15,Manufacturer plate map.
+CMV5AGNF,CIP,0.015,4.0,GN5w;cd15,Manufacturer plate map.
+CMV5AGNF,GEN,0.25,16.0,GN5w;cd15,Manufacturer plate map.
+CMV5AGNF,NAL,0.5,32.0,GN5w;cd15,Manufacturer plate map.
+CMV5AGNF,FIS,16.0,256.0,GN5w;cd15,Manufacturer plate map.
+CMV5AGNF,TET,4.0,32.0,GN5w;cd15,Manufacturer plate map.
+CMV5AGNF,COT,0.12,4.0,GN5w;cd15,Manufacturer plate map.
+CMV5AGNF,AZI,0.25,64.0,GN5w;cd15,Manufacturer plate map.
+CMV5AGNF,MER,0.06,4.0,GN5w;cd15,Manufacturer plate map.
+CMV5AGNF,COL,0.25,8.0,GN5w;cd15,Manufacturer plate map.
+CMV1AGPF,CHL,2.0,32.0,gp041;gp04norm;04gp;fda14gp,"FDA 2004 retail concentration plots and plate identity, parallel CDC technical specification. Isolated TGC entries lack verification."
+CMV1AGPF,CIP,0.12,4.0,gp041;gp04norm;04gp;fda14gp,"FDA 2004 retail concentration plots and plate identity, parallel CDC technical specification. Isolated TGC entries lack verification."
+CMV1AGPF,DAP,0.5,16.0,gp041;gp04norm;04gp;fda14gp,"FDA 2004 retail concentration plots and plate identity, parallel CDC technical specification. Isolated TGC entries lack verification."
+CMV1AGPF,ERY,0.5,8.0,gp041;gp04norm;04gp;fda14gp,"FDA 2004 retail concentration plots and plate identity, parallel CDC technical specification. Isolated TGC entries lack verification."
+CMV1AGPF,FLA,1.0,32.0,gp041;gp04norm;04gp;fda14gp,"FDA 2004 retail concentration plots and plate identity, parallel CDC technical specification. Isolated TGC entries lack verification."
+CMV1AGPF,GEN,128.0,1024.0,gp041;gp04norm;04gp;fda14gp,"FDA 2004 retail concentration plots and plate identity, parallel CDC technical specification. Isolated TGC entries lack verification."
+CMV1AGPF,KAN,128.0,1024.0,gp041;gp04norm;04gp;fda14gp,"FDA 2004 retail concentration plots and plate identity, parallel CDC technical specification. Isolated TGC entries lack verification."
+CMV1AGPF,LIN,1.0,32.0,gp041;gp04norm;04gp;fda14gp,"FDA 2004 retail concentration plots and plate identity, parallel CDC technical specification. Isolated TGC entries lack verification."
+CMV1AGPF,LZD,0.5,8.0,gp041;gp04norm;04gp;fda14gp,"FDA 2004 retail concentration plots and plate identity, parallel CDC technical specification. Isolated TGC entries lack verification."
+CMV1AGPF,NIT,2.0,64.0,gp041;gp04norm;04gp;fda14gp,"FDA 2004 retail concentration plots and plate identity, parallel CDC technical specification. Isolated TGC entries lack verification."
+CMV1AGPF,PEN,0.5,16.0,gp041;gp04norm;04gp;fda14gp,"FDA 2004 retail concentration plots and plate identity, parallel CDC technical specification. Isolated TGC entries lack verification."
+CMV1AGPF,QDA,1.0,32.0,gp041;gp04norm;04gp;fda14gp,"FDA 2004 retail concentration plots and plate identity, parallel CDC technical specification. Isolated TGC entries lack verification."
+CMV1AGPF,STR,512.0,2048.0,gp041;gp04norm;04gp;fda14gp,"FDA 2004 retail concentration plots and plate identity, parallel CDC technical specification. Isolated TGC entries lack verification."
+CMV1AGPF,TET,4.0,32.0,gp041;gp04norm;04gp;fda14gp,"FDA 2004 retail concentration plots and plate identity, parallel CDC technical specification. Isolated TGC entries lack verification."
+CMV1AGPF,TYL,0.25,32.0,gp041;gp04norm;04gp;fda14gp,"FDA 2004 retail concentration plots and plate identity, parallel CDC technical specification. Isolated TGC entries lack verification."
+CMV1AGPF,VAN,0.5,32.0,gp041;gp04norm;04gp;fda14gp,"FDA 2004 retail concentration plots and plate identity, parallel CDC technical specification. Isolated TGC entries lack verification."
+CMV1AGPF,BAC,8.0,128.0,gp041;gp04norm;04gp;fda14gp,"FDA 2004 retail concentration plots and plate identity, parallel CDC technical specification. Isolated TGC entries lack verification."
+CMV5ACDC,CHL,2.0,32.0,U3a;03GPphysical;2003GPnumer;gp03rep,Retail FDA concentration plots/plate identity and CDC. Retail bacitracin 128. Salinomycin omitted (discontinued; insufficient corroboration).
+CMV5ACDC,CIP,0.12,4.0,U3a;03GPphysical;2003GPnumer;gp03rep,Retail FDA concentration plots/plate identity and CDC. Retail bacitracin 128. Salinomycin omitted (discontinued; insufficient corroboration).
+CMV5ACDC,ERY,0.5,8.0,U3a;03GPphysical;2003GPnumer;gp03rep,Retail FDA concentration plots/plate identity and CDC. Retail bacitracin 128. Salinomycin omitted (discontinued; insufficient corroboration).
+CMV5ACDC,FLA,1.0,32.0,U3a;03GPphysical;2003GPnumer;gp03rep,Retail FDA concentration plots/plate identity and CDC. Retail bacitracin 128. Salinomycin omitted (discontinued; insufficient corroboration).
+CMV5ACDC,GEN,128.0,1024.0,U3a;03GPphysical;2003GPnumer;gp03rep,Retail FDA concentration plots/plate identity and CDC. Retail bacitracin 128. Salinomycin omitted (discontinued; insufficient corroboration).
+CMV5ACDC,KAN,128.0,1024.0,U3a;03GPphysical;2003GPnumer;gp03rep,Retail FDA concentration plots/plate identity and CDC. Retail bacitracin 128. Salinomycin omitted (discontinued; insufficient corroboration).
+CMV5ACDC,LIN,1.0,32.0,U3a;03GPphysical;2003GPnumer;gp03rep,Retail FDA concentration plots/plate identity and CDC. Retail bacitracin 128. Salinomycin omitted (discontinued; insufficient corroboration).
+CMV5ACDC,LZD,0.5,8.0,U3a;03GPphysical;2003GPnumer;gp03rep,Retail FDA concentration plots/plate identity and CDC. Retail bacitracin 128. Salinomycin omitted (discontinued; insufficient corroboration).
+CMV5ACDC,NIT,2.0,128.0,U3a;03GPphysical;2003GPnumer;gp03rep,Retail FDA concentration plots/plate identity and CDC. Retail bacitracin 128. Salinomycin omitted (discontinued; insufficient corroboration).
+CMV5ACDC,PEN,0.5,16.0,U3a;03GPphysical;2003GPnumer;gp03rep,Retail FDA concentration plots/plate identity and CDC. Retail bacitracin 128. Salinomycin omitted (discontinued; insufficient corroboration).
+CMV5ACDC,QDA,1.0,32.0,U3a;03GPphysical;2003GPnumer;gp03rep,Retail FDA concentration plots/plate identity and CDC. Retail bacitracin 128. Salinomycin omitted (discontinued; insufficient corroboration).
+CMV5ACDC,STR,512.0,2048.0,U3a;03GPphysical;2003GPnumer;gp03rep,Retail FDA concentration plots/plate identity and CDC. Retail bacitracin 128. Salinomycin omitted (discontinued; insufficient corroboration).
+CMV5ACDC,TET,4.0,32.0,U3a;03GPphysical;2003GPnumer;gp03rep,Retail FDA concentration plots/plate identity and CDC. Retail bacitracin 128. Salinomycin omitted (discontinued; insufficient corroboration).
+CMV5ACDC,TYL,0.25,32.0,U3a;03GPphysical;2003GPnumer;gp03rep,Retail FDA concentration plots/plate identity and CDC. Retail bacitracin 128. Salinomycin omitted (discontinued; insufficient corroboration).
+CMV5ACDC,VAN,0.5,32.0,U3a;03GPphysical;2003GPnumer;gp03rep,Retail FDA concentration plots/plate identity and CDC. Retail bacitracin 128. Salinomycin omitted (discontinued; insufficient corroboration).
+CMV5ACDC,BAC,8.0,128.0,U3a;03GPphysical;2003GPnumer;gp03rep,Retail FDA concentration plots/plate identity and CDC. Retail bacitracin 128. Salinomycin omitted (discontinued; insufficient corroboration).
+CMV2AGPF,CHL,2.0,32.0,U7a;fda08,"FDA retail 2007, table 1."
+CMV2AGPF,CIP,0.12,4.0,U7a;fda08,"FDA retail 2007, table 1."
+CMV2AGPF,DAP,0.5,16.0,U7a;fda08,"FDA retail 2007, table 1."
+CMV2AGPF,ERY,0.5,8.0,U7a;fda08,"FDA retail 2007, table 1."
+CMV2AGPF,FLA,1.0,16.0,U7a;fda08,"FDA retail 2007, table 1."
+CMV2AGPF,GEN,128.0,1024.0,U7a;fda08,"FDA retail 2007, table 1."
+CMV2AGPF,KAN,128.0,1024.0,U7a;fda08,"FDA retail 2007, table 1."
+CMV2AGPF,LIN,1.0,32.0,U7a;fda08,"FDA retail 2007, table 1."
+CMV2AGPF,LZD,0.5,8.0,U7a;fda08,"FDA retail 2007, table 1."
+CMV2AGPF,NIT,2.0,64.0,U7a;fda08,"FDA retail 2007, table 1."
+CMV2AGPF,PEN,0.5,16.0,U7a;fda08,"FDA retail 2007, table 1."
+CMV2AGPF,QDA,1.0,32.0,U7a;fda08,"FDA retail 2007, table 1."
+CMV2AGPF,STR,512.0,2048.0,U7a;fda08,"FDA retail 2007, table 1."
+CMV2AGPF,TET,4.0,32.0,U7a;fda08,"FDA retail 2007, table 1."
+CMV2AGPF,TGC,0.015,0.5,U7a;fda08,"FDA retail 2007, table 1."
+CMV2AGPF,TYL,0.25,32.0,U7a;fda08,"FDA retail 2007, table 1."
+CMV2AGPF,VAN,0.25,32.0,U7a;fda08,"FDA retail 2007, table 1."
+CMV3AGPF,CHL,2.0,32.0,P3phys,Manufacturer plate map. CVM3AGPF spelling excluded from primary analysis.
+CMV3AGPF,CIP,0.12,4.0,P3phys,Manufacturer plate map. CVM3AGPF spelling excluded from primary analysis.
+CMV3AGPF,DAP,0.25,16.0,P3phys,Manufacturer plate map. CVM3AGPF spelling excluded from primary analysis.
+CMV3AGPF,ERY,0.25,8.0,P3phys,Manufacturer plate map. CVM3AGPF spelling excluded from primary analysis.
+CMV3AGPF,GEN,128.0,1024.0,P3phys,Manufacturer plate map. CVM3AGPF spelling excluded from primary analysis.
+CMV3AGPF,KAN,128.0,1024.0,P3phys,Manufacturer plate map. CVM3AGPF spelling excluded from primary analysis.
+CMV3AGPF,LIN,1.0,8.0,P3phys,Manufacturer plate map. CVM3AGPF spelling excluded from primary analysis.
+CMV3AGPF,LZD,0.5,8.0,P3phys,Manufacturer plate map. CVM3AGPF spelling excluded from primary analysis.
+CMV3AGPF,NIT,2.0,64.0,P3phys,Manufacturer plate map. CVM3AGPF spelling excluded from primary analysis.
+CMV3AGPF,PEN,0.25,16.0,P3phys,Manufacturer plate map. CVM3AGPF spelling excluded from primary analysis.
+CMV3AGPF,QDA,0.5,32.0,P3phys,Manufacturer plate map. CVM3AGPF spelling excluded from primary analysis.
+CMV3AGPF,STR,512.0,2048.0,P3phys,Manufacturer plate map. CVM3AGPF spelling excluded from primary analysis.
+CMV3AGPF,TET,1.0,32.0,P3phys,Manufacturer plate map. CVM3AGPF spelling excluded from primary analysis.
+CMV3AGPF,TGC,0.015,0.5,P3phys,Manufacturer plate map. CVM3AGPF spelling excluded from primary analysis.
+CMV3AGPF,TYL,0.25,32.0,P3phys,Manufacturer plate map. CVM3AGPF spelling excluded from primary analysis.
+CMV3AGPF,VAN,0.25,32.0,P3phys,Manufacturer plate map. CVM3AGPF spelling excluded from primary analysis.
+CMV4AGP,CHL,2.0,64.0,G4w,Manufacturer plate map.
+CMV4AGP,CIP,0.12,16.0,G4w,Manufacturer plate map.
+CMV4AGP,DAP,0.25,16.0,G4w,Manufacturer plate map.
+CMV4AGP,ERY,0.25,8.0,G4w,Manufacturer plate map.
+CMV4AGP,GEN,16.0,1024.0,G4w,Manufacturer plate map.
+CMV4AGP,LZD,0.5,8.0,G4w,Manufacturer plate map.
+CMV4AGP,NIT,2.0,512.0,G4w,Manufacturer plate map.
+CMV4AGP,QDA,0.5,32.0,G4w,Manufacturer plate map.
+CMV4AGP,STR,64.0,2048.0,G4w,Manufacturer plate map.
+CMV4AGP,TET,1.0,32.0,G4w,Manufacturer plate map.
+CMV4AGP,TGC,0.015,0.5,G4w,Manufacturer plate map.
+CMV4AGP,VAN,0.25,32.0,G4w,Manufacturer plate map.
+CMV4AGP,AMP,0.25,32.0,G4w,Manufacturer plate map.
+CMV4AGP,AVL,4.0,32.0,G4w,Manufacturer plate map.
+CAMPY,AZI,0.015,64.0,U7a;U12b,FDA retail Campylobacter standard panel.
+CAMPY,CIP,0.015,64.0,U7a;U12b,FDA retail Campylobacter standard panel.
+CAMPY,CLI,0.03,16.0,U7a;U12b,FDA retail Campylobacter standard panel.
+CAMPY,ERY,0.03,64.0,U7a;U12b,FDA retail Campylobacter standard panel.
+CAMPY,FFN,0.03,64.0,U7a;U12b,FDA retail Campylobacter standard panel.
+CAMPY,GEN,0.12,32.0,U7a;U12b,FDA retail Campylobacter standard panel.
+CAMPY,NAL,4.0,64.0,U7a;U12b,FDA retail Campylobacter standard panel.
+CAMPY,TEL,0.015,8.0,U7a;U12b,FDA retail Campylobacter standard panel.
+CAMPY,TET,0.06,64.0,U7a;U12b,FDA retail Campylobacter standard panel.
+CAMPY2,AZI,0.015,64.0,USC220,Manufacturer CAMPY2 plate map.
+CAMPY2,CIP,0.015,64.0,USC220,Manufacturer CAMPY2 plate map.
+CAMPY2,CLI,0.03,16.0,USC220,Manufacturer CAMPY2 plate map.
+CAMPY2,ERY,0.03,64.0,USC220,Manufacturer CAMPY2 plate map.
+CAMPY2,FFN,0.03,64.0,USC220,Manufacturer CAMPY2 plate map.
+CAMPY2,GEN,0.12,32.0,USC220,Manufacturer CAMPY2 plate map.
+CAMPY2,NAL,4.0,64.0,USC220,Manufacturer CAMPY2 plate map.
+CAMPY2,TET,0.06,64.0,USC220,Manufacturer CAMPY2 plate map.

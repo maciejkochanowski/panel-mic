@@ -1,0 +1,108 @@
+"""Every number in the manuscript text must come from out/results.json (directly or by a stated derivation)
+or from an explicit list of context numbers (years, concentrations, software versions, definitions).
+Usage: python check_numbers.py Manuscript.docx -> lists numbers that are in neither set; exit code 1 if any."""
+import json
+import os
+import re
+import subprocess
+import sys
+
+sys.stdout.reconfigure(encoding='utf-8')                  # the same output bytes under every locale
+HP = os.path.dirname(os.path.abspath(__file__))           # work/hp
+R = json.load(open(os.path.join(HP, 'out', 'results.json'), encoding='utf-8'))
+allowed = {}
+
+
+def add(v, why):
+    for x in {v, round(v, 2), round(v, 1), round(v)} if isinstance(v, float) else {v}:
+        allowed.setdefault(float(x), why)
+
+
+def walk(o, path=''):
+    if isinstance(o, dict):
+        for k, v in o.items():
+            walk(v, f'{path}.{k}')
+    elif isinstance(o, list):
+        for i, v in enumerate(o):
+            walk(v, f'{path}[{i}]')
+    elif isinstance(o, (int, float)) and not isinstance(o, bool):
+        add(float(o) if isinstance(o, float) else o, 'results' + path)
+
+
+walk(R)
+pct = lambda a, b: 100 * a / b
+# derived quantities used in the text
+for prog, P in R['profile'].items():
+    for p, c in P.items():
+        tot = sum(c.values())
+        for k, v in c.items():
+            add(pct(v, tot), f'{prog} {p} {k} %')
+        add(pct(tot - c['within'], tot), f'{prog} {p} not within %')
+        add(c['unresolved_n'] + c['unresolved_offscale'], f'{prog} {p} unresolved total')
+b36 = R['profile_narms_n36']
+add(b36['mic90']['above'] + b36['mic90']['unresolved_offscale'], 'NARMS n>=36 not within')
+add(pct(b36['mic90']['above'] + b36['mic90']['unresolved_offscale'], b36['groups']), 'NARMS n>=36 not within %')
+add(pct(R['group_sizes']['NARMS']['lt36'], R['narms']['strata']), 'NARMS n<36 %')
+for prog, rb in R['robustness'].items():
+    for k in ('deff_narms_median', 'deff_narms_p90'):
+        if k in rb:
+            add(pct(rb[k]['to_unresolved'], rb['groups']), f'{prog} {k} %')
+    add(pct(rb['alpha0.05_changed'], rb['groups']), f'{prog} alpha %')
+add(36 - R['worked_examples']['too_few']['n'], 'worked example: isolates still needed')
+add(4, 'median states per NARMS group (design_effect.median_states_per_group)')
+for k in ('rho', 'rho_upper95'):
+    allowed.setdefault(round(R['design_effect'][k], 3), 'design effect ' + k)
+for prog in ('NARMS', 'CRyPTIC'):
+    for r in R['benchmark'][prog]:
+        for k, v in r.items():
+            add(v, f'benchmark {prog} {k}')
+ex = R['extensions']
+add(sum(ex[k]['groups'] for k in ex), 'extension groups total')
+bd = ex['above']['by_doublings']
+add(bd['1']['groups'] + bd['2']['groups'], 'real above groups with one or two added dilutions')
+add(R['narms_contractions']['mic90']['within']['within'] + R['narms_contractions']['mic90']['above']['within'] + R['narms_contractions']['mic90']['unresolved']['within'], 'NARMS contraction within at old')
+add(R['narms_contractions']['mic90']['above']['unresolved'] + R['narms_contractions']['mic90']['unresolved']['unresolved'], 'NARMS contraction unresolved at old')
+add(R['narms_contractions']['mic90']['above']['within'] + R['narms_contractions']['mic90']['unresolved']['within'], 'NARMS contraction: MIC90 decisions within the panel lost (outer key new, inner key old)')
+cc = R['cryptic_contractions']['0.99']
+add(sum(v.get('within', 0) for v in cc.values()), 'CRyPTIC P99 within at old ceiling')
+add(sum(sum(v.values()) for v in R['cryptic_contractions']['0.9'].values()), 'CRyPTIC contraction groups')
+add(R['cryptic']['rows'] - R['cryptic']['with_plate'], 'CRyPTIC isolates without plate')
+add(R['cryptic']['rows'] + 2, 'published CRyPTIC isolates (compendium title)')
+add(abs(R['cryptic']['gate']['per_drug_total_minus_published']), 'CRyPTIC per-drug total difference')
+add(R['narms']['readings'], 'NARMS readings')
+add(R['min_n_90']['0.9'] - 1, 'largest n below the 90% minimum (range 10 to 28)')
+add(0.001, 'P-value bound for the Breslow-Day tests (results.ceiling_check.breslow_day_p_max is below it)')
+assert R['ceiling_check']['breslow_day_p_max'] < 0.001
+add(R['narms_small_groups']['n30to35'] - R['narms_small_groups']['n30to35_any_top'], 'NARMS 30-35 isolates without readings at the top well')
+
+CONTEXT = {
+    'years': [1989, 1934, 1936, 1941, 1983, 1981, 2002, 2010, 2013, 2016, 2018, 2020, 2021, 2022, 2024, 2025, 2026, 2028, 2034, 2017, 2019, 2023, 2014, 2007, 1965],
+    'percentile orders and definitions': [90, 95, 99, 0.9, 0.90, 0.95, 0.99, 50, 10, 2.5, 5, 0.025, 1, 2, 3, 4, 6, 7, 8, 3, 50],
+    'ceilings and concentrations (mg/L, from the plate designs)': [4, 8, 16, 32, 64, 128, 512],
+    'software versions': [3.13, 18, 1.18, 2.5, 3.0, 3.1, 3.11, 2.2, 2.1],
+    'figure, table, rule and appendix numbers': [1, 2, 3, 4],
+    'definitions in the text': [2000, 97.5, 1.5, 256, 96, 1000, 170, 30, 36, 72, 368, 0, 12, 13, 1652, 652, 1729, 2028, 2034, 24, 100, 9, 289, 12289],
+    'author address and ORCID': [57, 24100, 100, 0, 2, 9982, 3028],
+}
+for k, vs in CONTEXT.items():
+    for v in vs:
+        allowed.setdefault(float(v), k)
+
+docx = sys.argv[1]
+txt = subprocess.run([os.environ.get('PANDOC', 'pandoc'), docx, '-t', 'plain', '--wrap=none'], capture_output=True, text=True,
+                     encoding='utf-8').stdout                  # pandoc writes UTF-8 whatever the locale
+txt = txt.split('\nReferences\n')[0]                      # reference list excluded
+txt = re.sub(r'\[[0-9,–\-]+\]', ' ', txt)                 # citation numbers
+txt = re.sub(r'(?<=\d),(?=\d{3}\b)', '', txt)             # thousands separators
+txt = txt.replace('0002-9982-3028', '').replace('24-100', '')
+# AI model versions named in Methods, "Use of AI tools" (exact names only; any other 5.5 or 6.2 is still checked)
+txt = txt.replace('Claude Opus 5.5', 'Claude Opus').replace('Astra 6.2', 'Astra')
+bad = []
+for m in re.finditer(r'(?<![A-Za-z0-9.])\d+(?:\.\d+)?', txt):
+    v = float(m.group(0))
+    if v not in allowed:
+        bad.append((m.group(0), txt[max(0, m.start() - 60):m.end() + 30].replace('\n', ' ')))
+for b in bad:
+    print('NOT TRACED', b[0], '|', b[1])
+print(f'numbers checked: {len(re.findall(r"(?<![A-Za-z0-9.])[0-9]+(?:[.][0-9]+)?", txt))}; not traced: {len(bad)}')
+sys.exit(1 if bad else 0)

@@ -1,0 +1,735 @@
+{
+ "inputs": [
+  {
+   "file": "data/cryptic/CRyPTIC_reuse_table_20240917.csv",
+   "sha256": "f785ae87f2bfb7f39f08d2ca2618a1925a290c39bfdfd5a535995b1827541c1b"
+  },
+  {
+   "file": "data/cryptic/cryptic-index_20231027.json",
+   "sha256": "08d72d7c70f9ee778cd98621b87ca60b6f4947d006a5020541c02b8c37f71845"
+  },
+  {
+   "file": "data/cryptic/UKMYC_PHENOTYPES.csv.gz",
+   "sha256": "c03b0d6ce7f9b97b9942ca341729ece4fbf3a5fad5b3596806d7f7a1f3ac0bc0"
+  },
+  {
+   "file": "work/hp/out/cryptic_audit.csv",
+   "sha256": "1266b94412b49ecc557ddf84aa2f9a4af9f79dae4cbc0c46c63ccb743febea75"
+  }
+ ],
+ "definitions": {
+  "primary": "Every reading counted as reported; no reading is unclear (the primary analysis).",
+  "plan": "Low-quality readings reported at U/2, U or above U counted as unclear (the definition named in the analysis plan).",
+  "S2": "Low-quality readings reported at U or above U counted as unclear (the sensitivity analysis S2).",
+  "methods_all": "Each low-quality reading placed within the range of its reads by Vizion, AMyGDA and BashTheBug, and counted as unclear if that range holds U and a concentration above U.",
+  "methods_vizion_amygda": "Each low-quality reading placed within the range of its reads by Vizion and AMyGDA, and counted as unclear if that range holds U and a concentration above U."
+ },
+ "join": {
+  "readings": 141536,
+  "joined": 141536,
+  "by_quality": {
+   "HIGH": 109232,
+   "MEDIUM": 1740,
+   "LOW": 30564
+  },
+  "low_quality_released_reading_is_vizion": true
+ },
+ "well_index_of_U": {
+  "AMI UKMYC5": 6,
+  "AMI UKMYC6": 7,
+  "BDQ UKMYC5": 8,
+  "BDQ UKMYC6": 8,
+  "CFZ UKMYC5": 7,
+  "CFZ UKMYC6": 7,
+  "DLM UKMYC5": 7,
+  "DLM UKMYC6": 7,
+  "EMB UKMYC5": 8,
+  "EMB UKMYC6": 8,
+  "ETH UKMYC5": 6,
+  "ETH UKMYC6": 6,
+  "INH UKMYC5": 7,
+  "INH UKMYC6": 10,
+  "KAN UKMYC5": 5,
+  "KAN UKMYC6": 5,
+  "LEV UKMYC5": 7,
+  "LEV UKMYC6": 7,
+  "LZD UKMYC5": 7,
+  "LZD UKMYC6": 7,
+  "MXF UKMYC5": 7,
+  "MXF UKMYC6": 7,
+  "RFB UKMYC5": 6,
+  "RFB UKMYC6": 6,
+  "RIF UKMYC5": 7,
+  "RIF UKMYC6": 9
+ },
+ "summaries": {
+  "primary": {
+   "definition": "Every reading counted as reported; no reading is unclear (the primary analysis).",
+   "readings_unclear": 0,
+   "readings_above_U": 10729,
+   "low_quality_readings_above_U": 176,
+   "groups": {
+    "MIC90": {
+     "within": 140,
+     "above": 39,
+     "unresolved": 29
+    },
+    "P95": {
+     "within": 103,
+     "above": 59,
+     "unresolved": 46
+    },
+    "P99": {
+     "within": 41,
+     "above": 96,
+     "unresolved": 71
+    }
+   }
+  },
+  "plan": {
+   "definition": "Low-quality readings reported at U/2, U or above U counted as unclear (the definition named in the analysis plan).",
+   "readings_unclear": 3276,
+   "readings_unclear_by_position": {
+    "U/2": 1646,
+    "U": 1454,
+    "above U": 176
+   },
+   "readings_above_U": 10553,
+   "low_quality_readings_above_U": 0,
+   "groups": {
+    "MIC90": {
+     "within": 123,
+     "above": 38,
+     "unresolved": 47
+    },
+    "P95": {
+     "within": 75,
+     "above": 57,
+     "unresolved": 76
+    },
+    "P99": {
+     "within": 20,
+     "above": 96,
+     "unresolved": 92
+    }
+   },
+   "against_primary": {
+    "MIC90": {
+     "within_to_not_within": 17,
+     "within_to_not_within_groups": [
+      "EMB UKMYC5 laboratory 02",
+      "EMB UKMYC5 laboratory 03",
+      "EMB UKMYC5 laboratory 06",
+      "EMB UKMYC5 laboratory 10",
+      "ETH UKMYC5 laboratory 05",
+      "ETH UKMYC5 laboratory 06",
+      "ETH UKMYC6 laboratory 03",
+      "ETH UKMYC6 laboratory 05",
+      "ETH UKMYC6 laboratory 08",
+      "ETH UKMYC6 laboratory 10",
+      "KAN UKMYC6 laboratory 06",
+      "KAN UKMYC6 laboratory 20",
+      "LEV UKMYC5 laboratory 03",
+      "LEV UKMYC5 laboratory 06",
+      "LEV UKMYC6 laboratory 10",
+      "MXF UKMYC5 laboratory 06",
+      "RIF UKMYC6 laboratory 20"
+     ],
+     "not_within_to_within": 0,
+     "above_to_not_above": 1,
+     "above_to_not_above_groups": [
+      "INH UKMYC5 laboratory 08"
+     ],
+     "within_to_above": 0,
+     "above_to_within": 0
+    },
+    "P95": {
+     "within_to_not_within": 28,
+     "within_to_not_within_groups": [
+      "AMI UKMYC5 laboratory 02",
+      "AMI UKMYC6 laboratory 03",
+      "CFZ UKMYC6 laboratory 10",
+      "CFZ UKMYC6 laboratory 14",
+      "DLM UKMYC6 laboratory 06",
+      "EMB UKMYC5 laboratory 03",
+      "EMB UKMYC5 laboratory 08",
+      "EMB UKMYC6 laboratory 06",
+      "EMB UKMYC6 laboratory 08",
+      "EMB UKMYC6 laboratory 10",
+      "ETH UKMYC6 laboratory 20",
+      "INH UKMYC6 laboratory 03",
+      "INH UKMYC6 laboratory 08",
+      "INH UKMYC6 laboratory 14",
+      "KAN UKMYC5 laboratory 02",
+      "KAN UKMYC6 laboratory 20",
+      "LEV UKMYC5 laboratory 02",
+      "LEV UKMYC5 laboratory 06",
+      "LEV UKMYC6 laboratory 06",
+      "LEV UKMYC6 laboratory 10",
+      "LZD UKMYC5 laboratory 02",
+      "LZD UKMYC5 laboratory 04",
+      "LZD UKMYC5 laboratory 05",
+      "LZD UKMYC5 laboratory 08",
+      "LZD UKMYC5 laboratory 10",
+      "MXF UKMYC5 laboratory 06",
+      "MXF UKMYC6 laboratory 03",
+      "MXF UKMYC6 laboratory 14"
+     ],
+     "not_within_to_within": 0,
+     "above_to_not_above": 2,
+     "above_to_not_above_groups": [
+      "EMB UKMYC5 laboratory 02",
+      "MXF UKMYC5 laboratory 10"
+     ],
+     "within_to_above": 0,
+     "above_to_within": 0
+    },
+    "P99": {
+     "within_to_not_within": 21,
+     "within_to_not_within_groups": [
+      "BDQ UKMYC6 laboratory 06",
+      "BDQ UKMYC6 laboratory 08",
+      "BDQ UKMYC6 laboratory 10",
+      "CFZ UKMYC5 laboratory 02",
+      "CFZ UKMYC6 laboratory 08",
+      "CFZ UKMYC6 laboratory 10",
+      "CFZ UKMYC6 laboratory 20",
+      "DLM UKMYC6 laboratory 03",
+      "EMB UKMYC6 laboratory 03",
+      "EMB UKMYC6 laboratory 05",
+      "EMB UKMYC6 laboratory 20",
+      "KAN UKMYC5 laboratory 08",
+      "KAN UKMYC6 laboratory 08",
+      "LEV UKMYC5 laboratory 08",
+      "LEV UKMYC6 laboratory 03",
+      "LEV UKMYC6 laboratory 20",
+      "LZD UKMYC5 laboratory 05",
+      "LZD UKMYC5 laboratory 08",
+      "LZD UKMYC6 laboratory 03",
+      "LZD UKMYC6 laboratory 06",
+      "LZD UKMYC6 laboratory 20"
+     ],
+     "not_within_to_within": 0,
+     "above_to_not_above": 0,
+     "above_to_not_above_groups": [],
+     "within_to_above": 0,
+     "above_to_within": 0
+    }
+   }
+  },
+  "S2": {
+   "definition": "Low-quality readings reported at U or above U counted as unclear (the sensitivity analysis S2).",
+   "readings_unclear": 1630,
+   "readings_unclear_by_position": {
+    "U": 1454,
+    "above U": 176
+   },
+   "readings_above_U": 10553,
+   "low_quality_readings_above_U": 0,
+   "groups": {
+    "MIC90": {
+     "within": 132,
+     "above": 38,
+     "unresolved": 38
+    },
+    "P95": {
+     "within": 96,
+     "above": 57,
+     "unresolved": 55
+    },
+    "P99": {
+     "within": 31,
+     "above": 96,
+     "unresolved": 81
+    }
+   },
+   "against_primary": {
+    "MIC90": {
+     "within_to_not_within": 8,
+     "within_to_not_within_groups": [
+      "EMB UKMYC5 laboratory 02",
+      "EMB UKMYC5 laboratory 06",
+      "ETH UKMYC5 laboratory 05",
+      "ETH UKMYC5 laboratory 06",
+      "ETH UKMYC6 laboratory 05",
+      "ETH UKMYC6 laboratory 10",
+      "LEV UKMYC6 laboratory 10",
+      "RIF UKMYC6 laboratory 20"
+     ],
+     "not_within_to_within": 0,
+     "above_to_not_above": 1,
+     "above_to_not_above_groups": [
+      "INH UKMYC5 laboratory 08"
+     ],
+     "within_to_above": 0,
+     "above_to_within": 0
+    },
+    "P95": {
+     "within_to_not_within": 7,
+     "within_to_not_within_groups": [
+      "AMI UKMYC6 laboratory 03",
+      "EMB UKMYC5 laboratory 03",
+      "LEV UKMYC5 laboratory 06",
+      "LEV UKMYC6 laboratory 06",
+      "LEV UKMYC6 laboratory 10",
+      "MXF UKMYC5 laboratory 06",
+      "MXF UKMYC6 laboratory 03"
+     ],
+     "not_within_to_within": 0,
+     "above_to_not_above": 2,
+     "above_to_not_above_groups": [
+      "EMB UKMYC5 laboratory 02",
+      "MXF UKMYC5 laboratory 10"
+     ],
+     "within_to_above": 0,
+     "above_to_within": 0
+    },
+    "P99": {
+     "within_to_not_within": 10,
+     "within_to_not_within_groups": [
+      "CFZ UKMYC5 laboratory 02",
+      "CFZ UKMYC6 laboratory 10",
+      "CFZ UKMYC6 laboratory 20",
+      "DLM UKMYC6 laboratory 03",
+      "EMB UKMYC6 laboratory 20",
+      "KAN UKMYC5 laboratory 08",
+      "LEV UKMYC6 laboratory 03",
+      "LZD UKMYC6 laboratory 03",
+      "LZD UKMYC6 laboratory 06",
+      "LZD UKMYC6 laboratory 20"
+     ],
+     "not_within_to_within": 0,
+     "above_to_not_above": 0,
+     "above_to_not_above_groups": [],
+     "within_to_above": 0,
+     "above_to_within": 0
+    }
+   }
+  },
+  "methods_all": {
+   "definition": "Each low-quality reading placed within the range of its reads by Vizion, AMyGDA and BashTheBug, and counted as unclear if that range holds U and a concentration above U.",
+   "readings_unclear": 12597,
+   "readings_above_U": 10580,
+   "low_quality_readings_above_U": 27,
+   "groups": {
+    "MIC90": {
+     "within": 68,
+     "above": 38,
+     "unresolved": 102
+    },
+    "P95": {
+     "within": 40,
+     "above": 57,
+     "unresolved": 111
+    },
+    "P99": {
+     "within": 3,
+     "above": 96,
+     "unresolved": 109
+    }
+   },
+   "against_primary": {
+    "MIC90": {
+     "within_to_not_within": 72,
+     "within_to_not_within_groups": [
+      "AMI UKMYC5 laboratory 04",
+      "AMI UKMYC5 laboratory 06",
+      "AMI UKMYC6 laboratory 06",
+      "AMI UKMYC6 laboratory 20",
+      "BDQ UKMYC5 laboratory 14",
+      "BDQ UKMYC6 laboratory 06",
+      "BDQ UKMYC6 laboratory 14",
+      "CFZ UKMYC5 laboratory 04",
+      "CFZ UKMYC5 laboratory 06",
+      "CFZ UKMYC5 laboratory 14",
+      "CFZ UKMYC6 laboratory 06",
+      "CFZ UKMYC6 laboratory 08",
+      "CFZ UKMYC6 laboratory 10",
+      "CFZ UKMYC6 laboratory 14",
+      "CFZ UKMYC6 laboratory 20",
+      "DLM UKMYC5 laboratory 04",
+      "DLM UKMYC5 laboratory 06",
+      "DLM UKMYC5 laboratory 14",
+      "DLM UKMYC6 laboratory 06",
+      "DLM UKMYC6 laboratory 10",
+      "DLM UKMYC6 laboratory 14",
+      "DLM UKMYC6 laboratory 20",
+      "EMB UKMYC5 laboratory 02",
+      "EMB UKMYC5 laboratory 06",
+      "EMB UKMYC5 laboratory 10",
+      "EMB UKMYC5 laboratory 14",
+      "EMB UKMYC6 laboratory 06",
+      "EMB UKMYC6 laboratory 14",
+      "ETH UKMYC5 laboratory 05",
+      "ETH UKMYC5 laboratory 06",
+      "ETH UKMYC5 laboratory 14",
+      "ETH UKMYC6 laboratory 03",
+      "ETH UKMYC6 laboratory 05",
+      "ETH UKMYC6 laboratory 08",
+      "ETH UKMYC6 laboratory 10",
+      "ETH UKMYC6 laboratory 20",
+      "INH UKMYC6 laboratory 14",
+      "KAN UKMYC5 laboratory 04",
+      "KAN UKMYC5 laboratory 06",
+      "KAN UKMYC6 laboratory 03",
+      "KAN UKMYC6 laboratory 06",
+      "KAN UKMYC6 laboratory 08",
+      "KAN UKMYC6 laboratory 20",
+      "LEV UKMYC5 laboratory 06",
+      "LEV UKMYC5 laboratory 14",
+      "LEV UKMYC6 laboratory 05",
+      "LEV UKMYC6 laboratory 06",
+      "LEV UKMYC6 laboratory 08",
+      "LEV UKMYC6 laboratory 10",
+      "LEV UKMYC6 laboratory 14",
+      "LEV UKMYC6 laboratory 20",
+      "LZD UKMYC5 laboratory 04",
+      "LZD UKMYC5 laboratory 06",
+      "LZD UKMYC5 laboratory 14",
+      "LZD UKMYC6 laboratory 03",
+      "LZD UKMYC6 laboratory 05",
+      "LZD UKMYC6 laboratory 06",
+      "LZD UKMYC6 laboratory 08",
+      "LZD UKMYC6 laboratory 10",
+      "LZD UKMYC6 laboratory 14",
+      "LZD UKMYC6 laboratory 20",
+      "MXF UKMYC5 laboratory 06",
+      "MXF UKMYC5 laboratory 10",
+      "MXF UKMYC5 laboratory 14",
+      "MXF UKMYC6 laboratory 03",
+      "MXF UKMYC6 laboratory 05",
+      "MXF UKMYC6 laboratory 06",
+      "MXF UKMYC6 laboratory 08",
+      "MXF UKMYC6 laboratory 14",
+      "MXF UKMYC6 laboratory 20",
+      "RFB UKMYC6 laboratory 20",
+      "RIF UKMYC6 laboratory 20"
+     ],
+     "not_within_to_within": 0,
+     "above_to_not_above": 1,
+     "above_to_not_above_groups": [
+      "INH UKMYC5 laboratory 08"
+     ],
+     "within_to_above": 0,
+     "above_to_within": 0
+    },
+    "P95": {
+     "within_to_not_within": 63,
+     "within_to_not_within_groups": [
+      "AMI UKMYC6 laboratory 03",
+      "AMI UKMYC6 laboratory 08",
+      "AMI UKMYC6 laboratory 20",
+      "BDQ UKMYC5 laboratory 03",
+      "BDQ UKMYC5 laboratory 04",
+      "BDQ UKMYC5 laboratory 06",
+      "BDQ UKMYC6 laboratory 06",
+      "BDQ UKMYC6 laboratory 14",
+      "CFZ UKMYC5 laboratory 03",
+      "CFZ UKMYC5 laboratory 04",
+      "CFZ UKMYC5 laboratory 06",
+      "CFZ UKMYC6 laboratory 05",
+      "CFZ UKMYC6 laboratory 06",
+      "CFZ UKMYC6 laboratory 08",
+      "CFZ UKMYC6 laboratory 10",
+      "CFZ UKMYC6 laboratory 14",
+      "CFZ UKMYC6 laboratory 20",
+      "DLM UKMYC5 laboratory 04",
+      "DLM UKMYC5 laboratory 06",
+      "DLM UKMYC6 laboratory 05",
+      "DLM UKMYC6 laboratory 06",
+      "DLM UKMYC6 laboratory 08",
+      "DLM UKMYC6 laboratory 10",
+      "DLM UKMYC6 laboratory 14",
+      "DLM UKMYC6 laboratory 20",
+      "EMB UKMYC5 laboratory 03",
+      "EMB UKMYC6 laboratory 06",
+      "EMB UKMYC6 laboratory 08",
+      "EMB UKMYC6 laboratory 10",
+      "EMB UKMYC6 laboratory 14",
+      "ETH UKMYC6 laboratory 20",
+      "INH UKMYC6 laboratory 03",
+      "INH UKMYC6 laboratory 08",
+      "INH UKMYC6 laboratory 14",
+      "KAN UKMYC6 laboratory 05",
+      "KAN UKMYC6 laboratory 08",
+      "KAN UKMYC6 laboratory 20",
+      "LEV UKMYC5 laboratory 02",
+      "LEV UKMYC5 laboratory 06",
+      "LEV UKMYC6 laboratory 03",
+      "LEV UKMYC6 laboratory 05",
+      "LEV UKMYC6 laboratory 06",
+      "LEV UKMYC6 laboratory 08",
+      "LEV UKMYC6 laboratory 10",
+      "LEV UKMYC6 laboratory 14",
+      "LEV UKMYC6 laboratory 20",
+      "LZD UKMYC5 laboratory 02",
+      "LZD UKMYC5 laboratory 04",
+      "LZD UKMYC5 laboratory 05",
+      "LZD UKMYC5 laboratory 06",
+      "LZD UKMYC6 laboratory 03",
+      "LZD UKMYC6 laboratory 05",
+      "LZD UKMYC6 laboratory 06",
+      "LZD UKMYC6 laboratory 08",
+      "LZD UKMYC6 laboratory 10",
+      "LZD UKMYC6 laboratory 14",
+      "LZD UKMYC6 laboratory 20",
+      "MXF UKMYC5 laboratory 06",
+      "MXF UKMYC6 laboratory 03",
+      "MXF UKMYC6 laboratory 05",
+      "MXF UKMYC6 laboratory 08",
+      "MXF UKMYC6 laboratory 14",
+      "MXF UKMYC6 laboratory 20"
+     ],
+     "not_within_to_within": 0,
+     "above_to_not_above": 2,
+     "above_to_not_above_groups": [
+      "EMB UKMYC5 laboratory 02",
+      "MXF UKMYC5 laboratory 10"
+     ],
+     "within_to_above": 0,
+     "above_to_within": 0
+    },
+    "P99": {
+     "within_to_not_within": 38,
+     "within_to_not_within_groups": [
+      "AMI UKMYC6 laboratory 08",
+      "BDQ UKMYC5 laboratory 04",
+      "BDQ UKMYC5 laboratory 06",
+      "BDQ UKMYC5 laboratory 10",
+      "BDQ UKMYC6 laboratory 03",
+      "BDQ UKMYC6 laboratory 05",
+      "BDQ UKMYC6 laboratory 06",
+      "BDQ UKMYC6 laboratory 08",
+      "BDQ UKMYC6 laboratory 10",
+      "BDQ UKMYC6 laboratory 20",
+      "CFZ UKMYC5 laboratory 02",
+      "CFZ UKMYC5 laboratory 04",
+      "CFZ UKMYC5 laboratory 05",
+      "CFZ UKMYC5 laboratory 08",
+      "CFZ UKMYC5 laboratory 10",
+      "CFZ UKMYC6 laboratory 03",
+      "CFZ UKMYC6 laboratory 05",
+      "CFZ UKMYC6 laboratory 08",
+      "CFZ UKMYC6 laboratory 10",
+      "CFZ UKMYC6 laboratory 20",
+      "DLM UKMYC5 laboratory 05",
+      "DLM UKMYC6 laboratory 03",
+      "DLM UKMYC6 laboratory 05",
+      "EMB UKMYC6 laboratory 03",
+      "EMB UKMYC6 laboratory 05",
+      "EMB UKMYC6 laboratory 20",
+      "KAN UKMYC5 laboratory 08",
+      "KAN UKMYC6 laboratory 08",
+      "LEV UKMYC5 laboratory 08",
+      "LEV UKMYC6 laboratory 03",
+      "LEV UKMYC6 laboratory 20",
+      "LZD UKMYC5 laboratory 05",
+      "LZD UKMYC5 laboratory 08",
+      "LZD UKMYC6 laboratory 03",
+      "LZD UKMYC6 laboratory 05",
+      "LZD UKMYC6 laboratory 06",
+      "LZD UKMYC6 laboratory 08",
+      "LZD UKMYC6 laboratory 20"
+     ],
+     "not_within_to_within": 0,
+     "above_to_not_above": 0,
+     "above_to_not_above_groups": [],
+     "within_to_above": 0,
+     "above_to_within": 0
+    }
+   }
+  },
+  "methods_vizion_amygda": {
+   "definition": "Each low-quality reading placed within the range of its reads by Vizion and AMyGDA, and counted as unclear if that range holds U and a concentration above U.",
+   "readings_unclear": 153,
+   "readings_above_U": 10605,
+   "low_quality_readings_above_U": 52,
+   "groups": {
+    "MIC90": {
+     "within": 140,
+     "above": 38,
+     "unresolved": 30
+    },
+    "P95": {
+     "within": 103,
+     "above": 57,
+     "unresolved": 48
+    },
+    "P99": {
+     "within": 41,
+     "above": 96,
+     "unresolved": 71
+    }
+   },
+   "against_primary": {
+    "MIC90": {
+     "within_to_not_within": 0,
+     "within_to_not_within_groups": [],
+     "not_within_to_within": 0,
+     "above_to_not_above": 1,
+     "above_to_not_above_groups": [
+      "INH UKMYC5 laboratory 08"
+     ],
+     "within_to_above": 0,
+     "above_to_within": 0
+    },
+    "P95": {
+     "within_to_not_within": 0,
+     "within_to_not_within_groups": [],
+     "not_within_to_within": 0,
+     "above_to_not_above": 2,
+     "above_to_not_above_groups": [
+      "EMB UKMYC5 laboratory 02",
+      "MXF UKMYC5 laboratory 10"
+     ],
+     "within_to_above": 0,
+     "above_to_within": 0
+    },
+    "P99": {
+     "within_to_not_within": 0,
+     "within_to_not_within_groups": [],
+     "not_within_to_within": 0,
+     "above_to_not_above": 0,
+     "above_to_not_above_groups": [],
+     "within_to_above": 0,
+     "above_to_within": 0
+    }
+   }
+  }
+ },
+ "reading_methods": {
+  "bashthebug_growth_in_every_well_by_quality": {
+   "LOW": {
+    "growth_in_every_well": 12418,
+    "readings": 27106,
+    "share": 0.4581
+   },
+   "HIGH": {
+    "growth_in_every_well": 20795,
+    "readings": 106687,
+    "share": 0.1949
+   }
+  },
+  "bashthebug_growth_in_every_well_low_quality_by_position": {
+   "above U": {
+    "growth_in_every_well": 0,
+    "readings": 129,
+    "share": 0.0
+   },
+   "U": {
+    "growth_in_every_well": 1323,
+    "readings": 1412,
+    "share": 0.937
+   },
+   "U/2": {
+    "growth_in_every_well": 903,
+    "readings": 1596,
+    "share": 0.5658
+   },
+   "U/4": {
+    "growth_in_every_well": 1879,
+    "readings": 3994,
+    "share": 0.4705
+   },
+   "U/8": {
+    "growth_in_every_well": 2633,
+    "readings": 6069,
+    "share": 0.4338
+   },
+   "U/16": {
+    "growth_in_every_well": 2852,
+    "readings": 6973,
+    "share": 0.409
+   },
+   "U/32": {
+    "growth_in_every_well": 1899,
+    "readings": 4726,
+    "share": 0.4018
+   },
+   "U/64": {
+    "growth_in_every_well": 709,
+    "readings": 1562,
+    "share": 0.4539
+   },
+   "U/128": {
+    "growth_in_every_well": 135,
+    "readings": 417,
+    "share": 0.3237
+   },
+   "U/256": {
+    "growth_in_every_well": 73,
+    "readings": 196,
+    "share": 0.3724
+   },
+   "U/512": {
+    "growth_in_every_well": 12,
+    "readings": 32,
+    "share": 0.375
+   }
+  },
+  "bashthebug_growth_in_every_well_low_quality_by_laboratory": {
+   "laboratory 02": {
+    "growth_in_every_well": 266,
+    "readings": 1246,
+    "share": 0.2135
+   },
+   "laboratory 03": {
+    "growth_in_every_well": 605,
+    "readings": 2047,
+    "share": 0.2956
+   },
+   "laboratory 04": {
+    "growth_in_every_well": 2475,
+    "readings": 3459,
+    "share": 0.7155
+   },
+   "laboratory 05": {
+    "growth_in_every_well": 1473,
+    "readings": 5329,
+    "share": 0.2764
+   },
+   "laboratory 06": {
+    "growth_in_every_well": 3490,
+    "readings": 4773,
+    "share": 0.7312
+   },
+   "laboratory 08": {
+    "growth_in_every_well": 897,
+    "readings": 3337,
+    "share": 0.2688
+   },
+   "laboratory 10": {
+    "growth_in_every_well": 1482,
+    "readings": 3749,
+    "share": 0.3953
+   },
+   "laboratory 11": {
+    "growth_in_every_well": 1,
+    "readings": 4,
+    "share": 0.25
+   },
+   "laboratory 14": {
+    "growth_in_every_well": 842,
+    "readings": 1272,
+    "share": 0.6619
+   },
+   "laboratory 20": {
+    "growth_in_every_well": 887,
+    "readings": 1890,
+    "share": 0.4693
+   }
+  },
+  "amygda_below_vizion_low_quality": {
+   "readings_amygda_below_vizion": 23632,
+   "readings": 25355,
+   "share": 0.932
+  }
+ },
+ "checks": {
+  "against_cryptic_audit": {
+   "groups": 208,
+   "rows_compared": 1248,
+   "differences": 0
+  }
+ }
+}

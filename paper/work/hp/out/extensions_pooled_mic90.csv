@@ -1,0 +1,106 @@
+prog,taxon,drug,unit,doublings,old,new,n
+NARMS,E. coli,AMI,Retail Chickens,4,within,within,399
+NARMS,E. coli,AMI,Retail Ground Beef,4,within,within,338
+NARMS,E. coli,AMI,Retail Ground Turkey,4,within,within,375
+NARMS,E. coli,AMI,Retail Pork Chops,4,within,within,232
+NARMS,Salmonella,AMI,Retail Chickens,4,within,within,157
+NARMS,Salmonella,AMI,Retail Ground Beef,4,unresolved: too few isolates,unresolved,14
+NARMS,Salmonella,AMI,Retail Ground Turkey,4,within,within,142
+NARMS,Salmonella,AMI,Retail Pork Chops,4,unresolved: too few isolates,unresolved,11
+NARMS,E. coli,FOX,Retail Chickens,1,unresolved: readings above U,within,399
+NARMS,E. coli,FOX,Retail Ground Beef,1,within,within,338
+NARMS,E. coli,FOX,Retail Ground Turkey,1,within,within,375
+NARMS,E. coli,FOX,Retail Pork Chops,1,within,within,232
+NARMS,Salmonella,FOX,Retail Chickens,1,above,above,157
+NARMS,Salmonella,FOX,Retail Ground Beef,1,unresolved: too few isolates,unresolved,14
+NARMS,Salmonella,FOX,Retail Ground Turkey,1,within,within,142
+NARMS,Salmonella,FOX,Retail Pork Chops,1,unresolved: too few isolates,unresolved,11
+NARMS,E. coli,AZI,Retail Chickens,1,within,within,211
+NARMS,E. coli,AZI,Retail Ground Beef,1,within,within,174
+NARMS,E. coli,AZI,Retail Ground Turkey,1,within,within,331
+NARMS,E. coli,AZI,Retail Pork Chops,1,within,within,137
+NARMS,Salmonella,AZI,Retail Chickens,1,within,within,241
+NARMS,Salmonella,AZI,Retail Ground Beef,1,unresolved: too few isolates,unresolved,8
+NARMS,Salmonella,AZI,Retail Ground Turkey,1,within,within,152
+NARMS,Salmonella,AZI,Retail Pork Chops,1,unresolved: too few isolates,unresolved,18
+NARMS,E. faecalis,CHL,Retail Chickens,1,unresolved: readings above U,unresolved,53
+NARMS,E. faecalis,CHL,Retail Ground Beef,1,within,within,270
+NARMS,E. faecalis,CHL,Retail Ground Turkey,1,within,within,114
+NARMS,E. faecalis,CHL,Retail Pork Chops,1,within,within,261
+NARMS,E. faecium,CHL,Retail Chickens,1,within,within,47
+NARMS,E. faecium,CHL,Retail Ground Beef,1,within,within,65
+NARMS,E. faecium,CHL,Retail Ground Turkey,1,unresolved: too few isolates,unresolved,19
+NARMS,E. faecium,CHL,Retail Pork Chops,1,within,within,57
+NARMS,E. hirae,CHL,Retail Chickens,1,unresolved: too few isolates,unresolved,7
+NARMS,E. hirae,CHL,Retail Ground Beef,1,unresolved: too few isolates,unresolved,32
+NARMS,E. hirae,CHL,Retail Pork Chops,1,unresolved: too few isolates,unresolved,2
+NARMS,E. faecalis,CIP,Retail Chickens,2,within,within,53
+NARMS,E. faecalis,CIP,Retail Ground Beef,2,within,within,270
+NARMS,E. faecalis,CIP,Retail Ground Turkey,2,within,within,114
+NARMS,E. faecalis,CIP,Retail Pork Chops,2,within,within,261
+NARMS,E. faecium,CIP,Retail Chickens,2,unresolved: readings above U,within,47
+NARMS,E. faecium,CIP,Retail Ground Beef,2,unresolved: readings above U,within,65
+NARMS,E. faecium,CIP,Retail Ground Turkey,2,unresolved: too few isolates,unresolved,19
+NARMS,E. faecium,CIP,Retail Pork Chops,2,within,within,57
+NARMS,E. hirae,CIP,Retail Chickens,2,unresolved: too few isolates,unresolved,7
+NARMS,E. hirae,CIP,Retail Ground Beef,2,unresolved: too few isolates,unresolved,32
+NARMS,E. hirae,CIP,Retail Pork Chops,2,unresolved: too few isolates,unresolved,2
+NARMS,E. faecalis,NIT,Retail Chickens,3,within,within,53
+NARMS,E. faecalis,NIT,Retail Ground Beef,3,within,within,270
+NARMS,E. faecalis,NIT,Retail Ground Turkey,3,within,within,114
+NARMS,E. faecalis,NIT,Retail Pork Chops,3,within,within,261
+NARMS,E. faecium,NIT,Retail Chickens,3,within,within,47
+NARMS,E. faecium,NIT,Retail Ground Beef,3,within,within,65
+NARMS,E. faecium,NIT,Retail Ground Turkey,3,unresolved: too few isolates,unresolved,19
+NARMS,E. faecium,NIT,Retail Pork Chops,3,within,within,57
+NARMS,E. hirae,NIT,Retail Chickens,3,unresolved: too few isolates,unresolved,7
+NARMS,E. hirae,NIT,Retail Ground Beef,3,unresolved: too few isolates,unresolved,32
+NARMS,E. hirae,NIT,Retail Pork Chops,3,unresolved: too few isolates,unresolved,2
+Spain,C. coli,CIP,2022,1,unresolved: readings above U,within,92
+Spain,C. coli,ERY,2022,2,above,unresolved,92
+Spain,C. coli,CIP,2024,1,unresolved: readings above U,within,127
+Spain,C. coli,ERY,2024,2,unresolved: readings above U,unresolved,127
+Spain,C. jejuni,CIP,2022,1,unresolved: readings above U,within,170
+Spain,C. jejuni,ERY,2022,2,within,within,170
+Spain,C. jejuni,CIP,2024,1,unresolved: readings above U,within,170
+Spain,C. jejuni,ERY,2024,2,within,within,170
+CRyPTIC,M. tuberculosis,AMI,site.03,1,within,within,988
+CRyPTIC,M. tuberculosis,AMI,site.05,1,within,within,1580
+CRyPTIC,M. tuberculosis,AMI,site.06,1,within,within,781
+CRyPTIC,M. tuberculosis,AMI,site.08,1,within,within,638
+CRyPTIC,M. tuberculosis,AMI,site.10,1,above,above,712
+CRyPTIC,M. tuberculosis,AMI,site.11,1,unresolved: too few isolates,unresolved,5
+CRyPTIC,M. tuberculosis,AMI,site.14,1,within,within,263
+CRyPTIC,M. tuberculosis,AMI,site.20,1,within,within,417
+CRyPTIC,M. tuberculosis,EMB,site.03,2,within,within,986
+CRyPTIC,M. tuberculosis,EMB,site.05,2,within,within,1559
+CRyPTIC,M. tuberculosis,EMB,site.06,2,within,within,804
+CRyPTIC,M. tuberculosis,EMB,site.08,2,unresolved: readings above U,within,619
+CRyPTIC,M. tuberculosis,EMB,site.10,2,unresolved: readings above U,within,769
+CRyPTIC,M. tuberculosis,EMB,site.11,2,unresolved: too few isolates,unresolved,5
+CRyPTIC,M. tuberculosis,EMB,site.14,2,within,within,268
+CRyPTIC,M. tuberculosis,EMB,site.20,2,within,within,436
+CRyPTIC,M. tuberculosis,INH,site.03,3,above,within,985
+CRyPTIC,M. tuberculosis,INH,site.05,3,above,within,1539
+CRyPTIC,M. tuberculosis,INH,site.06,3,above,unresolved,778
+CRyPTIC,M. tuberculosis,INH,site.08,3,above,within,633
+CRyPTIC,M. tuberculosis,INH,site.10,3,above,unresolved,755
+CRyPTIC,M. tuberculosis,INH,site.11,3,above,unresolved,5
+CRyPTIC,M. tuberculosis,INH,site.14,3,above,within,264
+CRyPTIC,M. tuberculosis,INH,site.20,3,within,within,430
+CRyPTIC,M. tuberculosis,LZD,site.03,1,within,within,998
+CRyPTIC,M. tuberculosis,LZD,site.05,1,within,within,1578
+CRyPTIC,M. tuberculosis,LZD,site.06,1,within,within,806
+CRyPTIC,M. tuberculosis,LZD,site.08,1,within,within,635
+CRyPTIC,M. tuberculosis,LZD,site.10,1,within,within,759
+CRyPTIC,M. tuberculosis,LZD,site.11,1,unresolved: too few isolates,unresolved,5
+CRyPTIC,M. tuberculosis,LZD,site.14,1,within,within,270
+CRyPTIC,M. tuberculosis,LZD,site.20,1,within,within,435
+CRyPTIC,M. tuberculosis,RIF,site.03,1,above,above,988
+CRyPTIC,M. tuberculosis,RIF,site.05,1,above,above,1553
+CRyPTIC,M. tuberculosis,RIF,site.06,1,above,above,793
+CRyPTIC,M. tuberculosis,RIF,site.08,1,above,above,627
+CRyPTIC,M. tuberculosis,RIF,site.10,1,above,above,755
+CRyPTIC,M. tuberculosis,RIF,site.11,1,above,above,5
+CRyPTIC,M. tuberculosis,RIF,site.14,1,above,above,265
+CRyPTIC,M. tuberculosis,RIF,site.20,1,unresolved: readings above U,within,433

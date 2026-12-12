@@ -1,0 +1,703 @@
+variant,drug,change,site,n5,A5,M5,n6,A6,M6,share5_above_U5,share6_above_U5,comparable,p,pred,outcome
+primary,AMI,extension,site.03,92,10,0,988,32,0,0.10869565217391304,0.03744939271255061,False,0.9,unresolved: readings above U,within
+primary,AMI,extension,site.03,92,10,0,988,32,0,0.10869565217391304,0.03744939271255061,False,0.95,above,within
+primary,AMI,extension,site.03,92,10,0,988,32,0,0.10869565217391304,0.03744939271255061,False,0.99,above,above
+primary,AMI,extension,site.05,1039,107,0,1580,33,0,0.10298363811357074,0.024683544303797468,True,0.9,unresolved: readings above U,within
+primary,AMI,extension,site.05,1039,107,0,1580,33,0,0.10298363811357074,0.024683544303797468,True,0.95,above,within
+primary,AMI,extension,site.05,1039,107,0,1580,33,0,0.10298363811357074,0.024683544303797468,True,0.99,above,above
+primary,AMI,extension,site.06,516,28,0,781,41,0,0.05426356589147287,0.058898847631242,True,0.9,within,within
+primary,AMI,extension,site.06,516,28,0,781,41,0,0.05426356589147287,0.058898847631242,True,0.95,unresolved: readings above U,unresolved
+primary,AMI,extension,site.06,516,28,0,781,41,0,0.05426356589147287,0.058898847631242,True,0.99,above,above
+primary,AMI,extension,site.08,642,2,0,638,1,0,0.003115264797507788,0.001567398119122257,True,0.9,within,within
+primary,AMI,extension,site.08,642,2,0,638,1,0,0.003115264797507788,0.001567398119122257,True,0.95,within,within
+primary,AMI,extension,site.08,642,2,0,638,1,0,0.003115264797507788,0.001567398119122257,True,0.99,unresolved: readings above U,within
+primary,AMI,extension,site.10,764,83,0,712,103,0,0.10863874345549739,0.16573033707865167,True,0.9,unresolved: readings above U,above
+primary,AMI,extension,site.10,764,83,0,712,103,0,0.10863874345549739,0.16573033707865167,True,0.95,above,above
+primary,AMI,extension,site.10,764,83,0,712,103,0,0.10863874345549739,0.16573033707865167,True,0.99,above,above
+primary,AMI,extension,site.14,61,1,0,263,1,0,0.01639344262295082,0.0038022813688212928,False,0.9,within,within
+primary,AMI,extension,site.14,61,1,0,263,1,0,0.01639344262295082,0.0038022813688212928,False,0.95,unresolved: readings above U,within
+primary,AMI,extension,site.14,61,1,0,263,1,0,0.01639344262295082,0.0038022813688212928,False,0.99,unresolved: readings above U,unresolved
+primary,BDQ,contraction,site.03,93,0,0,988,1,0,0.0,,False,0.9,within,within
+primary,BDQ,contraction,site.03,93,0,0,988,1,0,0.0,,False,0.95,within,within
+primary,BDQ,contraction,site.03,93,0,0,988,1,0,0.0,,False,0.99,unresolved: too few isolates,within
+primary,BDQ,contraction,site.05,1037,0,0,1554,1,0,0.0,,True,0.9,within,within
+primary,BDQ,contraction,site.05,1037,0,0,1554,1,0,0.0,,True,0.95,within,within
+primary,BDQ,contraction,site.05,1037,0,0,1554,1,0,0.0,,True,0.99,within,within
+primary,BDQ,contraction,site.06,526,0,0,797,2,0,0.0,,True,0.9,within,within
+primary,BDQ,contraction,site.06,526,0,0,797,2,0,0.0,,True,0.95,within,within
+primary,BDQ,contraction,site.06,526,0,0,797,2,0,0.0,,True,0.99,within,within
+primary,BDQ,contraction,site.08,640,0,0,618,0,0,0.0,,True,0.9,within,within
+primary,BDQ,contraction,site.08,640,0,0,618,0,0,0.0,,True,0.95,within,within
+primary,BDQ,contraction,site.08,640,0,0,618,0,0,0.0,,True,0.99,within,within
+primary,BDQ,contraction,site.10,757,1,0,785,0,0,0.001321003963011889,,True,0.9,within,within
+primary,BDQ,contraction,site.10,757,1,0,785,0,0,0.001321003963011889,,True,0.95,within,within
+primary,BDQ,contraction,site.10,757,1,0,785,0,0,0.001321003963011889,,True,0.99,within,within
+primary,BDQ,contraction,site.14,61,1,0,264,0,0,0.01639344262295082,,False,0.9,within,within
+primary,BDQ,contraction,site.14,61,1,0,264,0,0,0.01639344262295082,,False,0.95,unresolved: readings above U,within
+primary,BDQ,contraction,site.14,61,1,0,264,0,0,0.01639344262295082,,False,0.99,unresolved: readings above U,unresolved
+primary,CFZ,contraction,site.03,93,0,0,995,0,0,0.0,,False,0.9,within,within
+primary,CFZ,contraction,site.03,93,0,0,995,0,0,0.0,,False,0.95,within,within
+primary,CFZ,contraction,site.03,93,0,0,995,0,0,0.0,,False,0.99,unresolved: too few isolates,within
+primary,CFZ,contraction,site.05,1027,0,0,1561,0,0,0.0,,True,0.9,within,within
+primary,CFZ,contraction,site.05,1027,0,0,1561,0,0,0.0,,True,0.95,within,within
+primary,CFZ,contraction,site.05,1027,0,0,1561,0,0,0.0,,True,0.99,within,within
+primary,CFZ,contraction,site.06,519,1,0,800,4,0,0.0019267822736030828,,True,0.9,within,within
+primary,CFZ,contraction,site.06,519,1,0,800,4,0,0.0019267822736030828,,True,0.95,within,within
+primary,CFZ,contraction,site.06,519,1,0,800,4,0,0.0019267822736030828,,True,0.99,unresolved: readings above U,unresolved
+primary,CFZ,contraction,site.08,618,0,0,635,0,0,0.0,,True,0.9,within,within
+primary,CFZ,contraction,site.08,618,0,0,635,0,0,0.0,,True,0.95,within,within
+primary,CFZ,contraction,site.08,618,0,0,635,0,0,0.0,,True,0.99,within,within
+primary,CFZ,contraction,site.10,736,2,0,747,1,0,0.002717391304347826,,True,0.9,within,within
+primary,CFZ,contraction,site.10,736,2,0,747,1,0,0.002717391304347826,,True,0.95,within,within
+primary,CFZ,contraction,site.10,736,2,0,747,1,0,0.002717391304347826,,True,0.99,within,within
+primary,CFZ,contraction,site.14,61,0,0,269,0,0,0.0,,False,0.9,within,within
+primary,CFZ,contraction,site.14,61,0,0,269,0,0,0.0,,False,0.95,unresolved: too few isolates,within
+primary,CFZ,contraction,site.14,61,0,0,269,0,0,0.0,,False,0.99,unresolved: too few isolates,unresolved
+primary,DLM,contraction,site.03,93,0,0,992,3,0,0.0,,False,0.9,within,within
+primary,DLM,contraction,site.03,93,0,0,992,3,0,0.0,,False,0.95,within,within
+primary,DLM,contraction,site.03,93,0,0,992,3,0,0.0,,False,0.99,unresolved: too few isolates,within
+primary,DLM,contraction,site.05,1029,1,0,1547,1,0,0.0009718172983479105,,True,0.9,within,within
+primary,DLM,contraction,site.05,1029,1,0,1547,1,0,0.0009718172983479105,,True,0.95,within,within
+primary,DLM,contraction,site.05,1029,1,0,1547,1,0,0.0009718172983479105,,True,0.99,within,within
+primary,DLM,contraction,site.06,502,4,0,785,7,0,0.00796812749003984,,True,0.9,within,within
+primary,DLM,contraction,site.06,502,4,0,785,7,0,0.00796812749003984,,True,0.95,within,within
+primary,DLM,contraction,site.06,502,4,0,785,7,0,0.00796812749003984,,True,0.99,unresolved: readings above U,unresolved
+primary,DLM,contraction,site.08,641,6,0,632,11,0,0.0093603744149766,,True,0.9,within,within
+primary,DLM,contraction,site.08,641,6,0,632,11,0,0.0093603744149766,,True,0.95,within,within
+primary,DLM,contraction,site.08,641,6,0,632,11,0,0.0093603744149766,,True,0.99,unresolved: readings above U,unresolved
+primary,DLM,contraction,site.10,727,4,0,697,4,0,0.005502063273727648,,True,0.9,within,within
+primary,DLM,contraction,site.10,727,4,0,697,4,0,0.005502063273727648,,True,0.95,within,within
+primary,DLM,contraction,site.10,727,4,0,697,4,0,0.005502063273727648,,True,0.99,unresolved: readings above U,unresolved
+primary,DLM,contraction,site.14,55,0,0,263,2,0,0.0,,False,0.9,within,within
+primary,DLM,contraction,site.14,55,0,0,263,2,0,0.0,,False,0.95,unresolved: too few isolates,within
+primary,DLM,contraction,site.14,55,0,0,263,2,0,0.0,,False,0.99,unresolved: too few isolates,unresolved
+primary,EMB,extension,site.03,93,0,0,986,1,0,0.0,0.02434077079107505,False,0.9,within,within
+primary,EMB,extension,site.03,93,0,0,986,1,0,0.0,0.02434077079107505,False,0.95,within,within
+primary,EMB,extension,site.03,93,0,0,986,1,0,0.0,0.02434077079107505,False,0.99,unresolved: too few isolates,within
+primary,EMB,extension,site.05,1038,104,0,1559,1,0,0.1001926782273603,0.025657472738935216,True,0.9,unresolved: readings above U,within
+primary,EMB,extension,site.05,1038,104,0,1559,1,0,0.1001926782273603,0.025657472738935216,True,0.95,above,within
+primary,EMB,extension,site.05,1038,104,0,1559,1,0,0.1001926782273603,0.025657472738935216,True,0.99,above,within
+primary,EMB,extension,site.06,533,23,0,804,3,0,0.043151969981238276,0.043532338308457715,True,0.9,within,within
+primary,EMB,extension,site.06,533,23,0,804,3,0,0.043151969981238276,0.043532338308457715,True,0.95,unresolved: readings above U,within
+primary,EMB,extension,site.06,533,23,0,804,3,0,0.043151969981238276,0.043532338308457715,True,0.99,above,unresolved
+primary,EMB,extension,site.08,643,8,0,619,2,0,0.012441679626749611,0.0791599353796446,True,0.9,within,within
+primary,EMB,extension,site.08,643,8,0,619,2,0,0.012441679626749611,0.0791599353796446,True,0.95,within,within
+primary,EMB,extension,site.08,643,8,0,619,2,0,0.012441679626749611,0.0791599353796446,True,0.99,unresolved: readings above U,unresolved
+primary,EMB,extension,site.10,772,43,0,769,3,0,0.05569948186528497,0.11183355006501951,True,0.9,within,within
+primary,EMB,extension,site.10,772,43,0,769,3,0,0.05569948186528497,0.11183355006501951,True,0.95,unresolved: readings above U,within
+primary,EMB,extension,site.10,772,43,0,769,3,0,0.05569948186528497,0.11183355006501951,True,0.99,above,unresolved
+primary,EMB,extension,site.14,62,0,0,268,0,0,0.0,0.022388059701492536,False,0.9,within,within
+primary,EMB,extension,site.14,62,0,0,268,0,0,0.0,0.022388059701492536,False,0.95,unresolved: too few isolates,within
+primary,EMB,extension,site.14,62,0,0,268,0,0,0.0,0.022388059701492536,False,0.99,unresolved: too few isolates,unresolved
+primary,ETH,unchanged,site.03,91,16,0,995,38,0,0.17582417582417584,0.03819095477386935,False,0.9,above,within
+primary,ETH,unchanged,site.03,91,16,0,995,38,0,0.17582417582417584,0.03819095477386935,False,0.95,above,unresolved
+primary,ETH,unchanged,site.03,91,16,0,995,38,0,0.17582417582417584,0.03819095477386935,False,0.99,above,above
+primary,ETH,unchanged,site.05,1035,78,0,1581,124,0,0.07536231884057971,0.0784313725490196,True,0.9,within,within
+primary,ETH,unchanged,site.05,1035,78,0,1581,124,0,0.07536231884057971,0.0784313725490196,True,0.95,above,above
+primary,ETH,unchanged,site.05,1035,78,0,1581,124,0,0.07536231884057971,0.0784313725490196,True,0.99,above,above
+primary,ETH,unchanged,site.06,530,35,0,805,80,0,0.0660377358490566,0.09937888198757763,True,0.9,within,unresolved
+primary,ETH,unchanged,site.06,530,35,0,805,80,0,0.0660377358490566,0.09937888198757763,True,0.95,unresolved: readings above U,above
+primary,ETH,unchanged,site.06,530,35,0,805,80,0,0.0660377358490566,0.09937888198757763,True,0.99,above,above
+primary,ETH,unchanged,site.08,639,33,0,636,33,0,0.051643192488262914,0.05188679245283019,True,0.9,within,within
+primary,ETH,unchanged,site.08,639,33,0,636,33,0,0.051643192488262914,0.05188679245283019,True,0.95,unresolved: readings above U,unresolved
+primary,ETH,unchanged,site.08,639,33,0,636,33,0,0.051643192488262914,0.05188679245283019,True,0.99,above,above
+primary,ETH,unchanged,site.10,731,67,0,767,48,0,0.09165526675786594,0.06258148631029987,True,0.9,unresolved: readings above U,within
+primary,ETH,unchanged,site.10,731,67,0,767,48,0,0.09165526675786594,0.06258148631029987,True,0.95,above,unresolved
+primary,ETH,unchanged,site.10,731,67,0,767,48,0,0.09165526675786594,0.06258148631029987,True,0.99,above,above
+primary,ETH,unchanged,site.14,61,0,0,270,25,0,0.0,0.09259259259259259,False,0.9,within,unresolved
+primary,ETH,unchanged,site.14,61,0,0,270,25,0,0.0,0.09259259259259259,False,0.95,unresolved: too few isolates,above
+primary,ETH,unchanged,site.14,61,0,0,270,25,0,0.0,0.09259259259259259,False,0.99,unresolved: too few isolates,above
+primary,INH,extension,site.03,93,31,0,985,33,0,0.3333333333333333,0.2568527918781726,False,0.9,above,within
+primary,INH,extension,site.03,93,31,0,985,33,0,0.3333333333333333,0.2568527918781726,False,0.95,above,within
+primary,INH,extension,site.03,93,31,0,985,33,0,0.3333333333333333,0.2568527918781726,False,0.99,above,above
+primary,INH,extension,site.05,1036,248,0,1539,23,0,0.23938223938223938,0.16764132553606237,True,0.9,above,within
+primary,INH,extension,site.05,1036,248,0,1539,23,0,0.23938223938223938,0.16764132553606237,True,0.95,above,within
+primary,INH,extension,site.05,1036,248,0,1539,23,0,0.23938223938223938,0.16764132553606237,True,0.99,above,unresolved
+primary,INH,extension,site.06,527,273,0,778,63,0,0.5180265654648957,0.39203084832904883,True,0.9,above,unresolved
+primary,INH,extension,site.06,527,273,0,778,63,0,0.5180265654648957,0.39203084832904883,True,0.95,above,above
+primary,INH,extension,site.06,527,273,0,778,63,0,0.5180265654648957,0.39203084832904883,True,0.99,above,above
+primary,INH,extension,site.08,639,87,0,633,5,0,0.13615023474178403,0.3902053712480253,True,0.9,above,within
+primary,INH,extension,site.08,639,87,0,633,5,0,0.13615023474178403,0.3902053712480253,True,0.95,above,within
+primary,INH,extension,site.08,639,87,0,633,5,0,0.13615023474178403,0.3902053712480253,True,0.99,above,unresolved
+primary,INH,extension,site.10,759,195,0,755,77,0,0.25691699604743085,0.40397350993377484,True,0.9,above,unresolved
+primary,INH,extension,site.10,759,195,0,755,77,0,0.25691699604743085,0.40397350993377484,True,0.95,above,above
+primary,INH,extension,site.10,759,195,0,755,77,0,0.25691699604743085,0.40397350993377484,True,0.99,above,above
+primary,INH,extension,site.14,61,4,0,264,5,0,0.06557377049180328,0.2840909090909091,False,0.9,unresolved: readings above U,within
+primary,INH,extension,site.14,61,4,0,264,5,0,0.06557377049180328,0.2840909090909091,False,0.95,unresolved: readings above U,within
+primary,INH,extension,site.14,61,4,0,264,5,0,0.06557377049180328,0.2840909090909091,False,0.99,above,unresolved
+primary,KAN,unchanged,site.03,90,12,0,996,42,0,0.13333333333333333,0.04216867469879518,False,0.9,unresolved: readings above U,within
+primary,KAN,unchanged,site.03,90,12,0,996,42,0,0.13333333333333333,0.04216867469879518,False,0.95,above,unresolved
+primary,KAN,unchanged,site.03,90,12,0,996,42,0,0.13333333333333333,0.04216867469879518,False,0.99,above,above
+primary,KAN,unchanged,site.05,1032,112,0,1579,44,0,0.10852713178294573,0.02786573780873971,True,0.9,unresolved: readings above U,within
+primary,KAN,unchanged,site.05,1032,112,0,1579,44,0,0.10852713178294573,0.02786573780873971,True,0.95,above,within
+primary,KAN,unchanged,site.05,1032,112,0,1579,44,0,0.10852713178294573,0.02786573780873971,True,0.99,above,above
+primary,KAN,unchanged,site.06,522,28,0,803,49,0,0.05363984674329502,0.06102117061021171,True,0.9,within,within
+primary,KAN,unchanged,site.06,522,28,0,803,49,0,0.05363984674329502,0.06102117061021171,True,0.95,unresolved: readings above U,unresolved
+primary,KAN,unchanged,site.06,522,28,0,803,49,0,0.05363984674329502,0.06102117061021171,True,0.99,above,above
+primary,KAN,unchanged,site.08,643,1,0,638,1,0,0.0015552099533437014,0.001567398119122257,True,0.9,within,within
+primary,KAN,unchanged,site.08,643,1,0,638,1,0,0.0015552099533437014,0.001567398119122257,True,0.95,within,within
+primary,KAN,unchanged,site.08,643,1,0,638,1,0,0.0015552099533437014,0.001567398119122257,True,0.99,within,within
+primary,KAN,unchanged,site.10,751,86,0,770,108,0,0.11451398135818908,0.14025974025974025,True,0.9,unresolved: readings above U,above
+primary,KAN,unchanged,site.10,751,86,0,770,108,0,0.11451398135818908,0.14025974025974025,True,0.95,above,above
+primary,KAN,unchanged,site.10,751,86,0,770,108,0,0.11451398135818908,0.14025974025974025,True,0.99,above,above
+primary,KAN,unchanged,site.14,61,1,0,265,1,0,0.01639344262295082,0.0037735849056603774,False,0.9,within,within
+primary,KAN,unchanged,site.14,61,1,0,265,1,0,0.01639344262295082,0.0037735849056603774,False,0.95,unresolved: readings above U,within
+primary,KAN,unchanged,site.14,61,1,0,265,1,0,0.01639344262295082,0.0037735849056603774,False,0.99,unresolved: readings above U,unresolved
+primary,LEV,unchanged,site.03,93,1,0,997,3,0,0.010752688172043012,0.003009027081243731,False,0.9,within,within
+primary,LEV,unchanged,site.03,93,1,0,997,3,0,0.010752688172043012,0.003009027081243731,False,0.95,unresolved: readings above U,within
+primary,LEV,unchanged,site.03,93,1,0,997,3,0,0.010752688172043012,0.003009027081243731,False,0.99,unresolved: readings above U,within
+primary,LEV,unchanged,site.05,1036,20,0,1585,16,0,0.019305019305019305,0.010094637223974764,True,0.9,within,within
+primary,LEV,unchanged,site.05,1036,20,0,1585,16,0,0.019305019305019305,0.010094637223974764,True,0.95,within,within
+primary,LEV,unchanged,site.05,1036,20,0,1585,16,0,0.019305019305019305,0.010094637223974764,True,0.99,above,unresolved
+primary,LEV,unchanged,site.06,533,8,0,808,22,0,0.0150093808630394,0.027227722772277228,True,0.9,within,within
+primary,LEV,unchanged,site.06,533,8,0,808,22,0,0.0150093808630394,0.027227722772277228,True,0.95,within,within
+primary,LEV,unchanged,site.06,533,8,0,808,22,0,0.0150093808630394,0.027227722772277228,True,0.99,unresolved: readings above U,above
+primary,LEV,unchanged,site.08,640,0,0,637,2,0,0.0,0.0031397174254317113,True,0.9,within,within
+primary,LEV,unchanged,site.08,640,0,0,637,2,0,0.0,0.0031397174254317113,True,0.95,within,within
+primary,LEV,unchanged,site.08,640,0,0,637,2,0,0.0,0.0031397174254317113,True,0.99,within,unresolved
+primary,LEV,unchanged,site.10,760,28,0,748,16,0,0.03684210526315789,0.0213903743315508,True,0.9,within,within
+primary,LEV,unchanged,site.10,760,28,0,748,16,0,0.03684210526315789,0.0213903743315508,True,0.95,unresolved: readings above U,within
+primary,LEV,unchanged,site.10,760,28,0,748,16,0,0.03684210526315789,0.0213903743315508,True,0.99,above,above
+primary,LEV,unchanged,site.14,59,0,0,266,0,0,0.0,0.0,False,0.9,within,within
+primary,LEV,unchanged,site.14,59,0,0,266,0,0,0.0,0.0,False,0.95,unresolved: too few isolates,within
+primary,LEV,unchanged,site.14,59,0,0,266,0,0,0.0,0.0,False,0.99,unresolved: too few isolates,unresolved
+primary,LZD,extension,site.03,93,0,0,998,2,0,0.0,0.006012024048096192,False,0.9,within,within
+primary,LZD,extension,site.03,93,0,0,998,2,0,0.0,0.006012024048096192,False,0.95,within,within
+primary,LZD,extension,site.03,93,0,0,998,2,0,0.0,0.006012024048096192,False,0.99,unresolved: too few isolates,within
+primary,LZD,extension,site.05,1040,0,0,1578,0,0,0.0,0.0,True,0.9,within,within
+primary,LZD,extension,site.05,1040,0,0,1578,0,0,0.0,0.0,True,0.95,within,within
+primary,LZD,extension,site.05,1040,0,0,1578,0,0,0.0,0.0,True,0.99,within,within
+primary,LZD,extension,site.06,532,3,0,806,2,0,0.005639097744360902,0.007444168734491315,True,0.9,within,within
+primary,LZD,extension,site.06,532,3,0,806,2,0,0.005639097744360902,0.007444168734491315,True,0.95,within,within
+primary,LZD,extension,site.06,532,3,0,806,2,0,0.005639097744360902,0.007444168734491315,True,0.99,unresolved: readings above U,within
+primary,LZD,extension,site.08,642,0,0,635,1,0,0.0,0.0015748031496062992,True,0.9,within,within
+primary,LZD,extension,site.08,642,0,0,635,1,0,0.0,0.0015748031496062992,True,0.95,within,within
+primary,LZD,extension,site.08,642,0,0,635,1,0,0.0,0.0015748031496062992,True,0.99,within,within
+primary,LZD,extension,site.10,762,7,0,759,5,0,0.009186351706036745,0.017127799736495388,True,0.9,within,within
+primary,LZD,extension,site.10,762,7,0,759,5,0,0.009186351706036745,0.017127799736495388,True,0.95,within,within
+primary,LZD,extension,site.10,762,7,0,759,5,0,0.009186351706036745,0.017127799736495388,True,0.99,unresolved: readings above U,unresolved
+primary,LZD,extension,site.14,62,0,0,270,1,0,0.0,0.007407407407407408,False,0.9,within,within
+primary,LZD,extension,site.14,62,0,0,270,1,0,0.0,0.007407407407407408,False,0.95,unresolved: too few isolates,within
+primary,LZD,extension,site.14,62,0,0,270,1,0,0.0,0.007407407407407408,False,0.99,unresolved: too few isolates,unresolved
+primary,MXF,unchanged,site.03,91,4,0,997,14,0,0.04395604395604396,0.014042126379137413,False,0.9,unresolved: readings above U,within
+primary,MXF,unchanged,site.03,91,4,0,997,14,0,0.04395604395604396,0.014042126379137413,False,0.95,unresolved: readings above U,within
+primary,MXF,unchanged,site.03,91,4,0,997,14,0,0.04395604395604396,0.014042126379137413,False,0.99,above,unresolved
+primary,MXF,unchanged,site.05,1038,40,0,1583,40,0,0.038535645472061654,0.025268477574226154,True,0.9,within,within
+primary,MXF,unchanged,site.05,1038,40,0,1583,40,0,0.038535645472061654,0.025268477574226154,True,0.95,unresolved: readings above U,within
+primary,MXF,unchanged,site.05,1038,40,0,1583,40,0,0.038535645472061654,0.025268477574226154,True,0.99,above,above
+primary,MXF,unchanged,site.06,534,10,0,805,29,0,0.018726591760299626,0.03602484472049689,True,0.9,within,within
+primary,MXF,unchanged,site.06,534,10,0,805,29,0,0.018726591760299626,0.03602484472049689,True,0.95,within,unresolved
+primary,MXF,unchanged,site.06,534,10,0,805,29,0,0.018726591760299626,0.03602484472049689,True,0.99,unresolved: readings above U,above
+primary,MXF,unchanged,site.08,643,3,0,637,3,0,0.004665629860031105,0.004709576138147566,True,0.9,within,within
+primary,MXF,unchanged,site.08,643,3,0,637,3,0,0.004665629860031105,0.004709576138147566,True,0.95,within,within
+primary,MXF,unchanged,site.08,643,3,0,637,3,0,0.004665629860031105,0.004709576138147566,True,0.99,unresolved: readings above U,unresolved
+primary,MXF,unchanged,site.10,763,51,0,769,63,0,0.06684141546526867,0.08192457737321196,True,0.9,within,unresolved
+primary,MXF,unchanged,site.10,763,51,0,769,63,0,0.06684141546526867,0.08192457737321196,True,0.95,above,above
+primary,MXF,unchanged,site.10,763,51,0,769,63,0,0.06684141546526867,0.08192457737321196,True,0.99,above,above
+primary,MXF,unchanged,site.14,61,0,0,265,3,0,0.0,0.011320754716981131,False,0.9,within,within
+primary,MXF,unchanged,site.14,61,0,0,265,3,0,0.0,0.011320754716981131,False,0.95,unresolved: too few isolates,within
+primary,MXF,unchanged,site.14,61,0,0,265,3,0,0.0,0.011320754716981131,False,0.99,unresolved: too few isolates,unresolved
+primary,RIF,extension,site.03,92,65,0,988,289,0,0.7065217391304348,0.3360323886639676,False,0.9,above,above
+primary,RIF,extension,site.03,92,65,0,988,289,0,0.7065217391304348,0.3360323886639676,False,0.95,above,above
+primary,RIF,extension,site.03,92,65,0,988,289,0,0.7065217391304348,0.3360323886639676,False,0.99,above,above
+primary,RIF,extension,site.05,1038,410,0,1553,362,0,0.394990366088632,0.25692208628461044,True,0.9,above,above
+primary,RIF,extension,site.05,1038,410,0,1553,362,0,0.394990366088632,0.25692208628461044,True,0.95,above,above
+primary,RIF,extension,site.05,1038,410,0,1553,362,0,0.394990366088632,0.25692208628461044,True,0.99,above,above
+primary,RIF,extension,site.06,529,324,0,793,293,0,0.6124763705103969,0.38083228247162676,True,0.9,above,above
+primary,RIF,extension,site.06,529,324,0,793,293,0,0.6124763705103969,0.38083228247162676,True,0.95,above,above
+primary,RIF,extension,site.06,529,324,0,793,293,0,0.6124763705103969,0.38083228247162676,True,0.99,above,above
+primary,RIF,extension,site.08,641,23,0,627,167,0,0.0358814352574103,0.27910685805422647,True,0.9,within,above
+primary,RIF,extension,site.08,641,23,0,627,167,0,0.0358814352574103,0.27910685805422647,True,0.95,unresolved: readings above U,above
+primary,RIF,extension,site.08,641,23,0,627,167,0,0.0358814352574103,0.27910685805422647,True,0.99,above,above
+primary,RIF,extension,site.10,764,237,0,755,249,0,0.3102094240837696,0.4278145695364238,True,0.9,above,above
+primary,RIF,extension,site.10,764,237,0,755,249,0,0.3102094240837696,0.4278145695364238,True,0.95,above,above
+primary,RIF,extension,site.10,764,237,0,755,249,0,0.3102094240837696,0.4278145695364238,True,0.99,above,above
+primary,RIF,extension,site.14,62,3,0,265,63,0,0.04838709677419355,0.24528301886792453,False,0.9,unresolved: readings above U,above
+primary,RIF,extension,site.14,62,3,0,265,63,0,0.04838709677419355,0.24528301886792453,False,0.95,unresolved: readings above U,above
+primary,RIF,extension,site.14,62,3,0,265,63,0,0.04838709677419355,0.24528301886792453,False,0.99,above,above
+primary,RFB,unchanged,site.03,93,26,0,993,290,0,0.27956989247311825,0.29204431017119836,False,0.9,above,above
+primary,RFB,unchanged,site.03,93,26,0,993,290,0,0.27956989247311825,0.29204431017119836,False,0.95,above,above
+primary,RFB,unchanged,site.03,93,26,0,993,290,0,0.27956989247311825,0.29204431017119836,False,0.99,above,above
+primary,RFB,unchanged,site.05,1038,206,0,1562,254,0,0.19845857418111754,0.16261203585147246,True,0.9,above,above
+primary,RFB,unchanged,site.05,1038,206,0,1562,254,0,0.19845857418111754,0.16261203585147246,True,0.95,above,above
+primary,RFB,unchanged,site.05,1038,206,0,1562,254,0,0.19845857418111754,0.16261203585147246,True,0.99,above,above
+primary,RFB,unchanged,site.06,525,239,0,782,269,0,0.4552380952380952,0.34398976982097185,True,0.9,above,above
+primary,RFB,unchanged,site.06,525,239,0,782,269,0,0.4552380952380952,0.34398976982097185,True,0.95,above,above
+primary,RFB,unchanged,site.06,525,239,0,782,269,0,0.4552380952380952,0.34398976982097185,True,0.99,above,above
+primary,RFB,unchanged,site.08,642,10,0,634,168,0,0.01557632398753894,0.26498422712933756,True,0.9,within,above
+primary,RFB,unchanged,site.08,642,10,0,634,168,0,0.01557632398753894,0.26498422712933756,True,0.95,within,above
+primary,RFB,unchanged,site.08,642,10,0,634,168,0,0.01557632398753894,0.26498422712933756,True,0.99,unresolved: readings above U,above
+primary,RFB,unchanged,site.10,763,149,0,782,193,0,0.19528178243774574,0.24680306905370844,True,0.9,above,above
+primary,RFB,unchanged,site.10,763,149,0,782,193,0,0.19528178243774574,0.24680306905370844,True,0.95,above,above
+primary,RFB,unchanged,site.10,763,149,0,782,193,0,0.19528178243774574,0.24680306905370844,True,0.99,above,above
+primary,RFB,unchanged,site.14,59,3,0,266,63,0,0.05084745762711865,0.23684210526315788,False,0.9,unresolved: readings above U,above
+primary,RFB,unchanged,site.14,59,3,0,266,63,0,0.05084745762711865,0.23684210526315788,False,0.95,unresolved: readings above U,above
+primary,RFB,unchanged,site.14,59,3,0,266,63,0,0.05084745762711865,0.23684210526315788,False,0.99,above,above
+S1,AMI,extension,site.03,88,10,0,932,32,0,0.11363636363636363,0.03540772532188841,False,0.9,unresolved: readings above U,within
+S1,AMI,extension,site.03,88,10,0,932,32,0,0.11363636363636363,0.03540772532188841,False,0.95,above,within
+S1,AMI,extension,site.03,88,10,0,932,32,0,0.11363636363636363,0.03540772532188841,False,0.99,above,above
+S1,AMI,extension,site.05,976,107,0,1418,29,0,0.1096311475409836,0.022566995768688293,True,0.9,unresolved: readings above U,within
+S1,AMI,extension,site.05,976,107,0,1418,29,0,0.1096311475409836,0.022566995768688293,True,0.95,above,within
+S1,AMI,extension,site.05,976,107,0,1418,29,0,0.1096311475409836,0.022566995768688293,True,0.99,above,above
+S1,AMI,extension,site.06,454,28,0,546,41,0,0.06167400881057269,0.07875457875457875,True,0.9,within,unresolved
+S1,AMI,extension,site.06,454,28,0,546,41,0,0.06167400881057269,0.07875457875457875,True,0.95,unresolved: readings above U,above
+S1,AMI,extension,site.06,454,28,0,546,41,0,0.06167400881057269,0.07875457875457875,True,0.99,above,above
+S1,AMI,extension,site.08,570,0,0,428,1,0,0.0,0.002336448598130841,True,0.9,within,within
+S1,AMI,extension,site.08,570,0,0,428,1,0,0.0,0.002336448598130841,True,0.95,within,within
+S1,AMI,extension,site.08,570,0,0,428,1,0,0.0,0.002336448598130841,True,0.99,within,unresolved
+S1,AMI,extension,site.10,713,80,0,437,103,0,0.11220196353436185,0.2448512585812357,True,0.9,unresolved: readings above U,above
+S1,AMI,extension,site.10,713,80,0,437,103,0,0.11220196353436185,0.2448512585812357,True,0.95,above,above
+S1,AMI,extension,site.10,713,80,0,437,103,0,0.11220196353436185,0.2448512585812357,True,0.99,above,above
+S1,AMI,extension,site.14,46,1,0,178,1,0,0.021739130434782608,0.0056179775280898875,False,0.9,unresolved: readings above U,within
+S1,AMI,extension,site.14,46,1,0,178,1,0,0.021739130434782608,0.0056179775280898875,False,0.95,unresolved: readings above U,within
+S1,AMI,extension,site.14,46,1,0,178,1,0,0.021739130434782608,0.0056179775280898875,False,0.99,unresolved: readings above U,unresolved
+S1,BDQ,contraction,site.03,91,0,0,860,1,0,0.0,,False,0.9,within,within
+S1,BDQ,contraction,site.03,91,0,0,860,1,0,0.0,,False,0.95,within,within
+S1,BDQ,contraction,site.03,91,0,0,860,1,0,0.0,,False,0.99,unresolved: too few isolates,within
+S1,BDQ,contraction,site.05,937,0,0,1199,1,0,0.0,,True,0.9,within,within
+S1,BDQ,contraction,site.05,937,0,0,1199,1,0,0.0,,True,0.95,within,within
+S1,BDQ,contraction,site.05,937,0,0,1199,1,0,0.0,,True,0.99,within,within
+S1,BDQ,contraction,site.06,411,0,0,515,2,0,0.0,,True,0.9,within,within
+S1,BDQ,contraction,site.06,411,0,0,515,2,0,0.0,,True,0.95,within,within
+S1,BDQ,contraction,site.06,411,0,0,515,2,0,0.0,,True,0.99,within,unresolved
+S1,BDQ,contraction,site.08,565,0,0,410,0,0,0.0,,True,0.9,within,within
+S1,BDQ,contraction,site.08,565,0,0,410,0,0,0.0,,True,0.95,within,within
+S1,BDQ,contraction,site.08,565,0,0,410,0,0,0.0,,True,0.99,within,within
+S1,BDQ,contraction,site.10,691,1,0,601,0,0,0.001447178002894356,,True,0.9,within,within
+S1,BDQ,contraction,site.10,691,1,0,601,0,0,0.001447178002894356,,True,0.95,within,within
+S1,BDQ,contraction,site.10,691,1,0,601,0,0,0.001447178002894356,,True,0.99,within,within
+S1,BDQ,contraction,site.14,30,1,0,169,0,0,0.03333333333333333,,False,0.9,unresolved: readings above U,within
+S1,BDQ,contraction,site.14,30,1,0,169,0,0,0.03333333333333333,,False,0.95,unresolved: readings above U,within
+S1,BDQ,contraction,site.14,30,1,0,169,0,0,0.03333333333333333,,False,0.99,unresolved: readings above U,unresolved
+S1,CFZ,contraction,site.03,90,0,0,862,0,0,0.0,,False,0.9,within,within
+S1,CFZ,contraction,site.03,90,0,0,862,0,0,0.0,,False,0.95,within,within
+S1,CFZ,contraction,site.03,90,0,0,862,0,0,0.0,,False,0.99,unresolved: too few isolates,within
+S1,CFZ,contraction,site.05,918,0,0,1232,0,0,0.0,,True,0.9,within,within
+S1,CFZ,contraction,site.05,918,0,0,1232,0,0,0.0,,True,0.95,within,within
+S1,CFZ,contraction,site.05,918,0,0,1232,0,0,0.0,,True,0.99,within,within
+S1,CFZ,contraction,site.06,374,1,0,439,4,0,0.00267379679144385,,True,0.9,within,within
+S1,CFZ,contraction,site.06,374,1,0,439,4,0,0.00267379679144385,,True,0.95,within,within
+S1,CFZ,contraction,site.06,374,1,0,439,4,0,0.00267379679144385,,True,0.99,unresolved: readings above U,unresolved
+S1,CFZ,contraction,site.08,486,0,0,375,0,0,0.0,,True,0.9,within,within
+S1,CFZ,contraction,site.08,486,0,0,375,0,0,0.0,,True,0.95,within,within
+S1,CFZ,contraction,site.08,486,0,0,375,0,0,0.0,,True,0.99,within,within
+S1,CFZ,contraction,site.10,577,2,0,360,1,0,0.0034662045060658577,,True,0.9,within,within
+S1,CFZ,contraction,site.10,577,2,0,360,1,0,0.0034662045060658577,,True,0.95,within,within
+S1,CFZ,contraction,site.10,577,2,0,360,1,0,0.0034662045060658577,,True,0.99,unresolved: readings above U,unresolved
+S1,CFZ,contraction,site.14,29,0,0,114,0,0,0.0,,False,0.9,unresolved: too few isolates,within
+S1,CFZ,contraction,site.14,29,0,0,114,0,0,0.0,,False,0.95,unresolved: too few isolates,within
+S1,CFZ,contraction,site.14,29,0,0,114,0,0,0.0,,False,0.99,unresolved: too few isolates,unresolved
+S1,DLM,contraction,site.03,90,0,0,961,3,0,0.0,,False,0.9,within,within
+S1,DLM,contraction,site.03,90,0,0,961,3,0,0.0,,False,0.95,within,within
+S1,DLM,contraction,site.03,90,0,0,961,3,0,0.0,,False,0.99,unresolved: too few isolates,within
+S1,DLM,contraction,site.05,992,1,0,1106,1,0,0.0010080645161290322,,True,0.9,within,within
+S1,DLM,contraction,site.05,992,1,0,1106,1,0,0.0010080645161290322,,True,0.95,within,within
+S1,DLM,contraction,site.05,992,1,0,1106,1,0,0.0010080645161290322,,True,0.99,within,within
+S1,DLM,contraction,site.06,436,4,0,359,7,0,0.009174311926605505,,True,0.9,within,within
+S1,DLM,contraction,site.06,436,4,0,359,7,0,0.009174311926605505,,True,0.95,within,within
+S1,DLM,contraction,site.06,436,4,0,359,7,0,0.009174311926605505,,True,0.99,unresolved: readings above U,unresolved
+S1,DLM,contraction,site.08,594,4,0,517,7,0,0.006734006734006734,,True,0.9,within,within
+S1,DLM,contraction,site.08,594,4,0,517,7,0,0.006734006734006734,,True,0.95,within,within
+S1,DLM,contraction,site.08,594,4,0,517,7,0,0.006734006734006734,,True,0.99,unresolved: readings above U,unresolved
+S1,DLM,contraction,site.10,632,4,0,317,4,0,0.006329113924050633,,True,0.9,within,within
+S1,DLM,contraction,site.10,632,4,0,317,4,0,0.006329113924050633,,True,0.95,within,within
+S1,DLM,contraction,site.10,632,4,0,317,4,0,0.006329113924050633,,True,0.99,unresolved: readings above U,unresolved
+S1,DLM,contraction,site.14,39,0,0,124,2,0,0.0,,False,0.9,within,within
+S1,DLM,contraction,site.14,39,0,0,124,2,0,0.0,,False,0.95,unresolved: too few isolates,unresolved
+S1,DLM,contraction,site.14,39,0,0,124,2,0,0.0,,False,0.99,unresolved: too few isolates,unresolved
+S1,EMB,extension,site.03,81,0,0,701,1,0,0.0,0.017118402282453638,False,0.9,within,within
+S1,EMB,extension,site.03,81,0,0,701,1,0,0.0,0.017118402282453638,False,0.95,within,within
+S1,EMB,extension,site.03,81,0,0,701,1,0,0.0,0.017118402282453638,False,0.99,unresolved: too few isolates,within
+S1,EMB,extension,site.05,859,104,0,1079,1,0,0.1210710128055879,0.027803521779425393,True,0.9,above,within
+S1,EMB,extension,site.05,859,104,0,1079,1,0,0.1210710128055879,0.027803521779425393,True,0.95,above,within
+S1,EMB,extension,site.05,859,104,0,1079,1,0,0.1210710128055879,0.027803521779425393,True,0.99,above,within
+S1,EMB,extension,site.06,377,23,0,419,3,0,0.0610079575596817,0.01909307875894988,True,0.9,within,within
+S1,EMB,extension,site.06,377,23,0,419,3,0,0.0610079575596817,0.01909307875894988,True,0.95,unresolved: readings above U,within
+S1,EMB,extension,site.06,377,23,0,419,3,0,0.0610079575596817,0.01909307875894988,True,0.99,above,unresolved
+S1,EMB,extension,site.08,394,1,0,274,0,0,0.0025380710659898475,0.08029197080291971,True,0.9,within,within
+S1,EMB,extension,site.08,394,1,0,274,0,0,0.0025380710659898475,0.08029197080291971,True,0.95,within,within
+S1,EMB,extension,site.08,394,1,0,274,0,0,0.0025380710659898475,0.08029197080291971,True,0.99,unresolved: readings above U,unresolved
+S1,EMB,extension,site.10,664,43,0,504,3,0,0.06475903614457831,0.10714285714285714,True,0.9,within,within
+S1,EMB,extension,site.10,664,43,0,504,3,0,0.06475903614457831,0.10714285714285714,True,0.95,unresolved: readings above U,within
+S1,EMB,extension,site.10,664,43,0,504,3,0,0.06475903614457831,0.10714285714285714,True,0.99,above,unresolved
+S1,EMB,extension,site.14,39,0,0,168,0,0,0.0,0.011904761904761904,False,0.9,within,within
+S1,EMB,extension,site.14,39,0,0,168,0,0,0.0,0.011904761904761904,False,0.95,unresolved: too few isolates,within
+S1,EMB,extension,site.14,39,0,0,168,0,0,0.0,0.011904761904761904,False,0.99,unresolved: too few isolates,unresolved
+S1,ETH,unchanged,site.03,87,16,0,819,38,0,0.1839080459770115,0.0463980463980464,False,0.9,above,within
+S1,ETH,unchanged,site.03,87,16,0,819,38,0,0.1839080459770115,0.0463980463980464,False,0.95,above,unresolved
+S1,ETH,unchanged,site.03,87,16,0,819,38,0,0.1839080459770115,0.0463980463980464,False,0.99,above,above
+S1,ETH,unchanged,site.05,991,77,0,1208,122,0,0.07769929364278506,0.10099337748344371,True,0.9,within,unresolved
+S1,ETH,unchanged,site.05,991,77,0,1208,122,0,0.07769929364278506,0.10099337748344371,True,0.95,above,above
+S1,ETH,unchanged,site.05,991,77,0,1208,122,0,0.07769929364278506,0.10099337748344371,True,0.99,above,above
+S1,ETH,unchanged,site.06,463,35,0,584,79,0,0.0755939524838013,0.13527397260273974,True,0.9,unresolved: readings above U,above
+S1,ETH,unchanged,site.06,463,35,0,584,79,0,0.0755939524838013,0.13527397260273974,True,0.95,above,above
+S1,ETH,unchanged,site.06,463,35,0,584,79,0,0.0755939524838013,0.13527397260273974,True,0.99,above,above
+S1,ETH,unchanged,site.08,555,29,0,382,31,0,0.05225225225225225,0.08115183246073299,True,0.9,within,unresolved
+S1,ETH,unchanged,site.08,555,29,0,382,31,0,0.05225225225225225,0.08115183246073299,True,0.95,unresolved: readings above U,above
+S1,ETH,unchanged,site.08,555,29,0,382,31,0,0.05225225225225225,0.08115183246073299,True,0.99,above,above
+S1,ETH,unchanged,site.10,673,66,0,581,48,0,0.09806835066864784,0.08261617900172118,True,0.9,unresolved: readings above U,unresolved
+S1,ETH,unchanged,site.10,673,66,0,581,48,0,0.09806835066864784,0.08261617900172118,True,0.95,above,above
+S1,ETH,unchanged,site.10,673,66,0,581,48,0,0.09806835066864784,0.08261617900172118,True,0.99,above,above
+S1,ETH,unchanged,site.14,53,0,0,195,25,0,0.0,0.1282051282051282,False,0.9,within,unresolved
+S1,ETH,unchanged,site.14,53,0,0,195,25,0,0.0,0.1282051282051282,False,0.95,unresolved: too few isolates,above
+S1,ETH,unchanged,site.14,53,0,0,195,25,0,0.0,0.1282051282051282,False,0.99,unresolved: too few isolates,above
+S1,INH,extension,site.03,79,31,0,939,33,0,0.3924050632911392,0.2577209797657082,False,0.9,above,within
+S1,INH,extension,site.03,79,31,0,939,33,0,0.3924050632911392,0.2577209797657082,False,0.95,above,within
+S1,INH,extension,site.03,79,31,0,939,33,0,0.3924050632911392,0.2577209797657082,False,0.99,above,above
+S1,INH,extension,site.05,993,247,0,1418,23,0,0.24874118831822759,0.17348377997179126,True,0.9,above,within
+S1,INH,extension,site.05,993,247,0,1418,23,0,0.24874118831822759,0.17348377997179126,True,0.95,above,within
+S1,INH,extension,site.05,993,247,0,1418,23,0,0.24874118831822759,0.17348377997179126,True,0.99,above,above
+S1,INH,extension,site.06,478,273,0,629,62,0,0.5711297071129707,0.41017488076311603,True,0.9,above,unresolved
+S1,INH,extension,site.06,478,273,0,629,62,0,0.5711297071129707,0.41017488076311603,True,0.95,above,above
+S1,INH,extension,site.06,478,273,0,629,62,0,0.5711297071129707,0.41017488076311603,True,0.99,above,above
+S1,INH,extension,site.08,562,64,0,508,4,0,0.11387900355871886,0.36811023622047245,True,0.9,unresolved: readings above U,within
+S1,INH,extension,site.08,562,64,0,508,4,0,0.11387900355871886,0.36811023622047245,True,0.95,above,within
+S1,INH,extension,site.08,562,64,0,508,4,0,0.11387900355871886,0.36811023622047245,True,0.99,above,unresolved
+S1,INH,extension,site.10,692,195,0,642,77,0,0.2817919075144509,0.40965732087227413,True,0.9,above,unresolved
+S1,INH,extension,site.10,692,195,0,642,77,0,0.2817919075144509,0.40965732087227413,True,0.95,above,above
+S1,INH,extension,site.10,692,195,0,642,77,0,0.2817919075144509,0.40965732087227413,True,0.99,above,above
+S1,INH,extension,site.14,46,4,0,209,5,0,0.08695652173913043,0.2822966507177033,False,0.9,unresolved: readings above U,within
+S1,INH,extension,site.14,46,4,0,209,5,0,0.08695652173913043,0.2822966507177033,False,0.95,unresolved: readings above U,unresolved
+S1,INH,extension,site.14,46,4,0,209,5,0,0.08695652173913043,0.2822966507177033,False,0.99,above,unresolved
+S1,KAN,unchanged,site.03,85,12,0,910,42,0,0.1411764705882353,0.046153846153846156,False,0.9,unresolved: readings above U,within
+S1,KAN,unchanged,site.03,85,12,0,910,42,0,0.1411764705882353,0.046153846153846156,False,0.95,above,unresolved
+S1,KAN,unchanged,site.03,85,12,0,910,42,0,0.1411764705882353,0.046153846153846156,False,0.99,above,above
+S1,KAN,unchanged,site.05,1000,111,0,1417,43,0,0.111,0.030345800988002825,True,0.9,unresolved: readings above U,within
+S1,KAN,unchanged,site.05,1000,111,0,1417,43,0,0.111,0.030345800988002825,True,0.95,above,within
+S1,KAN,unchanged,site.05,1000,111,0,1417,43,0,0.111,0.030345800988002825,True,0.99,above,above
+S1,KAN,unchanged,site.06,465,28,0,592,49,0,0.060215053763440864,0.08277027027027027,True,0.9,within,unresolved
+S1,KAN,unchanged,site.06,465,28,0,592,49,0,0.060215053763440864,0.08277027027027027,True,0.95,unresolved: readings above U,above
+S1,KAN,unchanged,site.06,465,28,0,592,49,0,0.060215053763440864,0.08277027027027027,True,0.99,above,above
+S1,KAN,unchanged,site.08,582,1,0,493,1,0,0.001718213058419244,0.002028397565922921,True,0.9,within,within
+S1,KAN,unchanged,site.08,582,1,0,493,1,0,0.001718213058419244,0.002028397565922921,True,0.95,within,within
+S1,KAN,unchanged,site.08,582,1,0,493,1,0,0.001718213058419244,0.002028397565922921,True,0.99,within,unresolved
+S1,KAN,unchanged,site.10,685,83,0,559,108,0,0.12116788321167883,0.19320214669051877,True,0.9,unresolved: readings above U,above
+S1,KAN,unchanged,site.10,685,83,0,559,108,0,0.12116788321167883,0.19320214669051877,True,0.95,above,above
+S1,KAN,unchanged,site.10,685,83,0,559,108,0,0.12116788321167883,0.19320214669051877,True,0.99,above,above
+S1,KAN,unchanged,site.14,53,1,0,229,1,0,0.018867924528301886,0.004366812227074236,False,0.9,unresolved: readings above U,within
+S1,KAN,unchanged,site.14,53,1,0,229,1,0,0.018867924528301886,0.004366812227074236,False,0.95,unresolved: readings above U,within
+S1,KAN,unchanged,site.14,53,1,0,229,1,0,0.018867924528301886,0.004366812227074236,False,0.99,unresolved: readings above U,unresolved
+S1,LEV,unchanged,site.03,81,1,0,778,3,0,0.012345679012345678,0.0038560411311053984,False,0.9,within,within
+S1,LEV,unchanged,site.03,81,1,0,778,3,0,0.012345679012345678,0.0038560411311053984,False,0.95,unresolved: readings above U,within
+S1,LEV,unchanged,site.03,81,1,0,778,3,0,0.012345679012345678,0.0038560411311053984,False,0.99,unresolved: readings above U,unresolved
+S1,LEV,unchanged,site.05,903,20,0,1249,16,0,0.0221483942414175,0.012810248198558846,True,0.9,within,within
+S1,LEV,unchanged,site.05,903,20,0,1249,16,0,0.0221483942414175,0.012810248198558846,True,0.95,within,within
+S1,LEV,unchanged,site.05,903,20,0,1249,16,0,0.0221483942414175,0.012810248198558846,True,0.99,above,unresolved
+S1,LEV,unchanged,site.06,375,8,0,534,21,0,0.021333333333333333,0.03932584269662921,True,0.9,within,within
+S1,LEV,unchanged,site.06,375,8,0,534,21,0,0.021333333333333333,0.03932584269662921,True,0.95,within,unresolved
+S1,LEV,unchanged,site.06,375,8,0,534,21,0,0.021333333333333333,0.03932584269662921,True,0.99,unresolved: readings above U,above
+S1,LEV,unchanged,site.08,484,0,0,368,1,0,0.0,0.002717391304347826,True,0.9,within,within
+S1,LEV,unchanged,site.08,484,0,0,368,1,0,0.0,0.002717391304347826,True,0.95,within,within
+S1,LEV,unchanged,site.08,484,0,0,368,1,0,0.0,0.002717391304347826,True,0.99,within,unresolved
+S1,LEV,unchanged,site.10,639,25,0,406,16,0,0.03912363067292645,0.03940886699507389,True,0.9,within,within
+S1,LEV,unchanged,site.10,639,25,0,406,16,0,0.03912363067292645,0.03940886699507389,True,0.95,unresolved: readings above U,unresolved
+S1,LEV,unchanged,site.10,639,25,0,406,16,0,0.03912363067292645,0.03940886699507389,True,0.99,above,above
+S1,LEV,unchanged,site.14,30,0,0,133,0,0,0.0,0.0,False,0.9,unresolved: too few isolates,within
+S1,LEV,unchanged,site.14,30,0,0,133,0,0,0.0,0.0,False,0.95,unresolved: too few isolates,within
+S1,LEV,unchanged,site.14,30,0,0,133,0,0,0.0,0.0,False,0.99,unresolved: too few isolates,unresolved
+S1,LZD,extension,site.03,75,0,0,722,2,0,0.0,0.00554016620498615,False,0.9,within,within
+S1,LZD,extension,site.03,75,0,0,722,2,0,0.0,0.00554016620498615,False,0.95,within,within
+S1,LZD,extension,site.03,75,0,0,722,2,0,0.0,0.00554016620498615,False,0.99,unresolved: too few isolates,within
+S1,LZD,extension,site.05,797,0,0,1037,0,0,0.0,0.0,True,0.9,within,within
+S1,LZD,extension,site.05,797,0,0,1037,0,0,0.0,0.0,True,0.95,within,within
+S1,LZD,extension,site.05,797,0,0,1037,0,0,0.0,0.0,True,0.99,within,within
+S1,LZD,extension,site.06,336,3,0,483,2,0,0.008928571428571428,0.008281573498964804,True,0.9,within,within
+S1,LZD,extension,site.06,336,3,0,483,2,0,0.008928571428571428,0.008281573498964804,True,0.95,within,within
+S1,LZD,extension,site.06,336,3,0,483,2,0,0.008928571428571428,0.008281573498964804,True,0.99,unresolved: readings above U,unresolved
+S1,LZD,extension,site.08,419,0,0,318,1,0,0.0,0.0031446540880503146,True,0.9,within,within
+S1,LZD,extension,site.08,419,0,0,318,1,0,0.0,0.0031446540880503146,True,0.95,within,within
+S1,LZD,extension,site.08,419,0,0,318,1,0,0.0,0.0031446540880503146,True,0.99,within,unresolved
+S1,LZD,extension,site.10,586,7,0,382,5,0,0.011945392491467578,0.015706806282722512,True,0.9,within,within
+S1,LZD,extension,site.10,586,7,0,382,5,0,0.011945392491467578,0.015706806282722512,True,0.95,within,within
+S1,LZD,extension,site.10,586,7,0,382,5,0,0.011945392491467578,0.015706806282722512,True,0.99,unresolved: readings above U,unresolved
+S1,LZD,extension,site.14,22,0,0,110,1,0,0.0,0.01818181818181818,False,0.9,unresolved: too few isolates,within
+S1,LZD,extension,site.14,22,0,0,110,1,0,0.0,0.01818181818181818,False,0.95,unresolved: too few isolates,within
+S1,LZD,extension,site.14,22,0,0,110,1,0,0.0,0.01818181818181818,False,0.99,unresolved: too few isolates,unresolved
+S1,MXF,unchanged,site.03,71,4,0,656,14,0,0.056338028169014086,0.021341463414634148,False,0.9,unresolved: readings above U,within
+S1,MXF,unchanged,site.03,71,4,0,656,14,0,0.056338028169014086,0.021341463414634148,False,0.95,unresolved: readings above U,within
+S1,MXF,unchanged,site.03,71,4,0,656,14,0,0.056338028169014086,0.021341463414634148,False,0.99,above,above
+S1,MXF,unchanged,site.05,818,40,0,927,40,0,0.0488997555012225,0.043149946062567425,True,0.9,within,within
+S1,MXF,unchanged,site.05,818,40,0,927,40,0,0.0488997555012225,0.043149946062567425,True,0.95,unresolved: readings above U,unresolved
+S1,MXF,unchanged,site.05,818,40,0,927,40,0,0.0488997555012225,0.043149946062567425,True,0.99,above,above
+S1,MXF,unchanged,site.06,337,9,0,426,27,0,0.026706231454005934,0.06338028169014084,True,0.9,within,within
+S1,MXF,unchanged,site.06,337,9,0,426,27,0,0.026706231454005934,0.06338028169014084,True,0.95,unresolved: readings above U,unresolved
+S1,MXF,unchanged,site.06,337,9,0,426,27,0,0.026706231454005934,0.06338028169014084,True,0.99,above,above
+S1,MXF,unchanged,site.08,458,2,0,269,2,0,0.004366812227074236,0.007434944237918215,True,0.9,within,within
+S1,MXF,unchanged,site.08,458,2,0,269,2,0,0.004366812227074236,0.007434944237918215,True,0.95,within,within
+S1,MXF,unchanged,site.08,458,2,0,269,2,0,0.004366812227074236,0.007434944237918215,True,0.99,unresolved: readings above U,unresolved
+S1,MXF,unchanged,site.10,601,49,0,336,63,0,0.08153078202995008,0.1875,True,0.9,unresolved: readings above U,above
+S1,MXF,unchanged,site.10,601,49,0,336,63,0,0.08153078202995008,0.1875,True,0.95,above,above
+S1,MXF,unchanged,site.10,601,49,0,336,63,0,0.08153078202995008,0.1875,True,0.99,above,above
+S1,MXF,unchanged,site.14,24,0,0,97,3,0,0.0,0.030927835051546393,False,0.9,unresolved: too few isolates,within
+S1,MXF,unchanged,site.14,24,0,0,97,3,0,0.0,0.030927835051546393,False,0.95,unresolved: too few isolates,unresolved
+S1,MXF,unchanged,site.14,24,0,0,97,3,0,0.0,0.030927835051546393,False,0.99,unresolved: too few isolates,unresolved
+S1,RIF,extension,site.03,85,65,0,748,288,0,0.7647058823529411,0.3917112299465241,False,0.9,above,above
+S1,RIF,extension,site.03,85,65,0,748,288,0,0.7647058823529411,0.3917112299465241,False,0.95,above,above
+S1,RIF,extension,site.03,85,65,0,748,288,0,0.7647058823529411,0.3917112299465241,False,0.99,above,above
+S1,RIF,extension,site.05,987,408,0,1304,360,0,0.4133738601823708,0.2776073619631902,True,0.9,above,above
+S1,RIF,extension,site.05,987,408,0,1304,360,0,0.4133738601823708,0.2776073619631902,True,0.95,above,above
+S1,RIF,extension,site.05,987,408,0,1304,360,0,0.4133738601823708,0.2776073619631902,True,0.99,above,above
+S1,RIF,extension,site.06,471,322,0,564,292,0,0.6836518046709129,0.5195035460992907,True,0.9,above,above
+S1,RIF,extension,site.06,471,322,0,564,292,0,0.6836518046709129,0.5195035460992907,True,0.95,above,above
+S1,RIF,extension,site.06,471,322,0,564,292,0,0.6836518046709129,0.5195035460992907,True,0.99,above,above
+S1,RIF,extension,site.08,569,18,0,492,161,0,0.03163444639718805,0.32926829268292684,True,0.9,within,above
+S1,RIF,extension,site.08,569,18,0,492,161,0,0.03163444639718805,0.32926829268292684,True,0.95,within,above
+S1,RIF,extension,site.08,569,18,0,492,161,0,0.03163444639718805,0.32926829268292684,True,0.99,above,above
+S1,RIF,extension,site.10,711,233,0,538,249,0,0.32770745428973275,0.4758364312267658,True,0.9,above,above
+S1,RIF,extension,site.10,711,233,0,538,249,0,0.32770745428973275,0.4758364312267658,True,0.95,above,above
+S1,RIF,extension,site.10,711,233,0,538,249,0,0.32770745428973275,0.4758364312267658,True,0.99,above,above
+S1,RIF,extension,site.14,43,3,0,223,62,0,0.06976744186046512,0.2825112107623318,False,0.9,unresolved: readings above U,above
+S1,RIF,extension,site.14,43,3,0,223,62,0,0.06976744186046512,0.2825112107623318,False,0.95,unresolved: readings above U,above
+S1,RIF,extension,site.14,43,3,0,223,62,0,0.06976744186046512,0.2825112107623318,False,0.99,above,above
+S1,RFB,unchanged,site.03,82,26,0,958,288,0,0.3170731707317073,0.30062630480167013,False,0.9,above,above
+S1,RFB,unchanged,site.03,82,26,0,958,288,0,0.3170731707317073,0.30062630480167013,False,0.95,above,above
+S1,RFB,unchanged,site.03,82,26,0,958,288,0,0.3170731707317073,0.30062630480167013,False,0.99,above,above
+S1,RFB,unchanged,site.05,960,204,0,1482,253,0,0.2125,0.17071524966261808,True,0.9,above,above
+S1,RFB,unchanged,site.05,960,204,0,1482,253,0,0.2125,0.17071524966261808,True,0.95,above,above
+S1,RFB,unchanged,site.05,960,204,0,1482,253,0,0.2125,0.17071524966261808,True,0.99,above,above
+S1,RFB,unchanged,site.06,472,237,0,718,267,0,0.5021186440677966,0.37186629526462395,True,0.9,above,above
+S1,RFB,unchanged,site.06,472,237,0,718,267,0,0.5021186440677966,0.37186629526462395,True,0.95,above,above
+S1,RFB,unchanged,site.06,472,237,0,718,267,0,0.5021186440677966,0.37186629526462395,True,0.99,above,above
+S1,RFB,unchanged,site.08,595,9,0,591,163,0,0.015126050420168067,0.27580372250423013,True,0.9,within,above
+S1,RFB,unchanged,site.08,595,9,0,591,163,0,0.015126050420168067,0.27580372250423013,True,0.95,within,above
+S1,RFB,unchanged,site.08,595,9,0,591,163,0,0.015126050420168067,0.27580372250423013,True,0.99,unresolved: readings above U,above
+S1,RFB,unchanged,site.10,722,147,0,681,193,0,0.203601108033241,0.2834067547723935,True,0.9,above,above
+S1,RFB,unchanged,site.10,722,147,0,681,193,0,0.203601108033241,0.2834067547723935,True,0.95,above,above
+S1,RFB,unchanged,site.10,722,147,0,681,193,0,0.203601108033241,0.2834067547723935,True,0.99,above,above
+S1,RFB,unchanged,site.14,57,3,0,255,63,0,0.05263157894736842,0.24705882352941178,False,0.9,unresolved: readings above U,above
+S1,RFB,unchanged,site.14,57,3,0,255,63,0,0.05263157894736842,0.24705882352941178,False,0.95,unresolved: readings above U,above
+S1,RFB,unchanged,site.14,57,3,0,255,63,0,0.05263157894736842,0.24705882352941178,False,0.99,above,above
+S2,AMI,extension,site.03,92,10,0,988,32,4,0.10869565217391304,0.03340080971659919,False,0.9,unresolved: readings above U,within
+S2,AMI,extension,site.03,92,10,0,988,32,4,0.10869565217391304,0.03340080971659919,False,0.95,above,unresolved
+S2,AMI,extension,site.03,92,10,0,988,32,4,0.10869565217391304,0.03340080971659919,False,0.99,above,above
+S2,AMI,extension,site.05,1039,107,0,1580,29,7,0.10298363811357074,0.020253164556962026,True,0.9,unresolved: readings above U,within
+S2,AMI,extension,site.05,1039,107,0,1580,29,7,0.10298363811357074,0.020253164556962026,True,0.95,above,within
+S2,AMI,extension,site.05,1039,107,0,1580,29,7,0.10298363811357074,0.020253164556962026,True,0.99,above,above
+S2,AMI,extension,site.06,516,28,0,781,41,3,0.05426356589147287,0.05505761843790013,True,0.9,within,within
+S2,AMI,extension,site.06,516,28,0,781,41,3,0.05426356589147287,0.05505761843790013,True,0.95,unresolved: readings above U,unresolved
+S2,AMI,extension,site.06,516,28,0,781,41,3,0.05426356589147287,0.05505761843790013,True,0.99,above,above
+S2,AMI,extension,site.08,642,0,2,638,1,0,0.0,0.001567398119122257,True,0.9,within,within
+S2,AMI,extension,site.08,642,0,2,638,1,0,0.0,0.001567398119122257,True,0.95,within,within
+S2,AMI,extension,site.08,642,0,2,638,1,0,0.0,0.001567398119122257,True,0.99,unresolved: readings above U,within
+S2,AMI,extension,site.10,764,80,3,712,103,11,0.10471204188481675,0.1502808988764045,True,0.9,unresolved: readings above U,above
+S2,AMI,extension,site.10,764,80,3,712,103,11,0.10471204188481675,0.1502808988764045,True,0.95,above,above
+S2,AMI,extension,site.10,764,80,3,712,103,11,0.10471204188481675,0.1502808988764045,True,0.99,above,above
+S2,AMI,extension,site.14,61,1,0,263,1,0,0.01639344262295082,0.0038022813688212928,False,0.9,within,within
+S2,AMI,extension,site.14,61,1,0,263,1,0,0.01639344262295082,0.0038022813688212928,False,0.95,unresolved: readings above U,within
+S2,AMI,extension,site.14,61,1,0,263,1,0,0.01639344262295082,0.0038022813688212928,False,0.99,unresolved: readings above U,unresolved
+S2,BDQ,contraction,site.03,93,0,0,988,1,0,0.0,,False,0.9,within,within
+S2,BDQ,contraction,site.03,93,0,0,988,1,0,0.0,,False,0.95,within,within
+S2,BDQ,contraction,site.03,93,0,0,988,1,0,0.0,,False,0.99,unresolved: too few isolates,within
+S2,BDQ,contraction,site.05,1037,0,0,1554,1,0,0.0,,True,0.9,within,within
+S2,BDQ,contraction,site.05,1037,0,0,1554,1,0,0.0,,True,0.95,within,within
+S2,BDQ,contraction,site.05,1037,0,0,1554,1,0,0.0,,True,0.99,within,within
+S2,BDQ,contraction,site.06,526,0,0,797,2,0,0.0,,True,0.9,within,within
+S2,BDQ,contraction,site.06,526,0,0,797,2,0,0.0,,True,0.95,within,within
+S2,BDQ,contraction,site.06,526,0,0,797,2,0,0.0,,True,0.99,within,within
+S2,BDQ,contraction,site.08,640,0,0,618,0,0,0.0,,True,0.9,within,within
+S2,BDQ,contraction,site.08,640,0,0,618,0,0,0.0,,True,0.95,within,within
+S2,BDQ,contraction,site.08,640,0,0,618,0,0,0.0,,True,0.99,within,within
+S2,BDQ,contraction,site.10,757,1,0,785,0,2,0.001321003963011889,,True,0.9,within,within
+S2,BDQ,contraction,site.10,757,1,0,785,0,2,0.001321003963011889,,True,0.95,within,within
+S2,BDQ,contraction,site.10,757,1,0,785,0,2,0.001321003963011889,,True,0.99,within,within
+S2,BDQ,contraction,site.14,61,1,0,264,0,0,0.01639344262295082,,False,0.9,within,within
+S2,BDQ,contraction,site.14,61,1,0,264,0,0,0.01639344262295082,,False,0.95,unresolved: readings above U,within
+S2,BDQ,contraction,site.14,61,1,0,264,0,0,0.01639344262295082,,False,0.99,unresolved: readings above U,unresolved
+S2,CFZ,contraction,site.03,93,0,0,995,0,0,0.0,,False,0.9,within,within
+S2,CFZ,contraction,site.03,93,0,0,995,0,0,0.0,,False,0.95,within,within
+S2,CFZ,contraction,site.03,93,0,0,995,0,0,0.0,,False,0.99,unresolved: too few isolates,within
+S2,CFZ,contraction,site.05,1027,0,0,1561,0,0,0.0,,True,0.9,within,within
+S2,CFZ,contraction,site.05,1027,0,0,1561,0,0,0.0,,True,0.95,within,within
+S2,CFZ,contraction,site.05,1027,0,0,1561,0,0,0.0,,True,0.99,within,within
+S2,CFZ,contraction,site.06,519,1,0,800,4,2,0.0019267822736030828,,True,0.9,within,within
+S2,CFZ,contraction,site.06,519,1,0,800,4,2,0.0019267822736030828,,True,0.95,within,within
+S2,CFZ,contraction,site.06,519,1,0,800,4,2,0.0019267822736030828,,True,0.99,unresolved: readings above U,unresolved
+S2,CFZ,contraction,site.08,618,0,0,635,0,0,0.0,,True,0.9,within,within
+S2,CFZ,contraction,site.08,618,0,0,635,0,0,0.0,,True,0.95,within,within
+S2,CFZ,contraction,site.08,618,0,0,635,0,0,0.0,,True,0.99,within,within
+S2,CFZ,contraction,site.10,736,2,0,747,1,9,0.002717391304347826,,True,0.9,within,within
+S2,CFZ,contraction,site.10,736,2,0,747,1,9,0.002717391304347826,,True,0.95,within,within
+S2,CFZ,contraction,site.10,736,2,0,747,1,9,0.002717391304347826,,True,0.99,within,unresolved
+S2,CFZ,contraction,site.14,61,0,0,269,0,5,0.0,,False,0.9,within,within
+S2,CFZ,contraction,site.14,61,0,0,269,0,5,0.0,,False,0.95,unresolved: too few isolates,within
+S2,CFZ,contraction,site.14,61,0,0,269,0,5,0.0,,False,0.99,unresolved: too few isolates,unresolved
+S2,DLM,contraction,site.03,93,0,0,992,3,1,0.0,,False,0.9,within,within
+S2,DLM,contraction,site.03,93,0,0,992,3,1,0.0,,False,0.95,within,within
+S2,DLM,contraction,site.03,93,0,0,992,3,1,0.0,,False,0.99,unresolved: too few isolates,unresolved
+S2,DLM,contraction,site.05,1029,1,0,1547,1,2,0.0009718172983479105,,True,0.9,within,within
+S2,DLM,contraction,site.05,1029,1,0,1547,1,2,0.0009718172983479105,,True,0.95,within,within
+S2,DLM,contraction,site.05,1029,1,0,1547,1,2,0.0009718172983479105,,True,0.99,within,within
+S2,DLM,contraction,site.06,502,4,1,785,7,2,0.00796812749003984,,True,0.9,within,within
+S2,DLM,contraction,site.06,502,4,1,785,7,2,0.00796812749003984,,True,0.95,within,within
+S2,DLM,contraction,site.06,502,4,1,785,7,2,0.00796812749003984,,True,0.99,unresolved: readings above U,unresolved
+S2,DLM,contraction,site.08,641,4,2,632,7,6,0.0062402496099844,,True,0.9,within,within
+S2,DLM,contraction,site.08,641,4,2,632,7,6,0.0062402496099844,,True,0.95,within,within
+S2,DLM,contraction,site.08,641,4,2,632,7,6,0.0062402496099844,,True,0.99,unresolved: readings above U,unresolved
+S2,DLM,contraction,site.10,727,4,0,697,4,4,0.005502063273727648,,True,0.9,within,within
+S2,DLM,contraction,site.10,727,4,0,697,4,4,0.005502063273727648,,True,0.95,within,within
+S2,DLM,contraction,site.10,727,4,0,697,4,4,0.005502063273727648,,True,0.99,unresolved: readings above U,unresolved
+S2,DLM,contraction,site.14,55,0,0,263,2,3,0.0,,False,0.9,within,within
+S2,DLM,contraction,site.14,55,0,0,263,2,3,0.0,,False,0.95,unresolved: too few isolates,within
+S2,DLM,contraction,site.14,55,0,0,263,2,3,0.0,,False,0.99,unresolved: too few isolates,unresolved
+S2,EMB,extension,site.03,93,0,3,986,1,2,0.0,0.012170385395537525,False,0.9,within,within
+S2,EMB,extension,site.03,93,0,3,986,1,2,0.0,0.012170385395537525,False,0.95,unresolved: readings above U,within
+S2,EMB,extension,site.03,93,0,3,986,1,2,0.0,0.012170385395537525,False,0.99,unresolved: readings above U,within
+S2,EMB,extension,site.05,1038,104,14,1559,1,1,0.1001926782273603,0.01924310455420141,True,0.9,unresolved: readings above U,within
+S2,EMB,extension,site.05,1038,104,14,1559,1,1,0.1001926782273603,0.01924310455420141,True,0.95,above,within
+S2,EMB,extension,site.05,1038,104,14,1559,1,1,0.1001926782273603,0.01924310455420141,True,0.99,above,within
+S2,EMB,extension,site.06,533,23,33,804,3,9,0.043151969981238276,0.009950248756218905,True,0.9,unresolved: readings above U,within
+S2,EMB,extension,site.06,533,23,33,804,3,9,0.043151969981238276,0.009950248756218905,True,0.95,unresolved: readings above U,within
+S2,EMB,extension,site.06,533,23,33,804,3,9,0.043151969981238276,0.009950248756218905,True,0.99,above,unresolved
+S2,EMB,extension,site.08,643,1,11,619,0,4,0.0015552099533437014,0.035541195476575124,True,0.9,within,within
+S2,EMB,extension,site.08,643,1,11,619,0,4,0.0015552099533437014,0.035541195476575124,True,0.95,within,within
+S2,EMB,extension,site.08,643,1,11,619,0,4,0.0015552099533437014,0.035541195476575124,True,0.99,unresolved: readings above U,unresolved
+S2,EMB,extension,site.10,772,43,11,769,3,7,0.05569948186528497,0.07022106631989597,True,0.9,within,within
+S2,EMB,extension,site.10,772,43,11,769,3,7,0.05569948186528497,0.07022106631989597,True,0.95,unresolved: readings above U,within
+S2,EMB,extension,site.10,772,43,11,769,3,7,0.05569948186528497,0.07022106631989597,True,0.99,above,unresolved
+S2,EMB,extension,site.14,62,0,0,268,0,1,0.0,0.007462686567164179,False,0.9,within,within
+S2,EMB,extension,site.14,62,0,0,268,0,1,0.0,0.007462686567164179,False,0.95,unresolved: too few isolates,within
+S2,EMB,extension,site.14,62,0,0,268,0,1,0.0,0.007462686567164179,False,0.99,unresolved: too few isolates,unresolved
+S2,ETH,unchanged,site.03,91,16,0,995,38,21,0.17582417582417584,0.03819095477386935,False,0.9,above,within
+S2,ETH,unchanged,site.03,91,16,0,995,38,21,0.17582417582417584,0.03819095477386935,False,0.95,above,unresolved
+S2,ETH,unchanged,site.03,91,16,0,995,38,21,0.17582417582417584,0.03819095477386935,False,0.99,above,above
+S2,ETH,unchanged,site.05,1035,78,7,1581,122,17,0.07536231884057971,0.07716635041113219,True,0.9,unresolved: readings above U,unresolved
+S2,ETH,unchanged,site.05,1035,78,7,1581,122,17,0.07536231884057971,0.07716635041113219,True,0.95,above,above
+S2,ETH,unchanged,site.05,1035,78,7,1581,122,17,0.07536231884057971,0.07716635041113219,True,0.99,above,above
+S2,ETH,unchanged,site.06,530,35,8,805,79,22,0.0660377358490566,0.09813664596273292,True,0.9,unresolved: readings above U,unresolved
+S2,ETH,unchanged,site.06,530,35,8,805,79,22,0.0660377358490566,0.09813664596273292,True,0.95,unresolved: readings above U,above
+S2,ETH,unchanged,site.06,530,35,8,805,79,22,0.0660377358490566,0.09813664596273292,True,0.99,above,above
+S2,ETH,unchanged,site.08,639,30,9,636,31,12,0.046948356807511735,0.04874213836477988,True,0.9,within,within
+S2,ETH,unchanged,site.08,639,30,9,636,31,12,0.046948356807511735,0.04874213836477988,True,0.95,unresolved: readings above U,unresolved
+S2,ETH,unchanged,site.08,639,30,9,636,31,12,0.046948356807511735,0.04874213836477988,True,0.99,above,above
+S2,ETH,unchanged,site.10,731,66,6,767,48,50,0.09028727770177838,0.06258148631029987,True,0.9,unresolved: readings above U,unresolved
+S2,ETH,unchanged,site.10,731,66,6,767,48,50,0.09028727770177838,0.06258148631029987,True,0.95,above,unresolved
+S2,ETH,unchanged,site.10,731,66,6,767,48,50,0.09028727770177838,0.06258148631029987,True,0.99,above,above
+S2,ETH,unchanged,site.14,61,0,0,270,25,4,0.0,0.09259259259259259,False,0.9,within,unresolved
+S2,ETH,unchanged,site.14,61,0,0,270,25,4,0.0,0.09259259259259259,False,0.95,unresolved: too few isolates,above
+S2,ETH,unchanged,site.14,61,0,0,270,25,4,0.0,0.09259259259259259,False,0.99,unresolved: too few isolates,above
+S2,INH,extension,site.03,93,31,2,985,33,2,0.3333333333333333,0.24568527918781727,False,0.9,above,within
+S2,INH,extension,site.03,93,31,2,985,33,2,0.3333333333333333,0.24568527918781727,False,0.95,above,within
+S2,INH,extension,site.03,93,31,2,985,33,2,0.3333333333333333,0.24568527918781727,False,0.99,above,above
+S2,INH,extension,site.05,1036,248,3,1539,23,0,0.23938223938223938,0.15984405458089668,True,0.9,above,within
+S2,INH,extension,site.05,1036,248,3,1539,23,0,0.23938223938223938,0.15984405458089668,True,0.95,above,within
+S2,INH,extension,site.05,1036,248,3,1539,23,0,0.23938223938223938,0.15984405458089668,True,0.99,above,unresolved
+S2,INH,extension,site.06,527,273,14,778,62,6,0.5180265654648957,0.33161953727506427,True,0.9,above,unresolved
+S2,INH,extension,site.06,527,273,14,778,62,6,0.5180265654648957,0.33161953727506427,True,0.95,above,above
+S2,INH,extension,site.06,527,273,14,778,62,6,0.5180265654648957,0.33161953727506427,True,0.99,above,above
+S2,INH,extension,site.08,639,66,28,633,4,4,0.10328638497652583,0.29541864139020535,True,0.9,unresolved: readings above U,within
+S2,INH,extension,site.08,639,66,28,633,4,4,0.10328638497652583,0.29541864139020535,True,0.95,above,within
+S2,INH,extension,site.08,639,66,28,633,4,4,0.10328638497652583,0.29541864139020535,True,0.99,above,unresolved
+S2,INH,extension,site.10,759,195,7,755,77,13,0.25691699604743085,0.3483443708609272,True,0.9,above,unresolved
+S2,INH,extension,site.10,759,195,7,755,77,13,0.25691699604743085,0.3483443708609272,True,0.95,above,above
+S2,INH,extension,site.10,759,195,7,755,77,13,0.25691699604743085,0.3483443708609272,True,0.99,above,above
+S2,INH,extension,site.14,61,4,1,264,5,1,0.06557377049180328,0.22348484848484848,False,0.9,unresolved: readings above U,within
+S2,INH,extension,site.14,61,4,1,264,5,1,0.06557377049180328,0.22348484848484848,False,0.95,unresolved: readings above U,within
+S2,INH,extension,site.14,61,4,1,264,5,1,0.06557377049180328,0.22348484848484848,False,0.99,above,unresolved
+S2,KAN,unchanged,site.03,90,12,1,996,42,5,0.13333333333333333,0.04216867469879518,False,0.9,unresolved: readings above U,within
+S2,KAN,unchanged,site.03,90,12,1,996,42,5,0.13333333333333333,0.04216867469879518,False,0.95,above,unresolved
+S2,KAN,unchanged,site.03,90,12,1,996,42,5,0.13333333333333333,0.04216867469879518,False,0.99,above,above
+S2,KAN,unchanged,site.05,1032,111,1,1579,43,2,0.10755813953488372,0.027232425585813805,True,0.9,unresolved: readings above U,within
+S2,KAN,unchanged,site.05,1032,111,1,1579,43,2,0.10755813953488372,0.027232425585813805,True,0.95,above,within
+S2,KAN,unchanged,site.05,1032,111,1,1579,43,2,0.10755813953488372,0.027232425585813805,True,0.99,above,above
+S2,KAN,unchanged,site.06,522,28,1,803,49,3,0.05363984674329502,0.06102117061021171,True,0.9,within,within
+S2,KAN,unchanged,site.06,522,28,1,803,49,3,0.05363984674329502,0.06102117061021171,True,0.95,unresolved: readings above U,unresolved
+S2,KAN,unchanged,site.06,522,28,1,803,49,3,0.05363984674329502,0.06102117061021171,True,0.99,above,above
+S2,KAN,unchanged,site.08,643,1,1,638,1,0,0.0015552099533437014,0.001567398119122257,True,0.9,within,within
+S2,KAN,unchanged,site.08,643,1,1,638,1,0,0.0015552099533437014,0.001567398119122257,True,0.95,within,within
+S2,KAN,unchanged,site.08,643,1,1,638,1,0,0.0015552099533437014,0.001567398119122257,True,0.99,unresolved: readings above U,within
+S2,KAN,unchanged,site.10,751,83,3,770,108,16,0.11051930758988016,0.14025974025974025,True,0.9,unresolved: readings above U,above
+S2,KAN,unchanged,site.10,751,83,3,770,108,16,0.11051930758988016,0.14025974025974025,True,0.95,above,above
+S2,KAN,unchanged,site.10,751,83,3,770,108,16,0.11051930758988016,0.14025974025974025,True,0.99,above,above
+S2,KAN,unchanged,site.14,61,1,0,265,1,0,0.01639344262295082,0.0037735849056603774,False,0.9,within,within
+S2,KAN,unchanged,site.14,61,1,0,265,1,0,0.01639344262295082,0.0037735849056603774,False,0.95,unresolved: readings above U,within
+S2,KAN,unchanged,site.14,61,1,0,265,1,0,0.01639344262295082,0.0037735849056603774,False,0.99,unresolved: readings above U,unresolved
+S2,LEV,unchanged,site.03,93,1,0,997,3,6,0.010752688172043012,0.003009027081243731,False,0.9,within,within
+S2,LEV,unchanged,site.03,93,1,0,997,3,6,0.010752688172043012,0.003009027081243731,False,0.95,unresolved: readings above U,within
+S2,LEV,unchanged,site.03,93,1,0,997,3,6,0.010752688172043012,0.003009027081243731,False,0.99,unresolved: readings above U,unresolved
+S2,LEV,unchanged,site.05,1036,20,3,1585,16,14,0.019305019305019305,0.010094637223974764,True,0.9,within,within
+S2,LEV,unchanged,site.05,1036,20,3,1585,16,14,0.019305019305019305,0.010094637223974764,True,0.95,within,within
+S2,LEV,unchanged,site.05,1036,20,3,1585,16,14,0.019305019305019305,0.010094637223974764,True,0.99,above,unresolved
+S2,LEV,unchanged,site.06,533,8,13,808,21,15,0.0150093808630394,0.02599009900990099,True,0.9,within,within
+S2,LEV,unchanged,site.06,533,8,13,808,21,15,0.0150093808630394,0.02599009900990099,True,0.95,unresolved: readings above U,unresolved
+S2,LEV,unchanged,site.06,533,8,13,808,21,15,0.0150093808630394,0.02599009900990099,True,0.99,unresolved: readings above U,above
+S2,LEV,unchanged,site.08,640,0,0,637,1,3,0.0,0.0015698587127158557,True,0.9,within,within
+S2,LEV,unchanged,site.08,640,0,0,637,1,3,0.0,0.0015698587127158557,True,0.95,within,within
+S2,LEV,unchanged,site.08,640,0,0,637,1,3,0.0,0.0015698587127158557,True,0.99,within,unresolved
+S2,LEV,unchanged,site.10,760,25,7,748,16,52,0.03289473684210526,0.0213903743315508,True,0.9,within,unresolved
+S2,LEV,unchanged,site.10,760,25,7,748,16,52,0.03289473684210526,0.0213903743315508,True,0.95,unresolved: readings above U,unresolved
+S2,LEV,unchanged,site.10,760,25,7,748,16,52,0.03289473684210526,0.0213903743315508,True,0.99,above,above
+S2,LEV,unchanged,site.14,59,0,1,266,0,3,0.0,0.0,False,0.9,within,within
+S2,LEV,unchanged,site.14,59,0,1,266,0,3,0.0,0.0,False,0.95,unresolved: readings above U,within
+S2,LEV,unchanged,site.14,59,0,1,266,0,3,0.0,0.0,False,0.99,unresolved: readings above U,unresolved
+S2,LZD,extension,site.03,93,0,0,998,2,2,0.0,0.004008016032064128,False,0.9,within,within
+S2,LZD,extension,site.03,93,0,0,998,2,2,0.0,0.004008016032064128,False,0.95,within,within
+S2,LZD,extension,site.03,93,0,0,998,2,2,0.0,0.004008016032064128,False,0.99,unresolved: too few isolates,unresolved
+S2,LZD,extension,site.05,1040,0,0,1578,0,0,0.0,0.0,True,0.9,within,within
+S2,LZD,extension,site.05,1040,0,0,1578,0,0,0.0,0.0,True,0.95,within,within
+S2,LZD,extension,site.05,1040,0,0,1578,0,0,0.0,0.0,True,0.99,within,within
+S2,LZD,extension,site.06,532,3,0,806,2,2,0.005639097744360902,0.004962779156327543,True,0.9,within,within
+S2,LZD,extension,site.06,532,3,0,806,2,2,0.005639097744360902,0.004962779156327543,True,0.95,within,within
+S2,LZD,extension,site.06,532,3,0,806,2,2,0.005639097744360902,0.004962779156327543,True,0.99,unresolved: readings above U,unresolved
+S2,LZD,extension,site.08,642,0,0,635,1,0,0.0,0.0015748031496062992,True,0.9,within,within
+S2,LZD,extension,site.08,642,0,0,635,1,0,0.0,0.0015748031496062992,True,0.95,within,within
+S2,LZD,extension,site.08,642,0,0,635,1,0,0.0,0.0015748031496062992,True,0.99,within,within
+S2,LZD,extension,site.10,762,7,1,759,5,7,0.009186351706036745,0.007905138339920948,True,0.9,within,within
+S2,LZD,extension,site.10,762,7,1,759,5,7,0.009186351706036745,0.007905138339920948,True,0.95,within,within
+S2,LZD,extension,site.10,762,7,1,759,5,7,0.009186351706036745,0.007905138339920948,True,0.99,unresolved: readings above U,unresolved
+S2,LZD,extension,site.14,62,0,0,270,1,0,0.0,0.007407407407407408,False,0.9,within,within
+S2,LZD,extension,site.14,62,0,0,270,1,0,0.0,0.007407407407407408,False,0.95,unresolved: too few isolates,within
+S2,LZD,extension,site.14,62,0,0,270,1,0,0.0,0.007407407407407408,False,0.99,unresolved: too few isolates,unresolved
+S2,MXF,unchanged,site.03,91,4,0,997,14,23,0.04395604395604396,0.014042126379137413,False,0.9,unresolved: readings above U,within
+S2,MXF,unchanged,site.03,91,4,0,997,14,23,0.04395604395604396,0.014042126379137413,False,0.95,unresolved: readings above U,unresolved
+S2,MXF,unchanged,site.03,91,4,0,997,14,23,0.04395604395604396,0.014042126379137413,False,0.99,above,unresolved
+S2,MXF,unchanged,site.05,1038,40,2,1583,40,6,0.038535645472061654,0.025268477574226154,True,0.9,within,within
+S2,MXF,unchanged,site.05,1038,40,2,1583,40,6,0.038535645472061654,0.025268477574226154,True,0.95,unresolved: readings above U,within
+S2,MXF,unchanged,site.05,1038,40,2,1583,40,6,0.038535645472061654,0.025268477574226154,True,0.99,above,above
+S2,MXF,unchanged,site.06,534,9,20,805,27,21,0.016853932584269662,0.03354037267080745,True,0.9,within,within
+S2,MXF,unchanged,site.06,534,9,20,805,27,21,0.016853932584269662,0.03354037267080745,True,0.95,unresolved: readings above U,unresolved
+S2,MXF,unchanged,site.06,534,9,20,805,27,21,0.016853932584269662,0.03354037267080745,True,0.99,unresolved: readings above U,above
+S2,MXF,unchanged,site.08,643,2,4,637,2,2,0.003110419906687403,0.0031397174254317113,True,0.9,within,within
+S2,MXF,unchanged,site.08,643,2,4,637,2,2,0.003110419906687403,0.0031397174254317113,True,0.95,within,within
+S2,MXF,unchanged,site.08,643,2,4,637,2,2,0.003110419906687403,0.0031397174254317113,True,0.99,unresolved: readings above U,unresolved
+S2,MXF,unchanged,site.10,763,49,6,769,63,51,0.06422018348623854,0.08192457737321196,True,0.9,within,unresolved
+S2,MXF,unchanged,site.10,763,49,6,769,63,51,0.06422018348623854,0.08192457737321196,True,0.95,unresolved: readings above U,above
+S2,MXF,unchanged,site.10,763,49,6,769,63,51,0.06422018348623854,0.08192457737321196,True,0.99,above,above
+S2,MXF,unchanged,site.14,61,0,1,265,3,1,0.0,0.011320754716981131,False,0.9,within,within
+S2,MXF,unchanged,site.14,61,0,1,265,3,1,0.0,0.011320754716981131,False,0.95,unresolved: readings above U,within
+S2,MXF,unchanged,site.14,61,0,1,265,3,1,0.0,0.011320754716981131,False,0.99,unresolved: readings above U,unresolved
+S2,RIF,extension,site.03,92,65,2,988,288,39,0.7065217391304348,0.2965587044534413,False,0.9,above,above
+S2,RIF,extension,site.03,92,65,2,988,288,39,0.7065217391304348,0.2965587044534413,False,0.95,above,above
+S2,RIF,extension,site.03,92,65,2,988,288,39,0.7065217391304348,0.2965587044534413,False,0.99,above,above
+S2,RIF,extension,site.05,1038,409,6,1553,360,37,0.3940269749518304,0.23309723116548617,True,0.9,above,above
+S2,RIF,extension,site.05,1038,409,6,1553,360,37,0.3940269749518304,0.23309723116548617,True,0.95,above,above
+S2,RIF,extension,site.05,1038,409,6,1553,360,37,0.3940269749518304,0.23309723116548617,True,0.99,above,above
+S2,RIF,extension,site.06,529,322,6,793,292,9,0.6086956521739131,0.3694829760403531,True,0.9,above,above
+S2,RIF,extension,site.06,529,322,6,793,292,9,0.6086956521739131,0.3694829760403531,True,0.95,above,above
+S2,RIF,extension,site.06,529,322,6,793,292,9,0.6086956521739131,0.3694829760403531,True,0.99,above,above
+S2,RIF,extension,site.08,641,18,5,627,161,13,0.028081123244929798,0.2583732057416268,True,0.9,within,above
+S2,RIF,extension,site.08,641,18,5,627,161,13,0.028081123244929798,0.2583732057416268,True,0.95,unresolved: readings above U,above
+S2,RIF,extension,site.08,641,18,5,627,161,13,0.028081123244929798,0.2583732057416268,True,0.99,above,above
+S2,RIF,extension,site.10,764,234,5,755,249,67,0.306282722513089,0.3390728476821192,True,0.9,above,above
+S2,RIF,extension,site.10,764,234,5,755,249,67,0.306282722513089,0.3390728476821192,True,0.95,above,above
+S2,RIF,extension,site.10,764,234,5,755,249,67,0.306282722513089,0.3390728476821192,True,0.99,above,above
+S2,RIF,extension,site.14,62,3,1,265,62,2,0.04838709677419355,0.23773584905660378,False,0.9,unresolved: readings above U,above
+S2,RIF,extension,site.14,62,3,1,265,62,2,0.04838709677419355,0.23773584905660378,False,0.95,unresolved: readings above U,above
+S2,RIF,extension,site.14,62,3,1,265,62,2,0.04838709677419355,0.23773584905660378,False,0.99,above,above
+S2,RFB,unchanged,site.03,93,26,2,993,288,15,0.27956989247311825,0.29003021148036257,False,0.9,above,above
+S2,RFB,unchanged,site.03,93,26,2,993,288,15,0.27956989247311825,0.29003021148036257,False,0.95,above,above
+S2,RFB,unchanged,site.03,93,26,2,993,288,15,0.27956989247311825,0.29003021148036257,False,0.99,above,above
+S2,RFB,unchanged,site.05,1038,205,25,1562,253,13,0.197495183044316,0.1619718309859155,True,0.9,above,above
+S2,RFB,unchanged,site.05,1038,205,25,1562,253,13,0.197495183044316,0.1619718309859155,True,0.95,above,above
+S2,RFB,unchanged,site.05,1038,205,25,1562,253,13,0.197495183044316,0.1619718309859155,True,0.99,above,above
+S2,RFB,unchanged,site.06,525,237,13,782,267,8,0.4514285714285714,0.3414322250639386,True,0.9,above,above
+S2,RFB,unchanged,site.06,525,237,13,782,267,8,0.4514285714285714,0.3414322250639386,True,0.95,above,above
+S2,RFB,unchanged,site.06,525,237,13,782,267,8,0.4514285714285714,0.3414322250639386,True,0.99,above,above
+S2,RFB,unchanged,site.08,642,9,3,634,163,6,0.014018691588785047,0.25709779179810727,True,0.9,within,above
+S2,RFB,unchanged,site.08,642,9,3,634,163,6,0.014018691588785047,0.25709779179810727,True,0.95,within,above
+S2,RFB,unchanged,site.08,642,9,3,634,163,6,0.014018691588785047,0.25709779179810727,True,0.99,unresolved: readings above U,above
+S2,RFB,unchanged,site.10,763,147,9,782,193,50,0.1926605504587156,0.24680306905370844,True,0.9,above,above
+S2,RFB,unchanged,site.10,763,147,9,782,193,50,0.1926605504587156,0.24680306905370844,True,0.95,above,above
+S2,RFB,unchanged,site.10,763,147,9,782,193,50,0.1926605504587156,0.24680306905370844,True,0.99,above,above
+S2,RFB,unchanged,site.14,59,3,0,266,63,1,0.05084745762711865,0.23684210526315788,False,0.9,unresolved: readings above U,above
+S2,RFB,unchanged,site.14,59,3,0,266,63,1,0.05084745762711865,0.23684210526315788,False,0.95,unresolved: readings above U,above
+S2,RFB,unchanged,site.14,59,3,0,266,63,1,0.05084745762711865,0.23684210526315788,False,0.99,above,above

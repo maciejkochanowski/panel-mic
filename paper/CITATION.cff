@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the article it belongs to (see preferred-citation)."
+type: software
+title: "Analysis code for the article 'Counts at the highest tested concentration show whether MIC90 lies within the dilution panel and whether more isolates or wider panels help'"
+abstract: "Code, derived input data and stored outputs of the article (its S2 File), with one command, python3 reproduce.py, that reruns the analysis and compares every regenerated output with the stored one."
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/maciejkochanowski/panel-mic"
+authors:
+  - given-names: Maciej
+    family-names: Kochanowski
+    email: maciej.kochanowski@piwet.pulawy.pl
+    orcid: "https://orcid.org/0000-0002-9982-3028"
+    affiliation: "Department of Bacteriology and Bacterial Animal Diseases, National Veterinary Research Institute, 57 Partyzantów Avenue, 24-100 Puławy, Poland"
+preferred-citation:
+  type: article
+  status: submitted
+  title: "Counts at the highest tested concentration show whether MIC90 lies within the dilution panel and whether more isolates or wider panels help"
+  authors:
+    - given-names: Maciej
+      family-names: Kochanowski
+      email: maciej.kochanowski@piwet.pulawy.pl
+      orcid: "https://orcid.org/0000-0002-9982-3028"
+      affiliation: "Department of Bacteriology and Bacterial Animal Diseases, National Veterinary Research Institute, 57 Partyzantów Avenue, 24-100 Puławy, Poland"
+    - given-names: Jacek
+      family-names: Żmudzki
+      affiliation: "Department of Bacteriology and Bacterial Animal Diseases, National Veterinary Research Institute, 57 Partyzantów Avenue, 24-100 Puławy, Poland"
+  journal: "PLOS ONE"

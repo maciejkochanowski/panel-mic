@@ -1,0 +1,417 @@
+{
+ "scale": "full",
+ "provenance": {
+  "panel_mic": "3.0.0",
+  "wheel": "panel_mic-3.0.0-py3-none-any.whl",
+  "wheel_sha256": "789d00e4d5bb3e2ea72cdbb1f9ce59f129891094ee4b2dc0435dbc4f831914b6",
+  "python": "3.13.15",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "pandas": "3.1.2",
+  "mpmath": "1.4.1",
+  "platform": "Linux-5.14.0-687.58.1.cyfp2.el9.x86_64-x86_64-with-glibc2.34",
+  "longdouble_mantissa_bits": 63
+ },
+ "realistic_region": {
+  "region": "(i) every NARMS structure at rho 0.031 and 0.033 with variants true and est031; (ii) equal clusters with k >= 2 and rho <= 0.05 with variant true; both models",
+  "tolerance_relative": 1e-09,
+  "equal": {
+   "scenarios": 11928,
+   "violations": 551,
+   "violations_within": 0,
+   "violations_above": 551,
+   "max_ratio": 1.2014854996865676,
+   "worst": {
+    "model": 2,
+    "k": 50,
+    "m": 200,
+    "n": 10000,
+    "rho": 0.05,
+    "p": 0.99,
+    "alpha": 0.025,
+    "variant": "true",
+    "err_within": 0.0011602890284053884,
+    "err_above": 0.030037137492164193
+   },
+   "violations_model1": 0,
+   "max_ratio_model1": 0.9987504230220707,
+   "violations_model2": 551,
+   "max_ratio_model2": 1.2014854996865676
+  },
+  "narms": {
+   "scenarios": 192492,
+   "violations": 9051,
+   "violations_within": 0,
+   "violations_above": 9051,
+   "max_ratio": 1.1855616618297038,
+   "worst": {
+    "PLATE": "CMV2AGNF",
+    "drug": "AMC",
+    "taxon": "E. coli",
+    "SOURCE": "Retail Ground Turkey",
+    "YEAR": 2011,
+    "gid": 1526,
+    "model": 2,
+    "k": 4,
+    "n": 368,
+    "m_tilde": 94.7336956521739,
+    "rho": 0.033,
+    "p": 0.95,
+    "alpha": 0.025,
+    "variant": "est031",
+    "err_within": 0.0014898880829243958,
+    "err_above": 0.0296390415457426
+   },
+   "violations_model1": 1563,
+   "max_ratio_model1": 1.1019456086018942,
+   "violations_model2": 7488,
+   "max_ratio_model2": 1.1855616618297038
+  },
+  "triggered": true
+ },
+ "equal_rows": 65664,
+ "narms_rows": 577476,
+ "D_outside_1_100_rows": 1080,
+ "all_gates_passed": true,
+ "equal_model1_true": {
+  "scenarios": 8208,
+  "exceed_alpha": 1,
+  "max_ratio": 1.0029460932907215
+ },
+ "narms_model1_true": {
+  "scenarios": 64164,
+  "exceed_alpha": 14,
+  "max_ratio": 1.0182421996355695
+ },
+ "equal_model1_one": {
+  "scenarios": 8208,
+  "exceed_alpha": 5296,
+  "max_ratio": 35.40664516076621
+ },
+ "narms_model1_one": {
+  "scenarios": 64164,
+  "exceed_alpha": 44077,
+  "max_ratio": 7.637097114145943
+ },
+ "equal_model1_fixed165": {
+  "scenarios": 8208,
+  "exceed_alpha": 3341,
+  "max_ratio": 35.29953763849059
+ },
+ "narms_model1_fixed165": {
+  "scenarios": 64164,
+  "exceed_alpha": 26921,
+  "max_ratio": 4.395989670746646
+ },
+ "equal_model1_half": {
+  "scenarios": 8208,
+  "exceed_alpha": 4608,
+  "max_ratio": 2.9998760387699424
+ },
+ "narms_model1_half": {
+  "scenarios": 64164,
+  "exceed_alpha": 36498,
+  "max_ratio": 2.3324865677919617
+ },
+ "narms_model1_est031": {
+  "scenarios": 32082,
+  "exceed_alpha": 1549,
+  "max_ratio": 1.1019456086018942
+ },
+ "equal_model2_true": {
+  "scenarios": 8208,
+  "exceed_alpha": 762,
+  "max_ratio": 1.2014854996865676
+ },
+ "narms_model2_true": {
+  "scenarios": 64164,
+  "exceed_alpha": 3490,
+  "max_ratio": 1.0967250970548965
+ },
+ "equal_model2_one": {
+  "scenarios": 8208,
+  "exceed_alpha": 5282,
+  "max_ratio": 33.719570899629794
+ },
+ "narms_model2_one": {
+  "scenarios": 64164,
+  "exceed_alpha": 43615,
+  "max_ratio": 7.193398974730043
+ },
+ "equal_model2_fixed165": {
+  "scenarios": 8208,
+  "exceed_alpha": 3333,
+  "max_ratio": 33.42347657633784
+ },
+ "narms_model2_fixed165": {
+  "scenarios": 64164,
+  "exceed_alpha": 26501,
+  "max_ratio": 4.200545524830841
+ },
+ "equal_model2_half": {
+  "scenarios": 8208,
+  "exceed_alpha": 4497,
+  "max_ratio": 3.0847639961495807
+ },
+ "narms_model2_half": {
+  "scenarios": 64164,
+  "exceed_alpha": 34247,
+  "max_ratio": 2.412946582876667
+ },
+ "narms_model2_est031": {
+  "scenarios": 32082,
+  "exceed_alpha": 3998,
+  "max_ratio": 1.1855616618297038
+ },
+ "boundary_note": "smallest number of clusters k such that, for every cluster size m on the grid, every grid k' >= k keeps both errors at or below alpha with D = true; 1 = no violation at any k; null = for some m even the largest k on the grid (n <= 10,000) violates",
+ "boundary_k_all_m": {
+  "model1_rho0.001": 1,
+  "model1_rho0.005": 1,
+  "model1_rho0.01": 1,
+  "model1_rho0.02": 1,
+  "model1_rho0.031": 1,
+  "model1_rho0.033": 1,
+  "model1_rho0.05": 1,
+  "model1_rho0.1": 8,
+  "model1_rho0.2": 1,
+  "model2_rho0.001": null,
+  "model2_rho0.005": null,
+  "model2_rho0.01": null,
+  "model2_rho0.02": null,
+  "model2_rho0.031": null,
+  "model2_rho0.033": null,
+  "model2_rho0.05": null,
+  "model2_rho0.1": null,
+  "model2_rho0.2": null
+ },
+ "model1_rho_le_0.05_by_m": {
+  "1": {
+   "k_grid_max": 10000,
+   "largest_violating_k": null,
+   "violations": 0,
+   "max_ratio": 0.9932927123160163
+  },
+  "2": {
+   "k_grid_max": 5000,
+   "largest_violating_k": null,
+   "violations": 0,
+   "max_ratio": 0.9986525173839512
+  },
+  "3": {
+   "k_grid_max": 2000,
+   "largest_violating_k": null,
+   "violations": 0,
+   "max_ratio": 0.9987504230220707
+  },
+  "5": {
+   "k_grid_max": 2000,
+   "largest_violating_k": null,
+   "violations": 0,
+   "max_ratio": 0.998127134294578
+  },
+  "10": {
+   "k_grid_max": 1000,
+   "largest_violating_k": null,
+   "violations": 0,
+   "max_ratio": 0.9964074419060943
+  },
+  "20": {
+   "k_grid_max": 500,
+   "largest_violating_k": null,
+   "violations": 0,
+   "max_ratio": 0.9980743654870936
+  },
+  "50": {
+   "k_grid_max": 200,
+   "largest_violating_k": null,
+   "violations": 0,
+   "max_ratio": 0.9936223608855312
+  },
+  "100": {
+   "k_grid_max": 100,
+   "largest_violating_k": null,
+   "violations": 0,
+   "max_ratio": 0.997439842293783
+  },
+  "200": {
+   "k_grid_max": 50,
+   "largest_violating_k": null,
+   "violations": 0,
+   "max_ratio": 0.9906141191663976
+  },
+  "500": {
+   "k_grid_max": 20,
+   "largest_violating_k": null,
+   "violations": 0,
+   "max_ratio": 0.9866310637636956
+  },
+  "1000": {
+   "k_grid_max": 10,
+   "largest_violating_k": null,
+   "violations": 0,
+   "max_ratio": 0.9872280277465506
+  },
+  "2000": {
+   "k_grid_max": 5,
+   "largest_violating_k": null,
+   "violations": 0,
+   "max_ratio": 0.9849047133529935
+  },
+  "5000": {
+   "k_grid_max": 2,
+   "largest_violating_k": null,
+   "violations": 0,
+   "max_ratio": 0.9599441682452423
+  },
+  "10000": {
+   "k_grid_max": 1,
+   "largest_violating_k": null,
+   "violations": 0,
+   "max_ratio": 0.9692966537182385
+  }
+ },
+ "model2_rho_le_0.05_by_m": {
+  "1": {
+   "k_grid_max": 10000,
+   "largest_violating_k": null,
+   "violations": 0,
+   "max_ratio": 0.9932927123160548
+  },
+  "2": {
+   "k_grid_max": 5000,
+   "largest_violating_k": null,
+   "violations": 0,
+   "max_ratio": 0.9986525173839637
+  },
+  "3": {
+   "k_grid_max": 2000,
+   "largest_violating_k": null,
+   "violations": 0,
+   "max_ratio": 0.9987504617477155
+  },
+  "5": {
+   "k_grid_max": 2000,
+   "largest_violating_k": null,
+   "violations": 0,
+   "max_ratio": 0.9981267390880452
+  },
+  "10": {
+   "k_grid_max": 1000,
+   "largest_violating_k": 500,
+   "violations": 3,
+   "max_ratio": 1.0163596083232718
+  },
+  "20": {
+   "k_grid_max": 500,
+   "largest_violating_k": 500,
+   "violations": 4,
+   "max_ratio": 1.0673712206445711
+  },
+  "50": {
+   "k_grid_max": 200,
+   "largest_violating_k": 200,
+   "violations": 25,
+   "max_ratio": 1.1145433956021726
+  },
+  "100": {
+   "k_grid_max": 100,
+   "largest_violating_k": 100,
+   "violations": 76,
+   "max_ratio": 1.154426247793028
+  },
+  "200": {
+   "k_grid_max": 50,
+   "largest_violating_k": 50,
+   "violations": 125,
+   "max_ratio": 1.2014854996865676
+  },
+  "500": {
+   "k_grid_max": 20,
+   "largest_violating_k": 20,
+   "violations": 138,
+   "max_ratio": 1.173271908241545
+  },
+  "1000": {
+   "k_grid_max": 10,
+   "largest_violating_k": 10,
+   "violations": 123,
+   "max_ratio": 1.151449203295291
+  },
+  "2000": {
+   "k_grid_max": 5,
+   "largest_violating_k": 5,
+   "violations": 76,
+   "max_ratio": 1.1386426472568603
+  },
+  "5000": {
+   "k_grid_max": 2,
+   "largest_violating_k": 2,
+   "violations": 31,
+   "max_ratio": 1.1276942184700955
+  },
+  "10000": {
+   "k_grid_max": 1,
+   "largest_violating_k": 1,
+   "violations": 15,
+   "max_ratio": 1.122514485408397
+  }
+ },
+ "remedy": {
+  "triggered": true,
+  "least_costly": {
+   "remedy": "R3",
+   "parameter": "c=1.15",
+   "decisions_lost_vs_variant_total": 500
+  },
+  "r3_smallest_c": 1.15,
+  "r3_smallest_c_subsets": {
+   "narms_only": 1.1,
+   "narms_and_equal_D_le_100": 1.15,
+   "model1_only": 1.05
+  },
+  "offgrid_r3_by_c": {
+   "1.05": {
+    "violations": 169,
+    "max_ratio": 1.0950261911475856
+   },
+   "1.10": {
+    "violations": 5,
+    "max_ratio": 1.022321230603934
+   },
+   "1.15": {
+    "violations": 0,
+    "max_ratio": 0.955766136354364
+   },
+   "1.20": {
+    "violations": 0,
+    "max_ratio": 0.8936743831345495
+   },
+   "1.25": {
+    "violations": 0,
+    "max_ratio": 0.8177384830727975
+   },
+   "1.30": {
+    "violations": 0,
+    "max_ratio": 0.7604854530221289
+   },
+   "1.35": {
+    "violations": 0,
+    "max_ratio": 0.7073546450967086
+   },
+   "1.40": {
+    "violations": 0,
+    "max_ratio": 0.6627594983511855
+   },
+   "1.45": {
+    "violations": 0,
+    "max_ratio": 0.6273753780151338
+   },
+   "1.50": {
+    "violations": 0,
+    "max_ratio": 0.5932785464611967
+   }
+  },
+  "offgrid_grid_c_holds": true,
+  "r3_smallest_c_grid_and_offgrid": 1.15
+ }
+}

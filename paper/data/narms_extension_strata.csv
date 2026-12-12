@@ -1,0 +1,58 @@
+old,new,drug,uo,un,taxon,source,old_year,new_year,n,above_old,above_new,recovered,mic90_old,mic90_new,p95_old,p95_new,p99_old,p99_new
+CMV7CNCD,CMV1AGNF,AMI,4.0,64.0,E. coli,Retail Chickens,2003,2004,399,12,0,12,within,within,unresolved,within,above,within
+CMV7CNCD,CMV1AGNF,AMI,4.0,64.0,E. coli,Retail Ground Beef,2003,2004,338,7,0,7,within,within,within,within,unresolved,unresolved
+CMV7CNCD,CMV1AGNF,AMI,4.0,64.0,E. coli,Retail Ground Turkey,2003,2004,375,9,0,9,within,within,within,within,above,within
+CMV7CNCD,CMV1AGNF,AMI,4.0,64.0,E. coli,Retail Pork Chops,2003,2004,232,4,0,4,within,within,within,within,unresolved,unresolved
+CMV7CNCD,CMV1AGNF,AMI,4.0,64.0,Salmonella,Retail Chickens,2003,2004,157,0,0,0,within,within,within,within,unresolved,unresolved
+CMV7CNCD,CMV1AGNF,AMI,4.0,64.0,Salmonella,Retail Ground Beef,2003,2004,14,0,0,0,unresolved,unresolved,unresolved,unresolved,unresolved,unresolved
+CMV7CNCD,CMV1AGNF,AMI,4.0,64.0,Salmonella,Retail Ground Turkey,2003,2004,142,0,0,0,within,within,within,within,unresolved,unresolved
+CMV7CNCD,CMV1AGNF,AMI,4.0,64.0,Salmonella,Retail Pork Chops,2003,2004,11,0,0,0,unresolved,unresolved,unresolved,unresolved,unresolved,unresolved
+CMV7CNCD,CMV1AGNF,FOX,16.0,32.0,E. coli,Retail Chickens,2003,2004,399,33,18,15,unresolved,within,above,unresolved,above,above
+CMV7CNCD,CMV1AGNF,FOX,16.0,32.0,E. coli,Retail Ground Beef,2003,2004,338,4,3,1,within,within,within,within,unresolved,unresolved
+CMV7CNCD,CMV1AGNF,FOX,16.0,32.0,E. coli,Retail Ground Turkey,2003,2004,375,17,7,10,within,within,unresolved,within,above,unresolved
+CMV7CNCD,CMV1AGNF,FOX,16.0,32.0,E. coli,Retail Pork Chops,2003,2004,232,5,2,3,within,within,within,within,unresolved,unresolved
+CMV7CNCD,CMV1AGNF,FOX,16.0,32.0,Salmonella,Retail Chickens,2003,2004,157,39,30,9,above,above,above,above,above,above
+CMV7CNCD,CMV1AGNF,FOX,16.0,32.0,Salmonella,Retail Ground Beef,2003,2004,14,2,2,0,unresolved,unresolved,unresolved,unresolved,above,above
+CMV7CNCD,CMV1AGNF,FOX,16.0,32.0,Salmonella,Retail Ground Turkey,2003,2004,142,7,6,1,within,within,unresolved,unresolved,above,above
+CMV7CNCD,CMV1AGNF,FOX,16.0,32.0,Salmonella,Retail Pork Chops,2003,2004,11,0,0,0,unresolved,unresolved,unresolved,unresolved,unresolved,unresolved
+CMV3AGNF,CMV4AGNF,AZI,16.0,32.0,E. coli,Retail Chickens,2014,2016,211,0,0,0,within,within,within,within,unresolved,unresolved
+CMV3AGNF,CMV4AGNF,AZI,16.0,32.0,E. coli,Retail Ground Beef,2014,2016,174,0,0,0,within,within,within,within,unresolved,unresolved
+CMV3AGNF,CMV4AGNF,AZI,16.0,32.0,E. coli,Retail Ground Turkey,2014,2016,331,2,0,2,within,within,within,within,unresolved,unresolved
+CMV3AGNF,CMV4AGNF,AZI,16.0,32.0,E. coli,Retail Pork Chops,2014,2016,137,0,0,0,within,within,within,within,unresolved,unresolved
+CMV3AGNF,CMV4AGNF,AZI,16.0,32.0,Salmonella,Retail Chickens,2014,2016,241,0,0,0,within,within,within,within,unresolved,unresolved
+CMV3AGNF,CMV4AGNF,AZI,16.0,32.0,Salmonella,Retail Ground Beef,2014,2016,8,0,0,0,unresolved,unresolved,unresolved,unresolved,unresolved,unresolved
+CMV3AGNF,CMV4AGNF,AZI,16.0,32.0,Salmonella,Retail Ground Turkey,2014,2016,152,0,0,0,within,within,within,within,unresolved,unresolved
+CMV3AGNF,CMV4AGNF,AZI,16.0,32.0,Salmonella,Retail Pork Chops,2014,2016,18,0,0,0,unresolved,unresolved,unresolved,unresolved,unresolved,unresolved
+CMV3AGPF,CMV4AGP,CHL,32.0,64.0,E. faecalis,Retail Chickens,2012,2018,53,2,2,0,unresolved,unresolved,unresolved,unresolved,unresolved,unresolved
+CMV3AGPF,CMV4AGP,CHL,32.0,64.0,E. faecalis,Retail Ground Beef,2012,2018,270,2,1,1,within,within,within,within,unresolved,unresolved
+CMV3AGPF,CMV4AGP,CHL,32.0,64.0,E. faecalis,Retail Ground Turkey,2012,2018,114,0,0,0,within,within,within,within,unresolved,unresolved
+CMV3AGPF,CMV4AGP,CHL,32.0,64.0,E. faecalis,Retail Pork Chops,2012,2018,261,6,4,2,within,within,within,within,unresolved,unresolved
+CMV3AGPF,CMV4AGP,CHL,32.0,64.0,E. faecium,Retail Chickens,2012,2018,47,0,0,0,within,within,unresolved,unresolved,unresolved,unresolved
+CMV3AGPF,CMV4AGP,CHL,32.0,64.0,E. faecium,Retail Ground Beef,2012,2018,65,0,0,0,within,within,unresolved,unresolved,unresolved,unresolved
+CMV3AGPF,CMV4AGP,CHL,32.0,64.0,E. faecium,Retail Ground Turkey,2012,2018,19,0,0,0,unresolved,unresolved,unresolved,unresolved,unresolved,unresolved
+CMV3AGPF,CMV4AGP,CHL,32.0,64.0,E. faecium,Retail Pork Chops,2012,2018,57,0,0,0,within,within,unresolved,unresolved,unresolved,unresolved
+CMV3AGPF,CMV4AGP,CHL,32.0,64.0,E. hirae,Retail Chickens,2012,2018,7,0,0,0,unresolved,unresolved,unresolved,unresolved,unresolved,unresolved
+CMV3AGPF,CMV4AGP,CHL,32.0,64.0,E. hirae,Retail Ground Beef,2012,2018,32,0,0,0,unresolved,unresolved,unresolved,unresolved,unresolved,unresolved
+CMV3AGPF,CMV4AGP,CHL,32.0,64.0,E. hirae,Retail Pork Chops,2012,2018,2,0,0,0,unresolved,unresolved,unresolved,unresolved,unresolved,unresolved
+CMV3AGPF,CMV4AGP,CIP,4.0,16.0,E. faecalis,Retail Chickens,2012,2018,53,0,0,0,within,within,unresolved,unresolved,unresolved,unresolved
+CMV3AGPF,CMV4AGP,CIP,4.0,16.0,E. faecalis,Retail Ground Beef,2012,2018,270,0,0,0,within,within,within,within,unresolved,unresolved
+CMV3AGPF,CMV4AGP,CIP,4.0,16.0,E. faecalis,Retail Ground Turkey,2012,2018,114,0,0,0,within,within,within,within,unresolved,unresolved
+CMV3AGPF,CMV4AGP,CIP,4.0,16.0,E. faecalis,Retail Pork Chops,2012,2018,261,0,0,0,within,within,within,within,unresolved,unresolved
+CMV3AGPF,CMV4AGP,CIP,4.0,16.0,E. faecium,Retail Chickens,2012,2018,47,3,0,3,unresolved,within,unresolved,unresolved,above,unresolved
+CMV3AGPF,CMV4AGP,CIP,4.0,16.0,E. faecium,Retail Ground Beef,2012,2018,65,2,0,2,unresolved,within,unresolved,unresolved,unresolved,unresolved
+CMV3AGPF,CMV4AGP,CIP,4.0,16.0,E. faecium,Retail Ground Turkey,2012,2018,19,0,0,0,unresolved,unresolved,unresolved,unresolved,unresolved,unresolved
+CMV3AGPF,CMV4AGP,CIP,4.0,16.0,E. faecium,Retail Pork Chops,2012,2018,57,0,0,0,within,within,unresolved,unresolved,unresolved,unresolved
+CMV3AGPF,CMV4AGP,CIP,4.0,16.0,E. hirae,Retail Chickens,2012,2018,7,0,0,0,unresolved,unresolved,unresolved,unresolved,unresolved,unresolved
+CMV3AGPF,CMV4AGP,CIP,4.0,16.0,E. hirae,Retail Ground Beef,2012,2018,32,0,0,0,unresolved,unresolved,unresolved,unresolved,unresolved,unresolved
+CMV3AGPF,CMV4AGP,CIP,4.0,16.0,E. hirae,Retail Pork Chops,2012,2018,2,0,0,0,unresolved,unresolved,unresolved,unresolved,unresolved,unresolved
+CMV3AGPF,CMV4AGP,NIT,64.0,512.0,E. faecalis,Retail Chickens,2012,2018,53,0,0,0,within,within,unresolved,unresolved,unresolved,unresolved
+CMV3AGPF,CMV4AGP,NIT,64.0,512.0,E. faecalis,Retail Ground Beef,2012,2018,270,0,0,0,within,within,within,within,unresolved,unresolved
+CMV3AGPF,CMV4AGP,NIT,64.0,512.0,E. faecalis,Retail Ground Turkey,2012,2018,114,0,0,0,within,within,within,within,unresolved,unresolved
+CMV3AGPF,CMV4AGP,NIT,64.0,512.0,E. faecalis,Retail Pork Chops,2012,2018,261,0,0,0,within,within,within,within,unresolved,unresolved
+CMV3AGPF,CMV4AGP,NIT,64.0,512.0,E. faecium,Retail Chickens,2012,2018,47,0,0,0,within,within,unresolved,unresolved,unresolved,unresolved
+CMV3AGPF,CMV4AGP,NIT,64.0,512.0,E. faecium,Retail Ground Beef,2012,2018,65,0,0,0,within,within,unresolved,unresolved,unresolved,unresolved
+CMV3AGPF,CMV4AGP,NIT,64.0,512.0,E. faecium,Retail Ground Turkey,2012,2018,19,0,0,0,unresolved,unresolved,unresolved,unresolved,unresolved,unresolved
+CMV3AGPF,CMV4AGP,NIT,64.0,512.0,E. faecium,Retail Pork Chops,2012,2018,57,0,0,0,within,within,unresolved,unresolved,unresolved,unresolved
+CMV3AGPF,CMV4AGP,NIT,64.0,512.0,E. hirae,Retail Chickens,2012,2018,7,0,0,0,unresolved,unresolved,unresolved,unresolved,unresolved,unresolved
+CMV3AGPF,CMV4AGP,NIT,64.0,512.0,E. hirae,Retail Ground Beef,2012,2018,32,0,0,0,unresolved,unresolved,unresolved,unresolved,unresolved,unresolved
+CMV3AGPF,CMV4AGP,NIT,64.0,512.0,E. hirae,Retail Pork Chops,2012,2018,2,0,0,0,unresolved,unresolved,unresolved,unresolved,unresolved,unresolved

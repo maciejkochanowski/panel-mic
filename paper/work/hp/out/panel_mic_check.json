@@ -1,0 +1,14 @@
+{
+ "panel_mic_version": "3.1.0",
+ "groups": 5589,
+ "group_decisions_compared": 33534,
+ "group_differences": 0,
+ "exhaustive_n_max": 1000,
+ "exhaustive_cases": 1504500,
+ "exhaustive_differences": 0,
+ "pairs_n_max": 60,
+ "pair_cases": 119130,
+ "pair_differences": 0,
+ "stored_decisions": 37302,
+ "stored_differences": 0
+}

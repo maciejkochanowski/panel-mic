@@ -1,0 +1,2575 @@
+{
+ "narms": {
+  "readings": 789438,
+  "isolates": 54466,
+  "strata": 5347,
+  "taxa": 7,
+  "drugs": 35,
+  "years": [
+   2002,
+   2020
+  ],
+  "median_n": 116.0,
+  "unclear_total": 22,
+  "unclear_strata": 7,
+  "recount_differences": 0
+ },
+ "spain": {
+  "histograms": 34,
+  "isolates": 1046,
+  "rounds_jejuni": [
+   2016,
+   2018,
+   2020,
+   2022,
+   2024
+  ],
+  "rounds_coli": [
+   2022,
+   2024
+  ],
+  "n_by_round": {
+   "coli 2022": 92,
+   "coli 2024": 127,
+   "jejuni 2016": 161,
+   "jejuni 2018": 156,
+   "jejuni 2020": 170,
+   "jejuni 2022": 170,
+   "jejuni 2024": 170
+  },
+  "check_mismatches": 0
+ },
+ "cryptic": {
+  "rows": 12287,
+  "with_plate": 11066,
+  "ukmyc5": 5514,
+  "ukmyc6": 5552,
+  "sites": 8,
+  "drugs": 13,
+  "units": 208,
+  "median_n": 670.0,
+  "gate": {
+   "per_drug_total_minus_published": -2,
+   "high_quality_diff_range": [
+    -1,
+    0
+   ],
+   "resistant_exact": {
+    "BDQ": 109,
+    "CFZ": 525,
+    "DLM": 186,
+    "LZD": 156
+   }
+  },
+  "recount_mismatches": 0,
+  "plan_sha256": "b817f648d715bbf73ea6a8f63b6be3c7f1b446be8dfc3cabcb6e09d6eb4239f6"
+ },
+ "totals": {
+  "isolates": 66578,
+  "groups": 5589
+ },
+ "profile": {
+  "NARMS": {
+   "0.9": {
+    "within": 2352,
+    "above": 1012,
+    "unresolved_n": 1491,
+    "unresolved_offscale": 492
+   },
+   "0.95": {
+    "within": 1624,
+    "above": 1351,
+    "unresolved_n": 1782,
+    "unresolved_offscale": 590
+   },
+   "0.99": {
+    "within": 92,
+    "above": 2021,
+    "unresolved_n": 3160,
+    "unresolved_offscale": 74
+   }
+  },
+  "Spain": {
+   "0.9": {
+    "within": 19,
+    "above": 8,
+    "unresolved_n": 0,
+    "unresolved_offscale": 7
+   },
+   "0.95": {
+    "within": 16,
+    "above": 11,
+    "unresolved_n": 0,
+    "unresolved_offscale": 7
+   },
+   "0.99": {
+    "within": 0,
+    "above": 16,
+    "unresolved_n": 18,
+    "unresolved_offscale": 0
+   }
+  },
+  "CRyPTIC": {
+   "0.9": {
+    "within": 140,
+    "above": 39,
+    "unresolved_n": 10,
+    "unresolved_offscale": 19
+   },
+   "0.95": {
+    "within": 103,
+    "above": 59,
+    "unresolved_n": 23,
+    "unresolved_offscale": 23
+   },
+   "0.99": {
+    "within": 41,
+    "above": 96,
+    "unresolved_n": 36,
+    "unresolved_offscale": 35
+   }
+  }
+ },
+ "profile_cryptic_unclear": {
+  "0.9": {
+   "within": 132,
+   "above": 38,
+   "unresolved_n": 10,
+   "unresolved_offscale": 28
+  },
+  "0.95": {
+   "within": 96,
+   "above": 57,
+   "unresolved_n": 23,
+   "unresolved_offscale": 32
+  },
+  "0.99": {
+   "within": 31,
+   "above": 96,
+   "unresolved_n": 36,
+   "unresolved_offscale": 45
+  }
+ },
+ "cryptic_unclear_readings": 1630,
+ "m39_30to35": {
+  "groups": 80,
+  "zero_offscale": 50
+ },
+ "min_n": {
+  "0.9": 36,
+  "0.95": 72,
+  "0.99": 368
+ },
+ "thresholds": [
+  {
+   "n": 10,
+   "MIC90_within_max": -1,
+   "MIC90_above_min": 4,
+   "P95_within_max": -1,
+   "P95_above_min": 3,
+   "P99_within_max": -1,
+   "P99_above_min": 2
+  },
+  {
+   "n": 20,
+   "MIC90_within_max": -1,
+   "MIC90_above_min": 6,
+   "P95_within_max": -1,
+   "P95_above_min": 4,
+   "P99_within_max": -1,
+   "P99_above_min": 2
+  },
+  {
+   "n": 30,
+   "MIC90_within_max": -1,
+   "MIC90_above_min": 8,
+   "P95_within_max": -1,
+   "P95_above_min": 5,
+   "P99_within_max": -1,
+   "P99_above_min": 3
+  },
+  {
+   "n": 36,
+   "MIC90_within_max": 0,
+   "MIC90_above_min": 8,
+   "P95_within_max": -1,
+   "P95_above_min": 6,
+   "P99_within_max": -1,
+   "P99_above_min": 3
+  },
+  {
+   "n": 50,
+   "MIC90_within_max": 0,
+   "MIC90_above_min": 10,
+   "P95_within_max": -1,
+   "P95_above_min": 7,
+   "P99_within_max": -1,
+   "P99_above_min": 3
+  },
+  {
+   "n": 72,
+   "MIC90_within_max": 2,
+   "MIC90_above_min": 14,
+   "P95_within_max": 0,
+   "P95_above_min": 9,
+   "P99_within_max": -1,
+   "P99_above_min": 4
+  },
+  {
+   "n": 85,
+   "MIC90_within_max": 3,
+   "MIC90_above_min": 15,
+   "P95_within_max": 0,
+   "P95_above_min": 10,
+   "P99_within_max": -1,
+   "P99_above_min": 4
+  },
+  {
+   "n": 100,
+   "MIC90_within_max": 4,
+   "MIC90_above_min": 17,
+   "P95_within_max": 0,
+   "P95_above_min": 11,
+   "P99_within_max": -1,
+   "P99_above_min": 4
+  },
+  {
+   "n": 150,
+   "MIC90_within_max": 7,
+   "MIC90_above_min": 24,
+   "P95_within_max": 2,
+   "P95_above_min": 14,
+   "P99_within_max": -1,
+   "P99_above_min": 5
+  },
+  {
+   "n": 170,
+   "MIC90_within_max": 9,
+   "MIC90_above_min": 26,
+   "P95_within_max": 2,
+   "P95_above_min": 15,
+   "P99_within_max": -1,
+   "P99_above_min": 6
+  },
+  {
+   "n": 200,
+   "MIC90_within_max": 11,
+   "MIC90_above_min": 30,
+   "P95_within_max": 3,
+   "P95_above_min": 17,
+   "P99_within_max": -1,
+   "P99_above_min": 6
+  },
+  {
+   "n": 300,
+   "MIC90_within_max": 19,
+   "MIC90_above_min": 42,
+   "P95_within_max": 7,
+   "P95_above_min": 24,
+   "P99_within_max": -1,
+   "P99_above_min": 8
+  },
+  {
+   "n": 368,
+   "MIC90_within_max": 25,
+   "MIC90_above_min": 49,
+   "P95_within_max": 10,
+   "P95_above_min": 28,
+   "P99_within_max": 0,
+   "P99_above_min": 9
+  },
+  {
+   "n": 500,
+   "MIC90_within_max": 36,
+   "MIC90_above_min": 65,
+   "P95_within_max": 15,
+   "P95_above_min": 36,
+   "P99_within_max": 0,
+   "P99_above_min": 11
+  }
+ ],
+ "unclear_calc": {
+  "q0.02": [
+   99.75954970520714,
+   99.23786873762354,
+   97.81773721475713,
+   94.40245158921337,
+   87.25950665286265,
+   74.53207749354682,
+   55.747618794556594
+  ],
+  "q0.04": [
+   85.45030954468228,
+   75.79101773175786,
+   62.91196198119196,
+   47.7415404835928,
+   32.20110870556421,
+   18.63855006292135,
+   8.834290803179526
+  ],
+  "q0.06": [
+   42.86025914271677,
+   30.33800457982902,
+   19.439005238056346,
+   11.058588566263863,
+   5.454610751183116,
+   2.2620415716825693,
+   0.7555079227214679
+  ]
+ },
+ "unclear_calc_T170": 9,
+ "benchmark": {
+  "NARMS": [
+   {
+    "n": 36,
+    "signed_wrong": 14.461676198267307,
+    "clipped_wrong": 39.86333015474431,
+    "interval_wrong_single": 0.1996498435683409,
+    "interval_correct_single": 47.21645536526681,
+    "interval_miss_any": 0.3520265764769075
+   },
+   {
+    "n": 50,
+    "signed_wrong": 12.737222241191269,
+    "clipped_wrong": 38.108991060386,
+    "interval_wrong_single": 0.1005290641146864,
+    "interval_correct_single": 46.98927640574909,
+    "interval_miss_any": 0.1916137849338877
+   },
+   {
+    "n": 100,
+    "signed_wrong": 9.458636622569385,
+    "clipped_wrong": 35.7614787593146,
+    "interval_wrong_single": 0.1313086845350093,
+    "interval_correct_single": 61.94073208183224,
+    "interval_miss_any": 0.2112151368067001
+   },
+   {
+    "n": 170,
+    "signed_wrong": 7.475529068357203,
+    "clipped_wrong": 34.28475852998014,
+    "interval_wrong_single": 0.0962195003834417,
+    "interval_correct_single": 68.11556034665392,
+    "interval_miss_any": 0.1481736981615367
+   },
+   {
+    "n": 300,
+    "signed_wrong": 5.772137612700248,
+    "clipped_wrong": 32.98501190892747,
+    "interval_wrong_single": 0.0646785942006093,
+    "interval_correct_single": 73.6814437890855,
+    "interval_miss_any": 0.0953964113531134
+   }
+  ],
+  "CRyPTIC": [
+   {
+    "n": 36,
+    "signed_wrong": 27.69669399871862,
+    "clipped_wrong": 47.64670203713439,
+    "rule_wrong_single": 0.27850596468304856,
+    "rule_correct_single": 21.402111475513838,
+    "rule_miss_any": 0.6967084905754742
+   },
+   {
+    "n": 100,
+    "signed_wrong": 19.01079453237938,
+    "clipped_wrong": 40.083074933856,
+    "rule_wrong_single": 0.21895913810548936,
+    "rule_correct_single": 34.70090358172032,
+    "rule_miss_any": 0.4190483310210847
+   },
+   {
+    "n": 170,
+    "signed_wrong": 15.102283137408007,
+    "clipped_wrong": 36.77315228967866,
+    "rule_wrong_single": 0.17194581116334512,
+    "rule_correct_single": 42.93460256713439,
+    "rule_miss_any": 0.2870550566197655
+   },
+   {
+    "n": 300,
+    "signed_wrong": 11.678786492824514,
+    "clipped_wrong": 33.871853063973404,
+    "rule_wrong_single": 0.11899192980822709,
+    "rule_correct_single": 51.16223661745198,
+    "rule_miss_any": 0.17629724321149154
+   }
+  ]
+ },
+ "extensions": {
+  "above": {
+   "groups": 15,
+   "combos": 5,
+   "became_within": 4,
+   "combos_with_any_within": 1,
+   "by_doublings": {
+    "1": {
+     "groups": 8,
+     "within": 0,
+     "combos": 3
+    },
+    "2": {
+     "groups": 1,
+     "within": 0,
+     "combos": 1
+    },
+    "3": {
+     "groups": 6,
+     "within": 4,
+     "combos": 1
+    }
+   }
+  },
+  "unresolved": {
+   "groups": 12,
+   "combos": 8,
+   "became_within": 10,
+   "combos_with_any_within": 6,
+   "by_doublings": {
+    "1": {
+     "groups": 7,
+     "within": 6,
+     "combos": 5
+    },
+    "2": {
+     "groups": 5,
+     "within": 4,
+     "combos": 3
+    }
+   }
+  },
+  "fewer than 36 isolates": {
+   "groups": 23,
+   "combos": 14,
+   "became_within": 0,
+   "combos_with_any_within": 0,
+   "by_doublings": {
+    "1": {
+     "groups": 11,
+     "within": 0,
+     "combos": 7
+    },
+    "2": {
+     "groups": 5,
+     "within": 0,
+     "combos": 3
+    },
+    "3": {
+     "groups": 5,
+     "within": 0,
+     "combos": 3
+    },
+    "4": {
+     "groups": 2,
+     "within": 0,
+     "combos": 1
+    }
+   }
+  },
+  "within": {
+   "groups": 55,
+   "combos": 17,
+   "became_within": 55,
+   "combos_with_any_within": 17,
+   "by_doublings": {
+    "1": {
+     "groups": 29,
+     "within": 29,
+     "combos": 8
+    },
+    "2": {
+     "groups": 12,
+     "within": 12,
+     "combos": 4
+    },
+    "3": {
+     "groups": 8,
+     "within": 8,
+     "combos": 3
+    },
+    "4": {
+     "groups": 6,
+     "within": 6,
+     "combos": 2
+    }
+   }
+  }
+ },
+ "narms_extensions": {
+  "strata": 57,
+  "readings": 7389,
+  "offscale_old": 156,
+  "recovered": 81,
+  "still_above": 75,
+  "strata_gaining": 15
+ },
+ "extension_groups": [
+  {
+   "prog": "NARMS",
+   "taxon": "E. coli",
+   "drug": "AMI",
+   "unit": "Retail Chickens",
+   "doublings": 4,
+   "old": "within",
+   "new": "within",
+   "n": 399
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "E. coli",
+   "drug": "AMI",
+   "unit": "Retail Ground Beef",
+   "doublings": 4,
+   "old": "within",
+   "new": "within",
+   "n": 338
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "E. coli",
+   "drug": "AMI",
+   "unit": "Retail Ground Turkey",
+   "doublings": 4,
+   "old": "within",
+   "new": "within",
+   "n": 375
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "E. coli",
+   "drug": "AMI",
+   "unit": "Retail Pork Chops",
+   "doublings": 4,
+   "old": "within",
+   "new": "within",
+   "n": 232
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "Salmonella",
+   "drug": "AMI",
+   "unit": "Retail Chickens",
+   "doublings": 4,
+   "old": "within",
+   "new": "within",
+   "n": 157
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "Salmonella",
+   "drug": "AMI",
+   "unit": "Retail Ground Beef",
+   "doublings": 4,
+   "old": "unresolved: too few isolates",
+   "new": "unresolved",
+   "n": 14
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "Salmonella",
+   "drug": "AMI",
+   "unit": "Retail Ground Turkey",
+   "doublings": 4,
+   "old": "within",
+   "new": "within",
+   "n": 142
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "Salmonella",
+   "drug": "AMI",
+   "unit": "Retail Pork Chops",
+   "doublings": 4,
+   "old": "unresolved: too few isolates",
+   "new": "unresolved",
+   "n": 11
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "E. coli",
+   "drug": "FOX",
+   "unit": "Retail Chickens",
+   "doublings": 1,
+   "old": "unresolved: readings above U",
+   "new": "within",
+   "n": 399
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "E. coli",
+   "drug": "FOX",
+   "unit": "Retail Ground Beef",
+   "doublings": 1,
+   "old": "within",
+   "new": "within",
+   "n": 338
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "E. coli",
+   "drug": "FOX",
+   "unit": "Retail Ground Turkey",
+   "doublings": 1,
+   "old": "within",
+   "new": "within",
+   "n": 375
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "E. coli",
+   "drug": "FOX",
+   "unit": "Retail Pork Chops",
+   "doublings": 1,
+   "old": "within",
+   "new": "within",
+   "n": 232
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "Salmonella",
+   "drug": "FOX",
+   "unit": "Retail Chickens",
+   "doublings": 1,
+   "old": "above",
+   "new": "above",
+   "n": 157
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "Salmonella",
+   "drug": "FOX",
+   "unit": "Retail Ground Beef",
+   "doublings": 1,
+   "old": "unresolved: too few isolates",
+   "new": "unresolved",
+   "n": 14
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "Salmonella",
+   "drug": "FOX",
+   "unit": "Retail Ground Turkey",
+   "doublings": 1,
+   "old": "within",
+   "new": "within",
+   "n": 142
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "Salmonella",
+   "drug": "FOX",
+   "unit": "Retail Pork Chops",
+   "doublings": 1,
+   "old": "unresolved: too few isolates",
+   "new": "unresolved",
+   "n": 11
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "E. coli",
+   "drug": "AZI",
+   "unit": "Retail Chickens",
+   "doublings": 1,
+   "old": "within",
+   "new": "within",
+   "n": 211
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "E. coli",
+   "drug": "AZI",
+   "unit": "Retail Ground Beef",
+   "doublings": 1,
+   "old": "within",
+   "new": "within",
+   "n": 174
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "E. coli",
+   "drug": "AZI",
+   "unit": "Retail Ground Turkey",
+   "doublings": 1,
+   "old": "within",
+   "new": "within",
+   "n": 331
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "E. coli",
+   "drug": "AZI",
+   "unit": "Retail Pork Chops",
+   "doublings": 1,
+   "old": "within",
+   "new": "within",
+   "n": 137
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "Salmonella",
+   "drug": "AZI",
+   "unit": "Retail Chickens",
+   "doublings": 1,
+   "old": "within",
+   "new": "within",
+   "n": 241
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "Salmonella",
+   "drug": "AZI",
+   "unit": "Retail Ground Beef",
+   "doublings": 1,
+   "old": "unresolved: too few isolates",
+   "new": "unresolved",
+   "n": 8
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "Salmonella",
+   "drug": "AZI",
+   "unit": "Retail Ground Turkey",
+   "doublings": 1,
+   "old": "within",
+   "new": "within",
+   "n": 152
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "Salmonella",
+   "drug": "AZI",
+   "unit": "Retail Pork Chops",
+   "doublings": 1,
+   "old": "unresolved: too few isolates",
+   "new": "unresolved",
+   "n": 18
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "E. faecalis",
+   "drug": "CHL",
+   "unit": "Retail Chickens",
+   "doublings": 1,
+   "old": "unresolved: readings above U",
+   "new": "unresolved",
+   "n": 53
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "E. faecalis",
+   "drug": "CHL",
+   "unit": "Retail Ground Beef",
+   "doublings": 1,
+   "old": "within",
+   "new": "within",
+   "n": 270
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "E. faecalis",
+   "drug": "CHL",
+   "unit": "Retail Ground Turkey",
+   "doublings": 1,
+   "old": "within",
+   "new": "within",
+   "n": 114
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "E. faecalis",
+   "drug": "CHL",
+   "unit": "Retail Pork Chops",
+   "doublings": 1,
+   "old": "within",
+   "new": "within",
+   "n": 261
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "E. faecium",
+   "drug": "CHL",
+   "unit": "Retail Chickens",
+   "doublings": 1,
+   "old": "within",
+   "new": "within",
+   "n": 47
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "E. faecium",
+   "drug": "CHL",
+   "unit": "Retail Ground Beef",
+   "doublings": 1,
+   "old": "within",
+   "new": "within",
+   "n": 65
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "E. faecium",
+   "drug": "CHL",
+   "unit": "Retail Ground Turkey",
+   "doublings": 1,
+   "old": "unresolved: too few isolates",
+   "new": "unresolved",
+   "n": 19
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "E. faecium",
+   "drug": "CHL",
+   "unit": "Retail Pork Chops",
+   "doublings": 1,
+   "old": "within",
+   "new": "within",
+   "n": 57
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "E. hirae",
+   "drug": "CHL",
+   "unit": "Retail Chickens",
+   "doublings": 1,
+   "old": "unresolved: too few isolates",
+   "new": "unresolved",
+   "n": 7
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "E. hirae",
+   "drug": "CHL",
+   "unit": "Retail Ground Beef",
+   "doublings": 1,
+   "old": "unresolved: too few isolates",
+   "new": "unresolved",
+   "n": 32
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "E. hirae",
+   "drug": "CHL",
+   "unit": "Retail Pork Chops",
+   "doublings": 1,
+   "old": "unresolved: too few isolates",
+   "new": "unresolved",
+   "n": 2
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "E. faecalis",
+   "drug": "CIP",
+   "unit": "Retail Chickens",
+   "doublings": 2,
+   "old": "within",
+   "new": "within",
+   "n": 53
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "E. faecalis",
+   "drug": "CIP",
+   "unit": "Retail Ground Beef",
+   "doublings": 2,
+   "old": "within",
+   "new": "within",
+   "n": 270
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "E. faecalis",
+   "drug": "CIP",
+   "unit": "Retail Ground Turkey",
+   "doublings": 2,
+   "old": "within",
+   "new": "within",
+   "n": 114
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "E. faecalis",
+   "drug": "CIP",
+   "unit": "Retail Pork Chops",
+   "doublings": 2,
+   "old": "within",
+   "new": "within",
+   "n": 261
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "E. faecium",
+   "drug": "CIP",
+   "unit": "Retail Chickens",
+   "doublings": 2,
+   "old": "unresolved: readings above U",
+   "new": "within",
+   "n": 47
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "E. faecium",
+   "drug": "CIP",
+   "unit": "Retail Ground Beef",
+   "doublings": 2,
+   "old": "unresolved: readings above U",
+   "new": "within",
+   "n": 65
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "E. faecium",
+   "drug": "CIP",
+   "unit": "Retail Ground Turkey",
+   "doublings": 2,
+   "old": "unresolved: too few isolates",
+   "new": "unresolved",
+   "n": 19
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "E. faecium",
+   "drug": "CIP",
+   "unit": "Retail Pork Chops",
+   "doublings": 2,
+   "old": "within",
+   "new": "within",
+   "n": 57
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "E. hirae",
+   "drug": "CIP",
+   "unit": "Retail Chickens",
+   "doublings": 2,
+   "old": "unresolved: too few isolates",
+   "new": "unresolved",
+   "n": 7
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "E. hirae",
+   "drug": "CIP",
+   "unit": "Retail Ground Beef",
+   "doublings": 2,
+   "old": "unresolved: too few isolates",
+   "new": "unresolved",
+   "n": 32
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "E. hirae",
+   "drug": "CIP",
+   "unit": "Retail Pork Chops",
+   "doublings": 2,
+   "old": "unresolved: too few isolates",
+   "new": "unresolved",
+   "n": 2
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "E. faecalis",
+   "drug": "NIT",
+   "unit": "Retail Chickens",
+   "doublings": 3,
+   "old": "within",
+   "new": "within",
+   "n": 53
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "E. faecalis",
+   "drug": "NIT",
+   "unit": "Retail Ground Beef",
+   "doublings": 3,
+   "old": "within",
+   "new": "within",
+   "n": 270
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "E. faecalis",
+   "drug": "NIT",
+   "unit": "Retail Ground Turkey",
+   "doublings": 3,
+   "old": "within",
+   "new": "within",
+   "n": 114
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "E. faecalis",
+   "drug": "NIT",
+   "unit": "Retail Pork Chops",
+   "doublings": 3,
+   "old": "within",
+   "new": "within",
+   "n": 261
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "E. faecium",
+   "drug": "NIT",
+   "unit": "Retail Chickens",
+   "doublings": 3,
+   "old": "within",
+   "new": "within",
+   "n": 47
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "E. faecium",
+   "drug": "NIT",
+   "unit": "Retail Ground Beef",
+   "doublings": 3,
+   "old": "within",
+   "new": "within",
+   "n": 65
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "E. faecium",
+   "drug": "NIT",
+   "unit": "Retail Ground Turkey",
+   "doublings": 3,
+   "old": "unresolved: too few isolates",
+   "new": "unresolved",
+   "n": 19
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "E. faecium",
+   "drug": "NIT",
+   "unit": "Retail Pork Chops",
+   "doublings": 3,
+   "old": "within",
+   "new": "within",
+   "n": 57
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "E. hirae",
+   "drug": "NIT",
+   "unit": "Retail Chickens",
+   "doublings": 3,
+   "old": "unresolved: too few isolates",
+   "new": "unresolved",
+   "n": 7
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "E. hirae",
+   "drug": "NIT",
+   "unit": "Retail Ground Beef",
+   "doublings": 3,
+   "old": "unresolved: too few isolates",
+   "new": "unresolved",
+   "n": 32
+  },
+  {
+   "prog": "NARMS",
+   "taxon": "E. hirae",
+   "drug": "NIT",
+   "unit": "Retail Pork Chops",
+   "doublings": 3,
+   "old": "unresolved: too few isolates",
+   "new": "unresolved",
+   "n": 2
+  },
+  {
+   "prog": "Spain",
+   "taxon": "C. coli",
+   "drug": "CIP",
+   "unit": "2022",
+   "doublings": 1,
+   "old": "unresolved: readings above U",
+   "new": "within",
+   "n": 92
+  },
+  {
+   "prog": "Spain",
+   "taxon": "C. coli",
+   "drug": "ERY",
+   "unit": "2022",
+   "doublings": 2,
+   "old": "above",
+   "new": "unresolved",
+   "n": 92
+  },
+  {
+   "prog": "Spain",
+   "taxon": "C. coli",
+   "drug": "CIP",
+   "unit": "2024",
+   "doublings": 1,
+   "old": "unresolved: readings above U",
+   "new": "within",
+   "n": 127
+  },
+  {
+   "prog": "Spain",
+   "taxon": "C. coli",
+   "drug": "ERY",
+   "unit": "2024",
+   "doublings": 2,
+   "old": "unresolved: readings above U",
+   "new": "unresolved",
+   "n": 127
+  },
+  {
+   "prog": "Spain",
+   "taxon": "C. jejuni",
+   "drug": "CIP",
+   "unit": "2022",
+   "doublings": 1,
+   "old": "unresolved: readings above U",
+   "new": "within",
+   "n": 170
+  },
+  {
+   "prog": "Spain",
+   "taxon": "C. jejuni",
+   "drug": "ERY",
+   "unit": "2022",
+   "doublings": 2,
+   "old": "within",
+   "new": "within",
+   "n": 170
+  },
+  {
+   "prog": "Spain",
+   "taxon": "C. jejuni",
+   "drug": "CIP",
+   "unit": "2024",
+   "doublings": 1,
+   "old": "unresolved: readings above U",
+   "new": "within",
+   "n": 170
+  },
+  {
+   "prog": "Spain",
+   "taxon": "C. jejuni",
+   "drug": "ERY",
+   "unit": "2024",
+   "doublings": 2,
+   "old": "within",
+   "new": "within",
+   "n": 170
+  },
+  {
+   "prog": "CRyPTIC",
+   "taxon": "M. tuberculosis",
+   "drug": "AMI",
+   "unit": "site.03",
+   "doublings": 1,
+   "old": "within",
+   "new": "within",
+   "n": 988
+  },
+  {
+   "prog": "CRyPTIC",
+   "taxon": "M. tuberculosis",
+   "drug": "AMI",
+   "unit": "site.05",
+   "doublings": 1,
+   "old": "within",
+   "new": "within",
+   "n": 1580
+  },
+  {
+   "prog": "CRyPTIC",
+   "taxon": "M. tuberculosis",
+   "drug": "AMI",
+   "unit": "site.06",
+   "doublings": 1,
+   "old": "within",
+   "new": "within",
+   "n": 781
+  },
+  {
+   "prog": "CRyPTIC",
+   "taxon": "M. tuberculosis",
+   "drug": "AMI",
+   "unit": "site.08",
+   "doublings": 1,
+   "old": "within",
+   "new": "within",
+   "n": 638
+  },
+  {
+   "prog": "CRyPTIC",
+   "taxon": "M. tuberculosis",
+   "drug": "AMI",
+   "unit": "site.10",
+   "doublings": 1,
+   "old": "above",
+   "new": "above",
+   "n": 712
+  },
+  {
+   "prog": "CRyPTIC",
+   "taxon": "M. tuberculosis",
+   "drug": "AMI",
+   "unit": "site.11",
+   "doublings": 1,
+   "old": "unresolved: too few isolates",
+   "new": "unresolved",
+   "n": 5
+  },
+  {
+   "prog": "CRyPTIC",
+   "taxon": "M. tuberculosis",
+   "drug": "AMI",
+   "unit": "site.14",
+   "doublings": 1,
+   "old": "within",
+   "new": "within",
+   "n": 263
+  },
+  {
+   "prog": "CRyPTIC",
+   "taxon": "M. tuberculosis",
+   "drug": "AMI",
+   "unit": "site.20",
+   "doublings": 1,
+   "old": "within",
+   "new": "within",
+   "n": 417
+  },
+  {
+   "prog": "CRyPTIC",
+   "taxon": "M. tuberculosis",
+   "drug": "EMB",
+   "unit": "site.03",
+   "doublings": 2,
+   "old": "within",
+   "new": "within",
+   "n": 986
+  },
+  {
+   "prog": "CRyPTIC",
+   "taxon": "M. tuberculosis",
+   "drug": "EMB",
+   "unit": "site.05",
+   "doublings": 2,
+   "old": "within",
+   "new": "within",
+   "n": 1559
+  },
+  {
+   "prog": "CRyPTIC",
+   "taxon": "M. tuberculosis",
+   "drug": "EMB",
+   "unit": "site.06",
+   "doublings": 2,
+   "old": "within",
+   "new": "within",
+   "n": 804
+  },
+  {
+   "prog": "CRyPTIC",
+   "taxon": "M. tuberculosis",
+   "drug": "EMB",
+   "unit": "site.08",
+   "doublings": 2,
+   "old": "unresolved: readings above U",
+   "new": "within",
+   "n": 619
+  },
+  {
+   "prog": "CRyPTIC",
+   "taxon": "M. tuberculosis",
+   "drug": "EMB",
+   "unit": "site.10",
+   "doublings": 2,
+   "old": "unresolved: readings above U",
+   "new": "within",
+   "n": 769
+  },
+  {
+   "prog": "CRyPTIC",
+   "taxon": "M. tuberculosis",
+   "drug": "EMB",
+   "unit": "site.11",
+   "doublings": 2,
+   "old": "unresolved: too few isolates",
+   "new": "unresolved",
+   "n": 5
+  },
+  {
+   "prog": "CRyPTIC",
+   "taxon": "M. tuberculosis",
+   "drug": "EMB",
+   "unit": "site.14",
+   "doublings": 2,
+   "old": "within",
+   "new": "within",
+   "n": 268
+  },
+  {
+   "prog": "CRyPTIC",
+   "taxon": "M. tuberculosis",
+   "drug": "EMB",
+   "unit": "site.20",
+   "doublings": 2,
+   "old": "within",
+   "new": "within",
+   "n": 436
+  },
+  {
+   "prog": "CRyPTIC",
+   "taxon": "M. tuberculosis",
+   "drug": "INH",
+   "unit": "site.03",
+   "doublings": 3,
+   "old": "above",
+   "new": "within",
+   "n": 985
+  },
+  {
+   "prog": "CRyPTIC",
+   "taxon": "M. tuberculosis",
+   "drug": "INH",
+   "unit": "site.05",
+   "doublings": 3,
+   "old": "above",
+   "new": "within",
+   "n": 1539
+  },
+  {
+   "prog": "CRyPTIC",
+   "taxon": "M. tuberculosis",
+   "drug": "INH",
+   "unit": "site.06",
+   "doublings": 3,
+   "old": "above",
+   "new": "unresolved",
+   "n": 778
+  },
+  {
+   "prog": "CRyPTIC",
+   "taxon": "M. tuberculosis",
+   "drug": "INH",
+   "unit": "site.08",
+   "doublings": 3,
+   "old": "above",
+   "new": "within",
+   "n": 633
+  },
+  {
+   "prog": "CRyPTIC",
+   "taxon": "M. tuberculosis",
+   "drug": "INH",
+   "unit": "site.10",
+   "doublings": 3,
+   "old": "above",
+   "new": "unresolved",
+   "n": 755
+  },
+  {
+   "prog": "CRyPTIC",
+   "taxon": "M. tuberculosis",
+   "drug": "INH",
+   "unit": "site.11",
+   "doublings": 3,
+   "old": "above",
+   "new": "unresolved",
+   "n": 5
+  },
+  {
+   "prog": "CRyPTIC",
+   "taxon": "M. tuberculosis",
+   "drug": "INH",
+   "unit": "site.14",
+   "doublings": 3,
+   "old": "above",
+   "new": "within",
+   "n": 264
+  },
+  {
+   "prog": "CRyPTIC",
+   "taxon": "M. tuberculosis",
+   "drug": "INH",
+   "unit": "site.20",
+   "doublings": 3,
+   "old": "within",
+   "new": "within",
+   "n": 430
+  },
+  {
+   "prog": "CRyPTIC",
+   "taxon": "M. tuberculosis",
+   "drug": "LZD",
+   "unit": "site.03",
+   "doublings": 1,
+   "old": "within",
+   "new": "within",
+   "n": 998
+  },
+  {
+   "prog": "CRyPTIC",
+   "taxon": "M. tuberculosis",
+   "drug": "LZD",
+   "unit": "site.05",
+   "doublings": 1,
+   "old": "within",
+   "new": "within",
+   "n": 1578
+  },
+  {
+   "prog": "CRyPTIC",
+   "taxon": "M. tuberculosis",
+   "drug": "LZD",
+   "unit": "site.06",
+   "doublings": 1,
+   "old": "within",
+   "new": "within",
+   "n": 806
+  },
+  {
+   "prog": "CRyPTIC",
+   "taxon": "M. tuberculosis",
+   "drug": "LZD",
+   "unit": "site.08",
+   "doublings": 1,
+   "old": "within",
+   "new": "within",
+   "n": 635
+  },
+  {
+   "prog": "CRyPTIC",
+   "taxon": "M. tuberculosis",
+   "drug": "LZD",
+   "unit": "site.10",
+   "doublings": 1,
+   "old": "within",
+   "new": "within",
+   "n": 759
+  },
+  {
+   "prog": "CRyPTIC",
+   "taxon": "M. tuberculosis",
+   "drug": "LZD",
+   "unit": "site.11",
+   "doublings": 1,
+   "old": "unresolved: too few isolates",
+   "new": "unresolved",
+   "n": 5
+  },
+  {
+   "prog": "CRyPTIC",
+   "taxon": "M. tuberculosis",
+   "drug": "LZD",
+   "unit": "site.14",
+   "doublings": 1,
+   "old": "within",
+   "new": "within",
+   "n": 270
+  },
+  {
+   "prog": "CRyPTIC",
+   "taxon": "M. tuberculosis",
+   "drug": "LZD",
+   "unit": "site.20",
+   "doublings": 1,
+   "old": "within",
+   "new": "within",
+   "n": 435
+  },
+  {
+   "prog": "CRyPTIC",
+   "taxon": "M. tuberculosis",
+   "drug": "RIF",
+   "unit": "site.03",
+   "doublings": 1,
+   "old": "above",
+   "new": "above",
+   "n": 988
+  },
+  {
+   "prog": "CRyPTIC",
+   "taxon": "M. tuberculosis",
+   "drug": "RIF",
+   "unit": "site.05",
+   "doublings": 1,
+   "old": "above",
+   "new": "above",
+   "n": 1553
+  },
+  {
+   "prog": "CRyPTIC",
+   "taxon": "M. tuberculosis",
+   "drug": "RIF",
+   "unit": "site.06",
+   "doublings": 1,
+   "old": "above",
+   "new": "above",
+   "n": 793
+  },
+  {
+   "prog": "CRyPTIC",
+   "taxon": "M. tuberculosis",
+   "drug": "RIF",
+   "unit": "site.08",
+   "doublings": 1,
+   "old": "above",
+   "new": "above",
+   "n": 627
+  },
+  {
+   "prog": "CRyPTIC",
+   "taxon": "M. tuberculosis",
+   "drug": "RIF",
+   "unit": "site.10",
+   "doublings": 1,
+   "old": "above",
+   "new": "above",
+   "n": 755
+  },
+  {
+   "prog": "CRyPTIC",
+   "taxon": "M. tuberculosis",
+   "drug": "RIF",
+   "unit": "site.11",
+   "doublings": 1,
+   "old": "above",
+   "new": "above",
+   "n": 5
+  },
+  {
+   "prog": "CRyPTIC",
+   "taxon": "M. tuberculosis",
+   "drug": "RIF",
+   "unit": "site.14",
+   "doublings": 1,
+   "old": "above",
+   "new": "above",
+   "n": 265
+  },
+  {
+   "prog": "CRyPTIC",
+   "taxon": "M. tuberculosis",
+   "drug": "RIF",
+   "unit": "site.20",
+   "doublings": 1,
+   "old": "unresolved: readings above U",
+   "new": "within",
+   "n": 433
+  }
+ ],
+ "narms_contractions": {
+  "strata": 33,
+  "numeric_lost": 898,
+  "numeric_lost_by_drug": {
+   "FLA": 25,
+   "LIN": 691,
+   "NIT": 182
+  },
+  "mic90": {
+   "above": {
+    "above": 14,
+    "unresolved": 5,
+    "within": 2
+   },
+   "unresolved": {
+    "above": 0,
+    "unresolved": 2,
+    "within": 1
+   },
+   "within": {
+    "above": 0,
+    "unresolved": 0,
+    "within": 9
+   }
+  }
+ },
+ "cryptic_contractions": {
+  "0.9": {
+   "within": {
+    "within": 24
+   }
+  },
+  "0.95": {
+   "unresolved": {
+    "unresolved: readings above U": 1,
+    "unresolved: too few isolates": 2,
+    "within": 0
+   },
+   "within": {
+    "unresolved: readings above U": 0,
+    "unresolved: too few isolates": 0,
+    "within": 21
+   }
+  },
+  "0.99": {
+   "above": {
+    "above": 1,
+    "unresolved: readings above U": 0,
+    "unresolved: too few isolates": 0,
+    "within": 0
+   },
+   "unresolved": {
+    "above": 0,
+    "unresolved: readings above U": 6,
+    "unresolved: too few isolates": 5,
+    "within": 1
+   },
+   "within": {
+    "above": 0,
+    "unresolved: readings above U": 0,
+    "unresolved: too few isolates": 0,
+    "within": 11
+   }
+  }
+ },
+ "panel_changes": {
+  "rows": [
+   {
+    "change": "extension",
+    "programme": "NARMS",
+    "taxa": [
+     "E. coli",
+     "Salmonella"
+    ],
+    "drug": "AMI",
+    "U_old": 4.0,
+    "U_new": 64.0,
+    "tested": [
+     2004
+    ],
+    "groups": 8,
+    "dilutions": 4
+   },
+   {
+    "change": "extension",
+    "programme": "NARMS",
+    "taxa": [
+     "E. coli",
+     "Salmonella"
+    ],
+    "drug": "AZI",
+    "U_old": 16.0,
+    "U_new": 32.0,
+    "tested": [
+     2016
+    ],
+    "groups": 8,
+    "dilutions": 1
+   },
+   {
+    "change": "extension",
+    "programme": "NARMS",
+    "taxa": [
+     "E. coli",
+     "Salmonella"
+    ],
+    "drug": "FOX",
+    "U_old": 16.0,
+    "U_new": 32.0,
+    "tested": [
+     2004
+    ],
+    "groups": 8,
+    "dilutions": 1
+   },
+   {
+    "change": "extension",
+    "programme": "NARMS",
+    "taxa": [
+     "E. faecalis",
+     "E. faecium",
+     "E. hirae"
+    ],
+    "drug": "CHL",
+    "U_old": 32.0,
+    "U_new": 64.0,
+    "tested": [
+     2018
+    ],
+    "groups": 11,
+    "dilutions": 1
+   },
+   {
+    "change": "extension",
+    "programme": "NARMS",
+    "taxa": [
+     "E. faecalis",
+     "E. faecium",
+     "E. hirae"
+    ],
+    "drug": "CIP",
+    "U_old": 4.0,
+    "U_new": 16.0,
+    "tested": [
+     2018
+    ],
+    "groups": 11,
+    "dilutions": 2
+   },
+   {
+    "change": "extension",
+    "programme": "NARMS",
+    "taxa": [
+     "E. faecalis",
+     "E. faecium",
+     "E. hirae"
+    ],
+    "drug": "NIT",
+    "U_old": 64.0,
+    "U_new": 512.0,
+    "tested": [
+     2018
+    ],
+    "groups": 11,
+    "dilutions": 3
+   },
+   {
+    "change": "extension",
+    "programme": "Spain",
+    "taxa": [
+     "C. jejuni",
+     "C. coli"
+    ],
+    "drug": "CIP",
+    "U_old": 16.0,
+    "U_new": 32.0,
+    "tested": [
+     2022,
+     2024
+    ],
+    "groups": 4,
+    "dilutions": 1
+   },
+   {
+    "change": "extension",
+    "programme": "Spain",
+    "taxa": [
+     "C. jejuni",
+     "C. coli"
+    ],
+    "drug": "ERY",
+    "U_old": 128.0,
+    "U_new": 512.0,
+    "tested": [
+     2022,
+     2024
+    ],
+    "groups": 4,
+    "dilutions": 2
+   },
+   {
+    "change": "extension",
+    "programme": "CRyPTIC",
+    "taxa": [
+     "M. tuberculosis"
+    ],
+    "drug": "AMI",
+    "U_old": 8.0,
+    "U_new": 16.0,
+    "tested": "UKMYC6",
+    "groups": 8,
+    "dilutions": 1
+   },
+   {
+    "change": "extension",
+    "programme": "CRyPTIC",
+    "taxa": [
+     "M. tuberculosis"
+    ],
+    "drug": "EMB",
+    "U_old": 8.0,
+    "U_new": 32.0,
+    "tested": "UKMYC6",
+    "groups": 8,
+    "dilutions": 2
+   },
+   {
+    "change": "extension",
+    "programme": "CRyPTIC",
+    "taxa": [
+     "M. tuberculosis"
+    ],
+    "drug": "INH",
+    "U_old": 1.6,
+    "U_new": 12.8,
+    "tested": "UKMYC6",
+    "groups": 8,
+    "dilutions": 3
+   },
+   {
+    "change": "extension",
+    "programme": "CRyPTIC",
+    "taxa": [
+     "M. tuberculosis"
+    ],
+    "drug": "LZD",
+    "U_old": 2.0,
+    "U_new": 4.0,
+    "tested": "UKMYC6",
+    "groups": 8,
+    "dilutions": 1
+   },
+   {
+    "change": "extension",
+    "programme": "CRyPTIC",
+    "taxa": [
+     "M. tuberculosis"
+    ],
+    "drug": "RIF",
+    "U_old": 4.0,
+    "U_new": 8.0,
+    "tested": "UKMYC6",
+    "groups": 8,
+    "dilutions": 1
+   },
+   {
+    "change": "contraction",
+    "programme": "NARMS",
+    "taxa": [
+     "E. faecalis",
+     "E. faecium",
+     "E. hirae"
+    ],
+    "drug": "FLA",
+    "U_old": 32.0,
+    "U_new": 16.0,
+    "tested": [
+     2004
+    ],
+    "groups": 11,
+    "dilutions": -1
+   },
+   {
+    "change": "contraction",
+    "programme": "NARMS",
+    "taxa": [
+     "E. faecalis",
+     "E. faecium",
+     "E. hirae"
+    ],
+    "drug": "LIN",
+    "U_old": 32.0,
+    "U_new": 8.0,
+    "tested": [
+     2007
+    ],
+    "groups": 11,
+    "dilutions": -2
+   },
+   {
+    "change": "contraction",
+    "programme": "NARMS",
+    "taxa": [
+     "E. faecalis",
+     "E. faecium",
+     "E. hirae"
+    ],
+    "drug": "NIT",
+    "U_old": 128.0,
+    "U_new": 64.0,
+    "tested": [
+     2003
+    ],
+    "groups": 11,
+    "dilutions": -1
+   },
+   {
+    "change": "contraction",
+    "programme": "CRyPTIC",
+    "taxa": [
+     "M. tuberculosis"
+    ],
+    "drug": "BDQ",
+    "U_old": 2.0,
+    "U_new": 1.0,
+    "tested": "UKMYC5",
+    "groups": 8,
+    "dilutions": -1
+   },
+   {
+    "change": "contraction",
+    "programme": "CRyPTIC",
+    "taxa": [
+     "M. tuberculosis"
+    ],
+    "drug": "CFZ",
+    "U_old": 4.0,
+    "U_new": 2.0,
+    "tested": "UKMYC5",
+    "groups": 8,
+    "dilutions": -1
+   },
+   {
+    "change": "contraction",
+    "programme": "CRyPTIC",
+    "taxa": [
+     "M. tuberculosis"
+    ],
+    "drug": "DLM",
+    "U_old": 1.0,
+    "U_new": 0.5,
+    "tested": "UKMYC5",
+    "groups": 8,
+    "dilutions": -1
+   }
+  ],
+  "extension_groups": {
+   "NARMS": 57,
+   "Spain": 8,
+   "CRyPTIC": 40
+  },
+  "contraction_groups": {
+   "NARMS": 33,
+   "CRyPTIC": 24
+  },
+  "max_added_dilutions": 4
+ },
+ "design_effect": {
+  "groups_informative": 2767,
+  "groups_total": 5347,
+  "states": 22,
+  "median_states_per_group": 4.0,
+  "rho": 0.03059313899758281,
+  "rho_upper95": 0.03315624160812694,
+  "rho_by_taxon": {
+   "C. coli": 0.09688855983170809,
+   "C. jejuni": 0.02902036923671638,
+   "E. coli": 0.01119723376303657,
+   "E. faecalis": 0.017323030919243438,
+   "E. faecium": 0.052636013498598776,
+   "E. hirae": 0.13380916446814783,
+   "Salmonella": 0.062180458827380984
+  },
+  "above_slope": 1.2,
+  "estimate": {
+   "deff_median": 1.6512400875723072,
+   "deff_p90": 3.690797688290255,
+   "deff_max": 4.222671549897755,
+   "changed": 473,
+   "changed_pct": 8.846081915092576,
+   "reversals": 0,
+   "within_lost": 387,
+   "above_lost": 86
+  },
+  "upper95": {
+   "deff_median": 1.7058011827472566,
+   "deff_p90": 3.916233547613085,
+   "deff_max": 4.4926679652091055,
+   "changed": 507,
+   "changed_pct": 9.481952496727137,
+   "reversals": 0,
+   "within_lost": 407,
+   "above_lost": 100
+  }
+ },
+ "robustness": {
+  "NARMS": {
+   "alpha0.05_changed": 176,
+   "groups": 5347
+  },
+  "CRyPTIC": {
+   "deff_narms_median": {
+    "deff": 1.6512400875723072,
+    "to_unresolved": 5,
+    "reversals": 0
+   },
+   "deff_narms_p90": {
+    "deff": 3.690797688290255,
+    "to_unresolved": 35,
+    "reversals": 0
+   },
+   "alpha0.05_changed": 2,
+   "groups": 208
+  }
+ },
+ "cryptic_high_quality_only": {
+  "0.9": {
+   "within": 124,
+   "above": 43,
+   "unresolved": 41
+  },
+  "0.95": {
+   "within": 97,
+   "above": 66,
+   "unresolved": 45
+  },
+  "0.99": {
+   "above": 99,
+   "unresolved": 80,
+   "within": 29
+  }
+ },
+ "guarantee_violations": 0,
+ "unchanged_ceiling_agreement": {
+  "0.9": {
+   "units": 30,
+   "agree": 19
+  },
+  "0.95": {
+   "units": 30,
+   "agree": 14
+  },
+  "0.99": {
+   "units": 30,
+   "agree": 22
+  }
+ },
+ "benchmark_populations": {
+  "NARMS": 5347,
+  "CRyPTIC": 208
+ },
+ "worked_examples": {
+  "within": {
+   "group": "C. jejuni, STR, Spain 2016",
+   "n": 161,
+   "U": 16,
+   "A": 6,
+   "M": 0,
+   "decision": "within",
+   "sample": "2",
+   "lo": "1",
+   "hi": "2"
+  },
+  "above": {
+   "group": "C. jejuni, NAL, Spain 2016",
+   "n": 161,
+   "U": 64,
+   "A": 119,
+   "M": 0,
+   "decision": "above",
+   "sample": ">64",
+   "lo": ">64",
+   "hi": ">64"
+  },
+  "unresolved_above_U": {
+   "group": "C. jejuni, CIP, Spain 2016",
+   "n": 161,
+   "U": 16,
+   "A": 19,
+   "M": 0,
+   "decision": "unresolved: readings above U",
+   "sample": ">16",
+   "lo": "16",
+   "hi": ">16"
+  },
+  "too_few": {
+   "group": "E. faecium, CHL, pork chops, NARMS 2007",
+   "n": 33,
+   "U": 32.0,
+   "A": 0,
+   "M": 0,
+   "decision": "unresolved: too few isolates",
+   "sample": "8",
+   "lo": "8",
+   "hi": "open"
+  },
+  "unclear": {
+   "group": "M. tuberculosis, ETH, UKMYC6, laboratory 10",
+   "n": 767,
+   "U": 8.0,
+   "A": 48,
+   "M": 0,
+   "decision": "within",
+   "A_s2": 48,
+   "M_s2": 50,
+   "decision_s2": "unresolved: readings above U"
+  }
+ },
+ "virtual_extensions": {
+  "unresolved|1": {
+   "groups": 536,
+   "within": 184,
+   "pct_within": 34.32835820895522,
+   "combos": 74,
+   "combos_any_within": 40,
+   "above_after": 0
+  },
+  "unresolved|2": {
+   "groups": 622,
+   "within": 349,
+   "pct_within": 56.10932475884244,
+   "combos": 84,
+   "combos_any_within": 62,
+   "above_after": 0
+  },
+  "unresolved|3": {
+   "groups": 468,
+   "within": 286,
+   "pct_within": 61.111111111111114,
+   "combos": 81,
+   "combos_any_within": 64,
+   "above_after": 0
+  },
+  "unresolved|programmes": [
+   "CRyPTIC",
+   "NARMS",
+   "Spain"
+  ],
+  "above|1": {
+   "groups": 1082,
+   "within": 39,
+   "pct_within": 3.6044362292051755,
+   "combos": 66,
+   "combos_any_within": 14,
+   "above_after": 877
+  },
+  "above|2": {
+   "groups": 1330,
+   "within": 272,
+   "pct_within": 20.451127819548873,
+   "combos": 81,
+   "combos_any_within": 38,
+   "above_after": 841
+  },
+  "above|3": {
+   "groups": 2134,
+   "within": 1022,
+   "pct_within": 47.891283973758206,
+   "combos": 101,
+   "combos_any_within": 61,
+   "above_after": 825
+  },
+  "above|programmes": [
+   "CRyPTIC",
+   "NARMS",
+   "Spain"
+  ],
+  "fewer than 36 isolates|1": {
+   "groups": 1683,
+   "within": 0,
+   "pct_within": 0.0,
+   "combos": 120,
+   "combos_any_within": 0,
+   "above_after": 182
+  },
+  "fewer than 36 isolates|2": {
+   "groups": 1659,
+   "within": 0,
+   "pct_within": 0.0,
+   "combos": 120,
+   "combos_any_within": 0,
+   "above_after": 177
+  },
+  "fewer than 36 isolates|3": {
+   "groups": 1615,
+   "within": 0,
+   "pct_within": 0.0,
+   "combos": 119,
+   "combos_any_within": 0,
+   "above_after": 176
+  },
+  "fewer than 36 isolates|programmes": [
+   "CRyPTIC",
+   "NARMS"
+  ],
+  "within|1": {
+   "groups": 2288,
+   "within": 2288,
+   "pct_within": 100.0,
+   "combos": 108,
+   "combos_any_within": 108,
+   "above_after": 0
+  },
+  "within|2": {
+   "groups": 1882,
+   "within": 1882,
+   "pct_within": 100.0,
+   "combos": 100,
+   "combos_any_within": 100,
+   "above_after": 0
+  },
+  "within|3": {
+   "groups": 1138,
+   "within": 1138,
+   "pct_within": 100.0,
+   "combos": 80,
+   "combos_any_within": 80,
+   "above_after": 0
+  },
+  "within|programmes": [
+   "CRyPTIC",
+   "NARMS",
+   "Spain"
+  ]
+ },
+ "virtual_groups_used": {
+  "groups": 5589,
+  "cases": 16437,
+  "combos": 132
+ },
+ "virtual_above_plus1": {
+  "median_share_required": 85.98245614035088,
+  "median_share_observed": 8.535714285714285,
+  "observed_ge_required": 39
+ },
+ "share_required_above": [
+  {
+   "n": 36,
+   "T": 0,
+   "A_min": 8,
+   "share_required": 100.0
+  },
+  {
+   "n": 50,
+   "T": 0,
+   "A_min": 10,
+   "share_required": 100.0
+  },
+  {
+   "n": 100,
+   "T": 4,
+   "A_min": 17,
+   "share_required": 76.47058823529412
+  },
+  {
+   "n": 170,
+   "T": 9,
+   "A_min": 26,
+   "share_required": 65.38461538461539
+  },
+  {
+   "n": 300,
+   "T": 19,
+   "A_min": 42,
+   "share_required": 54.76190476190476
+  },
+  {
+   "n": 500,
+   "T": 36,
+   "A_min": 65,
+   "share_required": 44.61538461538461
+  },
+  {
+   "n": 1000,
+   "T": 81,
+   "A_min": 120,
+   "share_required": 32.5
+  }
+ ],
+ "group_sizes": {
+  "NARMS": {
+   "min": 1,
+   "max": 1391,
+   "lt36": 1670,
+   "lt72": 2134,
+   "lt368": 4991
+  },
+  "CRyPTIC": {
+   "min": 5,
+   "max": 1585,
+   "lt36": 13
+  }
+ },
+ "profile_narms_n36": {
+  "groups": 3677,
+  "mic90": {
+   "within": 2352,
+   "above": 833,
+   "unresolved_n": 0,
+   "unresolved_offscale": 492
+  }
+ },
+ "sample_vs_population": {
+  "NARMS": {
+   "0.9": {
+    "sample_within": 3835,
+    "confirmed": 2352,
+    "not_confirmed": 1483,
+    "not_confirmed_too_few": 1195,
+    "not_confirmed_readings": 288,
+    "not_confirmed_pct": 38.670143415906125
+   },
+   "0.95": {
+    "sample_within": 3438,
+    "confirmed": 1624,
+    "not_confirmed": 1814,
+    "not_confirmed_too_few": 1438,
+    "not_confirmed_readings": 376,
+    "not_confirmed_pct": 52.76323443862711
+   },
+   "0.99": {
+    "sample_within": 2789,
+    "confirmed": 92,
+    "not_confirmed": 2697,
+    "not_confirmed_too_few": 2645,
+    "not_confirmed_readings": 52,
+    "not_confirmed_pct": 96.7013266403729
+   }
+  },
+  "Spain": {
+   "0.9": {
+    "sample_within": 24,
+    "confirmed": 19,
+    "not_confirmed": 5,
+    "not_confirmed_too_few": 0,
+    "not_confirmed_readings": 5,
+    "not_confirmed_pct": 20.833333333333332
+   },
+   "0.95": {
+    "sample_within": 19,
+    "confirmed": 16,
+    "not_confirmed": 3,
+    "not_confirmed_too_few": 0,
+    "not_confirmed_readings": 3,
+    "not_confirmed_pct": 15.789473684210526
+   },
+   "0.99": {
+    "sample_within": 16,
+    "confirmed": 0,
+    "not_confirmed": 16,
+    "not_confirmed_too_few": 16,
+    "not_confirmed_readings": 0,
+    "not_confirmed_pct": 100.0
+   }
+  },
+  "CRyPTIC": {
+   "0.9": {
+    "sample_within": 157,
+    "confirmed": 140,
+    "not_confirmed": 17,
+    "not_confirmed_too_few": 7,
+    "not_confirmed_readings": 10,
+    "not_confirmed_pct": 10.828025477707007
+   },
+   "0.95": {
+    "sample_within": 131,
+    "confirmed": 103,
+    "not_confirmed": 28,
+    "not_confirmed_too_few": 18,
+    "not_confirmed_readings": 10,
+    "not_confirmed_pct": 21.374045801526716
+   },
+   "0.99": {
+    "sample_within": 91,
+    "confirmed": 41,
+    "not_confirmed": 50,
+    "not_confirmed_too_few": 27,
+    "not_confirmed_readings": 23,
+    "not_confirmed_pct": 54.94505494505494
+   }
+  }
+ },
+ "min_n_90": {
+  "0.9": 29,
+  "0.95": 59,
+  "0.99": 299
+ },
+ "one_reading_min_n": {
+  "0.025": 54,
+  "0.05": 46
+ },
+ "level90_mic90": {
+  "NARMS": {
+   "within": 2465,
+   "above": 1075,
+   "too_few": 1375,
+   "readings_above": 432,
+   "not_within_pct": 53.89938283149429,
+   "sample_vs_population": {
+    "sample_within": 3835,
+    "confirmed": 2465,
+    "not_confirmed": 1370,
+    "not_confirmed_too_few": 1115,
+    "not_confirmed_readings": 255,
+    "not_confirmed_pct": 35.72359843546284
+   }
+  },
+  "Spain": {
+   "within": 19,
+   "above": 8,
+   "too_few": 0,
+   "readings_above": 7,
+   "not_within_pct": 44.11764705882353,
+   "sample_vs_population": {
+    "sample_within": 24,
+    "confirmed": 19,
+    "not_confirmed": 5,
+    "not_confirmed_too_few": 0,
+    "not_confirmed_readings": 5,
+    "not_confirmed_pct": 20.833333333333332
+   }
+  },
+  "CRyPTIC": {
+   "within": 142,
+   "above": 39,
+   "too_few": 10,
+   "readings_above": 17,
+   "not_within_pct": 31.73076923076923,
+   "sample_vs_population": {
+    "sample_within": 157,
+    "confirmed": 142,
+    "not_confirmed": 15,
+    "not_confirmed_too_few": 7,
+    "not_confirmed_readings": 8,
+    "not_confirmed_pct": 9.554140127388536
+   }
+  }
+ },
+ "narms_small_groups": {
+  "lt29": 1576,
+  "lt29_pct": 29.474471666354965,
+  "n10to28": 831,
+  "n30to35": 80,
+  "n30to35_any_top": 30
+ },
+ "critical_design_effect": {
+  "CRyPTIC": {
+   "within": {
+    "decisions": 140,
+    "median": 12.88289143972886
+   },
+   "above": {
+    "decisions": 39,
+    "median": 24.998628033283786
+   }
+  },
+  "NARMS": {
+   "within": {
+    "decisions": 2352,
+    "median": 4.35237953969079
+   },
+   "above": {
+    "decisions": 1012,
+    "median": 9.665890708769435
+   }
+  },
+  "Spain": {
+   "within": {
+    "decisions": 19,
+    "median": 4.85548196535816
+   },
+   "above": {
+    "decisions": 8,
+    "median": 13.43157470843766
+   }
+  }
+ },
+ "design_effect_property": {
+  "n_max": 1000,
+  "cases": 7522500,
+  "violations": 0,
+  "groups": 5589
+ },
+ "combinations": {
+  "CRyPTIC": {
+   "combinations": 13,
+   "with_not_within": 13,
+   "with_not_confirmed": 11,
+   "with_sample_within": 13
+  },
+  "NARMS": {
+   "combinations": 116,
+   "with_not_within": 113,
+   "with_not_confirmed": 107,
+   "with_sample_within": 111
+  },
+  "Spain": {
+   "combinations": 10,
+   "with_not_within": 5,
+   "with_not_confirmed": 3,
+   "with_sample_within": 8
+  }
+ },
+ "narms_intervals": {
+  "units": 116,
+  "resamples": 100000,
+  "not_within": {
+   "pct": 56.01271741163269,
+   "lo": 49.11438190460487,
+   "hi": 62.91223669967205
+  },
+  "not_confirmed": {
+   "pct": 38.670143415906125,
+   "lo": 32.5101810322688,
+   "hi": 45.23121514583275
+  }
+ },
+ "ceiling_check": {
+  "CRyPTIC": {
+   "extended": {
+    "strata": 29,
+    "odds_ratio": 1.0332413013596276,
+    "lo": 0.9699023134045686,
+    "hi": 1.1007166104057136,
+    "old_higher": 11,
+    "new_higher": 18
+   },
+   "unchanged": {
+    "strata": 29,
+    "odds_ratio": 1.008928890520901,
+    "lo": 0.9324762966279229,
+    "hi": 1.0916497393111906,
+    "old_higher": 12,
+    "new_higher": 17
+   }
+  },
+  "NARMS": {
+   "extended": {
+    "strata": 28,
+    "odds_ratio": 1.3759339327899547,
+    "lo": 1.1005026895946675,
+    "hi": 1.7202994643294554,
+    "old_higher": 17,
+    "new_higher": 11
+   },
+   "unchanged": {
+    "strata": 190,
+    "odds_ratio": 1.1707907211818807,
+    "lo": 1.1124653487285276,
+    "hi": 1.232174030743756,
+    "old_higher": 121,
+    "new_higher": 69
+   },
+   "extended_without_NIT": {
+    "strata": 21,
+    "odds_ratio": 0.9025595243710943,
+    "lo": 0.7049881406835142,
+    "hi": 1.155499855987897,
+    "old_higher": 10,
+    "new_higher": 11
+   }
+  },
+  "breslow_day_p_max": 1.6460627544625962e-09,
+  "NIT_E_faecium": {
+   "old_above": 138,
+   "old_n": 451,
+   "new_above": 0,
+   "new_n": 188,
+   "old_pct": 30.598669623059866,
+   "ceiling": 64.0,
+   "old_year": 2012,
+   "new_year": 2018
+  },
+  "narms_years_apart": [
+   1,
+   2,
+   6
+  ]
+ },
+ "panel_mic_check": {
+  "panel_mic_version": "3.1.0",
+  "groups": 5589,
+  "group_decisions_compared": 33534,
+  "group_differences": 0,
+  "exhaustive_n_max": 1000,
+  "exhaustive_cases": 1504500,
+  "exhaustive_differences": 0,
+  "pairs_n_max": 60,
+  "pair_cases": 119130,
+  "pair_differences": 0,
+  "stored_decisions": 37302,
+  "stored_differences": 0
+ },
+ "calculator": {
+  "n_max": 5000,
+  "panel_mic_version": "3.1.0",
+  "groups": 5589,
+  "distinct_count_triples": 43290,
+  "group_count_triples": 2428,
+  "decisions_compared": 259740,
+  "differences": 0,
+  "suggested_numbers_compared": 74137,
+  "suggested_number_differences": 0,
+  "cases_confirmed_with_certify": 300,
+  "suggested_numbers_confirmed_with_certify": 364,
+  "self_check": true
+ }
+}

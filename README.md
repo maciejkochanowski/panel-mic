@@ -1,10 +1,27 @@
 # Panel-MIC
 
+[![reproduce](https://github.com/maciejkochanowski/panel-mic/actions/workflows/reproduce.yml/badge.svg)](https://github.com/maciejkochanowski/panel-mic/actions/workflows/reproduce.yml)
+
 **Can MIC90, P95 and P99 be placed within the dilution panel?** Panel-MIC answers from three counts at the highest tested concentration U of a broth microdilution panel: the isolates tested (n), the readings definitely above U (A) and the unclear readings (M). For each percentile it says whether the population percentile lies within the panel, above it, or cannot be placed and why, what to report, and whether more isolates, a wider panel or re-reading would help. It is the software of the article **Counts at the highest tested concentration show whether MIC90 lies within the dilution panel and whether more isolates or wider panels help** (Kochanowski M, Żmudzki J).
 
 - **Calculator, no installation:** <https://maciejkochanowski.github.io/panel-mic/>. Open or paste a table of MIC readings (CSV, text or Excel), check the columns, type the tested concentrations of each panel, and get the full report, printable and as an Excel workbook. It also decides from the counts of one group or of many groups. It works offline: save `docs/index.html` and open it in any browser. Nothing you enter leaves your computer.
 - **Python package and command line:** the same report, word for word, for tables of any size: as text, as a printable HTML file (`--report`) and as an Excel workbook or CSV file (`--table`).
 - **User guide:** [docs/GUIDE.md](docs/GUIDE.md) takes you from the readings to the report, on the page and on the command line, and explains every part of the report, the figures, the problem messages and the design effect.
+
+## Reproducing the article
+
+The folder `paper/` is S2 File of the article "Counts at the highest tested concentration show whether MIC90 lies within the dilution panel and whether more isolates or wider panels help" (submitted to PLOS ONE): its code, derived inputs and stored outputs. One command reruns every analysis from the public raw data and compares each output with the stored one.
+
+| What you can check | How | Time | Result |
+|---|---|---|---|
+| Every table, figure and number of the article, S1 to S4 Table and S1 File | `python3 reproduce.py` in `paper/`, or the Docker image of `paper/Dockerfile` | about 40 min; about 50 min in Docker | 44 outputs identical, 0 differing |
+| The same, without installing anything | The report of the automated run (badge above) | | [after first run] |
+| The clustered-sampling study (S4 Appendix) on its stored outputs | `--fetch-assets`, release `paper-v1.0.0` | [after first run] | [after first run] |
+| The clustered-sampling study from zero | `--mode full-cluster` | about 29 core-hours | |
+| The rules of the comparison | `python3 -m pytest tests` in `paper/` | under a minute | 176 tests passed |
+| The calculator (S1 File) | https://maciejkochanowski.github.io/panel-mic/ | | |
+
+`paper/README.md` describes every step, its inputs and outputs, and the tolerance of the comparison.
 
 ## Install
 

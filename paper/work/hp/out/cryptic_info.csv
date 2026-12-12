@@ -1,0 +1,577 @@
+variant,change,drug,site,n,U_old,U_new,A_old,M_old,A_new,M_new,p,old,new
+primary,extension,AMI,site.03,988,8.0,16.0,37,0,32,0,0.9,within,within
+primary,extension,AMI,site.03,988,8.0,16.0,37,0,32,0,0.95,unresolved: readings above U,within
+primary,extension,AMI,site.03,988,8.0,16.0,37,0,32,0,0.99,above,above
+primary,extension,AMI,site.05,1580,8.0,16.0,39,0,33,0,0.9,within,within
+primary,extension,AMI,site.05,1580,8.0,16.0,39,0,33,0,0.95,within,within
+primary,extension,AMI,site.05,1580,8.0,16.0,39,0,33,0,0.99,above,above
+primary,extension,AMI,site.06,781,8.0,16.0,46,0,41,0,0.9,within,within
+primary,extension,AMI,site.06,781,8.0,16.0,46,0,41,0,0.95,unresolved: readings above U,unresolved
+primary,extension,AMI,site.06,781,8.0,16.0,46,0,41,0,0.99,above,above
+primary,extension,AMI,site.08,638,8.0,16.0,1,0,1,0,0.9,within,within
+primary,extension,AMI,site.08,638,8.0,16.0,1,0,1,0,0.95,within,within
+primary,extension,AMI,site.08,638,8.0,16.0,1,0,1,0,0.99,within,within
+primary,extension,AMI,site.10,712,8.0,16.0,118,0,103,0,0.9,above,above
+primary,extension,AMI,site.10,712,8.0,16.0,118,0,103,0,0.95,above,above
+primary,extension,AMI,site.10,712,8.0,16.0,118,0,103,0,0.99,above,above
+primary,extension,AMI,site.11,5,8.0,16.0,1,0,1,0,0.9,unresolved: readings above U,unresolved
+primary,extension,AMI,site.11,5,8.0,16.0,1,0,1,0,0.95,unresolved: readings above U,unresolved
+primary,extension,AMI,site.11,5,8.0,16.0,1,0,1,0,0.99,unresolved: readings above U,unresolved
+primary,extension,AMI,site.14,263,8.0,16.0,1,0,1,0,0.9,within,within
+primary,extension,AMI,site.14,263,8.0,16.0,1,0,1,0,0.95,within,within
+primary,extension,AMI,site.14,263,8.0,16.0,1,0,1,0,0.99,unresolved: readings above U,unresolved
+primary,extension,AMI,site.20,417,8.0,16.0,3,0,3,0,0.9,within,within
+primary,extension,AMI,site.20,417,8.0,16.0,3,0,3,0,0.95,within,within
+primary,extension,AMI,site.20,417,8.0,16.0,3,0,3,0,0.99,unresolved: readings above U,unresolved
+primary,extension,EMB,site.03,986,8.0,32.0,24,0,1,0,0.9,within,within
+primary,extension,EMB,site.03,986,8.0,32.0,24,0,1,0,0.95,within,within
+primary,extension,EMB,site.03,986,8.0,32.0,24,0,1,0,0.99,above,within
+primary,extension,EMB,site.05,1559,8.0,32.0,40,0,1,0,0.9,within,within
+primary,extension,EMB,site.05,1559,8.0,32.0,40,0,1,0,0.95,within,within
+primary,extension,EMB,site.05,1559,8.0,32.0,40,0,1,0,0.99,above,within
+primary,extension,EMB,site.06,804,8.0,32.0,35,0,3,0,0.9,within,within
+primary,extension,EMB,site.06,804,8.0,32.0,35,0,3,0,0.95,unresolved: readings above U,within
+primary,extension,EMB,site.06,804,8.0,32.0,35,0,3,0,0.99,above,unresolved
+primary,extension,EMB,site.08,619,8.0,32.0,49,0,2,0,0.9,unresolved: readings above U,within
+primary,extension,EMB,site.08,619,8.0,32.0,49,0,2,0,0.95,above,within
+primary,extension,EMB,site.08,619,8.0,32.0,49,0,2,0,0.99,above,unresolved
+primary,extension,EMB,site.10,769,8.0,32.0,86,0,3,0,0.9,unresolved: readings above U,within
+primary,extension,EMB,site.10,769,8.0,32.0,86,0,3,0,0.95,above,within
+primary,extension,EMB,site.10,769,8.0,32.0,86,0,3,0,0.99,above,unresolved
+primary,extension,EMB,site.11,5,8.0,32.0,2,0,0,0,0.9,unresolved: readings above U,unresolved
+primary,extension,EMB,site.11,5,8.0,32.0,2,0,0,0,0.95,above,unresolved
+primary,extension,EMB,site.11,5,8.0,32.0,2,0,0,0,0.99,above,unresolved
+primary,extension,EMB,site.14,268,8.0,32.0,6,0,0,0,0.9,within,within
+primary,extension,EMB,site.14,268,8.0,32.0,6,0,0,0,0.95,within,within
+primary,extension,EMB,site.14,268,8.0,32.0,6,0,0,0,0.99,unresolved: readings above U,unresolved
+primary,extension,EMB,site.20,436,8.0,32.0,6,0,0,0,0.9,within,within
+primary,extension,EMB,site.20,436,8.0,32.0,6,0,0,0,0.95,within,within
+primary,extension,EMB,site.20,436,8.0,32.0,6,0,0,0,0.99,unresolved: readings above U,within
+primary,extension,INH,site.03,985,1.6,12.8,253,0,33,0,0.9,above,within
+primary,extension,INH,site.03,985,1.6,12.8,253,0,33,0,0.95,above,within
+primary,extension,INH,site.03,985,1.6,12.8,253,0,33,0,0.99,above,above
+primary,extension,INH,site.05,1539,1.6,12.8,258,0,23,0,0.9,above,within
+primary,extension,INH,site.05,1539,1.6,12.8,258,0,23,0,0.95,above,within
+primary,extension,INH,site.05,1539,1.6,12.8,258,0,23,0,0.99,above,unresolved
+primary,extension,INH,site.06,778,1.6,12.8,305,0,63,0,0.9,above,unresolved
+primary,extension,INH,site.06,778,1.6,12.8,305,0,63,0,0.95,above,above
+primary,extension,INH,site.06,778,1.6,12.8,305,0,63,0,0.99,above,above
+primary,extension,INH,site.08,633,1.6,12.8,247,0,5,0,0.9,above,within
+primary,extension,INH,site.08,633,1.6,12.8,247,0,5,0,0.95,above,within
+primary,extension,INH,site.08,633,1.6,12.8,247,0,5,0,0.99,above,unresolved
+primary,extension,INH,site.10,755,1.6,12.8,305,0,77,0,0.9,above,unresolved
+primary,extension,INH,site.10,755,1.6,12.8,305,0,77,0,0.95,above,above
+primary,extension,INH,site.10,755,1.6,12.8,305,0,77,0,0.99,above,above
+primary,extension,INH,site.11,5,1.6,12.8,5,0,0,0,0.9,above,unresolved
+primary,extension,INH,site.11,5,1.6,12.8,5,0,0,0,0.95,above,unresolved
+primary,extension,INH,site.11,5,1.6,12.8,5,0,0,0,0.99,above,unresolved
+primary,extension,INH,site.14,264,1.6,12.8,75,0,5,0,0.9,above,within
+primary,extension,INH,site.14,264,1.6,12.8,75,0,5,0,0.95,above,within
+primary,extension,INH,site.14,264,1.6,12.8,75,0,5,0,0.99,above,unresolved
+primary,extension,INH,site.20,430,1.6,12.8,13,0,2,0,0.9,within,within
+primary,extension,INH,site.20,430,1.6,12.8,13,0,2,0,0.95,unresolved: readings above U,within
+primary,extension,INH,site.20,430,1.6,12.8,13,0,2,0,0.99,above,unresolved
+primary,extension,LZD,site.03,998,2.0,4.0,6,0,2,0,0.9,within,within
+primary,extension,LZD,site.03,998,2.0,4.0,6,0,2,0,0.95,within,within
+primary,extension,LZD,site.03,998,2.0,4.0,6,0,2,0,0.99,unresolved: readings above U,within
+primary,extension,LZD,site.05,1578,2.0,4.0,0,0,0,0,0.9,within,within
+primary,extension,LZD,site.05,1578,2.0,4.0,0,0,0,0,0.95,within,within
+primary,extension,LZD,site.05,1578,2.0,4.0,0,0,0,0,0.99,within,within
+primary,extension,LZD,site.06,806,2.0,4.0,6,0,2,0,0.9,within,within
+primary,extension,LZD,site.06,806,2.0,4.0,6,0,2,0,0.95,within,within
+primary,extension,LZD,site.06,806,2.0,4.0,6,0,2,0,0.99,unresolved: readings above U,within
+primary,extension,LZD,site.08,635,2.0,4.0,1,0,1,0,0.9,within,within
+primary,extension,LZD,site.08,635,2.0,4.0,1,0,1,0,0.95,within,within
+primary,extension,LZD,site.08,635,2.0,4.0,1,0,1,0,0.99,within,within
+primary,extension,LZD,site.10,759,2.0,4.0,13,0,5,0,0.9,within,within
+primary,extension,LZD,site.10,759,2.0,4.0,13,0,5,0,0.95,within,within
+primary,extension,LZD,site.10,759,2.0,4.0,13,0,5,0,0.99,unresolved: readings above U,unresolved
+primary,extension,LZD,site.11,5,2.0,4.0,0,0,0,0,0.9,unresolved: too few isolates,unresolved
+primary,extension,LZD,site.11,5,2.0,4.0,0,0,0,0,0.95,unresolved: too few isolates,unresolved
+primary,extension,LZD,site.11,5,2.0,4.0,0,0,0,0,0.99,unresolved: too few isolates,unresolved
+primary,extension,LZD,site.14,270,2.0,4.0,2,0,1,0,0.9,within,within
+primary,extension,LZD,site.14,270,2.0,4.0,2,0,1,0,0.95,within,within
+primary,extension,LZD,site.14,270,2.0,4.0,2,0,1,0,0.99,unresolved: readings above U,unresolved
+primary,extension,LZD,site.20,435,2.0,4.0,1,0,0,0,0.9,within,within
+primary,extension,LZD,site.20,435,2.0,4.0,1,0,0,0,0.95,within,within
+primary,extension,LZD,site.20,435,2.0,4.0,1,0,0,0,0.99,unresolved: readings above U,within
+primary,extension,RIF,site.03,988,4.0,8.0,332,0,289,0,0.9,above,above
+primary,extension,RIF,site.03,988,4.0,8.0,332,0,289,0,0.95,above,above
+primary,extension,RIF,site.03,988,4.0,8.0,332,0,289,0,0.99,above,above
+primary,extension,RIF,site.05,1553,4.0,8.0,399,0,362,0,0.9,above,above
+primary,extension,RIF,site.05,1553,4.0,8.0,399,0,362,0,0.95,above,above
+primary,extension,RIF,site.05,1553,4.0,8.0,399,0,362,0,0.99,above,above
+primary,extension,RIF,site.06,793,4.0,8.0,302,0,293,0,0.9,above,above
+primary,extension,RIF,site.06,793,4.0,8.0,302,0,293,0,0.95,above,above
+primary,extension,RIF,site.06,793,4.0,8.0,302,0,293,0,0.99,above,above
+primary,extension,RIF,site.08,627,4.0,8.0,175,0,167,0,0.9,above,above
+primary,extension,RIF,site.08,627,4.0,8.0,175,0,167,0,0.95,above,above
+primary,extension,RIF,site.08,627,4.0,8.0,175,0,167,0,0.99,above,above
+primary,extension,RIF,site.10,755,4.0,8.0,323,0,249,0,0.9,above,above
+primary,extension,RIF,site.10,755,4.0,8.0,323,0,249,0,0.95,above,above
+primary,extension,RIF,site.10,755,4.0,8.0,323,0,249,0,0.99,above,above
+primary,extension,RIF,site.11,5,4.0,8.0,5,0,5,0,0.9,above,above
+primary,extension,RIF,site.11,5,4.0,8.0,5,0,5,0,0.95,above,above
+primary,extension,RIF,site.11,5,4.0,8.0,5,0,5,0,0.99,above,above
+primary,extension,RIF,site.14,265,4.0,8.0,65,0,63,0,0.9,above,above
+primary,extension,RIF,site.14,265,4.0,8.0,65,0,63,0,0.95,above,above
+primary,extension,RIF,site.14,265,4.0,8.0,65,0,63,0,0.99,above,above
+primary,extension,RIF,site.20,433,4.0,8.0,35,0,23,0,0.9,unresolved: readings above U,within
+primary,extension,RIF,site.20,433,4.0,8.0,35,0,23,0,0.95,above,unresolved
+primary,extension,RIF,site.20,433,4.0,8.0,35,0,23,0,0.99,above,above
+primary,contraction,BDQ,site.02,1013,2.0,1.0,1,0,2,0,0.9,within,within
+primary,contraction,BDQ,site.02,1013,2.0,1.0,1,0,2,0,0.95,within,within
+primary,contraction,BDQ,site.02,1013,2.0,1.0,1,0,2,0,0.99,within,within
+primary,contraction,BDQ,site.03,93,2.0,1.0,0,0,0,0,0.9,within,within
+primary,contraction,BDQ,site.03,93,2.0,1.0,0,0,0,0,0.95,within,within
+primary,contraction,BDQ,site.03,93,2.0,1.0,0,0,0,0,0.99,unresolved: too few isolates,unresolved
+primary,contraction,BDQ,site.04,1266,2.0,1.0,2,0,3,0,0.9,within,within
+primary,contraction,BDQ,site.04,1266,2.0,1.0,2,0,3,0,0.95,within,within
+primary,contraction,BDQ,site.04,1266,2.0,1.0,2,0,3,0,0.99,within,within
+primary,contraction,BDQ,site.05,1037,2.0,1.0,0,0,0,0,0.9,within,within
+primary,contraction,BDQ,site.05,1037,2.0,1.0,0,0,0,0,0.95,within,within
+primary,contraction,BDQ,site.05,1037,2.0,1.0,0,0,0,0,0.99,within,within
+primary,contraction,BDQ,site.06,526,2.0,1.0,0,0,0,0,0.9,within,within
+primary,contraction,BDQ,site.06,526,2.0,1.0,0,0,0,0,0.95,within,within
+primary,contraction,BDQ,site.06,526,2.0,1.0,0,0,0,0,0.99,within,within
+primary,contraction,BDQ,site.08,640,2.0,1.0,0,0,0,0,0.9,within,within
+primary,contraction,BDQ,site.08,640,2.0,1.0,0,0,0,0,0.95,within,within
+primary,contraction,BDQ,site.08,640,2.0,1.0,0,0,0,0,0.99,within,within
+primary,contraction,BDQ,site.10,757,2.0,1.0,1,0,2,0,0.9,within,within
+primary,contraction,BDQ,site.10,757,2.0,1.0,1,0,2,0,0.95,within,within
+primary,contraction,BDQ,site.10,757,2.0,1.0,1,0,2,0,0.99,within,within
+primary,contraction,BDQ,site.14,61,2.0,1.0,1,0,1,0,0.9,within,within
+primary,contraction,BDQ,site.14,61,2.0,1.0,1,0,1,0,0.95,unresolved: readings above U,unresolved
+primary,contraction,BDQ,site.14,61,2.0,1.0,1,0,1,0,0.99,unresolved: readings above U,unresolved
+primary,contraction,CFZ,site.02,1032,4.0,2.0,4,0,13,0,0.9,within,within
+primary,contraction,CFZ,site.02,1032,4.0,2.0,4,0,13,0,0.95,within,within
+primary,contraction,CFZ,site.02,1032,4.0,2.0,4,0,13,0,0.99,within,unresolved
+primary,contraction,CFZ,site.03,93,4.0,2.0,0,0,0,0,0.9,within,within
+primary,contraction,CFZ,site.03,93,4.0,2.0,0,0,0,0,0.95,within,within
+primary,contraction,CFZ,site.03,93,4.0,2.0,0,0,0,0,0.99,unresolved: too few isolates,unresolved
+primary,contraction,CFZ,site.04,1296,4.0,2.0,1,0,1,0,0.9,within,within
+primary,contraction,CFZ,site.04,1296,4.0,2.0,1,0,1,0,0.95,within,within
+primary,contraction,CFZ,site.04,1296,4.0,2.0,1,0,1,0,0.99,within,within
+primary,contraction,CFZ,site.05,1027,4.0,2.0,0,0,0,0,0.9,within,within
+primary,contraction,CFZ,site.05,1027,4.0,2.0,0,0,0,0,0.95,within,within
+primary,contraction,CFZ,site.05,1027,4.0,2.0,0,0,0,0,0.99,within,within
+primary,contraction,CFZ,site.06,519,4.0,2.0,1,0,1,0,0.9,within,within
+primary,contraction,CFZ,site.06,519,4.0,2.0,1,0,1,0,0.95,within,within
+primary,contraction,CFZ,site.06,519,4.0,2.0,1,0,1,0,0.99,unresolved: readings above U,unresolved
+primary,contraction,CFZ,site.08,618,4.0,2.0,0,0,0,0,0.9,within,within
+primary,contraction,CFZ,site.08,618,4.0,2.0,0,0,0,0,0.95,within,within
+primary,contraction,CFZ,site.08,618,4.0,2.0,0,0,0,0,0.99,within,within
+primary,contraction,CFZ,site.10,736,4.0,2.0,2,0,2,0,0.9,within,within
+primary,contraction,CFZ,site.10,736,4.0,2.0,2,0,2,0,0.95,within,within
+primary,contraction,CFZ,site.10,736,4.0,2.0,2,0,2,0,0.99,within,within
+primary,contraction,CFZ,site.14,61,4.0,2.0,0,0,0,0,0.9,within,within
+primary,contraction,CFZ,site.14,61,4.0,2.0,0,0,0,0,0.95,unresolved: too few isolates,unresolved
+primary,contraction,CFZ,site.14,61,4.0,2.0,0,0,0,0,0.99,unresolved: too few isolates,unresolved
+primary,contraction,DLM,site.02,1019,1.0,0.5,23,0,30,0,0.9,within,within
+primary,contraction,DLM,site.02,1019,1.0,0.5,23,0,30,0,0.95,within,within
+primary,contraction,DLM,site.02,1019,1.0,0.5,23,0,30,0,0.99,above,above
+primary,contraction,DLM,site.03,93,1.0,0.5,0,0,0,0,0.9,within,within
+primary,contraction,DLM,site.03,93,1.0,0.5,0,0,0,0,0.95,within,within
+primary,contraction,DLM,site.03,93,1.0,0.5,0,0,0,0,0.99,unresolved: too few isolates,unresolved
+primary,contraction,DLM,site.04,1301,1.0,0.5,9,0,13,0,0.9,within,within
+primary,contraction,DLM,site.04,1301,1.0,0.5,9,0,13,0,0.95,within,within
+primary,contraction,DLM,site.04,1301,1.0,0.5,9,0,13,0,0.99,unresolved: readings above U,unresolved
+primary,contraction,DLM,site.05,1029,1.0,0.5,1,0,1,0,0.9,within,within
+primary,contraction,DLM,site.05,1029,1.0,0.5,1,0,1,0,0.95,within,within
+primary,contraction,DLM,site.05,1029,1.0,0.5,1,0,1,0,0.99,within,within
+primary,contraction,DLM,site.06,502,1.0,0.5,4,0,5,0,0.9,within,within
+primary,contraction,DLM,site.06,502,1.0,0.5,4,0,5,0,0.95,within,within
+primary,contraction,DLM,site.06,502,1.0,0.5,4,0,5,0,0.99,unresolved: readings above U,unresolved
+primary,contraction,DLM,site.08,641,1.0,0.5,6,0,6,0,0.9,within,within
+primary,contraction,DLM,site.08,641,1.0,0.5,6,0,6,0,0.95,within,within
+primary,contraction,DLM,site.08,641,1.0,0.5,6,0,6,0,0.99,unresolved: readings above U,unresolved
+primary,contraction,DLM,site.10,727,1.0,0.5,4,0,4,0,0.9,within,within
+primary,contraction,DLM,site.10,727,1.0,0.5,4,0,4,0,0.95,within,within
+primary,contraction,DLM,site.10,727,1.0,0.5,4,0,4,0,0.99,unresolved: readings above U,unresolved
+primary,contraction,DLM,site.14,55,1.0,0.5,0,0,0,0,0.9,within,within
+primary,contraction,DLM,site.14,55,1.0,0.5,0,0,0,0,0.95,unresolved: too few isolates,unresolved
+primary,contraction,DLM,site.14,55,1.0,0.5,0,0,0,0,0.99,unresolved: too few isolates,unresolved
+S1,extension,AMI,site.03,932,8.0,16.0,33,0,32,0,0.9,within,within
+S1,extension,AMI,site.03,932,8.0,16.0,33,0,32,0,0.95,within,within
+S1,extension,AMI,site.03,932,8.0,16.0,33,0,32,0,0.99,above,above
+S1,extension,AMI,site.05,1418,8.0,16.0,32,0,29,0,0.9,within,within
+S1,extension,AMI,site.05,1418,8.0,16.0,32,0,29,0,0.95,within,within
+S1,extension,AMI,site.05,1418,8.0,16.0,32,0,29,0,0.99,above,above
+S1,extension,AMI,site.06,546,8.0,16.0,43,0,41,0,0.9,unresolved: readings above U,unresolved
+S1,extension,AMI,site.06,546,8.0,16.0,43,0,41,0,0.95,above,above
+S1,extension,AMI,site.06,546,8.0,16.0,43,0,41,0,0.99,above,above
+S1,extension,AMI,site.08,428,8.0,16.0,1,0,1,0,0.9,within,within
+S1,extension,AMI,site.08,428,8.0,16.0,1,0,1,0,0.95,within,within
+S1,extension,AMI,site.08,428,8.0,16.0,1,0,1,0,0.99,unresolved: readings above U,unresolved
+S1,extension,AMI,site.10,437,8.0,16.0,107,0,103,0,0.9,above,above
+S1,extension,AMI,site.10,437,8.0,16.0,107,0,103,0,0.95,above,above
+S1,extension,AMI,site.10,437,8.0,16.0,107,0,103,0,0.99,above,above
+S1,extension,AMI,site.11,5,8.0,16.0,1,0,1,0,0.9,unresolved: readings above U,unresolved
+S1,extension,AMI,site.11,5,8.0,16.0,1,0,1,0,0.95,unresolved: readings above U,unresolved
+S1,extension,AMI,site.11,5,8.0,16.0,1,0,1,0,0.99,unresolved: readings above U,unresolved
+S1,extension,AMI,site.14,178,8.0,16.0,1,0,1,0,0.9,within,within
+S1,extension,AMI,site.14,178,8.0,16.0,1,0,1,0,0.95,within,within
+S1,extension,AMI,site.14,178,8.0,16.0,1,0,1,0,0.99,unresolved: readings above U,unresolved
+S1,extension,AMI,site.20,202,8.0,16.0,3,0,3,0,0.9,within,within
+S1,extension,AMI,site.20,202,8.0,16.0,3,0,3,0,0.95,within,within
+S1,extension,AMI,site.20,202,8.0,16.0,3,0,3,0,0.99,unresolved: readings above U,unresolved
+S1,extension,EMB,site.03,701,8.0,32.0,12,0,1,0,0.9,within,within
+S1,extension,EMB,site.03,701,8.0,32.0,12,0,1,0,0.95,within,within
+S1,extension,EMB,site.03,701,8.0,32.0,12,0,1,0,0.99,unresolved: readings above U,within
+S1,extension,EMB,site.05,1079,8.0,32.0,30,0,1,0,0.9,within,within
+S1,extension,EMB,site.05,1079,8.0,32.0,30,0,1,0,0.95,within,within
+S1,extension,EMB,site.05,1079,8.0,32.0,30,0,1,0,0.99,above,within
+S1,extension,EMB,site.06,419,8.0,32.0,8,0,3,0,0.9,within,within
+S1,extension,EMB,site.06,419,8.0,32.0,8,0,3,0,0.95,within,within
+S1,extension,EMB,site.06,419,8.0,32.0,8,0,3,0,0.99,unresolved: readings above U,unresolved
+S1,extension,EMB,site.08,274,8.0,32.0,22,0,0,0,0.9,unresolved: readings above U,within
+S1,extension,EMB,site.08,274,8.0,32.0,22,0,0,0,0.95,above,within
+S1,extension,EMB,site.08,274,8.0,32.0,22,0,0,0,0.99,above,unresolved
+S1,extension,EMB,site.10,504,8.0,32.0,54,0,3,0,0.9,unresolved: readings above U,within
+S1,extension,EMB,site.10,504,8.0,32.0,54,0,3,0,0.95,above,within
+S1,extension,EMB,site.10,504,8.0,32.0,54,0,3,0,0.99,above,unresolved
+S1,extension,EMB,site.11,5,8.0,32.0,2,0,0,0,0.9,unresolved: readings above U,unresolved
+S1,extension,EMB,site.11,5,8.0,32.0,2,0,0,0,0.95,above,unresolved
+S1,extension,EMB,site.11,5,8.0,32.0,2,0,0,0,0.99,above,unresolved
+S1,extension,EMB,site.14,168,8.0,32.0,2,0,0,0,0.9,within,within
+S1,extension,EMB,site.14,168,8.0,32.0,2,0,0,0,0.95,within,within
+S1,extension,EMB,site.14,168,8.0,32.0,2,0,0,0,0.99,unresolved: readings above U,unresolved
+S1,extension,EMB,site.20,253,8.0,32.0,3,0,0,0,0.9,within,within
+S1,extension,EMB,site.20,253,8.0,32.0,3,0,0,0,0.95,within,within
+S1,extension,EMB,site.20,253,8.0,32.0,3,0,0,0,0.99,unresolved: readings above U,unresolved
+S1,extension,INH,site.03,939,1.6,12.8,242,0,33,0,0.9,above,within
+S1,extension,INH,site.03,939,1.6,12.8,242,0,33,0,0.95,above,within
+S1,extension,INH,site.03,939,1.6,12.8,242,0,33,0,0.99,above,above
+S1,extension,INH,site.05,1418,1.6,12.8,246,0,23,0,0.9,above,within
+S1,extension,INH,site.05,1418,1.6,12.8,246,0,23,0,0.95,above,within
+S1,extension,INH,site.05,1418,1.6,12.8,246,0,23,0,0.99,above,above
+S1,extension,INH,site.06,629,1.6,12.8,258,0,62,0,0.9,above,unresolved
+S1,extension,INH,site.06,629,1.6,12.8,258,0,62,0,0.95,above,above
+S1,extension,INH,site.06,629,1.6,12.8,258,0,62,0,0.99,above,above
+S1,extension,INH,site.08,508,1.6,12.8,187,0,4,0,0.9,above,within
+S1,extension,INH,site.08,508,1.6,12.8,187,0,4,0,0.95,above,within
+S1,extension,INH,site.08,508,1.6,12.8,187,0,4,0,0.99,above,unresolved
+S1,extension,INH,site.10,642,1.6,12.8,263,0,77,0,0.9,above,unresolved
+S1,extension,INH,site.10,642,1.6,12.8,263,0,77,0,0.95,above,above
+S1,extension,INH,site.10,642,1.6,12.8,263,0,77,0,0.99,above,above
+S1,extension,INH,site.11,5,1.6,12.8,5,0,0,0,0.9,above,unresolved
+S1,extension,INH,site.11,5,1.6,12.8,5,0,0,0,0.95,above,unresolved
+S1,extension,INH,site.11,5,1.6,12.8,5,0,0,0,0.99,above,unresolved
+S1,extension,INH,site.14,209,1.6,12.8,59,0,5,0,0.9,above,within
+S1,extension,INH,site.14,209,1.6,12.8,59,0,5,0,0.95,above,unresolved
+S1,extension,INH,site.14,209,1.6,12.8,59,0,5,0,0.99,above,unresolved
+S1,extension,INH,site.20,378,1.6,12.8,12,0,2,0,0.9,within,within
+S1,extension,INH,site.20,378,1.6,12.8,12,0,2,0,0.95,unresolved: readings above U,within
+S1,extension,INH,site.20,378,1.6,12.8,12,0,2,0,0.99,above,unresolved
+S1,extension,LZD,site.03,722,2.0,4.0,4,0,2,0,0.9,within,within
+S1,extension,LZD,site.03,722,2.0,4.0,4,0,2,0,0.95,within,within
+S1,extension,LZD,site.03,722,2.0,4.0,4,0,2,0,0.99,unresolved: readings above U,within
+S1,extension,LZD,site.05,1037,2.0,4.0,0,0,0,0,0.9,within,within
+S1,extension,LZD,site.05,1037,2.0,4.0,0,0,0,0,0.95,within,within
+S1,extension,LZD,site.05,1037,2.0,4.0,0,0,0,0,0.99,within,within
+S1,extension,LZD,site.06,483,2.0,4.0,4,0,2,0,0.9,within,within
+S1,extension,LZD,site.06,483,2.0,4.0,4,0,2,0,0.95,within,within
+S1,extension,LZD,site.06,483,2.0,4.0,4,0,2,0,0.99,unresolved: readings above U,unresolved
+S1,extension,LZD,site.08,318,2.0,4.0,1,0,1,0,0.9,within,within
+S1,extension,LZD,site.08,318,2.0,4.0,1,0,1,0,0.95,within,within
+S1,extension,LZD,site.08,318,2.0,4.0,1,0,1,0,0.99,unresolved: readings above U,unresolved
+S1,extension,LZD,site.10,382,2.0,4.0,6,0,5,0,0.9,within,within
+S1,extension,LZD,site.10,382,2.0,4.0,6,0,5,0,0.95,within,within
+S1,extension,LZD,site.10,382,2.0,4.0,6,0,5,0,0.99,unresolved: readings above U,unresolved
+S1,extension,LZD,site.11,5,2.0,4.0,0,0,0,0,0.9,unresolved: too few isolates,unresolved
+S1,extension,LZD,site.11,5,2.0,4.0,0,0,0,0,0.95,unresolved: too few isolates,unresolved
+S1,extension,LZD,site.11,5,2.0,4.0,0,0,0,0,0.99,unresolved: too few isolates,unresolved
+S1,extension,LZD,site.14,110,2.0,4.0,2,0,1,0,0.9,within,within
+S1,extension,LZD,site.14,110,2.0,4.0,2,0,1,0,0.95,unresolved: readings above U,within
+S1,extension,LZD,site.14,110,2.0,4.0,2,0,1,0,0.99,unresolved: readings above U,unresolved
+S1,extension,LZD,site.20,220,2.0,4.0,0,0,0,0,0.9,within,within
+S1,extension,LZD,site.20,220,2.0,4.0,0,0,0,0,0.95,within,within
+S1,extension,LZD,site.20,220,2.0,4.0,0,0,0,0,0.99,unresolved: too few isolates,unresolved
+S1,extension,RIF,site.03,748,4.0,8.0,293,0,288,0,0.9,above,above
+S1,extension,RIF,site.03,748,4.0,8.0,293,0,288,0,0.95,above,above
+S1,extension,RIF,site.03,748,4.0,8.0,293,0,288,0,0.99,above,above
+S1,extension,RIF,site.05,1304,4.0,8.0,362,0,360,0,0.9,above,above
+S1,extension,RIF,site.05,1304,4.0,8.0,362,0,360,0,0.95,above,above
+S1,extension,RIF,site.05,1304,4.0,8.0,362,0,360,0,0.99,above,above
+S1,extension,RIF,site.06,564,4.0,8.0,293,0,292,0,0.9,above,above
+S1,extension,RIF,site.06,564,4.0,8.0,293,0,292,0,0.95,above,above
+S1,extension,RIF,site.06,564,4.0,8.0,293,0,292,0,0.99,above,above
+S1,extension,RIF,site.08,492,4.0,8.0,162,0,161,0,0.9,above,above
+S1,extension,RIF,site.08,492,4.0,8.0,162,0,161,0,0.95,above,above
+S1,extension,RIF,site.08,492,4.0,8.0,162,0,161,0,0.99,above,above
+S1,extension,RIF,site.10,538,4.0,8.0,256,0,249,0,0.9,above,above
+S1,extension,RIF,site.10,538,4.0,8.0,256,0,249,0,0.95,above,above
+S1,extension,RIF,site.10,538,4.0,8.0,256,0,249,0,0.99,above,above
+S1,extension,RIF,site.11,5,4.0,8.0,5,0,5,0,0.9,above,above
+S1,extension,RIF,site.11,5,4.0,8.0,5,0,5,0,0.95,above,above
+S1,extension,RIF,site.11,5,4.0,8.0,5,0,5,0,0.99,above,above
+S1,extension,RIF,site.14,223,4.0,8.0,63,0,62,0,0.9,above,above
+S1,extension,RIF,site.14,223,4.0,8.0,63,0,62,0,0.95,above,above
+S1,extension,RIF,site.14,223,4.0,8.0,63,0,62,0,0.99,above,above
+S1,extension,RIF,site.20,253,4.0,8.0,24,0,23,0,0.9,unresolved: readings above U,unresolved
+S1,extension,RIF,site.20,253,4.0,8.0,24,0,23,0,0.95,above,above
+S1,extension,RIF,site.20,253,4.0,8.0,24,0,23,0,0.99,above,above
+S1,contraction,BDQ,site.02,763,2.0,1.0,1,0,1,0,0.9,within,within
+S1,contraction,BDQ,site.02,763,2.0,1.0,1,0,1,0,0.95,within,within
+S1,contraction,BDQ,site.02,763,2.0,1.0,1,0,1,0,0.99,within,within
+S1,contraction,BDQ,site.03,91,2.0,1.0,0,0,0,0,0.9,within,within
+S1,contraction,BDQ,site.03,91,2.0,1.0,0,0,0,0,0.95,within,within
+S1,contraction,BDQ,site.03,91,2.0,1.0,0,0,0,0,0.99,unresolved: too few isolates,unresolved
+S1,contraction,BDQ,site.04,971,2.0,1.0,2,0,3,0,0.9,within,within
+S1,contraction,BDQ,site.04,971,2.0,1.0,2,0,3,0,0.95,within,within
+S1,contraction,BDQ,site.04,971,2.0,1.0,2,0,3,0,0.99,within,within
+S1,contraction,BDQ,site.05,937,2.0,1.0,0,0,0,0,0.9,within,within
+S1,contraction,BDQ,site.05,937,2.0,1.0,0,0,0,0,0.95,within,within
+S1,contraction,BDQ,site.05,937,2.0,1.0,0,0,0,0,0.99,within,within
+S1,contraction,BDQ,site.06,411,2.0,1.0,0,0,0,0,0.9,within,within
+S1,contraction,BDQ,site.06,411,2.0,1.0,0,0,0,0,0.95,within,within
+S1,contraction,BDQ,site.06,411,2.0,1.0,0,0,0,0,0.99,within,within
+S1,contraction,BDQ,site.08,565,2.0,1.0,0,0,0,0,0.9,within,within
+S1,contraction,BDQ,site.08,565,2.0,1.0,0,0,0,0,0.95,within,within
+S1,contraction,BDQ,site.08,565,2.0,1.0,0,0,0,0,0.99,within,within
+S1,contraction,BDQ,site.10,691,2.0,1.0,1,0,2,0,0.9,within,within
+S1,contraction,BDQ,site.10,691,2.0,1.0,1,0,2,0,0.95,within,within
+S1,contraction,BDQ,site.10,691,2.0,1.0,1,0,2,0,0.99,within,unresolved
+S1,contraction,BDQ,site.14,30,2.0,1.0,1,0,1,0,0.9,unresolved: readings above U,unresolved
+S1,contraction,BDQ,site.14,30,2.0,1.0,1,0,1,0,0.95,unresolved: readings above U,unresolved
+S1,contraction,BDQ,site.14,30,2.0,1.0,1,0,1,0,0.99,unresolved: readings above U,unresolved
+S1,contraction,CFZ,site.02,730,4.0,2.0,1,0,1,0,0.9,within,within
+S1,contraction,CFZ,site.02,730,4.0,2.0,1,0,1,0,0.95,within,within
+S1,contraction,CFZ,site.02,730,4.0,2.0,1,0,1,0,0.99,within,within
+S1,contraction,CFZ,site.03,90,4.0,2.0,0,0,0,0,0.9,within,within
+S1,contraction,CFZ,site.03,90,4.0,2.0,0,0,0,0,0.95,within,within
+S1,contraction,CFZ,site.03,90,4.0,2.0,0,0,0,0,0.99,unresolved: too few isolates,unresolved
+S1,contraction,CFZ,site.04,963,4.0,2.0,1,0,1,0,0.9,within,within
+S1,contraction,CFZ,site.04,963,4.0,2.0,1,0,1,0,0.95,within,within
+S1,contraction,CFZ,site.04,963,4.0,2.0,1,0,1,0,0.99,within,within
+S1,contraction,CFZ,site.05,918,4.0,2.0,0,0,0,0,0.9,within,within
+S1,contraction,CFZ,site.05,918,4.0,2.0,0,0,0,0,0.95,within,within
+S1,contraction,CFZ,site.05,918,4.0,2.0,0,0,0,0,0.99,within,within
+S1,contraction,CFZ,site.06,374,4.0,2.0,1,0,1,0,0.9,within,within
+S1,contraction,CFZ,site.06,374,4.0,2.0,1,0,1,0,0.95,within,within
+S1,contraction,CFZ,site.06,374,4.0,2.0,1,0,1,0,0.99,unresolved: readings above U,unresolved
+S1,contraction,CFZ,site.08,486,4.0,2.0,0,0,0,0,0.9,within,within
+S1,contraction,CFZ,site.08,486,4.0,2.0,0,0,0,0,0.95,within,within
+S1,contraction,CFZ,site.08,486,4.0,2.0,0,0,0,0,0.99,within,within
+S1,contraction,CFZ,site.10,577,4.0,2.0,2,0,2,0,0.9,within,within
+S1,contraction,CFZ,site.10,577,4.0,2.0,2,0,2,0,0.95,within,within
+S1,contraction,CFZ,site.10,577,4.0,2.0,2,0,2,0,0.99,unresolved: readings above U,unresolved
+S1,contraction,CFZ,site.14,29,4.0,2.0,0,0,0,0,0.9,unresolved: too few isolates,unresolved
+S1,contraction,CFZ,site.14,29,4.0,2.0,0,0,0,0,0.95,unresolved: too few isolates,unresolved
+S1,contraction,CFZ,site.14,29,4.0,2.0,0,0,0,0,0.99,unresolved: too few isolates,unresolved
+S1,contraction,DLM,site.02,827,1.0,0.5,19,0,20,0,0.9,within,within
+S1,contraction,DLM,site.02,827,1.0,0.5,19,0,20,0,0.95,within,within
+S1,contraction,DLM,site.02,827,1.0,0.5,19,0,20,0,0.99,above,above
+S1,contraction,DLM,site.03,90,1.0,0.5,0,0,0,0,0.9,within,within
+S1,contraction,DLM,site.03,90,1.0,0.5,0,0,0,0,0.95,within,within
+S1,contraction,DLM,site.03,90,1.0,0.5,0,0,0,0,0.99,unresolved: too few isolates,unresolved
+S1,contraction,DLM,site.04,912,1.0,0.5,9,0,10,0,0.9,within,within
+S1,contraction,DLM,site.04,912,1.0,0.5,9,0,10,0,0.95,within,within
+S1,contraction,DLM,site.04,912,1.0,0.5,9,0,10,0,0.99,unresolved: readings above U,unresolved
+S1,contraction,DLM,site.05,992,1.0,0.5,1,0,1,0,0.9,within,within
+S1,contraction,DLM,site.05,992,1.0,0.5,1,0,1,0,0.95,within,within
+S1,contraction,DLM,site.05,992,1.0,0.5,1,0,1,0,0.99,within,within
+S1,contraction,DLM,site.06,436,1.0,0.5,4,0,4,0,0.9,within,within
+S1,contraction,DLM,site.06,436,1.0,0.5,4,0,4,0,0.95,within,within
+S1,contraction,DLM,site.06,436,1.0,0.5,4,0,4,0,0.99,unresolved: readings above U,unresolved
+S1,contraction,DLM,site.08,594,1.0,0.5,4,0,4,0,0.9,within,within
+S1,contraction,DLM,site.08,594,1.0,0.5,4,0,4,0,0.95,within,within
+S1,contraction,DLM,site.08,594,1.0,0.5,4,0,4,0,0.99,unresolved: readings above U,unresolved
+S1,contraction,DLM,site.10,632,1.0,0.5,4,0,4,0,0.9,within,within
+S1,contraction,DLM,site.10,632,1.0,0.5,4,0,4,0,0.95,within,within
+S1,contraction,DLM,site.10,632,1.0,0.5,4,0,4,0,0.99,unresolved: readings above U,unresolved
+S1,contraction,DLM,site.14,39,1.0,0.5,0,0,0,0,0.9,within,within
+S1,contraction,DLM,site.14,39,1.0,0.5,0,0,0,0,0.95,unresolved: too few isolates,unresolved
+S1,contraction,DLM,site.14,39,1.0,0.5,0,0,0,0,0.99,unresolved: too few isolates,unresolved
+S2,extension,AMI,site.03,988,8.0,16.0,33,10,32,4,0.9,within,within
+S2,extension,AMI,site.03,988,8.0,16.0,33,10,32,4,0.95,unresolved: readings above U,unresolved
+S2,extension,AMI,site.03,988,8.0,16.0,33,10,32,4,0.99,above,above
+S2,extension,AMI,site.05,1580,8.0,16.0,32,10,29,7,0.9,within,within
+S2,extension,AMI,site.05,1580,8.0,16.0,32,10,29,7,0.95,within,within
+S2,extension,AMI,site.05,1580,8.0,16.0,32,10,29,7,0.99,above,above
+S2,extension,AMI,site.06,781,8.0,16.0,43,5,41,3,0.9,within,within
+S2,extension,AMI,site.06,781,8.0,16.0,43,5,41,3,0.95,unresolved: readings above U,unresolved
+S2,extension,AMI,site.06,781,8.0,16.0,43,5,41,3,0.99,above,above
+S2,extension,AMI,site.08,638,8.0,16.0,1,0,1,0,0.9,within,within
+S2,extension,AMI,site.08,638,8.0,16.0,1,0,1,0,0.95,within,within
+S2,extension,AMI,site.08,638,8.0,16.0,1,0,1,0,0.99,within,within
+S2,extension,AMI,site.10,712,8.0,16.0,107,12,103,11,0.9,above,above
+S2,extension,AMI,site.10,712,8.0,16.0,107,12,103,11,0.95,above,above
+S2,extension,AMI,site.10,712,8.0,16.0,107,12,103,11,0.99,above,above
+S2,extension,AMI,site.11,5,8.0,16.0,1,0,1,0,0.9,unresolved: readings above U,unresolved
+S2,extension,AMI,site.11,5,8.0,16.0,1,0,1,0,0.95,unresolved: readings above U,unresolved
+S2,extension,AMI,site.11,5,8.0,16.0,1,0,1,0,0.99,unresolved: readings above U,unresolved
+S2,extension,AMI,site.14,263,8.0,16.0,1,0,1,0,0.9,within,within
+S2,extension,AMI,site.14,263,8.0,16.0,1,0,1,0,0.95,within,within
+S2,extension,AMI,site.14,263,8.0,16.0,1,0,1,0,0.99,unresolved: readings above U,unresolved
+S2,extension,AMI,site.20,417,8.0,16.0,3,1,3,0,0.9,within,within
+S2,extension,AMI,site.20,417,8.0,16.0,3,1,3,0,0.95,within,within
+S2,extension,AMI,site.20,417,8.0,16.0,3,1,3,0,0.99,unresolved: readings above U,unresolved
+S2,extension,EMB,site.03,986,8.0,32.0,12,37,1,2,0.9,within,within
+S2,extension,EMB,site.03,986,8.0,32.0,12,37,1,2,0.95,unresolved: readings above U,within
+S2,extension,EMB,site.03,986,8.0,32.0,12,37,1,2,0.99,unresolved: readings above U,within
+S2,extension,EMB,site.05,1559,8.0,32.0,30,29,1,1,0.9,within,within
+S2,extension,EMB,site.05,1559,8.0,32.0,30,29,1,1,0.95,within,within
+S2,extension,EMB,site.05,1559,8.0,32.0,30,29,1,1,0.99,above,within
+S2,extension,EMB,site.06,804,8.0,32.0,8,69,3,9,0.9,unresolved: readings above U,within
+S2,extension,EMB,site.06,804,8.0,32.0,8,69,3,9,0.95,unresolved: readings above U,within
+S2,extension,EMB,site.06,804,8.0,32.0,8,69,3,9,0.99,unresolved: readings above U,unresolved
+S2,extension,EMB,site.08,619,8.0,32.0,22,70,0,4,0.9,unresolved: readings above U,within
+S2,extension,EMB,site.08,619,8.0,32.0,22,70,0,4,0.95,unresolved: readings above U,within
+S2,extension,EMB,site.08,619,8.0,32.0,22,70,0,4,0.99,above,unresolved
+S2,extension,EMB,site.10,769,8.0,32.0,54,77,3,7,0.9,unresolved: readings above U,within
+S2,extension,EMB,site.10,769,8.0,32.0,54,77,3,7,0.95,above,within
+S2,extension,EMB,site.10,769,8.0,32.0,54,77,3,7,0.99,above,unresolved
+S2,extension,EMB,site.11,5,8.0,32.0,2,0,0,0,0.9,unresolved: readings above U,unresolved
+S2,extension,EMB,site.11,5,8.0,32.0,2,0,0,0,0.95,above,unresolved
+S2,extension,EMB,site.11,5,8.0,32.0,2,0,0,0,0.99,above,unresolved
+S2,extension,EMB,site.14,268,8.0,32.0,2,14,0,1,0.9,within,within
+S2,extension,EMB,site.14,268,8.0,32.0,2,14,0,1,0.95,unresolved: readings above U,within
+S2,extension,EMB,site.14,268,8.0,32.0,2,14,0,1,0.99,unresolved: readings above U,unresolved
+S2,extension,EMB,site.20,436,8.0,32.0,3,3,0,1,0.9,within,within
+S2,extension,EMB,site.20,436,8.0,32.0,3,3,0,1,0.95,within,within
+S2,extension,EMB,site.20,436,8.0,32.0,3,3,0,1,0.99,unresolved: readings above U,unresolved
+S2,extension,INH,site.03,985,1.6,12.8,242,17,33,2,0.9,above,within
+S2,extension,INH,site.03,985,1.6,12.8,242,17,33,2,0.95,above,within
+S2,extension,INH,site.03,985,1.6,12.8,242,17,33,2,0.99,above,above
+S2,extension,INH,site.05,1539,1.6,12.8,246,25,23,0,0.9,above,within
+S2,extension,INH,site.05,1539,1.6,12.8,246,25,23,0,0.95,above,within
+S2,extension,INH,site.05,1539,1.6,12.8,246,25,23,0,0.99,above,unresolved
+S2,extension,INH,site.06,778,1.6,12.8,258,55,62,6,0.9,above,unresolved
+S2,extension,INH,site.06,778,1.6,12.8,258,55,62,6,0.95,above,above
+S2,extension,INH,site.06,778,1.6,12.8,258,55,62,6,0.99,above,above
+S2,extension,INH,site.08,633,1.6,12.8,187,81,4,4,0.9,above,within
+S2,extension,INH,site.08,633,1.6,12.8,187,81,4,4,0.95,above,within
+S2,extension,INH,site.08,633,1.6,12.8,187,81,4,4,0.99,above,unresolved
+S2,extension,INH,site.10,755,1.6,12.8,263,49,77,13,0.9,above,unresolved
+S2,extension,INH,site.10,755,1.6,12.8,263,49,77,13,0.95,above,above
+S2,extension,INH,site.10,755,1.6,12.8,263,49,77,13,0.99,above,above
+S2,extension,INH,site.11,5,1.6,12.8,5,0,0,0,0.9,above,unresolved
+S2,extension,INH,site.11,5,1.6,12.8,5,0,0,0,0.95,above,unresolved
+S2,extension,INH,site.11,5,1.6,12.8,5,0,0,0,0.99,above,unresolved
+S2,extension,INH,site.14,264,1.6,12.8,59,23,5,1,0.9,above,within
+S2,extension,INH,site.14,264,1.6,12.8,59,23,5,1,0.95,above,within
+S2,extension,INH,site.14,264,1.6,12.8,59,23,5,1,0.99,above,unresolved
+S2,extension,INH,site.20,430,1.6,12.8,12,2,2,0,0.9,within,within
+S2,extension,INH,site.20,430,1.6,12.8,12,2,2,0,0.95,unresolved: readings above U,within
+S2,extension,INH,site.20,430,1.6,12.8,12,2,2,0,0.99,above,unresolved
+S2,extension,LZD,site.03,998,2.0,4.0,4,2,2,2,0.9,within,within
+S2,extension,LZD,site.03,998,2.0,4.0,4,2,2,2,0.95,within,within
+S2,extension,LZD,site.03,998,2.0,4.0,4,2,2,2,0.99,unresolved: readings above U,unresolved
+S2,extension,LZD,site.05,1578,2.0,4.0,0,1,0,0,0.9,within,within
+S2,extension,LZD,site.05,1578,2.0,4.0,0,1,0,0,0.95,within,within
+S2,extension,LZD,site.05,1578,2.0,4.0,0,1,0,0,0.99,within,within
+S2,extension,LZD,site.06,806,2.0,4.0,4,8,2,2,0.9,within,within
+S2,extension,LZD,site.06,806,2.0,4.0,4,8,2,2,0.95,within,within
+S2,extension,LZD,site.06,806,2.0,4.0,4,8,2,2,0.99,unresolved: readings above U,unresolved
+S2,extension,LZD,site.08,635,2.0,4.0,1,0,1,0,0.9,within,within
+S2,extension,LZD,site.08,635,2.0,4.0,1,0,1,0,0.95,within,within
+S2,extension,LZD,site.08,635,2.0,4.0,1,0,1,0,0.99,within,within
+S2,extension,LZD,site.10,759,2.0,4.0,6,21,5,7,0.9,within,within
+S2,extension,LZD,site.10,759,2.0,4.0,6,21,5,7,0.95,unresolved: readings above U,within
+S2,extension,LZD,site.10,759,2.0,4.0,6,21,5,7,0.99,unresolved: readings above U,unresolved
+S2,extension,LZD,site.11,5,2.0,4.0,0,0,0,0,0.9,unresolved: too few isolates,unresolved
+S2,extension,LZD,site.11,5,2.0,4.0,0,0,0,0,0.95,unresolved: too few isolates,unresolved
+S2,extension,LZD,site.11,5,2.0,4.0,0,0,0,0,0.99,unresolved: too few isolates,unresolved
+S2,extension,LZD,site.14,270,2.0,4.0,2,2,1,0,0.9,within,within
+S2,extension,LZD,site.14,270,2.0,4.0,2,2,1,0,0.95,within,within
+S2,extension,LZD,site.14,270,2.0,4.0,2,2,1,0,0.99,unresolved: readings above U,unresolved
+S2,extension,LZD,site.20,435,2.0,4.0,0,7,0,1,0.9,within,within
+S2,extension,LZD,site.20,435,2.0,4.0,0,7,0,1,0.95,within,within
+S2,extension,LZD,site.20,435,2.0,4.0,0,7,0,1,0.99,unresolved: readings above U,unresolved
+S2,extension,RIF,site.03,988,4.0,8.0,293,41,288,39,0.9,above,above
+S2,extension,RIF,site.03,988,4.0,8.0,293,41,288,39,0.95,above,above
+S2,extension,RIF,site.03,988,4.0,8.0,293,41,288,39,0.99,above,above
+S2,extension,RIF,site.05,1553,4.0,8.0,362,47,360,37,0.9,above,above
+S2,extension,RIF,site.05,1553,4.0,8.0,362,47,360,37,0.95,above,above
+S2,extension,RIF,site.05,1553,4.0,8.0,362,47,360,37,0.99,above,above
+S2,extension,RIF,site.06,793,4.0,8.0,293,22,292,9,0.9,above,above
+S2,extension,RIF,site.06,793,4.0,8.0,293,22,292,9,0.95,above,above
+S2,extension,RIF,site.06,793,4.0,8.0,293,22,292,9,0.99,above,above
+S2,extension,RIF,site.08,627,4.0,8.0,162,16,161,13,0.9,above,above
+S2,extension,RIF,site.08,627,4.0,8.0,162,16,161,13,0.95,above,above
+S2,extension,RIF,site.08,627,4.0,8.0,162,16,161,13,0.99,above,above
+S2,extension,RIF,site.10,755,4.0,8.0,256,74,249,67,0.9,above,above
+S2,extension,RIF,site.10,755,4.0,8.0,256,74,249,67,0.95,above,above
+S2,extension,RIF,site.10,755,4.0,8.0,256,74,249,67,0.99,above,above
+S2,extension,RIF,site.11,5,4.0,8.0,5,0,5,0,0.9,above,above
+S2,extension,RIF,site.11,5,4.0,8.0,5,0,5,0,0.95,above,above
+S2,extension,RIF,site.11,5,4.0,8.0,5,0,5,0,0.99,above,above
+S2,extension,RIF,site.14,265,4.0,8.0,63,4,62,2,0.9,above,above
+S2,extension,RIF,site.14,265,4.0,8.0,63,4,62,2,0.95,above,above
+S2,extension,RIF,site.14,265,4.0,8.0,63,4,62,2,0.99,above,above
+S2,extension,RIF,site.20,433,4.0,8.0,24,15,23,11,0.9,unresolved: readings above U,unresolved
+S2,extension,RIF,site.20,433,4.0,8.0,24,15,23,11,0.95,unresolved: readings above U,unresolved
+S2,extension,RIF,site.20,433,4.0,8.0,24,15,23,11,0.99,above,above
+S2,contraction,BDQ,site.02,1013,2.0,1.0,1,1,1,1,0.9,within,within
+S2,contraction,BDQ,site.02,1013,2.0,1.0,1,1,1,1,0.95,within,within
+S2,contraction,BDQ,site.02,1013,2.0,1.0,1,1,1,1,0.99,within,within
+S2,contraction,BDQ,site.03,93,2.0,1.0,0,0,0,0,0.9,within,within
+S2,contraction,BDQ,site.03,93,2.0,1.0,0,0,0,0,0.95,within,within
+S2,contraction,BDQ,site.03,93,2.0,1.0,0,0,0,0,0.99,unresolved: too few isolates,unresolved
+S2,contraction,BDQ,site.04,1266,2.0,1.0,2,0,3,0,0.9,within,within
+S2,contraction,BDQ,site.04,1266,2.0,1.0,2,0,3,0,0.95,within,within
+S2,contraction,BDQ,site.04,1266,2.0,1.0,2,0,3,0,0.99,within,within
+S2,contraction,BDQ,site.05,1037,2.0,1.0,0,0,0,0,0.9,within,within
+S2,contraction,BDQ,site.05,1037,2.0,1.0,0,0,0,0,0.95,within,within
+S2,contraction,BDQ,site.05,1037,2.0,1.0,0,0,0,0,0.99,within,within
+S2,contraction,BDQ,site.06,526,2.0,1.0,0,0,0,0,0.9,within,within
+S2,contraction,BDQ,site.06,526,2.0,1.0,0,0,0,0,0.95,within,within
+S2,contraction,BDQ,site.06,526,2.0,1.0,0,0,0,0,0.99,within,within
+S2,contraction,BDQ,site.08,640,2.0,1.0,0,0,0,0,0.9,within,within
+S2,contraction,BDQ,site.08,640,2.0,1.0,0,0,0,0,0.95,within,within
+S2,contraction,BDQ,site.08,640,2.0,1.0,0,0,0,0,0.99,within,within
+S2,contraction,BDQ,site.10,757,2.0,1.0,1,0,2,0,0.9,within,within
+S2,contraction,BDQ,site.10,757,2.0,1.0,1,0,2,0,0.95,within,within
+S2,contraction,BDQ,site.10,757,2.0,1.0,1,0,2,0,0.99,within,within
+S2,contraction,BDQ,site.14,61,2.0,1.0,1,0,1,0,0.9,within,within
+S2,contraction,BDQ,site.14,61,2.0,1.0,1,0,1,0,0.95,unresolved: readings above U,unresolved
+S2,contraction,BDQ,site.14,61,2.0,1.0,1,0,1,0,0.99,unresolved: readings above U,unresolved
+S2,contraction,CFZ,site.02,1032,4.0,2.0,1,12,1,19,0.9,within,within
+S2,contraction,CFZ,site.02,1032,4.0,2.0,1,12,1,19,0.95,within,within
+S2,contraction,CFZ,site.02,1032,4.0,2.0,1,12,1,19,0.99,unresolved: readings above U,unresolved
+S2,contraction,CFZ,site.03,93,4.0,2.0,0,0,0,0,0.9,within,within
+S2,contraction,CFZ,site.03,93,4.0,2.0,0,0,0,0,0.95,within,within
+S2,contraction,CFZ,site.03,93,4.0,2.0,0,0,0,0,0.99,unresolved: too few isolates,unresolved
+S2,contraction,CFZ,site.04,1296,4.0,2.0,1,0,1,4,0.9,within,within
+S2,contraction,CFZ,site.04,1296,4.0,2.0,1,0,1,4,0.95,within,within
+S2,contraction,CFZ,site.04,1296,4.0,2.0,1,0,1,4,0.99,within,within
+S2,contraction,CFZ,site.05,1027,4.0,2.0,0,0,0,0,0.9,within,within
+S2,contraction,CFZ,site.05,1027,4.0,2.0,0,0,0,0,0.95,within,within
+S2,contraction,CFZ,site.05,1027,4.0,2.0,0,0,0,0,0.99,within,within
+S2,contraction,CFZ,site.06,519,4.0,2.0,1,0,1,0,0.9,within,within
+S2,contraction,CFZ,site.06,519,4.0,2.0,1,0,1,0,0.95,within,within
+S2,contraction,CFZ,site.06,519,4.0,2.0,1,0,1,0,0.99,unresolved: readings above U,unresolved
+S2,contraction,CFZ,site.08,618,4.0,2.0,0,0,0,1,0.9,within,within
+S2,contraction,CFZ,site.08,618,4.0,2.0,0,0,0,1,0.95,within,within
+S2,contraction,CFZ,site.08,618,4.0,2.0,0,0,0,1,0.99,within,within
+S2,contraction,CFZ,site.10,736,4.0,2.0,2,0,2,0,0.9,within,within
+S2,contraction,CFZ,site.10,736,4.0,2.0,2,0,2,0,0.95,within,within
+S2,contraction,CFZ,site.10,736,4.0,2.0,2,0,2,0,0.99,within,within
+S2,contraction,CFZ,site.14,61,4.0,2.0,0,0,0,0,0.9,within,within
+S2,contraction,CFZ,site.14,61,4.0,2.0,0,0,0,0,0.95,unresolved: too few isolates,unresolved
+S2,contraction,CFZ,site.14,61,4.0,2.0,0,0,0,0,0.99,unresolved: too few isolates,unresolved
+S2,contraction,DLM,site.02,1019,1.0,0.5,21,7,23,12,0.9,within,within
+S2,contraction,DLM,site.02,1019,1.0,0.5,21,7,23,12,0.95,within,within
+S2,contraction,DLM,site.02,1019,1.0,0.5,21,7,23,12,0.99,above,above
+S2,contraction,DLM,site.03,93,1.0,0.5,0,0,0,0,0.9,within,within
+S2,contraction,DLM,site.03,93,1.0,0.5,0,0,0,0,0.95,within,within
+S2,contraction,DLM,site.03,93,1.0,0.5,0,0,0,0,0.99,unresolved: too few isolates,unresolved
+S2,contraction,DLM,site.04,1301,1.0,0.5,9,3,10,13,0.9,within,within
+S2,contraction,DLM,site.04,1301,1.0,0.5,9,3,10,13,0.95,within,within
+S2,contraction,DLM,site.04,1301,1.0,0.5,9,3,10,13,0.99,unresolved: readings above U,unresolved
+S2,contraction,DLM,site.05,1029,1.0,0.5,1,0,1,0,0.9,within,within
+S2,contraction,DLM,site.05,1029,1.0,0.5,1,0,1,0,0.95,within,within
+S2,contraction,DLM,site.05,1029,1.0,0.5,1,0,1,0,0.99,within,within
+S2,contraction,DLM,site.06,502,1.0,0.5,4,1,4,1,0.9,within,within
+S2,contraction,DLM,site.06,502,1.0,0.5,4,1,4,1,0.95,within,within
+S2,contraction,DLM,site.06,502,1.0,0.5,4,1,4,1,0.99,unresolved: readings above U,unresolved
+S2,contraction,DLM,site.08,641,1.0,0.5,4,2,4,3,0.9,within,within
+S2,contraction,DLM,site.08,641,1.0,0.5,4,2,4,3,0.95,within,within
+S2,contraction,DLM,site.08,641,1.0,0.5,4,2,4,3,0.99,unresolved: readings above U,unresolved
+S2,contraction,DLM,site.10,727,1.0,0.5,4,0,4,0,0.9,within,within
+S2,contraction,DLM,site.10,727,1.0,0.5,4,0,4,0,0.95,within,within
+S2,contraction,DLM,site.10,727,1.0,0.5,4,0,4,0,0.99,unresolved: readings above U,unresolved
+S2,contraction,DLM,site.14,55,1.0,0.5,0,0,0,0,0.9,within,within
+S2,contraction,DLM,site.14,55,1.0,0.5,0,0,0,0,0.95,unresolved: too few isolates,unresolved
+S2,contraction,DLM,site.14,55,1.0,0.5,0,0,0,0,0.99,unresolved: too few isolates,unresolved

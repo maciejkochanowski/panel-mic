@@ -1,0 +1,38 @@
+{
+ "groups_informative": 2767,
+ "groups_total": 5347,
+ "states": 22,
+ "median_states_per_group": 4.0,
+ "rho": 0.03059313899758281,
+ "rho_upper95": 0.03315624160812694,
+ "rho_by_taxon": {
+  "C. coli": 0.09688855983170809,
+  "C. jejuni": 0.02902036923671638,
+  "E. coli": 0.01119723376303657,
+  "E. faecalis": 0.017323030919243438,
+  "E. faecium": 0.052636013498598776,
+  "E. hirae": 0.13380916446814783,
+  "Salmonella": 0.062180458827380984
+ },
+ "above_slope": 1.2,
+ "estimate": {
+  "deff_median": 1.6512400875723072,
+  "deff_p90": 3.690797688290255,
+  "deff_max": 4.222671549897755,
+  "changed": 473,
+  "changed_pct": 8.846081915092576,
+  "reversals": 0,
+  "within_lost": 387,
+  "above_lost": 86
+ },
+ "upper95": {
+  "deff_median": 1.7058011827472566,
+  "deff_p90": 3.916233547613085,
+  "deff_max": 4.4926679652091055,
+  "changed": 507,
+  "changed_pct": 9.481952496727137,
+  "reversals": 0,
+  "within_lost": 407,
+  "above_lost": 100
+ }
+}

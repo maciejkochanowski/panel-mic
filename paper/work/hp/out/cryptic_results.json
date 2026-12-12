@@ -1,0 +1,168 @@
+{
+ "gate": {
+  "per_drug_total_minus_published": -2,
+  "high_quality_diff_range": [
+   -1,
+   0
+  ],
+  "resistant_exact": {
+   "BDQ": 109,
+   "CFZ": 525,
+   "DLM": 186,
+   "LZD": 156
+  }
+ },
+ "n_isolates_with_plate": 11066,
+ "n_units_per_plate": 104,
+ "audit_primary": {
+  "0.9": {
+   "within": 140,
+   "above": 39,
+   "unresolved": 29
+  },
+  "0.95": {
+   "within": 103,
+   "above": 59,
+   "unresolved": 46
+  },
+  "0.99": {
+   "above": 96,
+   "unresolved": 71,
+   "within": 41
+  }
+ },
+ "audit_S1": {
+  "0.9": {
+   "within": 124,
+   "above": 43,
+   "unresolved": 41
+  },
+  "0.95": {
+   "within": 97,
+   "above": 66,
+   "unresolved": 45
+  },
+  "0.99": {
+   "above": 99,
+   "unresolved": 80,
+   "within": 29
+  }
+ },
+ "audit_S2": {
+  "0.9": {
+   "within": 132,
+   "unresolved": 38,
+   "above": 38
+  },
+  "0.95": {
+   "within": 96,
+   "above": 57,
+   "unresolved": 55
+  },
+  "0.99": {
+   "above": 96,
+   "unresolved": 81,
+   "within": 31
+  }
+ },
+ "info_primary": {
+  "extension|0.9|within": {
+   "within": 19
+  },
+  "extension|0.9|unresolved: readings above U": {
+   "within": 3,
+   "unresolved": 2
+  },
+  "extension|0.9|above": {
+   "above": 8,
+   "within": 4,
+   "unresolved": 3
+  },
+  "extension|0.9|unresolved: too few isolates": {
+   "unresolved": 1
+  },
+  "extension|0.95|within": {
+   "within": 15
+  },
+  "extension|0.95|unresolved: readings above U": {
+   "within": 3,
+   "unresolved": 2
+  },
+  "extension|0.95|above": {
+   "above": 10,
+   "within": 6,
+   "unresolved": 3
+  },
+  "extension|0.95|unresolved: too few isolates": {
+   "unresolved": 1
+  },
+  "extension|0.99|within": {
+   "within": 3
+  },
+  "extension|0.99|unresolved: readings above U": {
+   "unresolved": 6,
+   "within": 4
+  },
+  "extension|0.99|above": {
+   "above": 15,
+   "unresolved": 9,
+   "within": 2
+  },
+  "extension|0.99|unresolved: too few isolates": {
+   "unresolved": 1
+  },
+  "contraction|0.9|within": {
+   "within": 24
+  },
+  "contraction|0.95|within": {
+   "within": 21
+  },
+  "contraction|0.95|unresolved: readings above U": {
+   "unresolved": 1
+  },
+  "contraction|0.95|unresolved: too few isolates": {
+   "unresolved": 2
+  },
+  "contraction|0.99|within": {
+   "within": 11,
+   "unresolved": 1
+  },
+  "contraction|0.99|unresolved: readings above U": {
+   "unresolved": 6
+  },
+  "contraction|0.99|above": {
+   "above": 1
+  },
+  "contraction|0.99|unresolved: too few isolates": {
+   "unresolved": 5
+  }
+ },
+ "prior_primary_mic90": {
+  "agree": 55,
+  "units": 78,
+  "by_change": {
+   "contraction": {
+    "sum": 18,
+    "count": 18
+   },
+   "extension": {
+    "sum": 18,
+    "count": 30
+   },
+   "unchanged": {
+    "sum": 19,
+    "count": 30
+   }
+  },
+  "exploratory_stable_le2pp": {
+   "sum": 26,
+   "count": 27
+  },
+  "exploratory_shift_gt5pp": {
+   "sum": 8,
+   "count": 26
+  }
+ },
+ "guarantees_violations_n1_1000": 0,
+ "independent_recount_mismatches": 0
+}

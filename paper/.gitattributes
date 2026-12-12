@@ -1,0 +1,3 @@
+# Git must not change a line end in this repository, on any system: reproduce.py compares the stored files
+# with the sizes and SHA-256 values recorded in reproduce/expected_manifest.json.
+* -text

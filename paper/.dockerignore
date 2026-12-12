@@ -1,0 +1,27 @@
+# Build context of the Dockerfile: only the files of S2 File that the images need.
+# Everything else is left out, then the needed files are named.
+*
+
+!LICENSE
+!README.md
+!reproduce.py
+!reproduce/
+!tests/
+!data/
+!work/
+!requirements_analysis.txt
+!requirements_cluster.txt
+!requirements_analysis.lock.txt
+!requirements_cluster.lock.txt
+!requirements_page.txt
+!requirements_page.lock.txt
+!panel_mic-3.1.0-py3-none-any.whl
+!panel_mic-3.1.0.tar.gz
+
+# Files a run or a test leaves behind, and inputs that are not part of S2 File.
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/reproduce_report
+data/cryptic
+data/spain_pdf

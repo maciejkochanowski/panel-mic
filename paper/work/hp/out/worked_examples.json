@@ -1,0 +1,57 @@
+{
+ "within": {
+  "group": "C. jejuni, STR, Spain 2016",
+  "n": 161,
+  "U": 16,
+  "A": 6,
+  "M": 0,
+  "decision": "within",
+  "sample": "2",
+  "lo": "1",
+  "hi": "2"
+ },
+ "above": {
+  "group": "C. jejuni, NAL, Spain 2016",
+  "n": 161,
+  "U": 64,
+  "A": 119,
+  "M": 0,
+  "decision": "above",
+  "sample": ">64",
+  "lo": ">64",
+  "hi": ">64"
+ },
+ "unresolved_above_U": {
+  "group": "C. jejuni, CIP, Spain 2016",
+  "n": 161,
+  "U": 16,
+  "A": 19,
+  "M": 0,
+  "decision": "unresolved: readings above U",
+  "sample": ">16",
+  "lo": "16",
+  "hi": ">16"
+ },
+ "too_few": {
+  "group": "E. faecium, CHL, pork chops, NARMS 2007",
+  "n": 33,
+  "U": 32.0,
+  "A": 0,
+  "M": 0,
+  "decision": "unresolved: too few isolates",
+  "sample": "8",
+  "lo": "8",
+  "hi": "open"
+ },
+ "unclear": {
+  "group": "M. tuberculosis, ETH, UKMYC6, laboratory 10",
+  "n": 767,
+  "U": 8.0,
+  "A": 48,
+  "M": 0,
+  "decision": "within",
+  "A_s2": 48,
+  "M_s2": 50,
+  "decision_s2": "unresolved: readings above U"
+ }
+}

@@ -1,0 +1,65 @@
+# Report folders written by reproduce.py (default name, and the names used by the workflow)
+/reproduce_report/
+/reproduce_report_*/
+/reports/
+
+# Scratch copies kept with --workdir or --keep-workdir, when placed in the tree
+/workdir/
+/scratch/
+/_work/
+/cluster_store/
+
+# The SHA-256 of a rebuilt S2_File.zip, and rebuilt archives (tools/build_s2_zip.py)
+/S2_File.zip
+/S2_File.zip.sha256
+/dist/
+
+# Raw CRyPTIC files (downloaded from EBI; addresses, sizes and SHA-256 are in README.md)
+/data/cryptic/
+/cryptic_raw/
+
+# Text of the five Spanish reports for spain_check.py (not distributed)
+/data/spain_pdf/
+
+# Files the pipeline writes that have no stored copy
+/data/narms_clean.parquet
+/data/narms_combo_audit.csv
+/data/narms_benchmark.csv
+
+# The eight outputs of the clustered-sampling study that are larger than 1 MB
+# (release assets of this repository; sizes and SHA-256 are in README.md)
+/work/hp/out/cluster_equal.csv
+/work/hp/out/cluster_narms.csv.gz
+/work/hp/out/cluster_pmfchecks.csv.gz
+/work/hp/out/cluster_monotonicity.csv
+/work/hp/out/cluster_remedy.csv.gz
+/work/hp/out/cluster_offgrid.csv.gz
+/work/hp/out/cluster_thresholds.csv.gz
+/work/hp/out/cluster_remedy2.csv.gz
+/cluster_assets/
+
+# Regenerated workbooks, S1 File and figures, when the scripts are run in the tree itself
+/work/hp/supp/*
+/work/hp/fig/*
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+venv-*/
+.venv-*/
+*.egg-info/
+
+# Editors and operating systems
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,236 @@
+{
+ "panel_mic": "3.1.0",
+ "tolerances": {
+  "sum": 1e-12,
+  "binomial": 1e-12,
+  "mc_exact": 1e-09,
+  "ratio": 1e-09,
+  "z": 4
+ },
+ "G1_pmf_sums": {
+  "passed": true,
+  "tolerance": 1e-12,
+  "equal_rows": 65664,
+  "equal_max_abs_pmf_sum_dev": 9.992007221626409e-14,
+  "equal_rows_ext_precision": 2584,
+  "narms_rows": 577476,
+  "narms_max_abs_pmf_sum_dev": 4.218847493575595e-15,
+  "narms_rows_ext_precision": 0,
+  "offgrid_rows": 2337696,
+  "offgrid_max_abs_sum_dev": 9.892087149410145e-14,
+  "offgrid_rows_ext": 624,
+  "pmfchecks": 72372,
+  "pmfchecks_max_abs_stored_dev": 9.992007221626409e-14,
+  "pmfchecks_ext": 323,
+  "pmfchecks_max_abs_float64_dev": 2.197575454943035e-12,
+  "ext_flag_mismatches_equal_vs_pmfchecks": 0,
+  "ext_flag_vs_trigger_mismatches": 0,
+  "files_without_ext_precision_column": []
+ },
+ "G2_moments": {
+  "passed": true,
+  "tolerance_model1": 1e-10,
+  "tolerance_model2": 1e-09,
+  "cases": 72372,
+  "max_rel_model1": 4.0156717457446375e-13,
+  "max_rel_model2": 2.1976802599965594e-12
+ },
+ "G3_binomial_limit": {
+  "passed": true,
+  "tolerance": 1e-12,
+  "distinct_thresholds": 196,
+  "cluster_equal.csv": {
+   "rows": 5184,
+   "max_rel_vs_mpmath": 1.0451133772135795e-13,
+   "max_rel_vs_scipy": 1.0828134546030078e-13,
+   "rows_above_tolerance": 0,
+   "worst": "n=2000 p=0.95 alpha=0.025 W=75 B=127"
+  },
+  "cluster_remedy.csv.gz": {
+   "rows": 28296,
+   "max_rel_vs_mpmath": 1.0362417906791377e-13,
+   "max_rel_vs_scipy": 1.0824484850334113e-13,
+   "rows_above_tolerance": 0,
+   "worst": "n=2000 p=0.95 alpha=0.025 W=79 B=122"
+  },
+  "cluster_remedy2.csv.gz": {
+   "rows": 9072,
+   "max_rel_vs_mpmath": 1.0362417906791377e-13,
+   "max_rel_vs_scipy": 1.0824484850334113e-13,
+   "rows_above_tolerance": 0,
+   "worst": "n=2000 p=0.95 alpha=0.025 W=80 B=122"
+  },
+  "c_rows_D1_m1": 3888,
+  "c_errors_above_alpha": 0,
+  "c_max_ratio": 0.9932927123160548
+ },
+ "G4_thresholds": {
+  "passed": true,
+  "thresholds": 580566,
+  "W_not_below_B": 0,
+  "inconsistent_duplicates": 0,
+  "recheck": {
+   "cluster_thresholds.csv.gz": {
+    "sampled": 2000,
+    "W_mismatches": 0,
+    "B_mismatches": 0
+   },
+   "cluster_remedy2.csv.gz": {
+    "sampled": 2000,
+    "W_mismatches": 0,
+    "B_mismatches": 0
+   }
+  }
+ },
+ "G5_convergence": {
+  "passed": true,
+  "not_converged": {
+   "equal": 0,
+   "narms": 0,
+   "offgrid": 0,
+   "monotonicity": 0,
+   "pmfchecks": 0
+  },
+  "max_nodes": 16384
+ },
+ "G6_worst_case": {
+  "passed": true,
+  "curves": 6336,
+  "violations": 0
+ },
+ "G7_monte_carlo": {
+  "passed": true,
+  "comparisons": 600,
+  "beyond_4_se": 0,
+  "max_abs_z": 3.149168846006944,
+  "stored_z_max_diff": 0.0,
+  "passed_flags_false": 0,
+  "exact_vs_grid_rows": {
+   "equal_matched": 256,
+   "equal_max_rel": 0.0,
+   "narms_matched": 216,
+   "narms_max_rel": 0.0
+  }
+ },
+ "G8_consistency": {
+  "passed": true,
+  "comparisons": {
+   "remedy equal R3": {
+    "rows": 16416,
+    "unmatched": 0,
+    "differing": 0
+   },
+   "remedy equal none (variant)": {
+    "rows": 16416,
+    "unmatched": 0,
+    "differing": 0
+   },
+   "remedy narms R3": {
+    "rows": 192492,
+    "unmatched": 0,
+    "differing": 0
+   },
+   "remedy narms none (variant)": {
+    "rows": 192492,
+    "unmatched": 0,
+    "differing": 0
+   },
+   "remedy2 equal identity a": {
+    "rows": 16416,
+    "unmatched": 0,
+    "differing": 0
+   },
+   "remedy2 narms identity a": {
+    "rows": 192492,
+    "unmatched": 0,
+    "differing": 0
+   },
+   "remedy2 equal identity b": {
+    "rows": 16416,
+    "unmatched": 0,
+    "differing": 0
+   },
+   "remedy2 narms identity b": {
+    "rows": 192492,
+    "unmatched": 0,
+    "differing": 0
+   },
+   "remedy2 equal within error": {
+    "rows": 114912,
+    "matched": 114912,
+    "differing": 0
+   }
+  },
+  "ratio_column_mismatches": 0,
+  "provenance": [
+   [
+    "3.0.0",
+    "789d00e4d5bb3e2ea72cdbb1f9ce59f129891094ee4b2dc0435dbc4f831914b6"
+   ]
+  ]
+ },
+ "G9_recorded_and_paper": {
+  "passed": true,
+  "recorded": {
+   "V0": true,
+   "V1": true,
+   "V2": true,
+   "V3": true,
+   "V4": true,
+   "V5": true,
+   "V6": true,
+   "V7": true,
+   "V8": true,
+   "V9": true
+  },
+  "V1_max_abs_sum_dev_stored": 9.992007221626409e-14,
+  "V9": {
+   "estimate": {
+    "rho": 0.03059313899758281,
+    "changed": 473,
+    "reversals": 0,
+    "within_lost": 387,
+    "above_lost": 86,
+    "paper": {
+     "changed": 473,
+     "reversals": 0,
+     "within_lost": 387,
+     "above_lost": 86
+    },
+    "match": true,
+    "primary_decisions_identical": true
+   },
+   "upper95": {
+    "rho": 0.03315624160812694,
+    "changed": 507,
+    "reversals": 0,
+    "within_lost": 407,
+    "above_lost": 100,
+    "paper": {
+     "changed": 507,
+     "reversals": 0,
+     "within_lost": 407,
+     "above_lost": 100
+    },
+    "match": true,
+    "primary_decisions_identical": true
+   },
+   "passed": true,
+   "above_slope": 1.2
+  },
+  "V10": {
+   "passed": true,
+   "panel_mic": "3.1.0",
+   "above_slope": 1.2,
+   "rows_family_b_slope": 404472,
+   "sampled": 5000,
+   "seed": 20261207,
+   "B_mismatches": 0,
+   "D_above_mismatches": 0,
+   "distinct_thresholds": 3814,
+   "D_max": 500.95000000000005,
+   "n_max": 10000
+  }
+ },
+ "all_passed": true
+}

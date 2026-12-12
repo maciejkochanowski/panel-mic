@@ -1,0 +1,91 @@
+{
+ "panel_mic_version": "3.1.0",
+ "narms": {
+  "0.025": {
+   "groups": 5347,
+   "decisions_compared": 16041,
+   "differences": 0,
+   "paper_column_differences": 0,
+   "panels_extended_below_registry_L": 6,
+   "sample_and_interval_groups_compared": 4856,
+   "sample_and_interval_differences": 0
+  },
+  "0.05": {
+   "groups": 5347,
+   "decisions_compared": 16041,
+   "differences": 0
+  }
+ },
+ "spain": {
+  "0.025": {
+   "groups": 34,
+   "decisions_compared": 102,
+   "differences": 0
+  },
+  "0.05": {
+   "groups": 34,
+   "decisions_compared": 102,
+   "differences": 0
+  }
+ },
+ "table4": {
+  "within": {
+   "panel_mic": "2 mg/L (95% interval 1 to 2 mg/L)",
+   "table4": "2 mg/L (95% interval 1 to 2 mg/L)",
+   "equal": true,
+   "counts": true,
+   "counts_from_data": true
+  },
+  "above": {
+   "panel_mic": ">64 mg/L",
+   "table4": ">64 mg/L",
+   "equal": true,
+   "counts": true,
+   "counts_from_data": true
+  },
+  "unresolved_above_U": {
+   "panel_mic": "not determined: 19 of 161 readings above 16 mg/L",
+   "table4": "not determined: 19 of 161 readings above 16 mg/L",
+   "equal": true,
+   "counts": true,
+   "counts_from_data": true
+  },
+  "too_few": {
+   "panel_mic": "8 mg/L for the 33 isolates tested; population MIC90 not determined (36 isolates needed)",
+   "table4": "8 mg/L for the 33 isolates tested; population MIC90 not determined (36 isolates needed)",
+   "equal": true,
+   "counts": true,
+   "counts_from_data": true
+  },
+  "unclear": {
+   "panel_mic": "within only after the unclear readings are resolved",
+   "table4": "within only after the unclear readings are resolved",
+   "equal": true,
+   "counts": true
+  }
+ },
+ "page_phrases": {
+  "count_triples": 43290,
+  "cases_compared": 259740,
+  "differences": 0,
+  "thresholds_compared": 60000,
+  "threshold_differences": 0
+ },
+ "design_effect": {
+  "narms_mic90_decisions": 10694,
+  "differences_from_robustness_analysis": 0,
+  "page_design_effects": [
+   1.2,
+   1.65,
+   2,
+   3.69,
+   7.5,
+   25,
+   100
+  ],
+  "page_thresholds_compared": 420000,
+  "page_threshold_differences": 0,
+  "page_phrase_cases": 4000,
+  "page_phrase_differences": 0
+ }
+}
