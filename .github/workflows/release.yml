@@ -63,8 +63,9 @@ jobs:
           python -m pip install build
           python -m build
           (cd dist && sha256sum "panel_mic-$VERSION.tar.gz" "panel_mic-$VERSION-py3-none-any.whl" | tee SHA256SUMS.txt)
-          mkdir source
-          git archive --format=zip --prefix="panel-mic-$VERSION/" --output="source/panel-mic-$VERSION-source.zip" HEAD
+          # outside the checkout: the tests compare SOURCE_MANIFEST.json with the files git sees there
+          mkdir "$RUNNER_TEMP/source"
+          git archive --format=zip --prefix="panel-mic-$VERSION/" --output="$RUNNER_TEMP/source/panel-mic-$VERSION-source.zip" HEAD
       - name: Test the wheel, not the source folder
         run: |
           python -m pip install "dist/panel_mic-$VERSION-py3-none-any.whl[dev,excel]"
@@ -78,7 +79,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: source
-          path: source/
+          path: ${{ runner.temp }}/source/
           retention-days: 30
 
   docker:

@@ -3,7 +3,7 @@
   "scope": "local source release, not public repository receipt",
   "sha256": {
     ".gitattributes": "487af0a3be88e9d25cb4d9b009885d38b2242438b972376054790d93323e188c",
-    ".github/workflows/release.yml": "a2dbeafb6eb35c6fffeab331ed787970cedbc2bfe01c59ae2450a3997a81e341",
+    ".github/workflows/release.yml": "7b9ebabb3c448c5358c785e73d5c2c027f53a75619e4f3a14844bcbfae143578",
     ".github/workflows/tests.yml": "a5d7137496bc336565aded3a2610a0322dae03714597c6323a663a78b99e97d5",
     ".zenodo.json": "b781fdee44105ba437a7b1ceb737c33f54334d7893c3085bca9232de64542914",
     "CHANGELOG.md": "eb5e729f746e18a02ae82ae5793689422fa476e99ebbf9e0cc9ceb19d5743630",
