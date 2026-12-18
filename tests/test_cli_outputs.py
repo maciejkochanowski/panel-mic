@@ -644,3 +644,34 @@ def test_output_is_utf8_on_a_stream_with_another_encoding(monkeypatch):
     out.flush()
     assert out.encoding.lower().replace('-', '') == 'utf8'
     assert '≤' in out.buffer.getvalue().decode('utf-8')
+
+
+def test_line_ends_in_workbook_cells_are_written_as_lf_with_or_without_lxml():
+    # openpyxl writes a CR as it is without lxml and as &#13; with lxml; readers keep only the second as a CR
+    import zipfile
+    from openpyxl import load_workbook
+    from panel_mic import panel_table
+    book = outputs.workbook()
+    outputs._put(book.active, 1, 1, 'E. coli\r\nO157 farm\rA shop\nB')
+    buffer = io.BytesIO()
+    book.save(buffer)
+    template = panel_table.template_bytes([('P\r\n1', 'TET', 48), ('P\r2', 'CIP', 12)], 'xlsx')
+    for data in (buffer.getvalue(), template):
+        with zipfile.ZipFile(io.BytesIO(data)) as z:
+            xml = b''.join(z.read(n) for n in z.namelist() if n.startswith('xl/worksheets/') or n == 'xl/sharedStrings.xml')
+        assert b'\r' not in xml and b'&#13;' not in xml
+    assert load_workbook(io.BytesIO(buffer.getvalue())).active['A1'].value == 'E. coli\nO157 farm\nA shop\nB'
+    cells = [c.value for row in load_workbook(io.BytesIO(template)).active.iter_rows(min_row=2) for c in row[:1]]
+    assert cells == ['P\n1', 'P\n2']
+
+
+def test_openpyxl_uses_the_standard_library_after_panel_mic(tmp_path):
+    # with lxml, openpyxl refuses workbooks that the page and the standard library read; in a new process, as the
+    # command line runs, importing panel_mic first makes openpyxl use the standard library
+    import os
+    import subprocess
+    env = {k: v for k, v in os.environ.items() if k != 'OPENPYXL_LXML'}
+    env['PYTHONPATH'] = os.pathsep.join([str(Path(__file__).resolve().parents[1] / 'src')] + ([env['PYTHONPATH']] if env.get('PYTHONPATH') else []))
+    code = 'import panel_mic, openpyxl; print(openpyxl.LXML)'
+    out = subprocess.run([sys.executable, '-c', code], env=env, cwd=tmp_path, capture_output=True, text=True)
+    assert out.returncode == 0 and out.stdout.strip() == 'False', out.stderr

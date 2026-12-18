@@ -9,6 +9,6 @@
       "affiliation": "Department of Bacteriology and Bacterial Animal Diseases, National Veterinary Research Institute, Puławy, Poland"
     }
   ],
-  "license": "MIT",
+  "license": "mit",
   "keywords": ["minimum inhibitory concentration", "MIC90", "antimicrobial susceptibility testing", "dilution panel", "exact binomial limits"]
 }

@@ -11,11 +11,13 @@
 Python 3.11 to 3.13:
 
 ```sh
-python -m pip install "panel-mic[excel] @ git+https://github.com/maciejkochanowski/panel-mic"
+python -m pip install "panel-mic[excel]"
 panel-mic --version
 ```
 
-Or install a released wheel: `python -m pip install "panel_mic-3.1.1-py3-none-any.whl[excel]"`. The only required dependency is SciPy; `[excel]` adds openpyxl for `.xlsx` files. `python -m panel_mic` works in place of `panel-mic`.
+The only required dependency is SciPy; `[excel]` adds openpyxl for `.xlsx` files. `python -m panel_mic` works in place of `panel-mic`. The code on GitHub installs with `python -m pip install "panel-mic[excel] @ git+https://github.com/maciejkochanowski/panel-mic"`.
+
+Each release is archived on Zenodo (doi:10.5281/zenodo.24989737) with its source, the wheel, the source distribution and a Docker image for linux/amd64 and linux/arm64. The image fixes Python and every library to the versions the release was tested with, so it gives the same results whatever happens to these libraries later; `docker/README.md` explains how to load and run it.
 
 ## Quick start
 

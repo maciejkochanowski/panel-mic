@@ -196,18 +196,18 @@ The command line reads the same tables as the page and writes the same report. U
 You need Python 3.11, 3.12 or 3.13. On Linux or macOS:
 
 ```
-python3 -m pip install "panel-mic[excel] @ git+https://github.com/maciejkochanowski/panel-mic"
+python3 -m pip install "panel-mic[excel]"
 panel-mic --version
 ```
 
 On Windows, install Python from <https://www.python.org/downloads/> and tick **Add python.exe to PATH** in the installer. Then, in PowerShell:
 
 ```powershell
-py -m pip install "panel-mic[excel] @ git+https://github.com/maciejkochanowski/panel-mic"
+py -m pip install "panel-mic[excel]"
 py -m panel_mic --version
 ```
 
-Installing from GitHub needs Git. Without it, download `panel_mic-3.1.1-py3-none-any.whl` from the release page and run `py -m pip install "panel_mic-3.1.1-py3-none-any.whl[excel]"`. The `[excel]` part adds support for `.xlsx` files. If the shell cannot find `panel-mic`, type `python -m panel_mic` instead (`py -m panel_mic` on Windows).
+The `[excel]` part adds support for `.xlsx` files. Without an internet connection, install the wheel `panel_mic-3.1.1-py3-none-any.whl` from the release page or from Zenodo: `py -m pip install "panel_mic-3.1.1-py3-none-any.whl[excel]"` (SciPy, and openpyxl for `[excel]`, must then be installed already). The Docker image of the release runs Panel-MIC without installing Python; `docker/README.md` of the source explains it. If the shell cannot find `panel-mic`, type `python -m panel_mic` instead (`py -m panel_mic` on Windows).
 
 ### Try the examples
 
