@@ -9,10 +9,11 @@ over HTTPS (plain HTTP only to this computer, for the tests); requests that are 
 token goes nowhere else. It needs the scopes deposit:write and deposit:actions.
 
 check reads the deposition ID (any published version of the record), confirms that its concept DOI is the DOI
-that CITATION.cff cites, and names the latest version. publish then creates a new version from the latest one
-(Zenodo copies the files and the metadata of the previous version into the draft), removes the copied files,
+that CITATION.cff cites, and finds the latest version (its public address .../versions/latest, read without the
+token). publish then creates a new version from the latest one, removes any files Zenodo copied into the draft,
 uploads FILE ..., compares the MD5 and size that Zenodo reports for each with the local file, sets the metadata
-(.zenodo.json with the version, the date, open access and a link to the tag), checks that the draft holds exactly
+(those of the previous version in Zenodo's own terms, with the title, creators, keywords and description of
+.zenodo.json, the version, the date, open access and a link to the tag), checks that the draft holds exactly
 these files, and publishes it. Nothing is published if any step fails; a failed run leaves at most an unpublished
 draft, which the next run takes over. Uses the Zenodo deposit API (https://developers.zenodo.org/) and the
 standard library only.
@@ -85,6 +86,21 @@ class Client:
             raise ZenodoError(f'{method} {_path(url)} gave HTTP {status}: {text[:2000]}')
         return json.loads(text) if text.strip() else None
 
+    def public_get(self, url):
+        """GET a public address of the API without the token; redirects are followed (nothing secret is sent),
+        and the answer must come from the same host."""
+        if urllib.parse.urlsplit(url).netloc != self.host:
+            raise ZenodoError(f'Zenodo gave an address on another host: {url}')
+        req = urllib.request.Request(url, headers={'Accept': 'application/json'})
+        try:
+            with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
+                final, text = resp.geturl(), resp.read().decode('utf-8', 'replace')
+        except urllib.error.HTTPError as e:
+            raise ZenodoError(f'GET {_path(url)} gave HTTP {e.code}: {e.read().decode("utf-8", "replace")[:2000]}')
+        if urllib.parse.urlsplit(final).netloc != self.host:
+            raise ZenodoError(f'GET {_path(url)} ended on another host')
+        return json.loads(text)
+
 
 def citation_doi(path):
     with open(path, encoding='utf-8') as f:
@@ -108,19 +124,30 @@ def latest_version(client, record, doi):
     if dep.get('conceptdoi') != doi:
         raise ZenodoError(f'deposition {record} belongs to the concept DOI {dep.get("conceptdoi")}, '
                           f'not to {doi} of CITATION.cff')
-    latest = dep.get('links', {}).get('latest', '')
-    latest_id = latest.rstrip('/').rsplit('/', 1)[-1]
-    if not latest_id.isdigit():
+    latest = dep.get('links', {}).get('latest')
+    if not latest:
         raise ZenodoError(f'deposition {record} names no latest version')
+    # .../api/records/ID/versions/latest redirects to the record of the latest version
+    rec = client.public_get(latest)
+    latest_id = str(rec.get('id', ''))
+    if not latest_id.isdigit() or str(rec.get('conceptrecid')) != str(dep.get('conceptrecid')):
+        raise ZenodoError(f'the latest version of deposition {record} could not be found')
     return latest_id
 
 
-def metadata(path, version, date, tag_url, files):
+def metadata(path, version, date, tag_url, files, previous=None):
+    """The metadata of the new version: those Zenodo holds for the previous version, in its own terms (such as
+    its license identifier), without the DOI and the access conditions of that version, with the title, creators,
+    keywords and description of .zenodo.json and the version, date, open access and link to the tag."""
     with open(path, encoding='utf-8') as f:
-        meta = json.load(f)
+        own = json.load(f)
+    drop = ('doi', 'prereserve_doi', 'access_conditions', 'embargo_date', 'related_identifiers', 'description')
+    meta = {k: v for k, v in (previous or {}).items() if k not in drop}
+    meta.update({k: own[k] for k in ('title', 'upload_type', 'creators', 'keywords') if k in own})
+    meta['license'] = meta.get('license') or own['license']
     names = ''.join(f'<li>{html.escape(os.path.basename(p))}</li>' for p in files)
     meta['description'] = (
-        f'<p>{html.escape(meta["description"])}</p>'
+        f'<p>{html.escape(own["description"])}</p>'
         f'<p>Version {html.escape(version)}. The source code of the tag, the wheel and the source distribution '
         '(the same files as on PyPI), and the Docker image for linux/amd64 and linux/arm64, which runs Panel-MIC '
         'with Python, NumPy, SciPy and openpyxl fixed to the versions it was tested with, so that it gives the same '
@@ -129,7 +156,6 @@ def metadata(path, version, date, tag_url, files):
     meta['version'] = version
     meta['publication_date'] = date
     meta['access_right'] = 'open'
-    meta['license'] = meta['license'].lower()
     meta['related_identifiers'] = [{'identifier': tag_url, 'relation': 'isSupplementTo'}]
     return meta
 
@@ -141,18 +167,18 @@ def publish(client, record, doi, meta_path, version, date, tag_url, files):
     names = [os.path.basename(p) for p in files]
     if len(set(names)) != len(names):
         raise ZenodoError('two files have the same name')
-    meta = metadata(meta_path, version, date, tag_url, files)
     latest_id = latest_version(client, record, doi)
     latest = client.request('GET', f'/deposit/depositions/{latest_id}')
     if latest.get('metadata', {}).get('version') == version:
         raise ZenodoError(f'the latest published version {latest_id} is already version {version}')
+    meta = metadata(meta_path, version, date, tag_url, files, latest.get('metadata'))
     made = client.request('POST', f'/deposit/depositions/{latest_id}/actions/newversion', expect=(200, 201))
     draft_url = made.get('links', {}).get('latest_draft')
-    if not draft_url or draft_url.rstrip('/') == made.get('links', {}).get('self', '').rstrip('/'):
+    if not draft_url:
         raise ZenodoError('Zenodo gave no new draft')
     draft = client.request('GET', draft_url)
-    if draft.get('submitted'):
-        raise ZenodoError(f'the draft {draft.get("id")} is already published')
+    if draft.get('submitted') or str(draft.get('id')) == latest_id:
+        raise ZenodoError(f'Zenodo gave no new draft (it named {draft.get("id")})')
     draft_id = draft['id']
     for f in client.request('GET', f'/deposit/depositions/{draft_id}/files') or []:
         client.request('DELETE', f'/deposit/depositions/{draft_id}/files/{f["id"]}', expect=(204,))

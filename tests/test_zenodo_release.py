@@ -20,8 +20,8 @@ DOI = '10.5281/zenodo.99'
 
 
 class FakeZenodo:
-    def __init__(self, corrupt=False, redirect=False, latest_version='3.0.0'):
-        self.corrupt, self.redirect, self.latest_version = corrupt, redirect, latest_version
+    def __init__(self, corrupt=False, redirect=False, latest_version='3.0.0', no_draft=False):
+        self.corrupt, self.redirect, self.latest_version, self.no_draft = corrupt, redirect, latest_version, no_draft
         self.requests, self.uploads, self.metadata = [], {}, None
         self.files = [{'id': 'f0', 'filename': 'panel-mic-3.0.0-source.zip'}]
         fake = self
@@ -53,18 +53,30 @@ class FakeZenodo:
         threading.Thread(target=self.server.serve_forever, daemon=True).start()
 
     def answer(self, method, path, body):
+        # The shapes of the answers are those of zenodo.org on 2026-12-18: a published deposition links to
+        # /api/records/ID/versions/latest, which redirects to the record of the latest version.
         api = self.base + '/api'
         dep = '/api/deposit/depositions'
         if self.redirect and method == 'GET' and path == f'{dep}/100':
             return 302, None, [('Location', 'https://elsewhere.example/steal')]
         if method == 'GET' and path in (f'{dep}/100', f'{dep}/101'):
             rid = path.rsplit('/', 1)[1]
-            return 200, {'id': int(rid), 'conceptdoi': DOI, 'submitted': True,
-                         'metadata': {'version': self.latest_version if rid == '101' else '3.0.0'},
-                         'links': {'self': f'{api}/deposit/depositions/{rid}', 'latest': f'{api}/records/101'}}, []
+            return 200, {'id': int(rid), 'conceptrecid': '99', 'conceptdoi': DOI, 'submitted': True, 'state': 'done',
+                         'metadata': {'version': self.latest_version if rid == '101' else '3.0.0',
+                                      'license': 'mit-license', 'language': 'eng', 'access_right': 'restricted',
+                                      'access_conditions': 'On request.', 'doi': f'10.5281/zenodo.{rid}',
+                                      'prereserve_doi': {'doi': f'10.5281/zenodo.{rid}', 'recid': int(rid)},
+                                      'description': 'old words'},
+                         'links': {'self': f'{api}/records/{rid}', 'latest': f'{api}/records/{rid}/versions/latest',
+                                   'latest_draft': f'{api}/deposit/depositions/{rid}'}}, []
+        if method == 'GET' and path in ('/api/records/100/versions/latest', '/api/records/101/versions/latest'):
+            return 302, None, [('Location', f'{api}/records/101')]
+        if method == 'GET' and path == '/api/records/101':
+            return 200, {'id': 101, 'recid': '101', 'conceptrecid': '99'}, []
         if method == 'POST' and path == f'{dep}/101/actions/newversion':
-            return 201, {'id': 101, 'links': {'self': f'{api}/deposit/depositions/101',
-                                              'latest_draft': f'{api}/deposit/depositions/200'}}, []
+            draft = 101 if self.no_draft else 200
+            return 201, {'id': 101, 'links': {'self': f'{api}/records/101',
+                                              'latest_draft': f'{api}/deposit/depositions/{draft}'}}, []
         if method == 'GET' and path == f'{dep}/200':
             return 200, {'id': 200, 'submitted': False, 'links': {'bucket': f'{api}/files/bucket-1'}}, []
         if method == 'GET' and path == f'{dep}/200/files':
@@ -127,7 +139,9 @@ def test_check_names_the_latest_version(files, monkeypatch, capsys):
     finally:
         fake.close()
     assert 'the latest version is 101' in capsys.readouterr().out
-    assert [(m, p) for m, p, _ in fake.requests] == [('GET', '/api/deposit/depositions/100')]
+    assert [(m, p) for m, p, _ in fake.requests] == [('GET', '/api/deposit/depositions/100'),
+                                                     ('GET', '/api/records/100/versions/latest'),
+                                                     ('GET', '/api/records/101')]
 
 
 def test_publish_makes_the_next_version_with_exactly_these_files(files, monkeypatch, capsys):
@@ -140,20 +154,24 @@ def test_publish_makes_the_next_version_with_exactly_these_files(files, monkeypa
     out = capsys.readouterr()
     calls = [(m, p) for m, p, _ in fake.requests]
     dep = '/api/deposit/depositions'
-    assert calls[:5] == [('GET', f'{dep}/100'), ('GET', f'{dep}/101'), ('POST', f'{dep}/101/actions/newversion'),
-                         ('GET', f'{dep}/200'), ('GET', f'{dep}/200/files')]
-    assert calls[5] == ('DELETE', f'{dep}/200/files/f0')
+    assert calls[:7] == [('GET', f'{dep}/100'), ('GET', '/api/records/100/versions/latest'), ('GET', '/api/records/101'),
+                         ('GET', f'{dep}/101'), ('POST', f'{dep}/101/actions/newversion'), ('GET', f'{dep}/200'),
+                         ('GET', f'{dep}/200/files')]
+    assert calls[7] == ('DELETE', f'{dep}/200/files/f0')
     assert calls[-1] == ('POST', f'{dep}/200/actions/publish')
     assert {Path(p).name: Path(p).read_bytes() for p in paths} == fake.uploads
     assert sorted(f['filename'] for f in fake.files) == sorted(Path(p).name for p in paths)
     meta = fake.metadata
     assert meta['version'] == '3.1.1' and meta['publication_date'] == '2026-12-18'
-    assert meta['access_right'] == 'open' and 'access_conditions' not in meta and meta['license'] == 'mit'
+    assert meta['access_right'] == 'open' and 'access_conditions' not in meta
+    assert meta['license'] == 'mit-license' and meta['language'] == 'eng'
+    assert 'doi' not in meta and 'prereserve_doi' not in meta
     assert meta['related_identifiers'] == [{'identifier': 'https://github.com/maciejkochanowski/panel-mic/tree/v3.1.1',
                                             'relation': 'isSupplementTo'}]
     assert meta['description'].startswith('<p>Counting rule &lt;MIC90&gt;.</p><p>Version 3.1.1.')
     assert '<li>panel-mic_3.1.1_docker_linux-amd64.tar.gz</li>' in meta['description']
-    assert all(auth == f'Bearer {TOKEN}' for _, _, auth in fake.requests)
+    assert all(auth == f'Bearer {TOKEN}' for _, p, auth in fake.requests if not p.startswith('/api/records/'))
+    assert all(auth is None for _, p, auth in fake.requests if p.startswith('/api/records/'))
     assert all(TOKEN not in p for _, p, _ in fake.requests)
     assert TOKEN not in out.out + out.err
     assert 'doi:10.5281/zenodo.200' in out.out
@@ -189,6 +207,17 @@ def test_another_record_or_an_existing_version_is_refused(files, monkeypatch, ca
         fake.close()
     assert 'already version 3.1.1' in capsys.readouterr().err
     assert not any(m == 'POST' for m, _, _ in fake.requests)
+
+
+def test_no_new_draft_stops_before_any_upload(files, monkeypatch, capsys):
+    tmp, paths = files
+    fake = FakeZenodo(no_draft=True)
+    try:
+        assert run(fake, tmp, 'publish', publish_args(tmp, paths), monkeypatch) == 1
+    finally:
+        fake.close()
+    assert 'Zenodo gave no new draft' in capsys.readouterr().err
+    assert not fake.uploads and not any(m in ('PUT', 'DELETE') for m, _, _ in fake.requests)
 
 
 def test_a_redirect_is_refused_and_the_token_goes_nowhere_else(files, monkeypatch, capsys):

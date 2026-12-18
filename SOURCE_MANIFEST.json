@@ -182,12 +182,12 @@
     "tests/test_table_input_paths.py": "105dd16a7ad516dea16feaa1345935b18bf6b913182fa2bb94d7310f9d7f6b3f",
     "tests/test_wording.py": "08c36408f1b461b71cd957bf6b3d32ed973557affc8b9bfe341f3f9f1a661bee",
     "tests/test_wording_paths.py": "97d9dee7ef5e57fc5f14161300d9434c6238674a348030061ab35f26763301a8",
-    "tests/test_zenodo_release.py": "f81e80d6c8f620ef3f154bcef96fa1abeb56b42073a7ec8e0257b7b2598dd7c2",
+    "tests/test_zenodo_release.py": "7819c80476e866218cb0e300185f17393e61192f53444a6c7f9bd4f1cdcb5185",
     "tools/build_page.py": "629b5233b6e880aeb884dc823b884ae68adc28ad39d62a28865697cdfae5ba20",
     "tools/guide_images.py": "edbbe00f33f05db581b291a730863b622f27f637ad27c343483e5cc80b270b7b",
     "tools/make_notation_cases.py": "e6ee10060431ec310f1e618904ebfb25e877da27d2f89cdacf324fd6350714ed",
     "tools/make_source_manifest.py": "4c26ebb3d5479ba912b007e8264b306140505846e74f5e606bf6014781de1c01",
     "tools/make_validation.py": "1c782cf1ce77ce46518a31874cb755e64272e892028734be9642cd5bd1e9ca83",
-    "tools/zenodo_release.py": "6cda9f84662e2747cba9b664bb1e68b78571da1710af12d934a0a51311d12417"
+    "tools/zenodo_release.py": "9347798561a91184028f5d84540b308bcc5ddd7a7265c596a7c69789a374868c"
   }
 }
