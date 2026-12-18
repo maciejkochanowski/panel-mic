@@ -13,7 +13,8 @@ To reproduce: panel-mic analyse examples/lab/ambiguous_readings.csv --panels
   examples/lab/ambiguous_panels.json --isolate-column isolate --by source
   --independent-isolates
 Software: Panel-MIC {VERSION}; the rule and its thresholds are those of version
-  3.0.0, and the lines marked Version 3.0.0 wording repeat its words.
+  3.0.0, and the lines marked Table 4 wording give the words of Table 4 of the
+  article.
 
 ==============================================================================
 1 SUMMARY
@@ -62,8 +63,8 @@ Missing readings: 1, not counted in n. Reading them adds them to n.
   MIC90  not determined
     Sample value of the 4 isolates tested: >4 mg/L (n = 4, A = 1, M = 1); not
       the population MIC90.
-    Version 3.0.0 wording: >4 mg/L for the 4 isolates tested; population MIC90
-      not determined (70 isolates needed)
+    Table 4 wording: >4 mg/L for the 4 isolates tested; population MIC90 not
+      determined (70 isolates needed)
     Decision: unresolved (too few isolates). 1 of 4 readings is above 4 mg/L,
       and at least 3 are needed to place MIC90 above the panel; 4 isolates are
       too few to place it within the panel, whatever they read.
@@ -78,13 +79,13 @@ Missing readings: 1, not counted in n. Reading them adds them to n.
       with 70 isolates in all, all of the 66 new ones at or below 4 mg/L. Or
       report MIC90 for a larger group, for example several years together. A
       wider panel cannot help.
-    Version 3.0.0 wording: test at least 66 more isolates (enough only if all
-      of them read at or below U); a wider panel cannot help
+    Table 4 wording: test at least 66 more isolates (enough only if all of
+      them read at or below U); a wider panel cannot help
   P95  not determined
     Sample value of the 4 isolates tested: >4 mg/L (n = 4, A = 1, M = 1); not
       the population P95.
-    Version 3.0.0 wording: >4 mg/L for the 4 isolates tested; population P95
-      not determined (142 isolates needed)
+    Table 4 wording: >4 mg/L for the 4 isolates tested; population P95 not
+      determined (142 isolates needed)
     Decision: unresolved (too few isolates). 1 of 4 readings is above 4 mg/L,
       and at least 2 are needed to place P95 above the panel; 4 isolates are
       too few to place it within the panel, whatever they read.
@@ -99,13 +100,13 @@ Missing readings: 1, not counted in n. Reading them adds them to n.
       with 142 isolates in all, all of the 138 new ones at or below 4 mg/L. Or
       report P95 for a larger group, for example several years together. A
       wider panel cannot help.
-    Version 3.0.0 wording: test at least 138 more isolates (enough only if all
-      of them read at or below U); a wider panel cannot help
+    Table 4 wording: test at least 138 more isolates (enough only if all of
+      them read at or below U); a wider panel cannot help
   P99  not determined
     Sample value of the 4 isolates tested: >4 mg/L (n = 4, A = 1, M = 1); not
       the population P99.
-    Version 3.0.0 wording: >4 mg/L for the 4 isolates tested; population P99
-      not determined (720 isolates needed)
+    Table 4 wording: >4 mg/L for the 4 isolates tested; population P99 not
+      determined (720 isolates needed)
     Decision: unresolved (too few isolates). 1 of 4 readings is above 4 mg/L,
       and at least 2 are needed to place P99 above the panel; 4 isolates are
       too few to place it within the panel, whatever they read.
@@ -120,8 +121,8 @@ Missing readings: 1, not counted in n. Reading them adds them to n.
       with 720 isolates in all, all of the 716 new ones at or below 4 mg/L. Or
       report P99 for a larger group, for example several years together. A
       wider panel cannot help.
-    Version 3.0.0 wording: test at least 716 more isolates (enough only if all
-      of them read at or below U); a wider panel cannot help
+    Table 4 wording: test at least 716 more isolates (enough only if all of
+      them read at or below U); a wider panel cannot help
   What not to conclude
     >4 mg/L describes the 4 isolates tested, not the population.
 
@@ -166,8 +167,9 @@ within the panel
      report the sample value with its 95% interval, not U, the top of the
      panel (at the confidence level in Settings).
 above the panel
-     The population percentile lies above U: report >U; only concentrations
-     well above U would give a value (at the confidence level in Settings).
+     The population percentile lies above U: report >U. A panel reaching
+     higher gives a value only if enough of the readings above U read at or
+     below its top (at the confidence level in Settings).
 unresolved: too few isolates
      Too few isolates to place the percentile within the panel, whatever they
      read: even with no reading above U, the share of the population above U

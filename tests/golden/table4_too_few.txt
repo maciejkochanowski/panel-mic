@@ -9,7 +9,8 @@ To reproduce: panel-mic analyse
   examples/json/table4_too_few_narms_2007_CHL.json --percentile 0.9
   --independent-isolates
 Software: Panel-MIC {VERSION}; the rule and its thresholds are those of version
-  3.0.0, and the lines marked Version 3.0.0 wording repeat its words.
+  3.0.0, and the lines marked Table 4 wording give the words of Table 4 of the
+  article.
 
 ==============================================================================
 1 SUMMARY
@@ -50,8 +51,8 @@ Counts as given in the request table4_too_few_narms_2007_CHL.json.
   MIC90  not determined
     Sample value of the 33 isolates tested: 8 mg/L (n = 33, A = 0, M = 0); not
       the population MIC90.
-    Version 3.0.0 wording: 8 mg/L for the 33 isolates tested; population MIC90
-      not determined (36 isolates needed)
+    Table 4 wording: 8 mg/L for the 33 isolates tested; population MIC90 not
+      determined (36 isolates needed)
     Decision: unresolved (too few isolates). 0 of 33 readings are above
       32 mg/L, and at least 8 are needed to place MIC90 above the panel; 33
       isolates are too few to place it within the panel, whatever they read.
@@ -61,8 +62,8 @@ Counts as given in the request table4_too_few_narms_2007_CHL.json.
       at or below 32 mg/L), or report MIC90 for a larger group, for example
       several years together, which then describes that larger population. A
       wider panel cannot help.
-    Version 3.0.0 wording: test at least 3 more isolates (enough only if all
-      of them read at or below U); a wider panel cannot help
+    Table 4 wording: test at least 3 more isolates (enough only if all of them
+      read at or below U); a wider panel cannot help
   What not to conclude
     8 mg/L describes the 33 isolates tested, not the population.
 
@@ -94,8 +95,9 @@ within the panel
      report the sample value with its 95% interval, not U, the top of the
      panel (at the confidence level in Settings).
 above the panel
-     The population percentile lies above U: report >U; only concentrations
-     well above U would give a value (at the confidence level in Settings).
+     The population percentile lies above U: report >U. A panel reaching
+     higher gives a value only if enough of the readings above U read at or
+     below its top (at the confidence level in Settings).
 unresolved: too few isolates
      Too few isolates to place the percentile within the panel, whatever they
      read: even with no reading above U, the share of the population above U

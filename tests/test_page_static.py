@@ -39,19 +39,32 @@ def test_the_recorded_hash_is_that_of_the_released_page():
     assert hashlib.sha256(rule_block(old_page()).encode('utf-8')).hexdigest() == RULE_HASH_3_0_0
 
 
+def without_share_step(block):
+    """The rule block without its stored thresholds and without the next step at an unchanged share (from the end of
+    isolatesForWithin to advice), with the thresholds kept up to NMAX as in 3.0.0."""
+    block = re.sub(r'const THRESHOLDS = \{.*?\};', 'const THRESHOLDS = ...;', block)
+    start = block.index('  return null;\n}\n', block.index('function isolatesForWithin(')) + len('  return null;\n}\n')
+    block = block[:start] + block[block.index('function advice('):]
+    block = block.replace('const NMAX = THRESHOLDS.n_max, NEXT = THRESHOLDS.n_ext;  // thresholds are kept up to NEXT for isolatesAtShare',
+                          'const NMAX = THRESHOLDS.n_max;')
+    return block.replace('NEXT', 'NMAX')
+
+
 def test_rule_block_is_unchanged():
-    """The block holds the stored thresholds, the table, decide, advice and the self-check: byte for byte as in 3.0.0 except the version string."""
-    block = rule_block(PAGE_TEXT)
-    version = thresholds_of(PAGE_TEXT)['panel_mic_version']
-    restored = block.replace(f'"panel_mic_version":"{version}"', '"panel_mic_version":"3.0.0"')
-    assert hashlib.sha256(restored.encode('utf-8')).hexdigest() == RULE_HASH_3_0_0
+    """The block holds the stored thresholds, the table, decide, advice and the self-check: byte for byte as in 3.0.0 except
+    the version string and the correction of 3.1.1, in which isolatesAtShare checks numbers of isolates above NMAX, with
+    thresholds kept up to NEXT (CHANGELOG; the thresholds are compared in test_stored_thresholds_equal_those_of_3_0_0)."""
+    assert hashlib.sha256(rule_block(old_page()).encode('utf-8')).hexdigest() == RULE_HASH_3_0_0
+    assert without_share_step(rule_block(PAGE_TEXT)) == without_share_step(rule_block(old_page()))
 
 
 def test_stored_thresholds_equal_those_of_3_0_0():
+    """Up to n = 5,000 the stored thresholds are those of 3.0.0; 3.1.1 stores them up to 15,000 for isolatesAtShare."""
     new, old = thresholds_of(PAGE_TEXT), thresholds_of(old_page())
     assert old['panel_mic_version'] == '3.0.0'
-    assert new['n_max'] == old['n_max'] == 5000
-    assert new['series'] == old['series']
+    assert new['n_max'] == old['n_max'] == 5000 and new['n_ext'] == 15000
+    assert {key: dict(s, w_steps=[n for n in s['w_steps'] if n <= 5000], b_steps=[n for n in s['b_steps'] if n <= 5000])
+            for key, s in new['series'].items()} == old['series']
     assert re.search(r'const TABLE2 = (\{.*?\});', PAGE_TEXT).group(1) == re.search(r'const TABLE2 = (\{.*?\});', old_page()).group(1)
 
 

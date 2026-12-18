@@ -11,7 +11,8 @@ Isolates: declared independent and representative; Panel-MIC cannot check this
 To reproduce: panel-mic analyse tests/golden/inputs/othernames.csv --panels
   examples/lab/narms_batch_demo_panels.json --independent-isolates
 Software: Panel-MIC {VERSION}; the rule and its thresholds are those of version
-  3.0.0, and the lines marked Version 3.0.0 wording repeat its words.
+  3.0.0, and the lines marked Table 4 wording give the words of Table 4 of the
+  article.
 
 ==============================================================================
 1 SUMMARY
@@ -73,8 +74,9 @@ within the panel
      report the sample value with its 95% interval, not U, the top of the
      panel (at the confidence level in Settings).
 above the panel
-     The population percentile lies above U: report >U; only concentrations
-     well above U would give a value (at the confidence level in Settings).
+     The population percentile lies above U: report >U. A panel reaching
+     higher gives a value only if enough of the readings above U read at or
+     below its top (at the confidence level in Settings).
 unresolved: too few isolates
      Too few isolates to place the percentile within the panel, whatever they
      read: even with no reading above U, the share of the population above U

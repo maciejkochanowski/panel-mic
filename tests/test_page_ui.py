@@ -416,7 +416,7 @@ def test_a_workbook_with_a_panels_sheet_fills_the_concentrations(page, tmp_path,
 def test_the_counts_sections_give_the_value_the_rank_recipe_and_the_short_action(page):
     """Counts of one group (n = 161, A = 6, M = 0, U = 16): the within cell names the top of the panel, the report cell
     the ranks of the sample MIC90 and its interval (145th, 137th, 153rd), the next step the short action of the report
-    with the 3.0.0 sentence under In full; counts of many groups: the Table 4 groups with their short actions."""
+    with the Table 4 sentence under it; counts of many groups: the Table 4 groups with their short actions."""
     shared = json.loads(page.inner_text('#shared'))
     page.fill('#n', '161')
     page.fill('#a', '6')
@@ -426,7 +426,7 @@ def test_the_counts_sections_give_the_value_the_rank_recipe_and_the_short_action
     text = page.inner_text('#single')
     assert '145th' in text and '137th' in text and '153rd' in text
     assert 'None needed: report >16' in text
-    assert shared['REPORT_TEMPLATES']['pct.label.full'] + ': only concentrations well above 16 mg/L would locate it' in text
+    assert shared['REPORT_TEMPLATES']['pct.label.full'] + ': no panel can place P99 within it with fewer than 368 isolates' in text
     assert page.locator('#single .sw.within').count() == 1
     page.click('#example')
     many = page.inner_text('#many')

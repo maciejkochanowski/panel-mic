@@ -181,7 +181,7 @@ dl.pm-terms dd{margin:0 0 0.2mm}
 <tr><th scope="row">Settings</th><td>two-sided 95% confidence; design effect 1.65; MIC90</td></tr>
 <tr><th scope="row">Isolates</th><td>declared representative; clustering allowed for by design effect 1.65; Panel-MIC cannot check this</td></tr>
 <tr><th scope="row">To reproduce</th><td>panel-mic analyse examples/json/table4_within_spain_2016_STR.json --percentile 0.9 --design-effect 1.65 --independent-isolates</td></tr>
-<tr><th scope="row">Software</th><td>Panel-MIC {VERSION}; the rule and its thresholds are those of version 3.0.0, and the lines marked Version 3.0.0 wording repeat its words.</td></tr>
+<tr><th scope="row">Software</th><td>Panel-MIC {VERSION}; the rule and its thresholds are those of version 3.0.0, and the lines marked Table 4 wording give the words of Table 4 of the article.</td></tr>
 </table></header>
 <section><h2>1 Summary</h2><p class="pm-sentence">1 group, given as counts in the request.</p>
 <h3>MIC90 for the report</h3><table class="pm-t pm-lead"><colgroup><col class="pm-l-num"><col class="pm-l-group"><col class="pm-l-tested"><col class="pm-l-n"><col class="pm-l-a"><col class="pm-l-m"><col class="pm-l-value"><col class="pm-l-interval"><col></colgroup><thead><tr>
@@ -235,7 +235,7 @@ dl.pm-terms dd{margin:0 0 0.2mm}
 <dt>M</dt><dd>Readings unclear at U, which may lie on either side of it: growth in the top well with a skipped well below it, trailing or hazy growth at U, readers or methods that disagree, or a result recorded as ≥U or as above a concentration lower than U. After a re-read or retest, replace the old reading in its row; do not add a row (the first row of an isolate is the one counted).</dd>
 <dt>population</dt><dd>All isolates of this species from the source, region and period that the sample stands for (for example all Salmonella from broiler flocks of the country in 2026), not only the isolates tested.</dd>
 <dt>within the panel</dt><dd>The population percentile lies at or below U, so the panel can locate it: report the sample value with its 95% interval, not U, the top of the panel (at the confidence level in Settings).</dd>
-<dt>above the panel</dt><dd>The population percentile lies above U: report &gt;U; only concentrations well above U would give a value (at the confidence level in Settings).</dd>
+<dt>above the panel</dt><dd>The population percentile lies above U: report &gt;U. A panel reaching higher gives a value only if enough of the readings above U read at or below its top (at the confidence level in Settings).</dd>
 <dt>unresolved: too few isolates</dt><dd>Too few isolates to place the percentile within the panel, whatever they read: even with no reading above U, the share of the population above U could still be more than 10% for MIC90. Within the panel needs at least 58 isolates for MIC90 at 95% confidence and design effect 1.65. Report not determined; more isolates, or a larger group such as several years together, can resolve it, a wider panel cannot.</dd>
 <dt>unresolved: readings above U</dt><dd>Too many readings above or unclear at U for within the panel, too few above U for above it. Report not determined. More isolates or a panel that reaches higher can resolve it; with unclear readings, re-read or retest those isolates first.</dd>
 <dt>sample value</dt><dd>The percentile of the isolates tested: for MIC90 the lowest concentration at or below which at least 90% of the readings lie. It describes the isolates tested; it stands for the population only when the percentile is within the panel.</dd>

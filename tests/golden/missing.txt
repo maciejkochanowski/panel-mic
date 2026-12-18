@@ -12,7 +12,8 @@ Isolates: declared independent and representative; Panel-MIC cannot check this
 To reproduce: panel-mic analyse tests/golden/inputs/missing.csv --panels
   examples/lab/narms_batch_demo_panels.json --independent-isolates
 Software: Panel-MIC {VERSION}; the rule and its thresholds are those of version
-  3.0.0, and the lines marked Version 3.0.0 wording repeat its words.
+  3.0.0, and the lines marked Table 4 wording give the words of Table 4 of the
+  article.
 
 ==============================================================================
 1 SUMMARY
@@ -90,7 +91,7 @@ the panel.
   P95  not determined
     Sample value of the 100 isolates tested: 8 mg/L (n = 100, A = 4, M = 0);
       not the population P95.
-    Version 3.0.0 wording: not determined: 4 of 100 readings above 32 mg/L
+    Table 4 wording: not determined: 4 of 100 readings above 32 mg/L
     Decision: unresolved (readings above U). Too many readings above 32 mg/L
       to place P95 within the panel, too few to place it above.
     Check: with 100 isolates, P95 is within the panel if at most 0 read above
@@ -100,10 +101,10 @@ the panel.
       higher: P95 is within the panel if at least 4 of them read at or below
       its top. At the same share (4.0%), 2,004 isolates in all would place P95
       within the panel.
-    Version 3.0.0 wording: more isolates or a wider panel. A panel reaching
-      higher places P95 within it if at least 4 of the 4 readings above 32
-      mg/L read at or below its highest concentration. At an unchanged share
-      of 4.0%, 2,004 isolates or more would place it within the panel
+    Table 4 wording: more isolates or a wider panel. A panel reaching higher
+      places P95 within it if at least 4 of the 4 readings above 32 mg/L read
+      at or below its highest concentration. At an unchanged share of 4.0%,
+      2,004 isolates or more would place it within the panel
   P99  >32 mg/L
     Decision: above the panel. With 95% confidence the population P99 lies
       above 32 mg/L, the highest concentration tested, so the panel cannot
@@ -111,8 +112,8 @@ the panel.
     Check: with 100 isolates, P99 is above the panel if at least 4 read above
       32 mg/L; 4 did.
     Next step: None needed: report >32 mg/L.
-    Version 3.0.0 wording: only concentrations well above 32 mg/L would locate
-      it
+    Table 4 wording: no panel can place P99 within it with fewer than 368
+      isolates
   What not to conclude
     Write >32 mg/L, not 32 or a higher number.
     P95 is not determined: do not report the sample value 8 mg/L, 32 mg/L or
@@ -140,8 +141,9 @@ above the panel.
     Check: with 31 isolates, MIC90 is above the panel if at least 8 read above
       2 mg/L, P95 if at least 5 and P99 if at least 3; 8 did.
     Next step: None needed: report >2 mg/L.
-    Version 3.0.0 wording: only concentrations well above 2 mg/L would locate
-      it
+    Table 4 wording: no panel can place MIC90 within it with fewer than 36
+      isolates; no panel can place P95 within it with fewer than 72 isolates;
+      no panel can place P99 within it with fewer than 368 isolates
   What not to conclude
     Write >2 mg/L, not 2 or a higher number.
 ------------------------------------------------------------------------------
@@ -168,8 +170,8 @@ and P99: Reading them adds them to n.
   P95  not determined
     Sample value of the 40 isolates tested: 2 mg/L (n = 40, A = 0, M = 0); not
       the population P95.
-    Version 3.0.0 wording: 2 mg/L for the 40 isolates tested; population P95
-      not determined (72 isolates needed)
+    Table 4 wording: 2 mg/L for the 40 isolates tested; population P95 not
+      determined (72 isolates needed)
     Decision: unresolved (too few isolates). 0 of 40 readings are above
       32 mg/L, and at least 6 are needed to place P95 above the panel; 40
       isolates are too few to place it within the panel, whatever they read.
@@ -179,13 +181,13 @@ and P99: Reading them adds them to n.
       at or below 32 mg/L), or report P95 for a larger group, for example
       several years together, which then describes that larger population. A
       wider panel cannot help.
-    Version 3.0.0 wording: test at least 32 more isolates (enough only if all
-      of them read at or below U); a wider panel cannot help
+    Table 4 wording: test at least 32 more isolates (enough only if all of
+      them read at or below U); a wider panel cannot help
   P99  not determined
     Sample value of the 40 isolates tested: 2 mg/L (n = 40, A = 0, M = 0); not
       the population P99.
-    Version 3.0.0 wording: 2 mg/L for the 40 isolates tested; population P99
-      not determined (368 isolates needed)
+    Table 4 wording: 2 mg/L for the 40 isolates tested; population P99 not
+      determined (368 isolates needed)
     Decision: unresolved (too few isolates). 0 of 40 readings are above
       32 mg/L, and at least 3 are needed to place P99 above the panel; 40
       isolates are too few to place it within the panel, whatever they read.
@@ -195,8 +197,8 @@ and P99: Reading them adds them to n.
       read at or below 32 mg/L), or report P99 for a larger group, for example
       several years together, which then describes that larger population. A
       wider panel cannot help.
-    Version 3.0.0 wording: test at least 328 more isolates (enough only if all
-      of them read at or below U); a wider panel cannot help
+    Table 4 wording: test at least 328 more isolates (enough only if all of
+      them read at or below U); a wider panel cannot help
   What not to conclude
     2 mg/L describes the 40 isolates tested, not the population.
     Report MIC90 with its 95% interval, not as 32 mg/L, the top of the panel.
@@ -225,8 +227,8 @@ still change when they are read. P99: Reading them adds them to n.
   P99  not determined
     Sample value of the 200 isolates tested: 8 mg/L (n = 200, A = 0, M = 0);
       not the population P99.
-    Version 3.0.0 wording: 8 mg/L for the 200 isolates tested; population P99
-      not determined (368 isolates needed)
+    Table 4 wording: 8 mg/L for the 200 isolates tested; population P99 not
+      determined (368 isolates needed)
     Decision: unresolved (too few isolates). 0 of 200 readings are above
       32 mg/L, and at least 6 are needed to place P99 above the panel; 200
       isolates are too few to place it within the panel, whatever they read.
@@ -236,8 +238,8 @@ still change when they are read. P99: Reading them adds them to n.
       read at or below 32 mg/L), or report P99 for a larger group, for example
       several years together, which then describes that larger population. A
       wider panel cannot help.
-    Version 3.0.0 wording: test at least 168 more isolates (enough only if all
-      of them read at or below U); a wider panel cannot help
+    Table 4 wording: test at least 168 more isolates (enough only if all of
+      them read at or below U); a wider panel cannot help
   What not to conclude
     8 mg/L describes the 200 isolates tested, not the population.
     Report MIC90 and P95 with its 95% interval, not as 32 mg/L, the top of the
@@ -287,8 +289,9 @@ within the panel
      report the sample value with its 95% interval, not U, the top of the
      panel (at the confidence level in Settings).
 above the panel
-     The population percentile lies above U: report >U; only concentrations
-     well above U would give a value (at the confidence level in Settings).
+     The population percentile lies above U: report >U. A panel reaching
+     higher gives a value only if enough of the readings above U read at or
+     below its top (at the confidence level in Settings).
 unresolved: too few isolates
      Too few isolates to place the percentile within the panel, whatever they
      read: even with no reading above U, the share of the population above U

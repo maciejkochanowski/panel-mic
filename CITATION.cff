@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "Cite the exact software release and the article named in README.md when its final citation is available."
 type: software
 title: "Panel-MIC: deciding whether MIC90, P95 and P99 lie within the dilution panel"
-version: "3.1.0"
-date-released: "2026-12-10"
+version: "3.1.1"
+date-released: "2026-12-14"
 doi: "10.5281/zenodo.24989737"
 repository-code: "https://github.com/maciejkochanowski/panel-mic"
 url: "https://maciejkochanowski.github.io/panel-mic/"

@@ -30,7 +30,9 @@ def counts(n, a, m):
 # Recorded by running the rule script and the function words of the calculator page (docs/index.html, the S1 File)
 # in Node with the paper's check_words.js: case (n, A, M, p, alpha, U[, D]) -> decision, type, report, next step.
 PAGE = [
-    ((161, 119, 0, .9, .025, '64'), ['above the panel', None, '>64 mg/L', 'only concentrations well above 64 mg/L would locate it']),
+    # the two cases above the panel are recorded again from the page of 3.1.1, which words the next step from the counts
+    ((161, 119, 0, .9, .025, '64'), ['above the panel', None, '>64 mg/L', 'a panel reaching higher places MIC90 within it if at '
+     'least 111 of the 119 readings above 64 mg/L read at or below its highest concentration']),
     ((33, 2, 1, .9, .025, '32'), ['unresolved', 'too few isolates',
      'the sample MIC90 for the 33 isolates tested; population MIC90 not determined (85 isolates needed)',
      'test at least 52 more isolates (enough only if all of them read at or below U); a wider panel cannot help']),
@@ -65,7 +67,8 @@ PAGE = [
      'more isolates or a wider panel. A panel reaching higher places P95 within it if at least 28 of the 111 readings above '
      '4 mg/L read at or below its highest concentration. At an unchanged share of 5.5% (limit 5%), more isolates would not '
      'place it within the panel, and 4,847 isolates or more would show it lies above']),
-    ((400, 30, 2, .95, .05, '4'), ['above the panel', None, '>4 mg/L', 'only concentrations well above 4 mg/L would locate it']),
+    ((400, 30, 2, .95, .05, '4'), ['above the panel', None, '>4 mg/L', 'a panel reaching higher places P95 within it if at least 20 '
+     'of the 32 readings above or unclear at 4 mg/L read at or below its highest concentration']),
     ((3000, 40, 0, .99, .025, '1'), ['unresolved', 'readings above U', 'not determined: 40 of 3,000 readings above 1 mg/L',
      'more isolates or a wider panel. A panel reaching higher places P99 within it if at least 21 of the 40 readings above '
      '1 mg/L read at or below its highest concentration. At an unchanged share of 1.3% (limit 1%), more isolates would not '
@@ -120,11 +123,13 @@ PAGE += [
      'or unclear at 4 mg/L read at or below its highest concentration. At an unchanged share of 5.6% above or unclear at '
      '4 mg/L (limit 5%), more isolates would not place it within the panel, and with 5.5% definitely above 4 mg/L, 4,847 '
      'isolates or more would show it lies above']),
+    # 3.1.0 added ", and with 1.3% definitely above 1 mg/L, 5,000 isolates or more would show it lies above": at 13 of
+    # 1,000 the decision holds from 5,000 to 5,023 isolates but fails at 5,024 and other numbers up to 5,384 (corrected
+    # in 3.1.1; recorded again from the page after the correction)
     ((1000, 13, 1, .99, .025, '1'), ['unresolved', 'readings above U', 'not determined: 13 of 1,000 readings above 1 mg/L',
      'more isolates or a wider panel. A panel reaching higher places P99 within it if at least 11 of the 14 readings above '
      'or unclear at 1 mg/L read at or below its highest concentration. At an unchanged share of 1.4% above or unclear at '
-     '1 mg/L (limit 1%), more isolates would not place it within the panel, and with 1.3% definitely above 1 mg/L, 5,000 '
-     'isolates or more would show it lies above']),
+     '1 mg/L (limit 1%), more isolates would not place it within the panel']),
 ]
 
 
@@ -363,20 +368,58 @@ def test_W_and_B_are_the_exact_thresholds(thresholds):
 
 
 def test_isolates_at_share_by_brute_force(thresholds):
-    """The fewest N beyond n such that for every k from N to the limit the share num/n of k readings gives the
-    decision: ceil(num k / n) <= W(k) for 'within', B(k) <= k and floor(num k / n) >= B(k) for 'above'."""
-    limit = 160
+    """The fewest N beyond n, up to the limit, such that the share num/n of k readings gives the decision for every
+    k >= N: ceil(num k / n) <= W(k) for 'within', B(k) <= k and floor(num k / n) >= B(k) for 'above'; None if no N up to
+    the limit does. Every k is checked up to 4,000 isolates (exact thresholds up to 160, the package's above), far beyond
+    the limit of 160."""
+    limit, horizon = 160, 4000
     rng = random.Random(3)
     for (p, al), table in thresholds.items():
+        ext = {k: (_W(k, p, al, 1), _B(k, p, al, 1)) for k in range(161, horizon + 1)}
         for _ in range(150):
             n = rng.randint(1, 100)
             num = rng.randint(0, n)
             for side in ('within', 'above'):
                 def ok(k):
-                    w, b = table[k]
+                    w, b = table[k] if k <= 160 else ext[k]
                     return -(-num * k // n) <= w if side == 'within' else (b <= k and num * k // n >= b)
-                valid = [N for N in range(n + 1, limit + 1) if all(ok(k) for k in range(N, limit + 1))]
-                assert _isolates_at_share(n, num, p, al, 1, side, limit) == (min(valid) if valid else None), (p, al, n, num, side)
+                fails = [k for k in range(n + 1, horizon + 1) if not ok(k)]
+                N = fails[-1] + 1 if fails else n + 1
+                assert _isolates_at_share(n, num, p, al, 1, side, limit) == (N if N <= limit else None), (p, al, n, num, side)
+
+
+def test_isolates_at_share_holds_for_every_larger_group():
+    """'N isolates or more' holds for every number of isolates from N on, beyond the search limit too. The rounded
+    count steps up as k grows, so near the threshold the decision can hold at one k and fail at the next. At 13 of 142
+    readings (MIC90) it holds for every k from 4,997 to 5,000 but fails at 5,001 and at other k up to 5,080, so no N up
+    to 5,000 qualifies (3.1.0 gave 4,997). The same for 29 of 267 above the panel (3.1.0: 5,000; every k only from
+    5,064), 3 of 417 for P99 (4,977; from 5,440) and 27 of 303 at D = 1.65 (4,996; from 5,007). At 57 of 622 the
+    decision holds at 4,976 and 4,997 but at every k only from 5,185, so 'more than 5,000' stays. Numbers below the
+    limit do not change: 19 of 161 above the panel gives 1,255 (the guide)."""
+    def every_k_from(n, num, p, d, side, horizon=12000):
+        def ok(k):
+            if side == 'within':
+                return -(-num * k // n) <= _W(k, p, .025, d)
+            b = _B(k, p, .025, d)
+            return b <= k and num * k // n >= b
+        assert ok(NMAX), (n, num, p, d, side)
+        fails = [k for k in range(n + 1, horizon + 1) if not ok(k)]
+        assert fails[-1] < horizon - 5000
+        return fails[-1] + 1
+    for n, num, p, d, side, old, first in ((142, 13, .9, 1, 'within', 4997, 5081), (267, 29, .9, 1, 'above', 5000, 5064),
+                                          (417, 3, .99, 1, 'within', 4977, 5440), (303, 27, .9, 1.65, 'within', 4996, 5007)):
+        assert every_k_from(n, num, p, d, side) == first
+        assert all(-(-num * k // n) <= _W(k, p, .025, d) if side == 'within' else num * k // n >= _B(k, p, .025, d)
+                   for k in range(old, NMAX + 1))
+        assert _isolates_at_share(n, num, p, .025, d, side, NMAX) is None, (n, num, p, d, side)
+    assert -(-57 * 4976 // 622) <= _W(4976, .9, .025, 1) and -(-57 * 4977 // 622) > _W(4977, .9, .025, 1)
+    assert _isolates_at_share(622, 57, .9, .025, 1, 'within', NMAX) is None
+    assert _isolates_at_share(161, 19, .9, .025, 1, 'above', NMAX) == 1255
+    _, step = words(142, 13, 0, .9, .025, '16 mg/L', 'unresolved', 'readings above U')
+    assert step.endswith('At an unchanged share of 9.2%, more than 5,000 isolates would be needed, '
+                         'so a wider panel is the practical route')
+    _, step = words(267, 29, 0, .9, .025, '16 mg/L', 'unresolved', 'readings above U')
+    assert step.endswith('more isolates would not place it within the panel')
 
 
 def test_isolates_for_within_by_brute_force(thresholds):

@@ -7,7 +7,7 @@ There are two ways to use it, and both give the same report, word for word:
 - The calculator page, <https://maciejkochanowski.github.io/panel-mic/>, reads your table of MIC readings in the browser, or takes the counts of a group if that is all you have. Nothing is sent anywhere.
 - The `panel-mic` command reads the same tables on your computer, for any number of groups and isolates, and writes the report as text, as a printable HTML file and as an Excel workbook.
 
-This guide describes Panel-MIC 3.1.0. [What changed in 3.1.0](#what-changed-in-310) lists the differences from 3.0.0.
+This guide describes Panel-MIC 3.1.1. [What changed in 3.1.1](#what-changed-in-311) lists the corrections since 3.1.0, and [What changed in 3.1.0](#what-changed-in-310) the differences from 3.0.0.
 
 - [Counting n, A and M](#counting-n-a-and-m)
 - [From readings to a report on the page](#from-readings-to-a-report-on-the-page)
@@ -18,6 +18,7 @@ This guide describes Panel-MIC 3.1.0. [What changed in 3.1.0](#what-changed-in-3
 - [Counts without readings](#counts-without-readings)
 - [When a group is refused](#when-a-group-is-refused)
 - [Reference](#reference)
+- [What changed in 3.1.1](#what-changed-in-311)
 - [What changed in 3.1.0](#what-changed-in-310)
 - [Questions](#questions)
 
@@ -97,7 +98,7 @@ Every report, on the page, in the HTML file or as text, has the same parts in th
 | Settings | confidence, design effect, the percentiles |
 | Isolates | whether independence was declared |
 | To reproduce | the command that gives this report again |
-| Software | the version of Panel-MIC (the article uses 3.1.0); the rule and its thresholds are unchanged since version 3.0.0, and the lines marked "Version 3.0.0 wording" repeat the words of version 3.0.0, which are those of Table 4 of the article |
+| Software | the version of Panel-MIC (the article uses 3.1.1); the rule and its thresholds are unchanged since version 3.0.0, and the lines marked "Table 4 wording" give the words of Table 4 of the article |
 
 ### 1 Summary
 
@@ -125,7 +126,7 @@ The figure is the MIC distribution of the group, as in Fig 1 of the article:
 
 In the streptomycin group above, the MIC90 box ends left of U, so MIC90 is within the panel; the P95 box starts at 2 mg/L and runs past U, so P95 is unresolved; the P99 box lies right of U, so P99 is above the panel.
 
-The table under the figure has one row per percentile, and percentiles with the same result share a row ("MIC90, P95 and P99"). **Report** is what to write in your report. **Decision and check** gives the decision, what it means, and the check: the counts at which the percentile is within or above the panel for this number of isolates, and the count your group has. **Next step** is a short instruction. Lines marked "Version 3.0.0 wording" repeat the words of version 3.0.0 and of Table 4 of the article: for an unresolved result its phrase under the sample value, and its next step under the short one when the two differ. For a group with too few isolates and readings above U, a **Projection** says what an unchanged share of readings above U would show in a larger group. Each group ends with **What not to conclude**, at most three points such as "Write >32 mg/L, not 32 or a higher number."
+The table under the figure has one row per percentile, and percentiles with the same result share a row ("MIC90, P95 and P99"). **Report** is what to write in your report. **Decision and check** gives the decision, what it means, and the check: the counts at which the percentile is within or above the panel for this number of isolates, and the count your group has. **Next step** is a short instruction. Lines marked "Table 4 wording" give the words of Table 4 of the article: for an unresolved result its phrase under the sample value, and its next step under the short one when the two differ. For a group with too few isolates and readings above U, a **Projection** says what an unchanged share of readings above U would show in a larger group. Each group ends with **What not to conclude**, at most three points such as "Write >32 mg/L, not 32 or a higher number."
 
 The text report shows the same group with the distribution as two rows of numbers:
 
@@ -148,8 +149,8 @@ isolate column chosen).
   MIC90  not determined
     Sample value of the 30 isolates tested: >32 mg/L (n = 30, A = 7, M = 0);
       not the population MIC90.
-    Version 3.0.0 wording: >32 mg/L for the 30 isolates tested; population
-      MIC90 not determined (141 isolates needed)
+    Table 4 wording: >32 mg/L for the 30 isolates tested; population MIC90 not
+      determined (141 isolates needed)
     Decision: unresolved (too few isolates). 7 of 30 readings are above
       32 mg/L, and at least 8 are needed to place MIC90 above the panel; 30
       isolates are too few to place it within the panel, whatever they read.
@@ -165,8 +166,8 @@ isolate column chosen).
       with 141 isolates in all, all of the 111 new ones at or below 32 mg/L.
       Or report MIC90 for a larger group, for example several years together.
       A wider panel cannot help.
-    Version 3.0.0 wording: test at least 111 more isolates (enough only if all
-      of them read at or below U); a wider panel cannot help
+    Table 4 wording: test at least 111 more isolates (enough only if all of
+      them read at or below U); a wider panel cannot help
   What not to conclude
     >32 mg/L describes the 30 isolates tested, not the population.
 ...
@@ -206,7 +207,7 @@ py -m pip install "panel-mic[excel] @ git+https://github.com/maciejkochanowski/p
 py -m panel_mic --version
 ```
 
-Installing from GitHub needs Git. Without it, download `panel_mic-3.1.0-py3-none-any.whl` from the release page and run `py -m pip install "panel_mic-3.1.0-py3-none-any.whl[excel]"`. The `[excel]` part adds support for `.xlsx` files. If the shell cannot find `panel-mic`, type `python -m panel_mic` instead (`py -m panel_mic` on Windows).
+Installing from GitHub needs Git. Without it, download `panel_mic-3.1.1-py3-none-any.whl` from the release page and run `py -m pip install "panel_mic-3.1.1-py3-none-any.whl[excel]"`. The `[excel]` part adds support for `.xlsx` files. If the shell cannot find `panel-mic`, type `python -m panel_mic` instead (`py -m panel_mic` on Windows).
 
 ### Try the examples
 
@@ -274,6 +275,7 @@ Files as they come out of laboratory systems can be used as they are:
 - The separator is taken from the row of column names: a tab if it holds one, otherwise a semicolon if it holds one, otherwise a comma. Separators inside double quotes do not count.
 - In a semicolon or tab file, decimal commas are read as decimal points. In a comma-separated file a decimal comma splits the cell, so such readings must be quoted.
 - From Excel, save as `.xlsx` or as "CSV UTF-8"; old `.xls` files and "Unicode Text" files are refused with a message that says how to save them. Every row of a workbook sheet is read, whatever size the sheet declares.
+- Native exports of Sensititre SWIN, text files without a row of column names, are read as they are, on the command line and on the page. The accession is the isolate, the organism code the species, the drug code the drug and the plate code the panel. An export in the compact layout has no plate code, so give the panel with `--panel-name`; the page asks for it. An isolate tested more than once with the same drug on the same panel is counted once, with its latest test, and the tests set aside are listed. Interpretation codes are not used, except NOMIC, which marks an MIC that was not recorded. [How Panel-MIC reads your readings](READINGS.md) shows how each MIC field of an export is read.
 
 > [!TIP]
 > A number such as `1,024` is refused because the comma could be a thousands separator or a decimal mark: write `1024`. If a reading such as `4/2` became a date in Excel, format the column as text and enter the readings again.
@@ -324,7 +326,7 @@ panel-mic analyse examples/lab/narms_excel_export.csv --panels examples/lab/narm
 ```
 
 ```text
-Panel-MIC 3.1.0 report                                         9 December 2026
+Panel-MIC 3.1.1 report                                         9 December 2026
 Readings: narms_excel_export.csv, 90 rows in 3 groups
   SHA-256 8e7cfaac54dc53669d4f2910d2c71ef31aacc512599009fbd8af161b6440a996
 Panels: narms_batch_demo_panels.csv
@@ -339,8 +341,9 @@ Settings: two-sided 95% confidence; design effect 1 (no clustering assumed);
 Isolates: declared independent and representative; Panel-MIC cannot check this
 To reproduce: panel-mic analyse examples/lab/narms_excel_export.csv --panels
   examples/lab/narms_batch_demo_panels.csv --independent-isolates
-Software: Panel-MIC 3.1.0; the rule and its thresholds are those of version
-  3.0.0, and the lines marked Version 3.0.0 wording repeat its words.
+Software: Panel-MIC 3.1.1; the rule and its thresholds are those of version
+  3.0.0, and the lines marked Table 4 wording give the words of Table 4 of the
+  article.
 
 ==============================================================================
 1 SUMMARY
@@ -496,10 +499,12 @@ The decision rests on independent isolates that represent the population, which 
 | Result | What to report | What to do next |
 |---|---|---|
 | within the panel | the sample value with its 95% interval, for example 2 mg/L (95% interval 1 to 2 mg/L) | nothing |
-| above the panel | >U, for example >32 mg/L | nothing; only a panel reaching well above U would give a value |
+| above the panel | >U, for example >32 mg/L | nothing; a panel reaching higher gives a value only if enough of the readings above U read at or below its top, and the next step says how many |
 | unresolved: too few isolates | not determined; give the sample value only as describing the isolates tested | test more isolates, or report the percentile for a larger group, for example several years together; a wider panel cannot help |
 | unresolved: readings above U | not determined | retest the isolates above U on a panel that reaches higher, or test more isolates, as the next step says |
 | unresolved, and the unclear readings decide | not determined until they are resolved | re-read or retest the isolates with unclear readings |
+
+The error of each decision, at most 2.5% at 95% confidence, holds for a number of isolates fixed before the results are seen. If you test more isolates because a result was unresolved and run the rule again on the enlarged group, the same isolates are looked at twice, and the error of the final decision can exceed 2.5%. Fix the number of isolates in advance, or say in your report that the group was enlarged after an unresolved result.
 
 The five worked examples of Table 4 of the article cover every outcome, and each is in `examples/json/`. They are given as counts, so they need no panel file. Run one with, for example:
 
@@ -527,7 +532,7 @@ Streptomycin (`table4_within_spain_2016_STR.json`; n = 161, A = 6). The populati
 
 ### Above the panel
 
-Nalidixic acid (`table4_above_spain_2016_NAL.json`; n = 161, A = 119). The MIC90 lies above the highest concentration tested. Report `>64 mg/L` with n, not 64 mg/L or a higher number. Only a panel reaching well above 64 mg/L would locate it.
+Nalidixic acid (`table4_above_spain_2016_NAL.json`; n = 161, A = 119). The MIC90 lies above the highest concentration tested. Report `>64 mg/L` with n, not 64 mg/L or a higher number. A panel reaching higher places MIC90 within it only if at least 111 of the 119 readings above 64 mg/L read at or below its highest concentration.
 
 ### Unresolved: too few isolates
 
@@ -747,8 +752,8 @@ Each panel and drug may appear once. Other columns, such as the readings and not
 | `decision` | within the panel, above the panel or unresolved |
 | `unresolved_type` | too few isolates or readings above U |
 | `verdict` | the decision as a code: INSIDE, ABOVE or UNDECIDED |
-| `report_as` | the phrase for the report, in the words of version 3.0.0 |
-| `next_step` | what would resolve the result, or none, in the words of version 3.0.0 |
+| `report_as` | the phrase for the report, in the words of Table 4 of the article |
+| `next_step` | what would resolve the result, or none, in the words of Table 4 of the article |
 | `sample` | the sample percentile X(⌈np⌉), empty if an unclear reading could change it |
 | `interval_lower`, `interval_upper` | the ends of its interval as panel labels (`>32` beyond a panel ending at 32), empty when an end is open |
 | `p_above` | P(X ≥ A) for X ~ Binomial(n, 1 − p), computed exactly; the percentile is above the panel when this is below α (0.025 at two-sided 95%); empty when D > 1 |
@@ -766,6 +771,12 @@ Each panel and drug may appear once. Other columns, such as the readings and not
 | Results | the columns of the results table above, numbers as numbers |
 | Problems | every problem row and every note, one per row, with what to do |
 | About | the run (files, SHA-256, settings), the decisions, the work list, the methods sentence, the references and the terms |
+
+## What changed in 3.1.1
+
+- The next step of a result above the panel says how many of the readings above U a panel reaching higher must place at or below its top before the percentile lies within it, for example at least 111 of 119. Version 3.1.0 said that only concentrations well above U would locate it, which the counts do not show: at the threshold of the decision, fewer than half of the readings above U may be enough. With fewer isolates than any group needs to be within the panel, it says that no panel can place the percentile within it. The lines that give these words are marked "Table 4 wording", and so are the two columns of the workbook that hold them.
+- The next step at an unchanged share names a number of isolates N only if every larger group at that share gives the decision; 3.1.0 checked this only up to 5,000 isolates. `CHANGELOG.md` gives the details.
+- The guide and the README describe Sensititre SWIN exports, and say that the error of a decision holds for a number of isolates fixed in advance.
 
 ## What changed in 3.1.0
 

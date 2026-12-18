@@ -8,7 +8,8 @@ Isolates: declared independent and representative; Panel-MIC cannot check this
 To reproduce: panel-mic analyse examples/json/table4_above_spain_2016_NAL.json
   --percentile 0.9 --independent-isolates
 Software: Panel-MIC {VERSION}; the rule and its thresholds are those of version
-  3.0.0, and the lines marked Version 3.0.0 wording repeat its words.
+  3.0.0, and the lines marked Table 4 wording give the words of Table 4 of the
+  article.
 
 ==============================================================================
 1 SUMMARY
@@ -46,8 +47,9 @@ Counts as given in the request table4_above_spain_2016_NAL.json.
     Check: with 161 isolates, MIC90 is above the panel if at least 25 read
       above 64 mg/L; 119 did.
     Next step: None needed: report >64 mg/L.
-    Version 3.0.0 wording: only concentrations well above 64 mg/L would locate
-      it
+    Table 4 wording: a panel reaching higher places MIC90 within it if at
+      least 111 of the 119 readings above 64 mg/L read at or below its highest
+      concentration
   What not to conclude
     Write >64 mg/L, not 64 or a higher number.
 
@@ -79,8 +81,9 @@ within the panel
      report the sample value with its 95% interval, not U, the top of the
      panel (at the confidence level in Settings).
 above the panel
-     The population percentile lies above U: report >U; only concentrations
-     well above U would give a value (at the confidence level in Settings).
+     The population percentile lies above U: report >U. A panel reaching
+     higher gives a value only if enough of the readings above U read at or
+     below its top (at the confidence level in Settings).
 unresolved: too few isolates
      Too few isolates to place the percentile within the panel, whatever they
      read: even with no reading above U, the share of the population above U
