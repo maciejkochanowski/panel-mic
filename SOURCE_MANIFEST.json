@@ -141,7 +141,7 @@
     "tests/page/words.js": "a1c52138c780696b8e253306fd69574b75c51ca57ad250ef180c8e82a13443d6",
     "tests/page_cases.py": "226e5c1963dfb35557c4580ee5fb81c9786601a4de8e940d2cecb45232ca3ab7",
     "tests/page_support.py": "838cc211ef05fcd50da465ca3664e0dc85768fc1253e3c4394e4d5704c0c9db2",
-    "tests/test_cli_outputs.py": "ab974dd446007be95e54de2c4f6953ae43232a6605a5f36280167958e8380642",
+    "tests/test_cli_outputs.py": "f81a70f1c7d1434fd284a54e35223fb47afa938ed1510218314ec3197a57d74d",
     "tests/test_core.py": "8031fad1105aa3748c28ad4b808233ddcd74b208f855b06f9fda76f64998ad7c",
     "tests/test_design_effect.py": "9790dabe8722f3ca5e872be00fb1ad15cb878b65c6110746aec937852b51bd29",
     "tests/test_design_effect_above.py": "fe7ea649bb9393fa18001e360034df4f417f07131f091bbcb0da08ca6d847bd1",
@@ -188,6 +188,6 @@
     "tools/make_notation_cases.py": "e6ee10060431ec310f1e618904ebfb25e877da27d2f89cdacf324fd6350714ed",
     "tools/make_source_manifest.py": "4c26ebb3d5479ba912b007e8264b306140505846e74f5e606bf6014781de1c01",
     "tools/make_validation.py": "1c782cf1ce77ce46518a31874cb755e64272e892028734be9642cd5bd1e9ca83",
-    "tools/zenodo_release.py": "1034a629d4ae567d3b10192af53b7f3456b918abb76d1575bf054b88da2076ac"
+    "tools/zenodo_release.py": "6cda9f84662e2747cba9b664bb1e68b78571da1710af12d934a0a51311d12417"
   }
 }

@@ -186,7 +186,9 @@ def main(argv=None):
     ap.add_argument('--tag-url')
     ap.add_argument('--api', default=API)
     ap.add_argument('files', nargs='*')
-    a = ap.parse_args(argv)
+    # Intermixed: the files follow the options, after the command; parse_args of Python 3.11 and early 3.12
+    # refuses them there.
+    a = ap.parse_intermixed_args(argv)
     token = os.environ.get('ZENODO_TOKEN', '')
     try:
         if not token:
