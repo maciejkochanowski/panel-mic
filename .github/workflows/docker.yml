@@ -26,12 +26,18 @@ permissions:
 jobs:
   image:
     name: image (${{ matrix.arch }})
-    runs-on: ubuntu-24.04
-    timeout-minutes: 150
+    # Each image is built and tested on a machine of its own architecture: the tests of 3.1.1 take about 25 minutes
+    # natively and would take hours under emulation.
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
-        arch: [amd64, arm64]
+        include:
+          - arch: amd64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
     env:
       GH_TOKEN: ${{ github.token }}
       VERSION: ${{ inputs.version }}
@@ -60,8 +66,6 @@ jobs:
           test -n "$WHEEL_SHA256" && test -n "$SDIST_SHA256"
           echo "WHEEL_SHA256=$WHEEL_SHA256" >> "$GITHUB_ENV"
           echo "SDIST_SHA256=$SDIST_SHA256" >> "$GITHUB_ENV"
-      - uses: docker/setup-qemu-action@v3
-        if: matrix.arch == 'arm64'
       - uses: docker/setup-buildx-action@v3
       - name: Build the image (runs the tests)
         run: |
