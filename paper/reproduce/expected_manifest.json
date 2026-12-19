@@ -2,7 +2,7 @@
  "schema": 1,
  "written_by": "python3 -m reproduce.manifest",
  "tolerance_relative": 1e-12,
- "s2_tree_sha256": "703d30b1bc0b5c83748a9a9bcd1ef85e1d02f40bb09b710020a37770b75e90ca",
+ "s2_tree_sha256": "e76ad0c53918c967ba2bd4e6ed776a81bcb7186b859df67649807d770cf59e5e",
  "s2_tree": {
   "LICENSE": {
    "sha256": "ad3ac474c738a7fbbd6dae9bfd003bcbb5675042bb126722799bfcc7a02584f3",
@@ -480,6 +480,38 @@
    "sha256": "50bbbb6ca3f962520ca847670c04fc8bf8bf655ab8adc09ae7b3e5f9cf8bb5a7",
    "bytes": 6302
   },
+  "work/hp/reference/S1_File.html": {
+   "sha256": "c42a8e628132e07c29acde5e837d173367bd69997d2bf48dcfa23471a8ff407e",
+   "bytes": 455074
+  },
+  "work/hp/reference/S1_Table.xlsx": {
+   "sha256": "a5c863a8beb87af316f3af61ecbca8f4f5d8d0bba08dcb763ebee449ed9922e1",
+   "bytes": 324165
+  },
+  "work/hp/reference/S2_Table.xlsx": {
+   "sha256": "84c7d4d7d01e5f7c4c186f8adea8b4b4dff96944eaa01fca80bf4ce5038777d4",
+   "bytes": 1117627
+  },
+  "work/hp/reference/S3_Table.xlsx": {
+   "sha256": "83ffaf8fe233519f01cac7eeb513f9b9a365c770d0fdb45deed06db0d03b8863",
+   "bytes": 535312
+  },
+  "work/hp/reference/S4_Table.xlsx": {
+   "sha256": "6cad2d6fb57d102a729112ff9d136ce86f99acf9bc04ba497ce83cfe7c529341",
+   "bytes": 6691
+  },
+  "work/hp/reference/S5_Table.xlsx": {
+   "sha256": "e781d59be62e3937a0d5f872ea2e0bd88491d72b2a347effa89099cbc6d81d0c",
+   "bytes": 7398
+  },
+  "work/hp/reference/S6_Table.xlsx": {
+   "sha256": "6f36b200d83761a961abb2d6227d2051a967f10b317d89cddd0444c15ce818ff",
+   "bytes": 8578
+  },
+  "work/hp/reference/S7_Table.xlsx": {
+   "sha256": "e53f47669a79b1da526a10c618cab818ecbac81b2f2a4f77e44ccae03ad484fb",
+   "bytes": 23627
+  },
   "work/hp/results.py": {
    "sha256": "8beb56f946a4ee4afeca96ed14dd5a1648c8860d9da1c505cdcad1faf009c338",
    "bytes": 18196
@@ -489,12 +521,12 @@
    "bytes": 7402
   },
   "work/hp/s5_applications.py": {
-   "sha256": "79007440e8e4518c5083bfff7bde5326cb54f1af94f40d87727ac6686ac31fe9",
-   "bytes": 16837
+   "sha256": "38e61c167d25edf3a023f6010a7c3387153dad5fae40ca018b6efc369bb9c0d6",
+   "bytes": 16974
   },
   "work/hp/s5_biology.py": {
-   "sha256": "7802bbf8ed08723ca450f2ccedb96320ef5b045d3357f1133be72f6f02c05038",
-   "bytes": 13406
+   "sha256": "24e5ef8d6be3439f7bd56570cb593a9dd5e56d59ae00229cd43efccf93295db9",
+   "bytes": 13543
   },
   "work/hp/s5_check.py": {
    "sha256": "14ec44ae9df5467bddd8098cf432b0984254f0d98578ba291d1e06203c45dfad",
@@ -1311,7 +1343,7 @@
   },
   "work/hp/supp/S1_Table.xlsx": {
    "kind": "xlsx",
-   "compare": "content of every workbook member, time of writing left out; cells with --reference-dir",
+   "compare": "content of every workbook member, time of writing left out, and every cell against the submitted workbook",
    "step": "25",
    "source": [
     "Table S1"
@@ -1322,7 +1354,7 @@
   },
   "work/hp/supp/S2_Table.xlsx": {
    "kind": "xlsx",
-   "compare": "content of every workbook member, time of writing left out; cells with --reference-dir",
+   "compare": "content of every workbook member, time of writing left out, and every cell against the submitted workbook",
    "step": "25",
    "source": [
     "Table S2"
@@ -1333,7 +1365,7 @@
   },
   "work/hp/supp/S3_Table.xlsx": {
    "kind": "xlsx",
-   "compare": "content of every workbook member, time of writing left out; cells with --reference-dir",
+   "compare": "content of every workbook member, time of writing left out, and every cell against the submitted workbook",
    "step": "25",
    "source": [
     "Table S3"
@@ -1344,7 +1376,7 @@
   },
   "work/hp/supp/S4_Table.xlsx": {
    "kind": "xlsx",
-   "compare": "content of every workbook member, time of writing left out; cells with --reference-dir",
+   "compare": "content of every workbook member, time of writing left out, and every cell against the submitted workbook",
    "step": "25",
    "source": [
     "Table S4"
@@ -1355,7 +1387,7 @@
   },
   "work/hp/supp/S5_Table.xlsx": {
    "kind": "xlsx",
-   "compare": "content of every workbook member, time of writing left out; cells with --reference-dir",
+   "compare": "content of every workbook member, time of writing left out, and every cell against the submitted workbook",
    "step": "25",
    "source": [
     "Table S5"
@@ -1366,7 +1398,7 @@
   },
   "work/hp/supp/S6_Table.xlsx": {
    "kind": "xlsx",
-   "compare": "content of every workbook member, time of writing left out; cells with --reference-dir",
+   "compare": "content of every workbook member, time of writing left out, and every cell against the submitted workbook",
    "step": "25",
    "source": [
     "Table S6"
@@ -1377,7 +1409,7 @@
   },
   "work/hp/supp/S7_Table.xlsx": {
    "kind": "xlsx",
-   "compare": "content of every workbook member, time of writing left out; cells with --reference-dir",
+   "compare": "content of every workbook member, time of writing left out, and every cell against the submitted workbook",
    "step": "25",
    "source": [
     "Table S7"

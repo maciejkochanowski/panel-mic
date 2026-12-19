@@ -27,6 +27,7 @@ STATE = 'run_state.json'
 RUN_DIR = 'S2_File'
 REPORT_PARTS = ['report.md', 'report.json', 'step_logs', 'figures', 'tables', 'outputs']
 SAVE_LIMIT = 5 * 1024 * 1024          # files without a stored reference larger than this are listed, not copied
+REFERENCE_DIR = 'work/hp/reference'   # the submitted S1 to S7 Table and S1 File
 # Reason given to every step that was not rerun because a file the run needed could not be downloaded. Such a
 # run is incomplete: it ends with exit status 3 unless an output differs or a step failed (exit status 1).
 DOWNLOAD_FAILED = 'download failed'
@@ -54,8 +55,8 @@ def parse_args(argv=None):
                     help='folder that holds the raw CRyPTIC files, or receives them when they are downloaded '
                          '(default: data/cryptic/ of the folder paper/; downloads go to the scratch copy)')
     ap.add_argument('--reference-dir', metavar='DIR',
-                    help='folder with the submitted S1_Table.xlsx to S7_Table.xlsx and S1_File.html; adds a '
-                         'cell-by-cell comparison of the workbooks')
+                    help='folder with the submitted S1_Table.xlsx to S7_Table.xlsx and S1_File.html, for the '
+                         'cell-by-cell comparison of the workbooks (default: work/hp/reference/ of the folder paper/)')
     ap.add_argument('--manuscript', metavar='PATH', help='Manuscript.docx; enables check_numbers.py (needs pandoc)')
     ap.add_argument('--cluster-python', metavar='PATH',
                     help='interpreter of the environment of requirements_cluster.txt, for the steps of the '
@@ -219,6 +220,8 @@ class Runner:
             raise EnvironmentError(f'--manuscript: no such file: {a.manuscript}')
         if a.reference_dir and not Path(a.reference_dir).is_dir():
             raise EnvironmentError(f'--reference-dir: no such folder: {a.reference_dir}')
+        if not a.reference_dir and (self.s2 / REFERENCE_DIR).is_dir():
+            a.reference_dir = str(self.s2 / REFERENCE_DIR)      # the submitted files, stored in the package
 
     def prepare_folders(self):
         a = self.args

@@ -130,7 +130,7 @@ for (drug, tax, src), g in df.groupby(['drug', 'taxon', 'SOURCE']):
                          plates='+'.join(sorted(gy.PLATE.unique())), mic90=decide(A, M, n, 0.90),
                          p95=decide(A, M, n, 0.95)))
 TL = pd.DataFrame(rows)
-TL.to_csv(os.path.join(OUT, 's5_narms_timeline.csv'), index=False)
+TL.to_csv(os.path.join(OUT, 's5_narms_timeline.csv'), index=False, lineterminator='\n')
 
 
 def changes(series, col):
@@ -153,7 +153,7 @@ for (drug, tax, src), s in TL.groupby(['drug', 'taxon', 'source']):
         for ch in changes(s, col):
             CH.append(dict(drug=drug, taxon=tax, source=src, percentile=col, c=s.c.iloc[0], **ch))
 CH = pd.DataFrame(CH)
-CH.to_csv(os.path.join(OUT, 's5_narms_changes.csv'), index=False)
+CH.to_csv(os.path.join(OUT, 's5_narms_changes.csv'), index=False, lineterminator='\n')
 ser = TL.groupby(['drug', 'taxon', 'source'])
 R['tl_series'] = int(ser.ngroups)
 R['tl_series_years'] = int(len(TL))
@@ -213,7 +213,7 @@ for (sp, year, drug), g in S.groupby(['species', 'year', 'drug']):
     EC.append(dict(programme='Spain', taxon=tax, drug=drug, group=str(year), ecoff=e, n=n, A=A, M=M,
                    mic90=decide(A, M, n, 0.90), p95=decide(A, M, n, 0.95), p99=decide(A, M, n, 0.99)))
 EC = pd.DataFrame(EC)
-EC.to_csv(os.path.join(OUT, 's5_ecoff_groups.csv'), index=False)
+EC.to_csv(os.path.join(OUT, 's5_ecoff_groups.csv'), index=False, lineterminator='\n')
 R['ecoff'] = {}
 for prog, g in EC.groupby('programme'):
     R['ecoff'][prog] = dict(groups=int(len(g)), drug_taxon=int(g[['taxon', 'drug']].drop_duplicates().shape[0]),
@@ -250,7 +250,7 @@ EF['A'] = EF.nres.round().astype(int)
 assert ((EF.Ntest - EF.n).abs() < 1e-9).all() and ((EF.nres - EF.A).abs() < 1e-9).all() and (EF.A <= EF.n).all()
 for col, p in (('mic90', 0.90), ('p95', 0.95), ('p99', 0.99)):
     EF[col] = [decide(a, 0, n, p) for a, n in zip(EF.A, EF.n)]
-EF.to_csv(os.path.join(OUT, 's5_efsa_groups.csv'), index=False)
+EF.to_csv(os.path.join(OUT, 's5_efsa_groups.csv'), index=False, lineterminator='\n')
 R['efsa'] = dict(groups=int(len(EF)), countries=int(EF.country.nunique()), median_n=float(EF.n.median()),
                  n_ge_368=int((EF.n >= 368).sum()), n_ge_36=int((EF.n >= 36).sum()))
 R['efsa']['by_organism'] = {}
@@ -288,7 +288,7 @@ for p in (0.90, 0.95, 0.99):
                 pr = 0.0 if bn is None else float(binom.sf(bn - 1, n, th))
             PL.append(dict(p=p, factor=f, share=th, n=int(n), w=wn, b=bn, prob_decision=pr))
 PL = pd.DataFrame(PL)
-PL.to_csv(os.path.join(OUT, 's5_planning.csv'), index=False)
+PL.to_csv(os.path.join(OUT, 's5_planning.csv'), index=False, lineterminator='\n')
 for n_chk in (36, 100, 170, 368):                         # spot checks of the thresholds against Panel-MIC
     for p in (0.90, 0.95, 0.99):
         r = PL[(PL.p == p) & (PL.n == n_chk)].iloc[0]
@@ -303,5 +303,5 @@ for (p, f), g in PL.groupby(['p', 'factor']):
     R['planning'][f'{p}|{f}'] = dict(share=float(f * (1 - p)), n_for_prob=hit,
                                      prob_at_170=float(g[g.n == 170].prob_decision.iloc[0]))
 R['decisions_checked'] = int(decide.cache_info().currsize)
-json.dump(R, open(os.path.join(OUT, 's5_results.json'), 'w'), indent=1, default=lambda o: None if o is None else str(o))
+json.dump(R, open(os.path.join(OUT, 's5_results.json'), 'w', encoding='utf-8', newline='\n'), indent=1, default=lambda o: None if o is None else str(o))
 print('every decision agreed with micstats.py:', R['decisions_checked'], 'distinct count combinations')

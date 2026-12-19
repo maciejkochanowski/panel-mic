@@ -552,7 +552,7 @@ def test_report_names_the_converted_files(tmp_path):
     assert d['reference_tree']['line_ends_converted'] == ['data/a.csv', 'work/b.py']
     assert d['reference_tree']['problems'] == []
     md = report.markdown(d)
-    assert '## Stored files with converted line ends' in md and '2 of the 137 stored files' in md
+    assert '## Stored files with converted line ends' in md and f'2 of the {len(r.manifest["s2_tree"])} stored files' in md
     assert '## Stored files that do not match the manifest' not in md
     r.line_ends = []
     assert 'converted line ends' not in report.markdown(report.build(r, [], None, r.exit_code()))

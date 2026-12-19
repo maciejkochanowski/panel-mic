@@ -31,7 +31,7 @@ REFERENCE_FILES = ['S1_Table.xlsx', 'S2_Table.xlsx', 'S3_Table.xlsx', 'S4_Table.
                    'S7_Table.xlsx', 'S1_File.html']
 # How a kind of file is compared with its reference (reproduce/compare.py).
 COMPARE = {'html': 'bytes (SHA-256 of the submitted file)',
-           'xlsx': 'content of every workbook member, time of writing left out; cells with --reference-dir'}
+           'xlsx': 'content of every workbook member, time of writing left out, and every cell against the submitted workbook'}
 # Files a run leaves in the tree; a tree that holds any of them is not the tree as shipped.
 NOT_PRISTINE = [re.compile(p) for p in (r'(^|/)__pycache__/', r'\.pyc$', r'^data/cryptic/', r'^data/spain_pdf/',
                                         r'^data/narms_clean\.parquet$', r'^data/narms_combo_audit\.csv$',

@@ -146,7 +146,7 @@ for y in YEARS:
         if not gg.empty:                                  # no Infantis isolate in some early years
             rows.append(record(gg, ECOFF['Salmonella']['CIP'], 0.90, row=lab, year=y))
 A_ = pd.DataFrame(rows)
-A_.to_csv(os.path.join(OUT, 's5_bio_a_infantis.csv'), index=False)
+A_.to_csv(os.path.join(OUT, 's5_bio_a_infantis.csv'), index=False, lineterminator='\n')
 piv = A_.pivot(index='row', columns='year', values='decision')
 first = lambda r: next((y for y in YEARS if piv.loc[r].get(y) == 'above'), None)   # noqa: E731
 a_all = A_[A_.row == 'All serovars'].set_index('year')
@@ -172,7 +172,7 @@ for sv in top:
 B_ = pd.DataFrame(rows)
 drugs_b = sorted(B_.drug.unique())
 assert (B_.groupby('serovar').drug.nunique() == len(drugs_b)).all()       # every serovar has every drug
-B_.to_csv(os.path.join(OUT, 's5_bio_b_serovars.csv'), index=False)
+B_.to_csv(os.path.join(OUT, 's5_bio_b_serovars.csv'), index=False, lineterminator='\n')
 nb = B_.groupby('serovar').n.max()
 R['b'] = dict(serovars=top, drugs=drugs_b, cells=int(len(B_)),
               isolates={sv: int(nb[sv]) for sv in top},
@@ -199,7 +199,7 @@ def scan_sources():
 
 
 SC = scan_sources()
-SC.to_csv(os.path.join(OUT, 's5_bio_scan_sources.csv'), index=False)
+SC.to_csv(os.path.join(OUT, 's5_bio_scan_sources.csv'), index=False, lineterminator='\n')
 cons = SC.groupby(['taxon', 'drug']).year.nunique().sort_values(ascending=False)
 R['scan'] = dict(disjoint_pairs=int(len(SC)), most_consistent=[cons.index[0][0], cons.index[0][1]],
                  years_most_consistent=int(cons.iloc[0]))
@@ -215,7 +215,7 @@ for src in HOSTS:
         assert in_range(g, ECOFF['E. coli']['GEN'])
         rows.append(record(g, ECOFF['E. coli']['GEN'], 0.90, source=src, year=y))
 C_ = pd.DataFrame(rows)
-C_.to_csv(os.path.join(OUT, 's5_bio_c_hosts.csv'), index=False)
+C_.to_csv(os.path.join(OUT, 's5_bio_c_hosts.csv'), index=False, lineterminator='\n')
 R['c'] = {src: dict(years=int((C_.source == src).sum()),
                     above=int(((C_.source == src) & (C_.decision == 'above')).sum()),
                     within=int(((C_.source == src) & (C_.decision == 'within')).sum()),
@@ -243,7 +243,7 @@ for (sp, y), g in S[S.drug == 'ERY'].groupby(['species', 'year']):
     rows.append(dict(programme='Spain', species=tx_, year=int(y), ecoff=e, n=n, A=A, M=M, share=A / n,
                      decision=decide(A, M, n, 0.95)))
 D_ = pd.DataFrame(rows)
-D_.to_csv(os.path.join(OUT, 's5_bio_d_species.csv'), index=False)
+D_.to_csv(os.path.join(OUT, 's5_bio_d_species.csv'), index=False, lineterminator='\n')
 R['d'] = {f'{p} {s}': dict(rounds=int(((D_.programme == p) & (D_.species == s)).sum()),
                            above=int(((D_.programme == p) & (D_.species == s) & (D_.decision == 'above')).sum()),
                            within=int(((D_.programme == p) & (D_.species == s) & (D_.decision == 'within')).sum()))
@@ -253,5 +253,5 @@ yrs_both = sorted(set(D_[(D_.programme == 'NARMS') & (D_.species == 'C. jejuni')
 R['d']['narms_years_both'] = len(yrs_both)
 R['decisions'] = int(len(A_) + len(B_) + len(C_) + len(D_))
 R['decisions_checked'] = int(decide.cache_info().currsize)
-json.dump(R, open(os.path.join(OUT, 's5_bio_results.json'), 'w'), indent=1)
+json.dump(R, open(os.path.join(OUT, 's5_bio_results.json'), 'w', encoding='utf-8', newline='\n'), indent=1)
 print(json.dumps(R, indent=1))
