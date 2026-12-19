@@ -131,7 +131,7 @@ def test_report_html_tsv_csv_and_xlsx_files(folder, capsys):
     code, out, err = run(capsys, *base, '--report', 'r.html', '--table', 'r.tsv')
     assert code == 0 and err == ('Panel-MIC: wrote r.tsv\nPanel-MIC: wrote r.html\nPanel-MIC: 1 group analysed, none '
                                  'refused. MIC90: 1 above the panel.\n')
-    assert out.startswith('Panel-MIC 3.1.0 report ') and out.split('\n')[0].endswith('9 December 2026')
+    assert out.startswith('Panel-MIC 3.1.1 report ') and out.split('\n')[0].endswith('9 December 2026')
     document = (folder / 'r.html').read_text(encoding='utf-8')
     assert document.startswith('<!DOCTYPE html>') and '<i>Salmonella</i>, TET, panel CMV4AGNF' in document
     tsv = (folder / 'r.tsv').read_bytes()
@@ -148,7 +148,7 @@ def test_report_html_tsv_csv_and_xlsx_files(folder, capsys):
     report = list(book['Report'].values)
     assert report[0] == ('#', 'Species', 'Drug', 'Panel', 'n', 'A', 'M', 'Tested (mg/L)', 'U (mg/L)', 'Percentile',
                          'Value to report (mg/L)', '95% interval (mg/L)', 'Decision', 'Next step',
-                         'Report as (wording of version 3.0.0)', 'Next step (wording of version 3.0.0)',
+                         'Report as (wording of Table 4)', 'Next step (wording of Table 4)',
                          'Line for a report', 'Missing readings')
     assert report[1][:13] == (1, 'Salmonella', 'TET', 'CMV4AGNF', 30, 15, 0, '4, 8, 16, 32', 32, 'MIC90', '>32', None,
                               'above the panel')
@@ -214,7 +214,8 @@ def test_output_files_are_refused_before_anything_is_written(folder, capsys):
     code, _, err = run(capsys, *base, '--open')
     assert err == 'Panel-MIC: --open opens the report; add --report FILE.html.\n'
     code, _, err = run(capsys, *base, '--report', 'nowhere/r.html')
-    assert err == 'Panel-MIC: the folder of --report nowhere/r.html does not exist. Create it or choose another folder.\n'
+    assert err == (f'Panel-MIC: the folder of --report {Path("nowhere/r.html")} does not exist. Create it or choose another '
+                   'folder.\n')
 
 
 def test_no_file_is_left_behind_when_one_cannot_be_written(folder, capsys, monkeypatch):
@@ -346,7 +347,7 @@ def test_examples_command(folder, capsys):
     assert code == 2 and err == (f'Panel-MIC: {Path("try/README.md")} already exists, and Panel-MIC never overwrites a '
                                  'file; nothing was copied.\n')
     code, _, err = run(capsys, 'examples', 'no/such/folder')
-    assert code == 2 and err.startswith('Panel-MIC: the folder that would hold no/such/folder does not exist.')
+    assert code == 2 and err.startswith(f'Panel-MIC: the folder that would hold {Path("no/such/folder")} does not exist.')
     (folder / 'file').write_text('x')
     code, _, err = run(capsys, 'examples', 'file')
     assert code == 2 and err == 'Panel-MIC: file is a file, not a folder. Choose a folder for the examples.\n'
@@ -499,7 +500,7 @@ def test_help_is_the_fixed_text(capsys):
     assert out.count('--independent-isolates') <= 4 and '[--independent-isolates]' in out
     assert cli._parser().format_usage() == shared.HELP
     code, out, _ = run(capsys, '--version')
-    assert code == 0 and out == 'panel-mic 3.1.0\n'
+    assert code == 0 and out == 'panel-mic 3.1.1\n'
 
 
 def test_open_writes_then_opens_the_report(folder, capsys, monkeypatch):
@@ -643,3 +644,38 @@ def test_output_is_utf8_on_a_stream_with_another_encoding(monkeypatch):
     out.flush()
     assert out.encoding.lower().replace('-', '') == 'utf8'
     assert '≤' in out.buffer.getvalue().decode('utf-8')
+
+
+def test_line_ends_in_workbook_cells_are_written_as_lf_with_or_without_lxml():
+    # openpyxl writes a CR as it is without lxml and as &#13; with lxml; readers keep only the second as a CR
+    import zipfile
+    from openpyxl import load_workbook
+    from panel_mic import panel_table
+    book = outputs.workbook()
+    outputs._put(book.active, 1, 1, 'E. coli\r\nO157 farm\rA shop\nB')
+    buffer = io.BytesIO()
+    book.save(buffer)
+    template = panel_table.template_bytes([('P\r\n1', 'TET', 48), ('P\r2', 'CIP', 12)], 'xlsx')
+    for data in (buffer.getvalue(), template):
+        with zipfile.ZipFile(io.BytesIO(data)) as z:
+            xml = b''.join(z.read(n) for n in z.namelist() if n.startswith('xl/worksheets/') or n == 'xl/sharedStrings.xml')
+        if sys.platform == 'win32':
+            # without lxml, et_xmlfile writes a sheet through a temporary file in text mode, which stores each LF
+            # as CR LF on Windows (readers take CR LF as LF); a CR of the cell itself would still stand alone
+            xml = xml.replace(b'\r\n', b'\n')
+        assert b'\r' not in xml and b'&#13;' not in xml
+    assert load_workbook(io.BytesIO(buffer.getvalue())).active['A1'].value == 'E. coli\nO157 farm\nA shop\nB'
+    cells = [c.value for row in load_workbook(io.BytesIO(template)).active.iter_rows(min_row=2) for c in row[:1]]
+    assert cells == ['P\n1', 'P\n2']
+
+
+def test_openpyxl_uses_the_standard_library_after_panel_mic(tmp_path):
+    # with lxml, openpyxl refuses workbooks that the page and the standard library read; in a new process, as the
+    # command line runs, importing panel_mic first makes openpyxl use the standard library
+    import os
+    import subprocess
+    env = {k: v for k, v in os.environ.items() if k != 'OPENPYXL_LXML'}
+    env['PYTHONPATH'] = os.pathsep.join([str(Path(__file__).resolve().parents[1] / 'src')] + ([env['PYTHONPATH']] if env.get('PYTHONPATH') else []))
+    code = 'import panel_mic, openpyxl; print(openpyxl.LXML)'
+    out = subprocess.run([sys.executable, '-c', code], env=env, cwd=tmp_path, capture_output=True, text=True)
+    assert out.returncode == 0 and out.stdout.strip() == 'False', out.stderr

@@ -1,4 +1,4 @@
-# API (3.1.0)
+# API (3.1.1)
 
 `from panel_mic import Reference, report, certify, n_zero`. These functions and the commands built on them are the core of the package; everything of version 3.0.0 works as before, and 3.1.0 only adds keys, keyword arguments and modules.
 
@@ -13,7 +13,7 @@
 
 ## New keys of a result (3.1.0)
 
-Every key of 3.0.0 keeps its value. `report()` adds `advice` when independence is declared (otherwise `None`): the numbers behind the phrases of `report_as` and `next_step`, for presentation.
+Every key of 3.0.0 keeps its value, except the words of `next_step` that 3.1.1 corrects: for a result above the panel, and at an unchanged share near the search limit of 5,000 isolates (CHANGELOG.md). `report()` adds `advice` when independence is declared (otherwise `None`): the numbers behind the phrases of `report_as` and `next_step`, for presentation.
 
 | Key of `advice` | Meaning |
 |---|---|

@@ -1,0 +1,277 @@
+"""Archive a release as the next version of the Zenodo record of Panel-MIC.
+
+    python tools/zenodo_release.py check --record ID --citation CITATION.cff
+    python tools/zenodo_release.py publish --record ID --citation CITATION.cff --metadata .zenodo.json \
+        --version 3.1.1 --date 2026-12-18 --tag-url URL FILE ...
+    python tools/zenodo_release.py create --metadata paper/.zenodo.json --version 1.0.0 --date 2026-12-19 \
+        --tag-url URL FILE ...
+
+The access token is read from the environment variable ZENODO_TOKEN and sent only in the Authorization header,
+over HTTPS (plain HTTP only to this computer, for the tests); requests that are redirected are refused, so the
+token goes nowhere else. It needs the scopes deposit:write and deposit:actions.
+
+check reads the deposition ID (any published version of the record), confirms that its concept DOI is the DOI
+that CITATION.cff cites, and finds the latest version (its public address .../versions/latest, read without the
+token). publish then creates a new version from the latest one, removes any files Zenodo copied into the draft,
+uploads FILE ..., compares the MD5 and size that Zenodo reports for each with the local file, sets the metadata
+(those of the previous version in Zenodo's own terms, with the title, creators, keywords and description of
+.zenodo.json, the version, the date, open access and a link to the tag), checks that the draft holds exactly
+these files, and publishes it. create makes the first version of a new record from .zenodo.json alone (used for
+the reproducibility package of the article, folder paper/ of the branch paper). Nothing is published if any step fails; a failed run leaves at most an unpublished
+draft, which the next run takes over. Uses the Zenodo deposit API (https://developers.zenodo.org/) and the
+standard library only.
+"""
+import argparse
+import hashlib
+import html
+import json
+import os
+import re
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+
+API = 'https://zenodo.org/api'
+TIMEOUT = 900
+
+
+class ZenodoError(Exception):
+    pass
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise ZenodoError(f'{req.get_method()} {_path(req.full_url)} was redirected ({code}); refused')
+
+
+_OPENER = urllib.request.build_opener(_NoRedirect)
+
+
+def _path(url):
+    return urllib.parse.urlsplit(url).path
+
+
+def _check_base(api):
+    parts = urllib.parse.urlsplit(api)
+    local = parts.hostname in ('127.0.0.1', 'localhost', '::1')
+    if parts.scheme != 'https' and not (parts.scheme == 'http' and local):
+        raise ZenodoError(f'the API address must use HTTPS: {api}')
+    return api.rstrip('/')
+
+
+class Client:
+    def __init__(self, api, token):
+        self.api = _check_base(api)
+        self.host = urllib.parse.urlsplit(self.api).netloc
+        self.token = token
+
+    def request(self, method, url, body=None, json_body=None, expect=(200,), size=None):
+        if not url.startswith(('http://', 'https://')):
+            url = self.api + url
+        if urllib.parse.urlsplit(url).netloc != self.host:
+            raise ZenodoError(f'Zenodo gave an address on another host: {url}')
+        headers = {'Authorization': f'Bearer {self.token}', 'Accept': 'application/json'}
+        data = body
+        if json_body is not None:
+            data = json.dumps(json_body).encode('utf-8')
+            headers['Content-Type'] = 'application/json'
+        elif body is not None:
+            headers['Content-Type'] = 'application/octet-stream'
+            headers['Content-Length'] = str(size)
+        req = urllib.request.Request(url, data=data, method=method, headers=headers)
+        try:
+            with _OPENER.open(req, timeout=TIMEOUT) as resp:
+                status, text = resp.status, resp.read().decode('utf-8', 'replace')
+        except urllib.error.HTTPError as e:
+            status, text = e.code, e.read().decode('utf-8', 'replace')
+        if status not in expect:
+            raise ZenodoError(f'{method} {_path(url)} gave HTTP {status}: {text[:2000]}')
+        return json.loads(text) if text.strip() else None
+
+    def public_get(self, url):
+        """GET a public address of the API without the token; redirects are followed (nothing secret is sent),
+        and the answer must come from the same host."""
+        if urllib.parse.urlsplit(url).netloc != self.host:
+            raise ZenodoError(f'Zenodo gave an address on another host: {url}')
+        req = urllib.request.Request(url, headers={'Accept': 'application/json'})
+        try:
+            with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
+                final, text = resp.geturl(), resp.read().decode('utf-8', 'replace')
+        except urllib.error.HTTPError as e:
+            raise ZenodoError(f'GET {_path(url)} gave HTTP {e.code}: {e.read().decode("utf-8", "replace")[:2000]}')
+        if urllib.parse.urlsplit(final).netloc != self.host:
+            raise ZenodoError(f'GET {_path(url)} ended on another host')
+        return json.loads(text)
+
+
+def citation_doi(path):
+    with open(path, encoding='utf-8') as f:
+        for line in f:
+            m = re.match(r'^doi:\s*"?([^"\s]+)"?\s*$', line)
+            if m:
+                return m.group(1)
+    raise ZenodoError(f'{path} names no DOI')
+
+
+def md5(path):
+    h = hashlib.md5(usedforsecurity=False)
+    with open(path, 'rb') as f:
+        for block in iter(lambda: f.read(1 << 20), b''):
+            h.update(block)
+    return h.hexdigest()
+
+
+def latest_version(client, record, doi):
+    dep = client.request('GET', f'/deposit/depositions/{record}')
+    if dep.get('conceptdoi') != doi:
+        raise ZenodoError(f'deposition {record} belongs to the concept DOI {dep.get("conceptdoi")}, '
+                          f'not to {doi} of CITATION.cff')
+    latest = dep.get('links', {}).get('latest')
+    if not latest:
+        raise ZenodoError(f'deposition {record} names no latest version')
+    # .../api/records/ID/versions/latest redirects to the record of the latest version
+    rec = client.public_get(latest)
+    latest_id = str(rec.get('id', ''))
+    if not latest_id.isdigit() or str(rec.get('conceptrecid')) != str(dep.get('conceptrecid')):
+        raise ZenodoError(f'the latest version of deposition {record} could not be found')
+    return latest_id
+
+
+def metadata(path, version, date, tag_url, files, previous=None):
+    """The metadata of the new version: those Zenodo holds for the previous version, in its own terms (such as
+    its license identifier), without the DOI and the access conditions of that version, with the title, creators,
+    keywords and description of .zenodo.json and the version, date, open access and link to the tag."""
+    with open(path, encoding='utf-8') as f:
+        own = json.load(f)
+    # files_note describes the files (not a Zenodo field); related_identifiers of .zenodo.json are added to the tag
+    files_note = own.pop('files_note', None)
+    extra = own.pop('related_identifiers', [])
+    drop = ('doi', 'prereserve_doi', 'access_conditions', 'embargo_date', 'related_identifiers', 'description')
+    meta = {k: v for k, v in (previous or {}).items() if k not in drop}
+    meta.update({k: own[k] for k in ('title', 'upload_type', 'creators', 'keywords') if k in own})
+    meta['license'] = meta.get('license') or own['license']
+    names = ''.join(f'<li>{html.escape(os.path.basename(p))}</li>' for p in files)
+    if files_note is None:
+        files_note = ('The source code of the tag, the wheel and the source distribution (the same files as on PyPI), '
+                      'and the Docker image for linux/amd64 and linux/arm64, which runs Panel-MIC with Python, NumPy, '
+                      'SciPy and openpyxl fixed to the versions it was tested with, so that it gives the same results '
+                      'whatever happens to these libraries later (docker load --input FILE; docker/README.md in the '
+                      'source explains it). SHA256SUMS.txt gives the SHA-256 of every file.')
+    meta['description'] = (f'<p>{html.escape(own["description"])}</p>'
+                           f'<p>Version {html.escape(version)}. {html.escape(files_note)}</p><ul>{names}</ul>')
+    meta['version'] = version
+    meta['publication_date'] = date
+    meta['access_right'] = 'open'
+    meta['related_identifiers'] = [{'identifier': tag_url, 'relation': 'isSupplementTo'}] + list(extra)
+    return meta
+
+
+def file_names(files):
+    for p in files:
+        if not os.path.isfile(p):
+            raise ZenodoError(f'no such file: {p}')
+    names = [os.path.basename(p) for p in files]
+    if len(set(names)) != len(names):
+        raise ZenodoError('two files have the same name')
+    return names
+
+
+def fill_and_publish(client, draft_id, bucket, files, names, meta):
+    """Upload the files to the draft, compare the MD5 and size Zenodo reports, set the metadata, check that the
+    draft holds exactly these files, and publish it."""
+    for p, name in zip(files, names):
+        size = os.path.getsize(p)
+        with open(p, 'rb') as body:
+            got = client.request('PUT', f'{bucket}/{urllib.parse.quote(name)}', body=body, size=size,
+                                 expect=(200, 201))
+        want = md5(p)
+        if str(got.get('checksum', '')).split(':')[-1] != want or int(got.get('size', -1)) != size:
+            raise ZenodoError(f'{name}: Zenodo holds {got.get("size")} bytes, {got.get("checksum")}; '
+                              f'the file has {size} bytes, md5:{want}')
+        print(f'uploaded {name} ({size} bytes, md5:{want})')
+    client.request('PUT', f'/deposit/depositions/{draft_id}', json_body={'metadata': meta})
+    held = sorted(f['filename'] for f in client.request('GET', f'/deposit/depositions/{draft_id}/files') or [])
+    if held != sorted(names):
+        raise ZenodoError(f'the draft holds {held}, not {sorted(names)}')
+    return client.request('POST', f'/deposit/depositions/{draft_id}/actions/publish', expect=(202,))
+
+
+def create(client, meta_path, version, date, tag_url, files):
+    names = file_names(files)
+    meta = metadata(meta_path, version, date, tag_url, files)
+    if not meta.get('license'):
+        raise ZenodoError(f'{meta_path} names no license')
+    dep = client.request('POST', '/deposit/depositions', json_body={}, expect=(201,))
+    return fill_and_publish(client, dep['id'], dep['links']['bucket'], files, names, meta)
+
+
+def publish(client, record, doi, meta_path, version, date, tag_url, files):
+    names = file_names(files)
+    latest_id = latest_version(client, record, doi)
+    latest = client.request('GET', f'/deposit/depositions/{latest_id}')
+    if latest.get('metadata', {}).get('version') == version:
+        raise ZenodoError(f'the latest published version {latest_id} is already version {version}')
+    meta = metadata(meta_path, version, date, tag_url, files, latest.get('metadata'))
+    made = client.request('POST', f'/deposit/depositions/{latest_id}/actions/newversion', expect=(200, 201))
+    draft_url = made.get('links', {}).get('latest_draft')
+    if not draft_url:
+        raise ZenodoError('Zenodo gave no new draft')
+    draft = client.request('GET', draft_url)
+    if draft.get('submitted') or str(draft.get('id')) == latest_id:
+        raise ZenodoError(f'Zenodo gave no new draft (it named {draft.get("id")})')
+    draft_id = draft['id']
+    for f in client.request('GET', f'/deposit/depositions/{draft_id}/files') or []:
+        client.request('DELETE', f'/deposit/depositions/{draft_id}/files/{f["id"]}', expect=(204,))
+    return fill_and_publish(client, draft_id, draft['links']['bucket'], files, names, meta)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('command', choices=['check', 'publish', 'create'])
+    ap.add_argument('--record', help='deposition ID of any published version of the record (check, publish)')
+    ap.add_argument('--citation', help='CITATION.cff, whose doi is the concept DOI of the record (check, publish)')
+    ap.add_argument('--metadata', help='.zenodo.json')
+    ap.add_argument('--version')
+    ap.add_argument('--date', help='publication date, YYYY-MM-DD')
+    ap.add_argument('--tag-url')
+    ap.add_argument('--api', default=API)
+    ap.add_argument('files', nargs='*')
+    # Intermixed: the files follow the options, after the command; parse_args of Python 3.11 and early 3.12
+    # refuses them there.
+    a = ap.parse_intermixed_args(argv)
+    token = os.environ.get('ZENODO_TOKEN', '')
+    try:
+        if not token:
+            raise ZenodoError('ZENODO_TOKEN is not set')
+        client = Client(a.api, token)
+        if a.command != 'create' and not (a.record and a.citation):
+            raise ZenodoError(f'{a.command} needs --record and --citation')
+        doi = citation_doi(a.citation) if a.command != 'create' else None
+        if a.command == 'check':
+            latest_id = latest_version(client, a.record, doi)
+            print(f'The token reads deposition {a.record} of {doi}; the latest version is {latest_id}.')
+            return 0
+        if not (a.metadata and a.version and a.date and a.tag_url and a.files):
+            raise ZenodoError(f'{a.command} needs --metadata, --version, --date, --tag-url and the files')
+        if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', a.date):
+            raise ZenodoError(f'the date must be YYYY-MM-DD: {a.date}')
+        if a.command == 'create':
+            done = create(client, a.metadata, a.version, a.date, a.tag_url, a.files)
+        else:
+            done = publish(client, a.record, doi, a.metadata, a.version, a.date, a.tag_url, a.files)
+        url = done.get('links', {}).get('html') or done.get('links', {}).get('record_html', '')
+        line = f'Published version {a.version} on Zenodo: doi:{done.get("doi")} {url}'
+        print(line)
+        summary = os.environ.get('GITHUB_STEP_SUMMARY')
+        if summary:
+            with open(summary, 'a', encoding='utf-8') as f:
+                f.write(line + '\n')
+        return 0
+    except (ZenodoError, OSError, ValueError, KeyError) as e:
+        print(f'zenodo_release: {type(e).__name__}: {e}', file=sys.stderr)
+        return 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())

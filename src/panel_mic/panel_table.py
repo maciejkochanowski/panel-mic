@@ -153,12 +153,12 @@ def template_bytes(rows, kind):
                                         for index, (panel, drug, count) in enumerate(rows)]
     if kind == 'xlsx':
         from openpyxl.utils import get_column_letter
-        from .outputs import bold_font, workbook as arial_workbook
+        from .outputs import bold_font, line_ends_lf, workbook as arial_workbook
         workbook = arial_workbook()
         sheet = workbook.active
         sheet.title = SHEET
         for line in table:
-            sheet.append(line)
+            sheet.append([line_ends_lf(v) if isinstance(v, str) else v for v in line])
         for cell in sheet[1]:
             cell.font = bold_font()
         for index, width in enumerate(TEMPLATE_WIDTHS, start=1):

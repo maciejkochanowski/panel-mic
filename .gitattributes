@@ -1,4 +1,5 @@
 src/panel_mic/examples/** -text
 examples/** -text
 src/panel_mic/reference/** -text
-tests/data/swin/** -text
+tests/data/** -text
+docs/** -text

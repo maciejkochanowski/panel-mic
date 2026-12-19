@@ -1,0 +1,169 @@
+name: release
+
+# Publishing the GitHub release v<version> makes every distributed file from that tag and checks it before anything
+# is published: the source distribution and the wheel (the tests run against the installed wheel), the source
+# archive of the tag, and the Docker image for linux/amd64 and linux/arm64 (docker.yml: the tests of the release run
+# inside each image, and the Table 4 examples give the same output in both images and with the wheel without Docker).
+# Only then are the files attached to the GitHub release, the wheel and the source distribution uploaded to PyPI
+# (trusted publishing, environment pypi), and all the files archived as the next version of the Zenodo record of
+# Panel-MIC (tools/zenodo_release.py, repository secret ZENODO_TOKEN). The calculator page is docs/index.html of
+# the same code, served by GitHub Pages from main.
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+env:
+  # Any published version of the Zenodo record; the script finds the latest version from it.
+  ZENODO_RECORD: "24989738"
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: The tag, the package and CITATION.cff name the same version
+        id: version
+        run: |
+          VERSION=$(python -c "import runpy; print(runpy.run_path('src/panel_mic/_version.py')['__version__'])")
+          test "${{ github.event.release.tag_name }}" = "v$VERSION"
+          grep -qx "version: \"$VERSION\"" CITATION.cff
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+      - name: The Zenodo token works and the record is the one CITATION.cff cites
+        env:
+          ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
+        run: |
+          if [ -z "$ZENODO_TOKEN" ]; then
+            echo "::error::The repository secret ZENODO_TOKEN is not set. Nothing was published."
+            exit 1
+          fi
+          python tools/zenodo_release.py check --record "$ZENODO_RECORD" --citation CITATION.cff
+
+  build:
+    needs: check
+    runs-on: ubuntu-24.04
+    env:
+      VERSION: ${{ needs.check.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build the source distribution, the wheel and the source archive
+        run: |
+          export SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)
+          python -m pip install build
+          python -m build
+          (cd dist && sha256sum "panel_mic-$VERSION.tar.gz" "panel_mic-$VERSION-py3-none-any.whl" | tee SHA256SUMS.txt)
+          # outside the checkout: the tests compare SOURCE_MANIFEST.json with the files git sees there
+          mkdir "$RUNNER_TEMP/source"
+          git archive --format=zip --prefix="panel-mic-$VERSION/" --output="$RUNNER_TEMP/source/panel-mic-$VERSION-source.zip" HEAD
+      - name: Test the wheel, not the source folder
+        run: |
+          python -m pip install "dist/panel_mic-$VERSION-py3-none-any.whl[dev,excel]"
+          python -m pytest -o pythonpath=. -p no:cacheprovider
+          panel-mic --version | grep -qx "panel-mic $VERSION"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source
+          path: ${{ runner.temp }}/source/
+          retention-days: 30
+
+  docker:
+    needs: [check, build]
+    uses: ./.github/workflows/docker.yml
+    with:
+      version: ${{ needs.check.outputs.version }}
+
+  github:
+    needs: [check, docker]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ needs.check.outputs.version }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Collect the files and their SHA-256
+        run: |
+          mkdir release
+          cp "artifacts/dist/panel_mic-$VERSION.tar.gz" "artifacts/dist/panel_mic-$VERSION-py3-none-any.whl" \
+             "artifacts/source/panel-mic-$VERSION-source.zip" \
+             "artifacts/image-amd64/panel-mic_${VERSION}_docker_linux-amd64.tar.gz" \
+             "artifacts/image-arm64/panel-mic_${VERSION}_docker_linux-arm64.tar.gz" release/
+          cd release
+          grep -F "panel_mic-$VERSION" ../artifacts/dist/SHA256SUMS.txt | sha256sum --check
+          sha256sum "panel-mic-$VERSION-source.zip" "panel_mic-$VERSION.tar.gz" "panel_mic-$VERSION-py3-none-any.whl" \
+            "panel-mic_${VERSION}_docker_linux-amd64.tar.gz" "panel-mic_${VERSION}_docker_linux-arm64.tar.gz" > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+          ls -l
+      - name: Attach the files to the release
+        run: gh release upload "v$VERSION" release/* --repo "${{ github.repository }}" --clobber
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release
+          path: release/
+          compression-level: 0
+          retention-days: 30
+
+  pypi:
+    needs: [check, github]
+    runs-on: ubuntu-24.04
+    environment: pypi
+    permissions:
+      id-token: write
+    env:
+      VERSION: ${{ needs.check.outputs.version }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release
+          path: release
+      - name: Keep only the wheel and the source distribution
+        run: |
+          mkdir pypi
+          cp "release/panel_mic-$VERSION.tar.gz" "release/panel_mic-$VERSION-py3-none-any.whl" pypi/
+      - name: Upload to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: pypi/
+
+  zenodo:
+    needs: [check, github, pypi]
+    runs-on: ubuntu-24.04
+    env:
+      VERSION: ${{ needs.check.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: release
+          path: release
+      - name: Archive the files as the next version of the Zenodo record
+        env:
+          ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
+        run: |
+          python tools/zenodo_release.py publish --record "$ZENODO_RECORD" --citation CITATION.cff \
+            --metadata .zenodo.json --version "$VERSION" \
+            --date "$(echo '${{ github.event.release.published_at }}' | cut -c1-10)" \
+            --tag-url "${{ github.server_url }}/${{ github.repository }}/tree/v$VERSION" \
+            release/*

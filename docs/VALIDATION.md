@@ -1,10 +1,10 @@
-# Validation of Panel-MIC 3.1.0
+# Validation of Panel-MIC 3.1.1
 
 This file is written by tools/make_validation.py from a run of `panel-mic selftest`; it is not edited by hand.
 
-Date of this run: 2026-12-10
-Python: 3.13.13 (CPython)
-Operating system: Linux 6.8.0-87-generic (x86_64)
+Date of this run: 2026-12-14
+Python: 3.13.18 (CPython)
+Operating system: Linux 6.18.44-fc-v1607 (x86_64)
 
 ## What the self-test checks
 

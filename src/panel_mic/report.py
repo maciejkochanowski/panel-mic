@@ -397,11 +397,12 @@ def _projection(r, kind, u):
 
 def _blocks(results, n, u, d, dist, unit, level):
     """Percentile blocks of a group: percentiles with the same kind, report_as and next_step (and, without a decision,
-    the same sample value) are one block, in ascending order of the percentile."""
+    the same sample value) are one block, in ascending order of the percentile. Above the panel next_step is left out:
+    its numbers differ between percentiles, and the block gives the next_step of each one."""
     order, merged = [], {}
     for r in results:
         kind = decision_kind(r)
-        key = (kind, r['report_as'], r['next_step'], r['sample'] if kind == 'no_decision' else None)
+        key = (kind, r['report_as'], None if kind == 'above' else r['next_step'], r['sample'] if kind == 'no_decision' else None)
         if key not in merged:
             merged[key] = []
             order.append(key)
@@ -424,8 +425,9 @@ def _blocks(results, n, u, d, dist, unit, level):
             block.update(decision=T['decision.' + kind], decision_text=T['decision.text.' + kind],
                          meaning=_meaning(rs, kind, n, u, level), check=_check(rs, kind, n, u, d),
                          projection=_projection(r, kind, u))
-            if not _same_words(block['next'], r['next_step']):
-                block['full'] = r['next_step']
+            full = '; '.join(dict.fromkeys(x['next_step'] for x in rs))
+            if not _same_words(block['next'], full):
+                block['full'] = full
         out.append(block)
     return out
 

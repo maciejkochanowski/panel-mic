@@ -175,9 +175,9 @@ def test_report_q_bounds_agree_with_decision(d):
 
 
 def test_isolates_at_share_above_uses_the_corrected_threshold():
-    """n = 300 with 40 readings above U (13.3%) at D = 3.69: the next step names the fewest N such that from N to
-    5,000 isolates the same share of N would be 'above'. B(k) for every k up to 5,000 comes from stepping a count up
-    with betainc at D_above (as the page does), not from the package."""
+    """n = 300 with 40 readings above U (13.3%) at D = 3.69: the next step names the fewest N such that from N on the
+    same share of N would be 'above' (here every N up to 5,000 is checked, and no larger N fails). B(k) for every k up
+    to 5,000 comes from stepping a count up with betainc at D_above (as the page does), not from the package."""
     n, a, p, alpha, d = 300, 40, .9, .025, 3.69
     da = 1.0 + 1.2 * (d - 1.0)
     b, vb = {}, 1
@@ -238,7 +238,7 @@ def test_page_thresholds_match_the_package_for_every_n(tmp_path):
         "}\n"
         "process.stdout.write(JSON.stringify(out));\n", encoding='utf-8')
     run = subprocess.run([node, str(script), str(ROOT / 'docs' / 'index.html'), json.dumps(list(DS))],
-                         capture_output=True, text=True, check=True)
+                         capture_output=True, text=True, encoding='utf-8', check=True)
     tables = json.loads(run.stdout)
     assert len(tables) == 6 * len(DS)
     for key, t in tables.items():

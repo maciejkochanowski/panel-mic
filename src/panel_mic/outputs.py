@@ -79,6 +79,18 @@ def number_text(value):
     return text[:-2] if text.endswith('.0') else text
 
 
+def line_ends_lf(text):
+    """Every CR LF or lone CR of a text as LF. Without lxml openpyxl writes a CR as it is, which every reader takes as
+    LF (XML end-of-line handling); with lxml it writes &#13;, which readers keep as a CR. Writing LF gives the same
+    cells either way, and the same cells as the workbooks of the page."""
+    return text.replace('\r\n', '\n').replace('\r', '\n')
+
+
+def cell_text(text):
+    """A text as a workbook cell holds it: the characters XML cannot hold replaced (sanitise), line ends as LF."""
+    return line_ends_lf(sanitise(text))
+
+
 def _put(sheet, row, column, value, bold=False, wrap=False, fill_colour=None):
     """Write one cell. An empty text writes no cell at all, as an empty value in the results table is an empty cell."""
     from openpyxl.styles import Alignment, PatternFill
@@ -86,7 +98,7 @@ def _put(sheet, row, column, value, bold=False, wrap=False, fill_colour=None):
         return
     cell = sheet.cell(row=row, column=column)
     if isinstance(value, str):
-        cell.value = sanitise(value)
+        cell.value = cell_text(value)
         cell.data_type = 's'  # a text that starts with = + - or @ stays a text
     elif isinstance(value, float):
         cell.value = number_text(value)

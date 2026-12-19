@@ -9,7 +9,8 @@ To reproduce: panel-mic analyse
   examples/json/table4_readings_above_U_spain_2016_CIP.json --percentile 0.9
   --independent-isolates
 Software: Panel-MIC {VERSION}; the rule and its thresholds are those of version
-  3.0.0, and the lines marked Version 3.0.0 wording repeat its words.
+  3.0.0, and the lines marked Table 4 wording give the words of Table 4 of the
+  article.
 
 ==============================================================================
 1 SUMMARY
@@ -53,7 +54,7 @@ Counts as given in the request table4_readings_above_U_spain_2016_CIP.json.
   MIC90  not determined
     Sample value of the 161 isolates tested: >16 mg/L (n = 161, A = 19,
       M = 0); not the population MIC90.
-    Version 3.0.0 wording: not determined: 19 of 161 readings above 16 mg/L
+    Table 4 wording: not determined: 19 of 161 readings above 16 mg/L
     Decision: unresolved (readings above U). Too many readings above 16 mg/L
       to place MIC90 within the panel, too few to place it above.
     Check: with 161 isolates, MIC90 is within the panel if at most 8 read
@@ -63,10 +64,10 @@ Counts as given in the request table4_readings_above_U_spain_2016_CIP.json.
       higher: MIC90 is within the panel if at least 11 of them read at or
       below its top. At the same share (11.8%), 1,255 isolates would show that
       MIC90 lies above the panel.
-    Version 3.0.0 wording: more isolates or a wider panel. A panel reaching
-      higher places MIC90 within it if at least 11 of the 19 readings above 16
-      mg/L read at or below its highest concentration. At an unchanged share
-      of 11.8% (limit 10%), more isolates would not place it within the panel,
+    Table 4 wording: more isolates or a wider panel. A panel reaching higher
+      places MIC90 within it if at least 11 of the 19 readings above 16 mg/L
+      read at or below its highest concentration. At an unchanged share of
+      11.8% (limit 10%), more isolates would not place it within the panel,
       and 1,255 isolates or more would show it lies above
   What not to conclude
     MIC90 is not determined: do not report 16 mg/L or >16 mg/L as its value.
@@ -99,8 +100,9 @@ within the panel
      report the sample value with its 95% interval, not U, the top of the
      panel (at the confidence level in Settings).
 above the panel
-     The population percentile lies above U: report >U; only concentrations
-     well above U would give a value (at the confidence level in Settings).
+     The population percentile lies above U: report >U. A panel reaching
+     higher gives a value only if enough of the readings above U read at or
+     below its top (at the confidence level in Settings).
 unresolved: too few isolates
      Too few isolates to place the percentile within the panel, whatever they
      read: even with no reading above U, the share of the population above U

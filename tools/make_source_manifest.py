@@ -7,8 +7,8 @@ Run from a git checkout of the repository, after every other change (any later e
 The files are those git knows of in the working copy (tracked, and new files not ignored), as they are on disk, with
 these left out: SOURCE_MANIFEST.json itself (it cannot hold its own hash), the Docker image (docker/ and
 .github/workflows/docker.yml, which build an image from the release and are not part of it, as in 3.0.0), the
-analysis of the article (paper/, S2 File, and .github/workflows/reproduce.yml, which reruns it; they are not part
-of the package), and caches and build output (EXCLUDED_PARTS, EXCLUDED_SUFFIXES). The version is that of src/panel_mic/_version.py. The
+reproducibility package of the article (paper/ and .github/workflows/reproduce.yml, which live on the branch paper and
+are archived on their own), and caches and build output (EXCLUDED_PARTS, EXCLUDED_SUFFIXES). The version is that of src/panel_mic/_version.py. The
 file is JSON with two-space indentation, the paths in sorted order, and a final line break.
 """
 import hashlib
@@ -21,7 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = ROOT / 'SOURCE_MANIFEST.json'
 SCOPE = 'local source release, not public repository receipt'
-#: Paths (relative, with /) left out: the manifest itself, the Docker image and the analysis of the article.
+#: Paths (relative, with /) left out: the manifest itself, the Docker image and the reproducibility package.
 EXCLUDED_FILES = {'SOURCE_MANIFEST.json', '.github/workflows/docker.yml', '.github/workflows/reproduce.yml'}
 EXCLUDED_FOLDERS = ('docker/', 'paper/')
 #: Folder names and file suffixes of caches and build output, left out wherever they are.

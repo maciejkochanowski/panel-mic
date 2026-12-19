@@ -10,8 +10,6 @@ recursive-include tools *.py
 recursive-include examples *.py *.json *.csv *.xlsx *.tsv *.md
 recursive-include tests *.py *.txt *.csv *.js *.html
 prune audit
-prune paper
-exclude .github/workflows/reproduce.yml
 prune data
 prune figures
 prune manuscript

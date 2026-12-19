@@ -49,7 +49,7 @@ def printed(folder, args):
     first = None
     if shutil.which('pdftotext'):
         first = subprocess.run(['pdftotext', '-f', '1', '-l', '1', '-layout', str(pdf), '-'], capture_output=True,
-                               text=True, check=True).stdout
+                               text=True, encoding='utf-8', check=True).stdout
     return pages, first
 
 
@@ -67,7 +67,7 @@ def overlapping_words(folder):
     overlap by more than a third of the smaller box, across and down, as (page, word, word). Empty without pdftotext."""
     if not shutil.which('pdftotext'):
         return []
-    boxes = subprocess.run(['pdftotext', '-bbox', str(folder / 'report.pdf'), '-'], capture_output=True, text=True,
+    boxes = subprocess.run(['pdftotext', '-bbox', str(folder / 'report.pdf'), '-'], capture_output=True, text=True, encoding='utf-8',
                            check=True).stdout
     found = []
     for number, page in enumerate(boxes.split('<page ')[1:], start=1):

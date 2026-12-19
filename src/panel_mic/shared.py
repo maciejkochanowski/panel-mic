@@ -564,7 +564,7 @@ REPORT_TEMPLATES = {
                                  'cannot check this'),
     'isolates.not_declared': 'not declared independent; the report gives counts and sample values, no decisions',
     'software': ('Panel-MIC {version}; the rule and its thresholds are those of version 3.0.0, and the lines marked '
-                 'Version 3.0.0 wording repeat its words.'),
+                 'Table 4 wording give the words of Table 4 of the article.'),
     # the reproduce line: each option with a value is written by shell_option (its name, then the value as
     # shell_quote writes it); a readings file whose name starts with - is written as ./name
     'reproduce.line': 'panel-mic analyse {readings}{options}',
@@ -754,7 +754,7 @@ REPORT_TEMPLATES = {
     'pct.label.check': 'Check',
     'pct.label.projection': 'Projection',
     'pct.label.next': 'Next step',
-    'pct.label.full': 'Version 3.0.0 wording',
+    'pct.label.full': 'Table 4 wording',
     'pct.col.percentile': 'Percentile',
     'pct.col.report': 'Report',
     'pct.col.decision': 'Decision and check',
@@ -1010,8 +1010,9 @@ TERMS = [
     ['within the panel', ('The population percentile lies at or below U, so the panel can locate it: report the '
                           'sample value with its {level} interval, not U, the top of the panel (at the confidence '
                           'level in Settings).')],
-    ['above the panel', ('The population percentile lies above U: report >U; only concentrations well above U would '
-                         'give a value (at the confidence level in Settings).')],
+    ['above the panel', ('The population percentile lies above U: report >U. A panel reaching higher gives a value '
+                         'only if enough of the readings above U read at or below its top (at the confidence level in '
+                         'Settings).')],
     ['unresolved: too few isolates', ('Too few isolates to place the percentile within the panel, whatever they read: '
                                       'even with no reading above U, the share of the population above U could still '
                                       'be more than {share} for {lead}. Within the panel needs at least {minimums} at '
@@ -1302,7 +1303,7 @@ SHEET_NAMES = ['Report', 'Distributions', 'Results', 'Problems', 'About']
 XLSX_COLUMNS = {
     'report': ['#', 'Species', 'Drug', 'Panel', '{by}', 'n', 'A', 'M', 'Tested (mg/L)', 'U (mg/L)', 'Percentile',
                'Value to report (mg/L)', '{level} interval (mg/L)', 'Decision', 'Next step',
-               'Report as (wording of version 3.0.0)', 'Next step (wording of version 3.0.0)', 'Line for a report', 'Missing readings'],
+               'Report as (wording of Table 4)', 'Next step (wording of Table 4)', 'Line for a report', 'Missing readings'],
     'report_widths': [5, 18, 12, 12, '{by}', 7, 7, 7, 22, 9, 11, 16, 16, 30, 60, 50, 80, 60, 60],
     'distributions': ['#', 'Species', 'Drug', 'Panel', '{by}', 'n', 'U (mg/L)', '{tested}', 'Above U (A)',
                       'Unclear at U (M)', 'Given only as a range'],

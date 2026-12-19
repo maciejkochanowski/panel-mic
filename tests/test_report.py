@@ -1,6 +1,7 @@
 """report.py: the one model of a report and its three outputs (text, HTML fragment, HTML document), built from the
 3.0.0 fields, advice, problems and notes, with the words of shared.py."""
 import json
+import os
 import re
 from pathlib import Path
 
@@ -430,8 +431,8 @@ def test_shell_quoting_passes_every_value_unchanged():
             assert quoted.startswith("'") and (any(c in shared.SHELL_SINGLE for c in value) or '\\\\' in value)
     assert shared.shell_option('--by', '-x') == '--by=-x' and shared.shell_option('--by', 'x y') == '--by "x y"'
     sh = shutil.which('sh')
-    if sh is None:
-        pytest.skip('no POSIX shell')
+    if sh is None or os.name == 'nt':
+        pytest.skip('no POSIX shell (the sh of Git for Windows gets its arguments through the Windows command line)')
     script = 'printf "%s\\0" ' + ' '.join(shared.shell_quote(v) for v in SHELL_VALUES)
     out = subprocess.run([sh, '-c', script], capture_output=True, check=True).stdout.decode('utf-8')
     assert out.split('\0')[:-1] == SHELL_VALUES
@@ -670,13 +671,16 @@ def test_readings_above_u_in_the_work_list_and_what_not_to_conclude():
     assert any('if the share above or unclear at 1 mg/L stays at 9.1%' in item for item in items), items
 
 
-def test_the_lines_that_repeat_the_words_of_3_0_0_are_marked_so():
-    """The software line says which words are those of 3.0.0; the label of those lines is "Version 3.0.0 wording"."""
+def test_the_lines_that_give_the_words_of_table_4_are_marked_so():
+    """The software line says which words are those of Table 4 of the article; the label of those lines is "Table 4
+    wording"."""
     _, model = table_report(EXAMPLES / 'lab' / 'narms_batch_demo.csv', NARMS_PANELS)
     flat = joined(render_text(model))
     assert ('Software: Panel-MIC 3.1.0; the rule and its thresholds are those of version 3.0.0, and the lines marked '
-            'Version 3.0.0 wording repeat its words.') in flat
-    assert 'Version 3.0.0 wording: >32 mg/L for the 30 isolates tested; population MIC90 not determined' in flat
+            'Table 4 wording give the words of Table 4 of the article.') in flat
+    assert 'Table 4 wording: >32 mg/L for the 30 isolates tested; population MIC90 not determined' in flat
+    assert ('Table 4 wording: no panel can place P95 within it with fewer than 72 isolates; no panel can place P99 within '
+            'it with fewer than 368 isolates') in flat
     assert 'In full' not in flat and 'In full' not in render_html_fragment(model)
     assert 'repeated isolates not checked (no isolate column chosen)' in flat
     assert 'no isolate column chosen, so repeated isolates were not checked' in flat

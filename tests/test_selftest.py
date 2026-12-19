@@ -341,7 +341,7 @@ def test_the_notation_reference_comes_from_an_oracle_that_imports_nothing_of_pan
     oracle = tool('make_notation_cases')
     assert oracle.table().encode('utf-8') == (REFERENCE / 'reading_notation.csv').read_bytes()
     done = subprocess.run([sys.executable, '-I', str(ROOT / 'tools' / 'make_notation_cases.py'), '--check'],
-                          capture_output=True, text=True)
+                          capture_output=True, text=True, encoding='utf-8')
     assert done.returncode == 0 and done.stdout.startswith('same as')
 
 

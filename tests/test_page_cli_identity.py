@@ -297,6 +297,15 @@ def page_files(runs, cli_out, tmp_path):
     return node_json('identity.js', inputs, tmp_path)
 
 
+def line_ends_as_one(book):
+    """The cells of a workbook (cells_of) with every run of line ends in a text as one. On Windows openpyxl writes a
+    sheet through et_xmlfile, which opens its temporary file in text mode: a line end in a cell is stored as CR LF, and
+    a CR LF (a line end kept in a reading that cannot be read) as CR CR LF, which XML reads as two line ends."""
+    names, sheets = book
+    return names, {title: ({k: (re.sub(r'\n+', '\n', v[0]) if isinstance(v[0], str) else v[0], *v[1:]) for k, v in cells.items()},
+                           *rest) for title, (cells, *rest) in sheets.items()}
+
+
 def differences(got, js):
     """What differs between the files of the command line and the outputs of the page for one run: a list of
     (output, detail), empty when everything is the same; and whether the run was analysed or refused."""
@@ -320,6 +329,8 @@ def differences(got, js):
         out.append(('stdout', None))
     page_book = base64.b64decode(js['xlsx'])
     want, have = cells_of(got['xlsx']), cells_of(page_book)
+    if os.name == 'nt':
+        want, have = line_ends_as_one(want), line_ends_as_one(have)
     if not have[0] == want[0] == shared.SHEET_NAMES:
         out.append(('xlsx sheets', (want[0], have[0])))
     else:

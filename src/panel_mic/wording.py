@@ -165,18 +165,63 @@ def _isolates_for_within(n, c, p, alpha, d, limit):
     return next((k for k in range(n, limit + 1) if _W(k, p, alpha, d) >= c), None)
 
 
+def _kl(r, q):
+    """Kullback-Leibler divergence of Bernoulli(r) from Bernoulli(q), 0 < r < 1."""
+    return r * math.log(r / q) + (1 - r) * math.log1p((q - r) / (1 - q))
+
+
+def _settled(n, num, p, alpha, d, side, k):
+    """True if a share num/n of readings gives the decision at k isolates and at every larger number. Behind each
+    threshold is a beta tail probability with a + b = (k + D) / D, D = d ('within') or D_above ('above'), and
+    a / (a + b) = (count + D) / (k + D) or count / (k + D); its Chernoff bound exp(-(a + b) KL(a / (a + b), 1 - p)) holds
+    for non-integer a and b. With the rounded count bounded by num k / n + 1 or num k / n - 1, the bound falls as k
+    grows, so once it is below alpha no larger k can fail."""
+    q = 1 - p
+    if side == 'within':
+        r = (num * k / n + 1 + d) / (k + d)
+        return r < q and (k + d) / d * _kl(r, q) > math.log(1 / alpha) + 1e-9
+    da = above_design_effect(d)
+    r = (num * k / n - 1) / (k + da)
+    return r > q and (k + da) / da * _kl(r, q) > math.log(1 / alpha) + 1e-9
+
+
 def _isolates_at_share(n, num, p, alpha, d, side, limit):
-    """Fewest isolates N beyond n such that from N to the limit a share num/n of readings gives the decision."""
+    """Fewest isolates N, beyond n and up to the limit, such that a share num/n of N or more readings gives the decision
+    (the count rounded up is at most W for 'within', rounded down reaches B for 'above'); None if no N up to the limit
+    does. The rounded count steps up as N grows, so near the threshold the decision can hold at one N and fail at the
+    next. W, B, N - W and N - B never fall as N grows, so on a run of N with the same rounded count (of num readings in n,
+    or of the other n - num when these runs are longer) the decision can fail only at one end of the run. Above the
+    limit these ends are checked until _settled shows that no larger N can fail."""
+    def holds(k):
+        if side == 'within':
+            return (num * k + n - 1) // n <= _W(k, p, alpha, d)
+        b = _B(k, p, alpha, d)
+        return b <= k and (num * k) // n >= b
     first = None
     for k in range(limit, n, -1):
-        if side == 'within':
-            ok = (num * k + n - 1) // n <= _W(k, p, alpha, d)
-        else:
-            b = _B(k, p, alpha, d)
-            ok = b <= k and (num * k) // n >= b
-        if not ok:
+        if not holds(k):
             break
         first = k
+    if first is None:
+        return None
+    rest = n - num
+    if (side == 'within') == (num <= rest):  # ceil(x N / n) runs: the decision can fail only at the start of a run
+        x = num if side == 'within' else rest
+        if x == 0:  # the rounded count never changes, so the decision cannot fail at a larger N
+            return first
+        k = (x * limit + n - 1) // n * n // x + 1
+        while not _settled(n, num, p, alpha, d, side, k):
+            if not holds(k):
+                return None
+            k = (x * k + n - 1) // n * n // x + 1
+    else:  # floor(x N / n) runs: the decision can fail only at the end of a run
+        x = num if side == 'above' else rest
+        k = limit + 1
+        while not _settled(n, num, p, alpha, d, side, k):
+            end = ((x * k // n + 1) * n - 1) // x
+            if not holds(end):
+                return None
+            k = end + 1
     return first
 
 
@@ -244,7 +289,14 @@ def words(n, a, m, p, alpha, u, decision, kind, values=None, d=1):
                       else f"{_level(alpha)} interval {span} {values['unit']} (the sample {nm} depends on the unclear readings)")
         return report, 'none'
     if decision == 'above the panel':
-        return '>' + u, f'only concentrations well above {u} would locate it'
+        w = _W(n, p, alpha, d)
+        if w < 0:  # no count places the percentile within the panel at this n, whatever a wider panel shows
+            need = _isolates_for_within(n, 0, p, alpha, d, limit)
+            return '>' + u, (f'no panel can place {nm} within it with fewer than {_big(need)} isolates' if need is not None
+                             else f'no panel can place {nm} within it with {_big(limit)} isolates or fewer')
+        return '>' + u, (f'a panel reaching higher places {nm} within it if at least {_big(a + m - w)} of the {_big(a + m)} '
+                         f"readings {'above or unclear at ' if m > 0 else 'above '}{u} read at or below its highest "
+                         'concentration')
     num = _numbers(n, a, m, p, alpha, kind, d, limit)
     if kind == 'too few isolates':
         extra = num['need']

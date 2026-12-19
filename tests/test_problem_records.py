@@ -263,7 +263,9 @@ def test_file_errors_name_the_file(tmp_path):
     folder.mkdir()
     with pytest.raises(ValidationError) as exc:
         analyse_table(folder, PANELS)
-    assert str(exc.value).startswith(f'{folder} cannot be read (')
+    # Windows refuses to open a folder (PermissionError); POSIX systems open it and refuse to read it (IsADirectoryError)
+    want = f'{folder} cannot be opened: permission denied.' if os.name == 'nt' else f'{folder} cannot be read ('
+    assert str(exc.value).startswith(want)
     if hasattr(os, 'geteuid') and os.geteuid() != 0:
         locked = table(tmp_path, 'species,drug,panel,mic\n', 'locked.csv')
         locked.chmod(0)

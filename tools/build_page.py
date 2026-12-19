@@ -19,6 +19,9 @@ from panel_mic import Reference, certify, n_zero
 from panel_mic.numerics import binomial_cutoff, excess_tail_significant
 
 N_MAX = 5000
+# The next step at an unchanged share checks numbers of isolates above N_MAX until no larger number can change the
+# decision (wording._isolates_at_share); for groups of up to N_MAX isolates this stays below 3 N_MAX.
+N_EXT = 3 * N_MAX
 PERCENTILES = (0.9, 0.95, 0.99)
 LEVELS = (0.025, 0.05)  # error per direction: two-sided 95% and 90%
 TABLE2_N = (10, 20, 30, 36, 50, 72, 85, 100, 150, 170, 200, 300, 368, 500)
@@ -49,6 +52,11 @@ def series(key):
         assert w < b
         within.append(w)
         above.append(b)
+    for n in range(N_MAX + 1, N_EXT + 1):  # the same primitives as wording._W and wording._B at D = 1
+        w = binomial_cutoff(n, eps, alpha)
+        w = -1 if w is None else w
+        within.append(w)
+        above.append(next((a for a in range(max(w + 1, 0), n + 1) if excess_tail_significant(a, n, eps, alpha)), n + 1))
     for values in (within, above):
         assert all(y - x >= 0 for x, y in zip(values, values[1:]))
     n0 = n_zero(p, alpha)
@@ -56,7 +64,7 @@ def series(key):
 
     def steps(values):
         out = []
-        for n in range(2, N_MAX + 1):
+        for n in range(2, N_EXT + 1):
             out += [n] * (values[n - 1] - values[n - 2])
         return out
     return f'{p}|{alpha}', dict(n0=n0, w_start=within[0], w_steps=steps(within), b_start=above[0], b_steps=steps(above))
@@ -182,7 +190,7 @@ def main(out):
     keys = [(p, a) for a in LEVELS for p in PERCENTILES]
     with ProcessPoolExecutor(len(keys)) as pool:
         data = dict(pool.map(series, keys))
-    table = dict(n_max=N_MAX, panel_mic_version=panel_mic.__version__, series=data)
+    table = dict(n_max=N_MAX, n_ext=N_EXT, panel_mic_version=panel_mic.__version__, series=data)
     html = render(table, table2())
     Path(out).write_text(html, encoding='utf-8', newline='\n')
     print(out, len(html), 'bytes')
@@ -432,12 +440,12 @@ __REPORT_CSS__</style>
 const THRESHOLDS = __THRESHOLDS__;
 const TABLE2 = __TABLE2__;
 const PERCENTILES = [[0.9, 'MIC90'], [0.95, 'P95'], [0.99, 'P99']];
-const NMAX = THRESHOLDS.n_max;
+const NMAX = THRESHOLDS.n_max, NEXT = THRESHOLDS.n_ext;  // thresholds are kept up to NEXT for isolatesAtShare
 const TABLES = {};
 for (const [key, s] of Object.entries(THRESHOLDS.series)) {
-  const w = new Int32Array(NMAX + 1), b = new Int32Array(NMAX + 1);
+  const w = new Int32Array(NEXT + 1), b = new Int32Array(NEXT + 1);
   let vw = s.w_start, vb = s.b_start, iw = 0, ib = 0;
-  for (let n = 1; n <= NMAX; n++) {
+  for (let n = 1; n <= NEXT; n++) {
     while (iw < s.w_steps.length && s.w_steps[iw] === n) { vw++; iw++; }
     while (ib < s.b_steps.length && s.b_steps[ib] === n) { vb++; ib++; }
     w[n] = vw; b[n] = vb;
@@ -479,15 +487,15 @@ function ibeta(x, a, b) {
   const front = Math.exp(lgamma(a + b) - lgamma(a) - lgamma(b) + a * Math.log(x) + b * Math.log1p(-x));
   return x < (a + 1) / (a + b + 2) ? front * betacf(x, a, b) / a : 1 - front * betacf(1 - x, b, a) / b;
 }
-// Thresholds for a design effect d, for every n up to NMAX; both grow with n, so each is found by stepping up.
+// Thresholds for a design effect d, for every n up to NEXT; both grow with n, so each is found by stepping up.
 const DTABLES = new Map();
 function table(p, alpha, d) {
   if (d === 1) return TABLES[p + '|' + alpha];
   const key = p + '|' + alpha + '|' + d;
   if (!DTABLES.has(key)) {
-    const al = Number(alpha), x = 1 - p, da = 1 + 1.2 * (d - 1), w = new Int32Array(NMAX + 1), b = new Int32Array(NMAX + 1);
+    const al = Number(alpha), x = 1 - p, da = 1 + 1.2 * (d - 1), w = new Int32Array(NEXT + 1), b = new Int32Array(NEXT + 1);
     let vw = -1, vb = 1, n0 = null;
-    for (let n = 1; n <= NMAX; n++) {
+    for (let n = 1; n <= NEXT; n++) {
       while (vw + 1 < n && ibeta(x, (vw + 1) / d + 1, (n - vw - 1) / d) >= 1 - al) vw++;
       while (vb <= n && !(ibeta(x, vb / da, (n - vb) / da + 1) < al)) vb++;
       w[n] = vw; b[n] = vb;
@@ -523,16 +531,50 @@ function isolatesForWithin(n, c, p, alpha, d = 1) {
   for (let k = n; k <= NMAX; k++) if (w[k] >= c) return k;
   return null;
 }
-// Fewest isolates N, beyond n, such that from N to NMAX a share num/n of readings would give the decision
-// (within: the count rounded up is at most the within threshold; above: the count rounded down reaches the above threshold).
+// Kullback-Leibler divergence of Bernoulli(r) from Bernoulli(q), 0 < r < 1.
+function kl(r, q) { return r * Math.log(r / q) + (1 - r) * Math.log1p((q - r) / (1 - q)); }
+// True if a share num/n of readings gives the decision at k isolates and at every larger number, as wording._settled:
+// the Chernoff bound of the beta tail behind the threshold is below alpha at k and falls as k grows.
+function settled(n, num, p, alpha, side, d, k) {
+  const q = 1 - p, bound = Math.log(1 / Number(alpha)) + 1e-9;
+  if (side === 'within') { const r = (num * k / n + 1 + d) / (k + d); return r < q && (k + d) / d * kl(r, q) > bound; }
+  const da = 1 + 1.2 * (d - 1), r = (num * k / n - 1) / (k + da);
+  return r > q && (k + da) / da * kl(r, q) > bound;
+}
+// Fewest isolates N, beyond n and up to NMAX, such that a share num/n of N or more readings would give the decision
+// (within: the count rounded up is at most the within threshold; above: the count rounded down reaches the above
+// threshold); null if no N up to NMAX does. As wording._isolates_at_share: above NMAX, the end of each run of equal
+// rounded counts at which the decision can fail is checked until settled shows that no larger N can fail.
 function isolatesAtShare(n, num, p, alpha, side, d = 1) {
   const t = table(p, alpha, d);
+  const holds = (k) => {
+    if (k > NEXT) throw new Error('isolatesAtShare needs thresholds beyond ' + NEXT);
+    return side === 'within' ? Math.floor((num * k + n - 1) / n) <= t.within[k]
+                             : t.above[k] <= k && Math.floor((num * k) / n) >= t.above[k];
+  };
   let first = null;
   for (let k = NMAX; k > n; k--) {
-    const ok = side === 'within' ? Math.floor((num * k + n - 1) / n) <= t.within[k]
-                                 : t.above[k] <= k && Math.floor((num * k) / n) >= t.above[k];
-    if (!ok) break;
+    if (!holds(k)) break;
     first = k;
+  }
+  if (first === null) return null;
+  const rest = n - num;
+  if ((side === 'within') === (num <= rest)) {  // ceil(x N / n) runs: the decision can fail only at the start of a run
+    const x = side === 'within' ? num : rest;
+    if (x === 0) return first;
+    let k = Math.floor(Math.floor((x * NMAX + n - 1) / n) * n / x) + 1;
+    while (!settled(n, num, p, alpha, side, d, k)) {
+      if (!holds(k)) return null;
+      k = Math.floor(Math.floor((x * k + n - 1) / n) * n / x) + 1;
+    }
+  } else {  // floor(x N / n) runs: the decision can fail only at the end of a run
+    const x = side === 'above' ? num : rest;
+    let k = NMAX + 1;
+    while (!settled(n, num, p, alpha, side, d, k)) {
+      const end = Math.floor(((Math.floor(x * k / n) + 1) * n - 1) / x);
+      if (!holds(end)) return null;
+      k = end + 1;
+    }
   }
   return first;
 }
@@ -2743,9 +2785,10 @@ function projectionText(r, kind, u) {
   const values = { share: adv.projection.share, share_limit: pyRound(100 * (1 - r.p)), k: adv.projection.above, q: r.quantile, u, extra: adv.extra === null ? 0 : adv.extra };
   return fill(T[adv.extra !== null ? 'projection.too_few' : 'projection.too_few.short'], values);
 }
-const blockKey = (r) => { const kind = decisionKind(r); return JSON.stringify([kind, r.report_as, r.next_step, kind === 'no_decision' ? r.sample : null]); };
+const blockKey = (r) => { const kind = decisionKind(r); return JSON.stringify([kind, r.report_as, kind === 'above' ? null : r.next_step, kind === 'no_decision' ? r.sample : null]); };
 // percentile blocks of a group: percentiles with the same kind, report_as and next_step (and, without a decision, the
-// same sample value) are one block, in ascending order of the percentile
+// same sample value) are one block, in ascending order of the percentile; above the panel next_step is left out, and
+// the block gives the next_step of each percentile
 function blocksOf(results, n, u, d, dist, unit, level) {
   const order = [], merged = new Map();
   for (const r of results) { const key = blockKey(r); if (!merged.has(key)) { merged.set(key, []); order.push(key); } merged.get(key).push(r); }
@@ -2762,7 +2805,8 @@ function blocksOf(results, n, u, d, dist, unit, level) {
     if (kind !== 'no_decision') {
       Object.assign(block, { decision: T['decision.' + kind], decision_text: T['decision.text.' + kind], meaning: meaningText(rs, kind, n, u, level),
         check: checkText(rs, kind, n, u, d), projection: projectionText(r, kind, u) });
-      if (!sameSentence(block.next, r.next_step)) block.full = r.next_step;
+      const full = [...new Set(rs.map((x) => x.next_step))].join('; ');
+      if (!sameSentence(block.next, full)) block.full = full;
     }
     block._sample = r.sample; block._M = r.M;
     return block;
@@ -3615,7 +3659,14 @@ function words(n, a, m, p, name, alpha, u, d = 1, values = null) {
     }
     r.next = 'none';
   }
-  else if (r.decision === 'above the panel') { r.report = '>' + U; r.next = 'only concentrations well above ' + U + ' would locate it'; }
+  else if (r.decision === 'above the panel') {
+    r.report = '>' + U;
+    // no count places the percentile within the panel at this n (within null), whatever a wider panel shows
+    if (r.within === null) r.next = r.n0 <= NMAX ? 'no panel can place ' + name + ' within it with fewer than ' + big(r.n0) + ' isolates'
+                                                 : 'no panel can place ' + name + ' within it with ' + big(NMAX) + ' isolates or fewer';
+    else r.next = 'a panel reaching higher places ' + name + ' within it if at least ' + big(a + m - r.within) + ' of the ' + big(a + m) +
+                  ' readings ' + (m > 0 ? 'above or unclear at ' : 'above ') + U + ' read at or below its highest concentration';
+  }
   else if (r.type === 'too few isolates') {
     const need = r.extra === null ? 'more than ' + big(NMAX) : big(r.extra);
     r.report = (values === null || values.sample == null ? 'the sample ' + name : values.sample) + ' for the ' + big(n) + ' isolates tested; population ' + name + ' not determined (' + need + ' isolates needed)';

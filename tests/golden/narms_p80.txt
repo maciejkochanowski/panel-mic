@@ -13,7 +13,8 @@ To reproduce: panel-mic analyse examples/lab/narms_batch_demo.csv --panels
   examples/lab/narms_batch_demo_panels.json --percentile 0.8 --percentile
   0.999 --independent-isolates
 Software: Panel-MIC {VERSION}; the rule and its thresholds are those of version
-  3.0.0, and the lines marked Version 3.0.0 wording repeat its words.
+  3.0.0, and the lines marked Table 4 wording give the words of Table 4 of the
+  article.
 
 ==============================================================================
 1 SUMMARY
@@ -78,8 +79,10 @@ isolate column chosen).
     Check: with 30 isolates, P80 is above the panel if at least 12 read above
       32 mg/L and P99.9 if at least 2; 15 did.
     Next step: None needed: report >32 mg/L.
-    Version 3.0.0 wording: only concentrations well above 32 mg/L would locate
-      it
+    Table 4 wording: a panel reaching higher places P80 within it if at least
+      14 of the 15 readings above 32 mg/L read at or below its highest
+      concentration; no panel can place P99.9 within it with fewer than 3,688
+      isolates
   What not to conclude
     Write >32 mg/L, not 32 or a higher number.
 ------------------------------------------------------------------------------
@@ -104,8 +107,8 @@ isolate column chosen).
   P99.9  not determined
     Sample value of the 30 isolates tested: 0.25 mg/L (n = 30, A = 0, M = 0);
       not the population P99.9.
-    Version 3.0.0 wording: 0.25 mg/L for the 30 isolates tested; population
-      P99.9 not determined (3,688 isolates needed)
+    Table 4 wording: 0.25 mg/L for the 30 isolates tested; population P99.9
+      not determined (3,688 isolates needed)
     Decision: unresolved (too few isolates). 0 of 30 readings are above
       2 mg/L, and at least 2 are needed to place P99.9 above the panel; 30
       isolates are too few to place it within the panel, whatever they read.
@@ -115,8 +118,8 @@ isolate column chosen).
       read at or below 2 mg/L), or report P99.9 for a larger group, for
       example several years together, which then describes that larger
       population. A wider panel cannot help.
-    Version 3.0.0 wording: test at least 3,658 more isolates (enough only if
-      all of them read at or below U); a wider panel cannot help
+    Table 4 wording: test at least 3,658 more isolates (enough only if all of
+      them read at or below U); a wider panel cannot help
   What not to conclude
     0.25 mg/L describes the 30 isolates tested, not the population.
     Report P80 with its 95% interval, not as 2 mg/L, the top of the panel.
@@ -134,7 +137,7 @@ isolate column chosen).
   P80  not determined
     Sample value of the 30 isolates tested: >32 mg/L (n = 30, A = 7, M = 0);
       not the population P80.
-    Version 3.0.0 wording: not determined: 7 of 30 readings above 32 mg/L
+    Table 4 wording: not determined: 7 of 30 readings above 32 mg/L
     Decision: unresolved (readings above U). Too many readings above 32 mg/L
       to place P80 within the panel, too few to place it above.
     Check: with 30 isolates, P80 is within the panel if at most 1 read above
@@ -144,11 +147,11 @@ isolate column chosen).
       higher: P80 is within the panel if at least 6 of them read at or below
       its top. At the same share (23.3%), 648 isolates would show that P80
       lies above the panel.
-    Version 3.0.0 wording: more isolates or a wider panel. A panel reaching
-      higher places P80 within it if at least 6 of the 7 readings above 32
-      mg/L read at or below its highest concentration. At an unchanged share
-      of 23.3% (limit 20%), more isolates would not place it within the panel,
-      and 648 isolates or more would show it lies above
+    Table 4 wording: more isolates or a wider panel. A panel reaching higher
+      places P80 within it if at least 6 of the 7 readings above 32 mg/L read
+      at or below its highest concentration. At an unchanged share of 23.3%
+      (limit 20%), more isolates would not place it within the panel, and 648
+      isolates or more would show it lies above
   P99.9  >32 mg/L
     Decision: above the panel. With 95% confidence the population P99.9 lies
       above 32 mg/L, the highest concentration tested, so the panel cannot
@@ -156,8 +159,8 @@ isolate column chosen).
     Check: with 30 isolates, P99.9 is above the panel if at least 2 read above
       32 mg/L; 7 did.
     Next step: None needed: report >32 mg/L.
-    Version 3.0.0 wording: only concentrations well above 32 mg/L would locate
-      it
+    Table 4 wording: no panel can place P99.9 within it with fewer than 3,688
+      isolates
   What not to conclude
     Write >32 mg/L, not 32 or a higher number.
     P80 is not determined: do not report 32 mg/L or >32 mg/L as its value.
@@ -194,8 +197,9 @@ within the panel
      report the sample value with its 95% interval, not U, the top of the
      panel (at the confidence level in Settings).
 above the panel
-     The population percentile lies above U: report >U; only concentrations
-     well above U would give a value (at the confidence level in Settings).
+     The population percentile lies above U: report >U. A panel reaching
+     higher gives a value only if enough of the readings above U read at or
+     below its top (at the confidence level in Settings).
 unresolved: too few isolates
      Too few isolates to place the percentile within the panel, whatever they
      read: even with no reading above U, the share of the population above U

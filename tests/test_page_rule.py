@@ -36,16 +36,26 @@ def old_page(tmp_path):
     if run.returncode != 0:
         pytest.skip('the tag v3.0.0 is not available')
     path = tmp_path / 'index_3_0_0.html'
-    path.write_text(run.stdout, encoding='utf-8')
+    path.write_text(run.stdout, encoding='utf-8', newline='')
     return path
 
 
 def test_words_without_readings_are_those_of_3_0_0(tmp_path):
+    """The words of 3.0.0, except the next step of a result above the panel, which 3.1.1 words from the counts (and the
+    next step at an unchanged share, which 3.1.1 corrects near 5,000 isolates; none of these cases reaches it)."""
     cases = words_cases(random.Random(1), 1500)
     path = tmp_path / 'words.json'
     path.write_text(json.dumps(cases), encoding='utf-8')
     out = json.loads(run_node('words.js', path, old_page(tmp_path)))
-    assert out['page'] == out['old']
+    above = 0
+    for c, new, old in zip(cases, out['page'], out['old']):
+        if new['decision'] == 'above the panel':
+            above += 1
+            assert dict(new, next=None) == dict(old, next=None) and old['next'].startswith('only concentrations well above'), c
+            assert new['next'].startswith(('a panel reaching higher places ', 'no panel can place ')), c
+        else:
+            assert new == old, c
+    assert above > 100
     assert {r['decision'] for r in out['page']} == {'within the panel', 'above the panel', 'unresolved'}
 
 
@@ -65,6 +75,49 @@ def test_words_with_readings_equal_the_package(tmp_path):
         u = f"{c['u']} mg/L"
         report, step = wording.words(c['n'], c['a'], c['m'], c['p'], float(c['alpha']), u, r['decision'], r['type'], c['values'], c['d'])
         assert (report, step) == (r['report'], r['next']), c
+
+
+def test_the_share_step_holds_for_every_larger_group_as_in_the_package(tmp_path):
+    """Groups whose 3.1.0 next step at an unchanged share named a number of isolates that held only up to 5,000
+    (test_wording_paths.test_isolates_at_share_holds_for_every_larger_group), and one whose number stays: the page words
+    them as the package does."""
+    cases = [dict(n=n, a=a, m=0, p=p, name=NAMES[p], alpha='0.025', u='16', d=d)
+             for n, a, p, d in ((142, 13, .9, 1), (267, 29, .9, 1), (417, 3, .99, 1), (303, 27, .9, 1.65), (622, 57, .9, 1), (161, 19, .9, 1))]
+    path = tmp_path / 'words.json'
+    path.write_text(json.dumps(cases), encoding='utf-8')
+    out = json.loads(run_node('words.js', path))['page']
+    for c, r in zip(cases, out):
+        assert wording.words(c['n'], c['a'], c['m'], c['p'], .025, '16 mg/L', r['decision'], r['type'], None, c['d']) == (r['report'], r['next']), c
+    assert [r['next'].endswith('more than 5,000 isolates would be needed, so a wider panel is the practical route') for r in out] == [
+        True, False, True, True, True, False]
+    assert out[5]['next'].endswith('1,255 isolates or more would show it lies above')
+
+
+def test_the_page_keeps_thresholds_beyond_5000_for_the_share_step(tmp_path):
+    """isolatesAtShare checks numbers of isolates above 5,000, up to 15,000: there the page's thresholds equal the
+    package's, without a design effect (stored) and with one (incomplete beta)."""
+    import re
+    data = json.loads(re.search(r'const THRESHOLDS = (\{.*?\});', PAGE.read_text(encoding='utf-8')).group(1))
+    assert data['n_ext'] == 15000
+    for key, s in data['series'].items():
+        p, alpha = map(float, key.split('|'))
+        assert max(s['w_steps']) > data['n_max']
+        vw, vb, w_steps, b_steps = s['w_start'], s['b_start'], s['w_steps'], s['b_steps']
+        iw = ib = 0
+        for n in range(1, data['n_ext'] + 1):
+            while iw < len(w_steps) and w_steps[iw] == n:
+                vw += 1; iw += 1
+            while ib < len(b_steps) and b_steps[ib] == n:
+                vb += 1; ib += 1
+            if n > data['n_max'] and n % 97 == 0:
+                assert (wording._W(n, p, alpha, 1), wording._B(n, p, alpha, 1)) == (vw, vb), (key, n)
+        assert iw == len(w_steps) and ib == len(b_steps)
+    page = node_json('dgrid.js', [1.65, 3.69, 25], tmp_path)
+    for key, got in page.items():
+        p, alpha, d = map(float, key.split('|'))
+        assert len(got['within']) == len(got['above']) == 15000
+        for n in range(5001, 15001, 97):
+            assert (wording._W(n, p, alpha, d), wording._B(n, p, alpha, d)) == (got['within'][n - 1], got['above'][n - 1]), (key, n)
 
 
 def thresholds():

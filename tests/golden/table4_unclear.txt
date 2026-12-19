@@ -8,7 +8,8 @@ Isolates: declared independent and representative; Panel-MIC cannot check this
 To reproduce: panel-mic analyse examples/json/table4_unclear_cryptic_ETH.json
   --percentile 0.9 --independent-isolates
 Software: Panel-MIC {VERSION}; the rule and its thresholds are those of version
-  3.0.0, and the lines marked Version 3.0.0 wording repeat its words.
+  3.0.0, and the lines marked Table 4 wording give the words of Table 4 of the
+  article.
 
 ==============================================================================
 1 SUMMARY
@@ -53,7 +54,7 @@ Counts as given in the request table4_unclear_cryptic_ETH.json.
   MIC90  not determined
     Sample value: none; it depends on the 50 unclear readings (n = 767,
       A = 48, M = 50).
-    Version 3.0.0 wording: within only after the unclear readings are resolved
+    Table 4 wording: within only after the unclear readings are resolved
     Decision: unresolved (readings above U). Whether MIC90 lies within the
       panel depends on the 50 unclear readings at 8 mg/L.
     Check: with 767 isolates, MIC90 is within the panel if at most 60 read
@@ -62,9 +63,8 @@ Counts as given in the request table4_unclear_cryptic_ETH.json.
     Next step: Re-read or retest the 50 isolates with unclear readings; MIC90
       is within the panel if at most 12 of them read above 8 mg/L. Replace the
       old reading in its row; do not add a row.
-    Version 3.0.0 wording: re-read or retest the 50 isolates with unclear
-      readings; MIC90 is within the panel if at most 12 of them read above 8
-      mg/L
+    Table 4 wording: re-read or retest the 50 isolates with unclear readings;
+      MIC90 is within the panel if at most 12 of them read above 8 mg/L
   What not to conclude
     Do not count the 50 unclear readings as above or at or below 8 mg/L until
       they are re-read or retested.
@@ -97,8 +97,9 @@ within the panel
      report the sample value with its 95% interval, not U, the top of the
      panel (at the confidence level in Settings).
 above the panel
-     The population percentile lies above U: report >U; only concentrations
-     well above U would give a value (at the confidence level in Settings).
+     The population percentile lies above U: report >U. A panel reaching
+     higher gives a value only if enough of the readings above U read at or
+     below its top (at the confidence level in Settings).
 unresolved: too few isolates
      Too few isolates to place the percentile within the panel, whatever they
      read: even with no reading above U, the share of the population above U

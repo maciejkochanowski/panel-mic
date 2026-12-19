@@ -17,7 +17,8 @@ EXAMPLES = Path(__file__).resolve().parents[1]/'examples'/'json'
 # Table 4 of the article: reporting phrase and, where the article words it the same way, the next step.
 TABLE4 = {
     'table4_within_spain_2016_STR.json': ('within the panel', None, '2 mg/L (95% interval 1 to 2 mg/L)', 'none'),
-    'table4_above_spain_2016_NAL.json': ('above the panel', None, '>64 mg/L', 'only concentrations well above 64 mg/L would locate it'),
+    'table4_above_spain_2016_NAL.json': ('above the panel', None, '>64 mg/L', 'a panel reaching higher places MIC90 within it if at least '
+                                         '111 of the 119 readings above 64 mg/L read at or below its highest concentration'),
     'table4_readings_above_U_spain_2016_CIP.json': ('unresolved', 'readings above U', 'not determined: 19 of 161 readings above 16 mg/L', None),
     'table4_too_few_narms_2007_CHL.json': ('unresolved', 'too few isolates',
                                            '8 mg/L for the 33 isolates tested; population MIC90 not determined (36 isolates needed)',
