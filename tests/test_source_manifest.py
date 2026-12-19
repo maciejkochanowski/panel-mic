@@ -43,3 +43,4 @@ def test_the_source_manifest_is_current():
             'docs/index.html'} <= names
     assert 'SOURCE_MANIFEST.json' not in names
     assert not any(n.startswith('docker/') or n == '.github/workflows/docker.yml' or '__pycache__' in n for n in names)
+    assert not any(n.startswith('paper/') or n == '.github/workflows/reproduce.yml' for n in names)

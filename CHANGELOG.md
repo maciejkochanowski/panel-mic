@@ -3,6 +3,7 @@
 ## Unreleased
 
 - `.github/workflows/paper-archive.yml`, run by hand, archives the reproducibility package of the article (the folder `paper/` of the branch `paper` at one commit) on Zenodo, as a new record or as the next version of it; `tools/zenodo_release.py create` makes the first version of a new record.
+- `SOURCE_MANIFEST.json` leaves out the reproducibility package (`paper/` and `.github/workflows/reproduce.yml`), so the branch `paper`, which holds the package source and the folder `paper/`, passes the same tests as `main`.
 
 ## 3.1.1 (2026-12-18)
 

@@ -7,7 +7,7 @@
     ".github/workflows/release.yml": "7b9ebabb3c448c5358c785e73d5c2c027f53a75619e4f3a14844bcbfae143578",
     ".github/workflows/tests.yml": "a5d7137496bc336565aded3a2610a0322dae03714597c6323a663a78b99e97d5",
     ".zenodo.json": "b781fdee44105ba437a7b1ceb737c33f54334d7893c3085bca9232de64542914",
-    "CHANGELOG.md": "cd9e97f2aca757e95809d713200c0e0968da1776b80fda6dbb388f31bd96c55c",
+    "CHANGELOG.md": "4c8d1e53b923eacfaef5480c0921f1340a13069f478c7ab6a89c47bfad95403c",
     "CITATION.cff": "9ef39f177b19a6acd007f0c2cbfa6c25bf312599d424855fbf18dcea8079baa8",
     "LICENSE": "ad3ac474c738a7fbbd6dae9bfd003bcbb5675042bb126722799bfcc7a02584f3",
     "MANIFEST.in": "a208190847ee0560065a0d3d433e51a9001b1042a8a9df8ca7868eb1e7fb4b61",
@@ -177,7 +177,7 @@
     "tests/test_rule.py": "6356d7bed6bbfca322046e82cd18a29d6e447059182cbc8ed88c83f16350eddb",
     "tests/test_selftest.py": "98fdd164b471a1ca780ad6fafc158c281f8144826da978446dd3501c550186fe",
     "tests/test_shared.py": "0272adaaf4d4bc4f7521d99cc5d2cd3d82373e24c2da0182daefe51937b8a508",
-    "tests/test_source_manifest.py": "4d787d240efe7c50902f489595c197520379b326990ee9a2a39c63e3eb8b70a5",
+    "tests/test_source_manifest.py": "d7263f2045a77d82132889f3871b11df31b468edfa5cdcfb1795714e0a9c6784",
     "tests/test_swin.py": "5511fbb31e7751587c65d0ca38177a8da375ad3ad3b9fa004ca1ff5d95600776",
     "tests/test_table_input.py": "02157d098ac8970397a31e379a4f96a4fad5e884836bd9ab10310309c0d6efab",
     "tests/test_table_input_paths.py": "105dd16a7ad516dea16feaa1345935b18bf6b913182fa2bb94d7310f9d7f6b3f",
@@ -187,7 +187,7 @@
     "tools/build_page.py": "629b5233b6e880aeb884dc823b884ae68adc28ad39d62a28865697cdfae5ba20",
     "tools/guide_images.py": "edbbe00f33f05db581b291a730863b622f27f637ad27c343483e5cc80b270b7b",
     "tools/make_notation_cases.py": "e6ee10060431ec310f1e618904ebfb25e877da27d2f89cdacf324fd6350714ed",
-    "tools/make_source_manifest.py": "4c26ebb3d5479ba912b007e8264b306140505846e74f5e606bf6014781de1c01",
+    "tools/make_source_manifest.py": "82d9d6dc928ac9e2dfb44bb2268f6876eac19e53d859c7582acdcd4662f8faee",
     "tools/make_validation.py": "1c782cf1ce77ce46518a31874cb755e64272e892028734be9642cd5bd1e9ca83",
     "tools/zenodo_release.py": "53cb99542a25474d62efa8dd47c3f4784ddc3f0d2514bbb9e5898895c247fd51"
   }
