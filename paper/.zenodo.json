@@ -1,7 +1,7 @@
 {
   "title": "Reproducibility package: analysis code for the article 'Counts at the highest tested concentration show whether MIC90 lies within the dilution panel and whether more isolates or wider panels help'",
   "upload_type": "software",
-  "description": "Code, derived input data and stored outputs of the article, with one command, python3 reproduce.py, that reruns the analysis and compares every regenerated output with the stored one. The decisions are computed with Panel-MIC 3.1.1, whose release wheel and source distribution the package holds. The EFSA and ECDC table in data/ (efsa_2018_occres_clean.csv) is derived from the 2017/2018 annexes of the European Union Summary Report on Antimicrobial Resistance, doi:10.5281/zenodo.3628719, licensed under CC BY 4.0.",
+  "description": "Code, derived input data and stored outputs of the article, with one command, python3 reproduce.py, that reruns the analysis and compares every regenerated output with the stored one. The decisions are computed with Panel-MIC 3.1.1, whose release wheel and source distribution the package holds. The three EFSA and ECDC workbooks in data/efsa_2018/ (unchanged) and the table derived from them, data/efsa_2018_occres_clean.csv, come from the 2017/2018 annexes of the European Union Summary Report on Antimicrobial Resistance, doi:10.5281/zenodo.3628719, licensed under CC BY 4.0.",
   "creators": [
     {
       "name": "Kochanowski, Maciej",

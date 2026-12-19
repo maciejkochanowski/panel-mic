@@ -21,6 +21,7 @@ EXT_STRATA = 'data/narms_extension_strata.csv'
 EXT_STRATA_PRE = 'data/narms_extension_strata_pre.csv'
 BENCH = 'data/benchmark_by_n.csv'
 EFSA = 'data/efsa_2018_occres_clean.csv'
+EFSA_XLSX = ['data/efsa_2018/%s_2018.xlsx' % n for n in ('Salmonella', 'E.coli', 'Campylobacter')]
 CRYPTIC_TABLE = 'data/cryptic/CRyPTIC_reuse_table_20240917.csv'
 CRYPTIC_INDEX = 'data/cryptic/cryptic-index_20231027.json'
 RAW_CRYPTIC = [CRYPTIC_TABLE, CRYPTIC_INDEX]
@@ -264,6 +265,10 @@ MAIN = [
          reads=[OUT + n for n in S5_APPLICATIONS + S5_BIOLOGY[1:5]] + [EFSA, SPAIN, NARMS_RAW, REGISTRY], readme=R5,
          expects=[Expect('failed checks of S5 Appendix', r'^failed checks: (\d+)\s*$', ('0',))],
          note='Recomputes every decision and count of S5 Appendix with the separate implementation work/micstats.py.'),
+    Step('29b', 'efsa_check', 'work/hp/efsa_check.py', reads=EFSA_XLSX + [EFSA], readme=R5,
+         expects=[Expect('rows of the EFSA table that differ from the workbooks',
+                         r'^rows that differ from the workbooks: (\d+)\s*$', ('0',))],
+         note='Rebuilds data/efsa_2018_occres_clean.csv from the three EFSA and ECDC workbooks in data/efsa_2018/.'),
     Step('31', 'cryptic_analysis3', 'work/hp/cryptic_analysis3.py',
          reads=RAW_CRYPTIC + [OUT + 'cryptic_prior.csv', OUT + 'recount.json', OUT + 'results.json',
                               'work/hp/ANALYSIS_PLAN_CRyPTIC.md'],

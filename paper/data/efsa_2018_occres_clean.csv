@@ -15143,14 +15143,6 @@ Salmonella,Occ Res,Gallus gallus (fowl),Gallus gallus (fowl) - laying hens,Salmo
 Salmonella,Occ Res,Gallus gallus (fowl),Gallus gallus (fowl) - laying hens,Salmonella Kentucky,AMR MON pnl2,MEM,Hungary,1.0,0.0
 Salmonella,Occ Res,Gallus gallus (fowl),Gallus gallus (fowl) - laying hens,Salmonella Kentucky,AMR MON pnl2,ETP,Hungary,1.0,0.0
 Salmonella,Occ Res,Gallus gallus (fowl),Gallus gallus (fowl) - laying hens,Salmonella Kentucky,AMR MON pnl2,IPM,Hungary,1.0,0.0
-Salmonella,Occ Res,Gallus gallus (fowl),Gallus gallus (fowl) - laying hens,Salmonella Senftenberg,AMR MON pnl2,TEM,Republic of North Macedonia,1.0,0.0
-Salmonella,Occ Res,Gallus gallus (fowl),Gallus gallus (fowl) - laying hens,Salmonella Senftenberg,AMR MON pnl2,CTX,Republic of North Macedonia,1.0,1.0
-Salmonella,Occ Res,Gallus gallus (fowl),Gallus gallus (fowl) - laying hens,Salmonella Senftenberg,AMR MON pnl2,CAZ,Republic of North Macedonia,1.0,1.0
-Salmonella,Occ Res,Gallus gallus (fowl),Gallus gallus (fowl) - laying hens,Salmonella Senftenberg,AMR MON pnl2,FOX,Republic of North Macedonia,1.0,1.0
-Salmonella,Occ Res,Gallus gallus (fowl),Gallus gallus (fowl) - laying hens,Salmonella Senftenberg,AMR MON pnl2,FEP,Republic of North Macedonia,1.0,1.0
-Salmonella,Occ Res,Gallus gallus (fowl),Gallus gallus (fowl) - laying hens,Salmonella Senftenberg,AMR MON pnl2,MEM,Republic of North Macedonia,1.0,0.0
-Salmonella,Occ Res,Gallus gallus (fowl),Gallus gallus (fowl) - laying hens,Salmonella Senftenberg,AMR MON pnl2,ETP,Republic of North Macedonia,1.0,0.0
-Salmonella,Occ Res,Gallus gallus (fowl),Gallus gallus (fowl) - laying hens,Salmonella Senftenberg,AMR MON pnl2,IPM,Republic of North Macedonia,1.0,0.0
 Salmonella,Occ Res,Gallus gallus (fowl),Gallus gallus (fowl) - laying hens,Total,AMR MON pnl2,TEM,Belgium,1.0,0.0
 Salmonella,Occ Res,Gallus gallus (fowl),Gallus gallus (fowl) - laying hens,Total,AMR MON pnl2,CTX,Belgium,1.0,0.0
 Salmonella,Occ Res,Gallus gallus (fowl),Gallus gallus (fowl) - laying hens,Total,AMR MON pnl2,CAZ,Belgium,1.0,0.0
@@ -17017,20 +17009,6 @@ E.coli,Occ Res_ESBL_animals,Gallus gallus (fowl),Gallus gallus (fowl) - broilers
 E.coli,Occ Res_ESBL_animals,Gallus gallus (fowl),Gallus gallus (fowl) - broilers,"Escherichia coli, non-pathogenic, unspecified",ESBL MON pnl2,MEM,United Kingdom,31.0,0.0
 E.coli,Occ Res_ESBL_animals,Gallus gallus (fowl),Gallus gallus (fowl) - broilers,"Escherichia coli, non-pathogenic, unspecified",ESBL MON pnl2,ETP,United Kingdom,31.0,0.0
 E.coli,Occ Res_ESBL_animals,Gallus gallus (fowl),Gallus gallus (fowl) - broilers,"Escherichia coli, non-pathogenic, unspecified",ESBL MON pnl2,IPM,United Kingdom,31.0,0.0
-E.coli,Occ Res_ESBL_meat,Meat from pig,Meat from pig - fresh,"Escherichia coli, non-pathogenic, unspecified",ESBL MON,GEN,Republic of North Macedonia,1.0,0.0
-E.coli,Occ Res_ESBL_meat,Meat from pig,Meat from pig - fresh,"Escherichia coli, non-pathogenic, unspecified",ESBL MON,CHL,Republic of North Macedonia,1.0,1.0
-E.coli,Occ Res_ESBL_meat,Meat from pig,Meat from pig - fresh,"Escherichia coli, non-pathogenic, unspecified",ESBL MON,AMP,Republic of North Macedonia,1.0,1.0
-E.coli,Occ Res_ESBL_meat,Meat from pig,Meat from pig - fresh,"Escherichia coli, non-pathogenic, unspecified",ESBL MON,CTX,Republic of North Macedonia,1.0,1.0
-E.coli,Occ Res_ESBL_meat,Meat from pig,Meat from pig - fresh,"Escherichia coli, non-pathogenic, unspecified",ESBL MON,CAZ,Republic of North Macedonia,1.0,1.0
-E.coli,Occ Res_ESBL_meat,Meat from pig,Meat from pig - fresh,"Escherichia coli, non-pathogenic, unspecified",ESBL MON,MEM,Republic of North Macedonia,1.0,0.0
-E.coli,Occ Res_ESBL_meat,Meat from pig,Meat from pig - fresh,"Escherichia coli, non-pathogenic, unspecified",ESBL MON,TGC,Republic of North Macedonia,1.0,0.0
-E.coli,Occ Res_ESBL_meat,Meat from pig,Meat from pig - fresh,"Escherichia coli, non-pathogenic, unspecified",ESBL MON,NAL,Republic of North Macedonia,1.0,0.0
-E.coli,Occ Res_ESBL_meat,Meat from pig,Meat from pig - fresh,"Escherichia coli, non-pathogenic, unspecified",ESBL MON,CIP,Republic of North Macedonia,1.0,1.0
-E.coli,Occ Res_ESBL_meat,Meat from pig,Meat from pig - fresh,"Escherichia coli, non-pathogenic, unspecified",ESBL MON,AZM,Republic of North Macedonia,1.0,0.0
-E.coli,Occ Res_ESBL_meat,Meat from pig,Meat from pig - fresh,"Escherichia coli, non-pathogenic, unspecified",ESBL MON,COL,Republic of North Macedonia,1.0,0.0
-E.coli,Occ Res_ESBL_meat,Meat from pig,Meat from pig - fresh,"Escherichia coli, non-pathogenic, unspecified",ESBL MON,SMX,Republic of North Macedonia,1.0,1.0
-E.coli,Occ Res_ESBL_meat,Meat from pig,Meat from pig - fresh,"Escherichia coli, non-pathogenic, unspecified",ESBL MON,TMP,Republic of North Macedonia,1.0,1.0
-E.coli,Occ Res_ESBL_meat,Meat from pig,Meat from pig - fresh,"Escherichia coli, non-pathogenic, unspecified",ESBL MON,TET,Republic of North Macedonia,1.0,1.0
 E.coli,Occ Res_ESBL_meat,Meat from broilers (Gallus gallus),Meat from broilers (Gallus gallus) - fresh,"Escherichia coli, non-pathogenic, unspecified",ESBL MON,GEN,Austria,116.0,23.0
 E.coli,Occ Res_ESBL_meat,Meat from broilers (Gallus gallus),Meat from broilers (Gallus gallus) - fresh,"Escherichia coli, non-pathogenic, unspecified",ESBL MON,CHL,Austria,116.0,25.0
 E.coli,Occ Res_ESBL_meat,Meat from broilers (Gallus gallus),Meat from broilers (Gallus gallus) - fresh,"Escherichia coli, non-pathogenic, unspecified",ESBL MON,AMP,Austria,116.0,116.0
@@ -17423,14 +17401,6 @@ E.coli,Occ Res_ESBL_meat,Meat from broilers (Gallus gallus),Meat from broilers (
 E.coli,Occ Res_ESBL_meat,Meat from broilers (Gallus gallus),Meat from broilers (Gallus gallus) - fresh,"Escherichia coli, non-pathogenic, unspecified",ESBL MON,SMX,United Kingdom,42.0,30.0
 E.coli,Occ Res_ESBL_meat,Meat from broilers (Gallus gallus),Meat from broilers (Gallus gallus) - fresh,"Escherichia coli, non-pathogenic, unspecified",ESBL MON,TMP,United Kingdom,42.0,8.0
 E.coli,Occ Res_ESBL_meat,Meat from broilers (Gallus gallus),Meat from broilers (Gallus gallus) - fresh,"Escherichia coli, non-pathogenic, unspecified",ESBL MON,TET,United Kingdom,42.0,27.0
-E.coli,Occ Res_ESBL_meat,Meat from pig,Meat from pig - fresh,"Escherichia coli, non-pathogenic, unspecified",ESBL MON pnl2,TEM,Republic of North Macedonia,1.0,0.0
-E.coli,Occ Res_ESBL_meat,Meat from pig,Meat from pig - fresh,"Escherichia coli, non-pathogenic, unspecified",ESBL MON pnl2,CTX,Republic of North Macedonia,1.0,1.0
-E.coli,Occ Res_ESBL_meat,Meat from pig,Meat from pig - fresh,"Escherichia coli, non-pathogenic, unspecified",ESBL MON pnl2,CAZ,Republic of North Macedonia,1.0,1.0
-E.coli,Occ Res_ESBL_meat,Meat from pig,Meat from pig - fresh,"Escherichia coli, non-pathogenic, unspecified",ESBL MON pnl2,FOX,Republic of North Macedonia,1.0,0.0
-E.coli,Occ Res_ESBL_meat,Meat from pig,Meat from pig - fresh,"Escherichia coli, non-pathogenic, unspecified",ESBL MON pnl2,FEP,Republic of North Macedonia,1.0,1.0
-E.coli,Occ Res_ESBL_meat,Meat from pig,Meat from pig - fresh,"Escherichia coli, non-pathogenic, unspecified",ESBL MON pnl2,MEM,Republic of North Macedonia,1.0,0.0
-E.coli,Occ Res_ESBL_meat,Meat from pig,Meat from pig - fresh,"Escherichia coli, non-pathogenic, unspecified",ESBL MON pnl2,ETP,Republic of North Macedonia,1.0,0.0
-E.coli,Occ Res_ESBL_meat,Meat from pig,Meat from pig - fresh,"Escherichia coli, non-pathogenic, unspecified",ESBL MON pnl2,IPM,Republic of North Macedonia,1.0,0.0
 E.coli,Occ Res_ESBL_meat,Meat from broilers (Gallus gallus),Meat from broilers (Gallus gallus) - fresh,"Escherichia coli, non-pathogenic, unspecified",ESBL MON pnl2,TEM,Austria,116.0,0.0
 E.coli,Occ Res_ESBL_meat,Meat from broilers (Gallus gallus),Meat from broilers (Gallus gallus) - fresh,"Escherichia coli, non-pathogenic, unspecified",ESBL MON pnl2,CTX,Austria,116.0,116.0
 E.coli,Occ Res_ESBL_meat,Meat from broilers (Gallus gallus),Meat from broilers (Gallus gallus) - fresh,"Escherichia coli, non-pathogenic, unspecified",ESBL MON pnl2,CAZ,Austria,116.0,111.0
@@ -18057,12 +18027,6 @@ Campylobacter,Occ Res_not mand.,Meat from sheep,Meat from sheep - fresh,Campylob
 Campylobacter,Occ Res_not mand.,Meat from sheep,Meat from sheep - fresh,Campylobacter jejuni,OTHER AMR MON,CIP,Netherlands,3.0,1.0
 Campylobacter,Occ Res_not mand.,Meat from sheep,Meat from sheep - fresh,Campylobacter jejuni,OTHER AMR MON,ERY,Netherlands,3.0,0.0
 Campylobacter,Occ Res_not mand.,Meat from sheep,Meat from sheep - fresh,Campylobacter jejuni,OTHER AMR MON,TET,Netherlands,3.0,1.0
-Campylobacter,Occ Res_not mand.,Turkeys,Turkeys - fattening flocks,Campylobacter jejuni,OTHER AMR MON,GEN,Iceland,2.0,0.0
-Campylobacter,Occ Res_not mand.,Turkeys,Turkeys - fattening flocks,Campylobacter jejuni,OTHER AMR MON,STR,Iceland,2.0,0.0
-Campylobacter,Occ Res_not mand.,Turkeys,Turkeys - fattening flocks,Campylobacter jejuni,OTHER AMR MON,NAL,Iceland,2.0,0.0
-Campylobacter,Occ Res_not mand.,Turkeys,Turkeys - fattening flocks,Campylobacter jejuni,OTHER AMR MON,CIP,Iceland,2.0,0.0
-Campylobacter,Occ Res_not mand.,Turkeys,Turkeys - fattening flocks,Campylobacter jejuni,OTHER AMR MON,ERY,Iceland,2.0,0.0
-Campylobacter,Occ Res_not mand.,Turkeys,Turkeys - fattening flocks,Campylobacter jejuni,OTHER AMR MON,TET,Iceland,2.0,0.0
 Campylobacter,Occ Res_not mand.,Meat from broilers (Gallus gallus),Meat from broilers (Gallus gallus) - meat products,Campylobacter jejuni,OTHER AMR MON,GEN,Luxembourg,1.0,0.0
 Campylobacter,Occ Res_not mand.,Meat from broilers (Gallus gallus),Meat from broilers (Gallus gallus) - meat products,Campylobacter jejuni,OTHER AMR MON,STR,Luxembourg,1.0,0.0
 Campylobacter,Occ Res_not mand.,Meat from broilers (Gallus gallus),Meat from broilers (Gallus gallus) - meat products,Campylobacter jejuni,OTHER AMR MON,NAL,Luxembourg,1.0,1.0
@@ -18195,12 +18159,6 @@ Campylobacter,Occ Res_not mand.,Meat from turkey,Meat from turkey - fresh,Campyl
 Campylobacter,Occ Res_not mand.,Meat from turkey,Meat from turkey - fresh,Campylobacter jejuni,OTHER AMR MON,CIP,Netherlands,1.0,0.0
 Campylobacter,Occ Res_not mand.,Meat from turkey,Meat from turkey - fresh,Campylobacter jejuni,OTHER AMR MON,ERY,Netherlands,1.0,0.0
 Campylobacter,Occ Res_not mand.,Meat from turkey,Meat from turkey - fresh,Campylobacter jejuni,OTHER AMR MON,TET,Netherlands,1.0,1.0
-Campylobacter,Occ Res_not mand.,Meat from turkey,Meat from turkey - carcase,Campylobacter jejuni,OTHER AMR MON,GEN,Iceland,1.0,0.0
-Campylobacter,Occ Res_not mand.,Meat from turkey,Meat from turkey - carcase,Campylobacter jejuni,OTHER AMR MON,STR,Iceland,1.0,0.0
-Campylobacter,Occ Res_not mand.,Meat from turkey,Meat from turkey - carcase,Campylobacter jejuni,OTHER AMR MON,NAL,Iceland,1.0,0.0
-Campylobacter,Occ Res_not mand.,Meat from turkey,Meat from turkey - carcase,Campylobacter jejuni,OTHER AMR MON,CIP,Iceland,1.0,0.0
-Campylobacter,Occ Res_not mand.,Meat from turkey,Meat from turkey - carcase,Campylobacter jejuni,OTHER AMR MON,ERY,Iceland,1.0,0.0
-Campylobacter,Occ Res_not mand.,Meat from turkey,Meat from turkey - carcase,Campylobacter jejuni,OTHER AMR MON,TET,Iceland,1.0,0.0
 Campylobacter,Occ Res_not mand.,Meat from turkey,Meat from turkey - meat preparation,Campylobacter jejuni,OTHER AMR MON,GEN,Luxembourg,1.0,0.0
 Campylobacter,Occ Res_not mand.,Meat from turkey,Meat from turkey - meat preparation,Campylobacter jejuni,OTHER AMR MON,STR,Luxembourg,1.0,0.0
 Campylobacter,Occ Res_not mand.,Meat from turkey,Meat from turkey - meat preparation,Campylobacter jejuni,OTHER AMR MON,NAL,Luxembourg,1.0,0.0

@@ -2,7 +2,7 @@
  "schema": 1,
  "written_by": "python3 -m reproduce.manifest",
  "tolerance_relative": 1e-12,
- "s2_tree_sha256": "e76ad0c53918c967ba2bd4e6ed776a81bcb7186b859df67649807d770cf59e5e",
+ "s2_tree_sha256": "669a93eea00c8a173b0b661fd404f9d77ef350e5518cbc1a4dd01d0b3793fb88",
  "s2_tree": {
   "LICENSE": {
    "sha256": "ad3ac474c738a7fbbd6dae9bfd003bcbb5675042bb126722799bfcc7a02584f3",
@@ -12,9 +12,21 @@
    "sha256": "8b541bcfedb3257744aa0c5fa381f1b8a25283860021540f0bdec07c3f25ca79",
    "bytes": 586
   },
+  "data/efsa_2018/Campylobacter_2018.xlsx": {
+   "sha256": "62aa0bc2636019b5259c7ae2b08f6bbe75fbfad7b6b9d1502291dbdab0a98c85",
+   "bytes": 86913
+  },
+  "data/efsa_2018/E.coli_2018.xlsx": {
+   "sha256": "29aa38b726278130b688024ba1ecd4977d4cf9e7ce184643840f85e34e6e8b2c",
+   "bytes": 289320
+  },
+  "data/efsa_2018/Salmonella_2018.xlsx": {
+   "sha256": "2c99b6f74fabbc906f4c1c1ecc8bedd67c8c21905845c9ba13a8ed1ebac4b9d3",
+   "bytes": 1261252
+  },
   "data/efsa_2018_occres_clean.csv": {
-   "sha256": "aa63c63677c5342b08465d6518fb7a4159a93961a290ee6380354a1a81923608",
-   "bytes": 2311154
+   "sha256": "4d3dcf54b5027f3ef277800a7bd3dec0ea45afb97b2d56c77f574801d4c62786",
+   "bytes": 2304912
   },
   "data/narms_extension_strata.csv": {
    "sha256": "77d88ce883ec6350dc14fd854ebace63487f4aa0f6127cb2d7bc264e7f8b308a",
@@ -183,6 +195,10 @@
   "work/hp/design_effect.py": {
    "sha256": "2480d8daaf1a74be954d6c1ece969c5103ae2b05a8c77876585287da2221ef1f",
    "bytes": 5110
+  },
+  "work/hp/efsa_check.py": {
+   "sha256": "7e05fb98f8a0b408a866525387951e622213cd42200dfb8ec23f89e8a37badd0",
+   "bytes": 4229
   },
   "work/hp/equivalence.py": {
    "sha256": "7aa84bcd58706cfd1ef52c17578ba58a72b43abdbdf298b5a09187cdf28f1497",

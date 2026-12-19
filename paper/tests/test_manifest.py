@@ -188,7 +188,8 @@ def test_printed_checks_match_the_lines_the_scripts_print():
     import re
     lines = {'narms_recount': 'strata only in one of the two: 0 | strata with different n/A/M: 0',
              'guarantees': 'violations 0', 'equivalence': 'mismatches 0', 'spain_check': 'mismatches: 0',
-             'check_numbers': 'numbers checked: 412; not traced: 0', 's5_check': 'failed checks: 0'}
+             'check_numbers': 'numbers checked: 412; not traced: 0', 's5_check': 'failed checks: 0',
+             'efsa_check': 'rows that differ from the workbooks: 0'}
     for step in steps.MAIN:
         for e in step.expects:
             m = re.match(e.regex, lines[step.name])
