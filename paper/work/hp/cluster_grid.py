@@ -5,7 +5,8 @@ always obtained from Panel-MIC (panel_mic.wording._W and _B_at); nothing of the 
 The study evaluates the design-effect rule before the R4b correction: n and the counts divided by the same D on both
 sides, that is B = _B_at(n, p, alpha, D). Since Panel-MIC 3.0.0 implements R4b, its rule uses
 _B(n, p, alpha, D) = _B_at(n, p, alpha, 1 + 1.2 (D - 1)); _B_at keeps every stored threshold of the study reproducible.
-The 3.0.0 wheel before the correction (the study's wheel) has no _B_at: there the same function is called _B (b_at()).
+The 3.0.0 wheel before the correction (the wheel of the earlier Helios run of the study) has no _B_at: there the
+same function is called _B (b_at()).
 
 Extended precision: a float64 total pmf whose sum misses 1 by more than EXT_TRIGGER is recomputed in extended precision
 (section 5.1 point 4 of the study design), and every error stored for that scenario comes from the extended-precision
@@ -65,8 +66,8 @@ def variant_d(m_tilde, rho, with_est=False):
 
 def b_at():
     """Panel-MIC's 'above' threshold with n and A divided by the design effect it is given: wording._B_at of Panel-MIC
-    3.0.0 with the R4b correction; in the 3.0.0 wheel before the correction (the study's wheel) the same function is
-    wording._B, which became the corrected rule only when _B_at was introduced."""
+    3.0.0 with the R4b correction; in the 3.0.0 wheel before the correction (the wheel of the earlier Helios run) the
+    same function is wording._B, which became the corrected rule only when _B_at was introduced."""
     from panel_mic import wording
     return getattr(wording, '_B_at', None) or wording._B
 
@@ -113,7 +114,7 @@ def sha256(path):
 
 def provenance(wheel=None):
     import panel_mic
-    wheel = wheel or os.environ.get('PM_WHEEL', './panel_mic-3.1.0-py3-none-any.whl')
+    wheel = wheel or os.environ.get('PM_WHEEL', './panel_mic-3.1.1-py3-none-any.whl')
     return dict(panel_mic=panel_mic.__version__, wheel=os.path.basename(wheel),
                 wheel_sha256=sha256(wheel),                      # the wheel given by --wheel is required
                 python=sys.version.split()[0], numpy=np.__version__, scipy=scipy.__version__,

@@ -1,0 +1,331 @@
+{
+ "panel_mic_version": "3.1.1",
+ "narms_isolates": 57853,
+ "narms_groups": 5731,
+ "tl_series": 506,
+ "tl_series_years": 5515,
+ "tl_year_range": [
+  2002,
+  2020
+ ],
+ "tl_mic90_decisions": {
+  "within": 2450,
+  "unresolved: too few isolates": 1442,
+  "above": 1111,
+  "unresolved: readings above U": 512
+ },
+ "tl_mic90_changes": 21,
+ "tl_mic90_changes_confirmed": 11,
+ "tl_mic90_series_with_change": 16,
+ "tl_mic90_up_confirmed": 2,
+ "tl_mic90_down_confirmed": 9,
+ "tl_mic90_confirmed_with_plate_change": 6,
+ "tl_p95_decisions": {
+  "unresolved: too few isolates": 1754,
+  "within": 1701,
+  "above": 1448,
+  "unresolved: readings above U": 612
+ },
+ "tl_p95_changes": 32,
+ "tl_p95_changes_confirmed": 14,
+ "tl_p95_series_with_change": 26,
+ "tl_p95_up_confirmed": 6,
+ "tl_p95_down_confirmed": 8,
+ "tl_p95_confirmed_with_plate_change": 8,
+ "ecoff": {
+  "NARMS": {
+   "groups": 2286,
+   "drug_taxon": 45,
+   "mic90": {
+    "within": 1169,
+    "above": 546,
+    "unresolved: too few isolates": 405,
+    "unresolved: readings above U": 166
+   },
+   "p95": {
+    "within": 823,
+    "above": 656,
+    "unresolved: too few isolates": 563,
+    "unresolved: readings above U": 244
+   },
+   "p99": {
+    "unresolved: too few isolates": 1279,
+    "above": 928,
+    "unresolved: readings above U": 42,
+    "within": 37
+   }
+  },
+  "Spain": {
+   "groups": 26,
+   "drug_taxon": 7,
+   "mic90": {
+    "above": 13,
+    "within": 12,
+    "unresolved: readings above U": 1
+   },
+   "p95": {
+    "above": 14,
+    "within": 11,
+    "unresolved: readings above U": 1
+   },
+   "p99": {
+    "above": 14,
+    "unresolved: too few isolates": 12
+   }
+  }
+ },
+ "efsa_salmonella_total_rows": 1414,
+ "efsa_salmonella_total_mismatch": 0,
+ "efsa": {
+  "groups": 2262,
+  "countries": 28,
+  "median_n": 85.0,
+  "n_ge_368": 14,
+  "n_ge_36": 1386,
+  "by_organism": {
+   "C. coli": {
+    "groups": 36,
+    "countries": 6,
+    "median_n": 46.0,
+    "mic90": {
+     "above": 18,
+     "unresolved: too few isolates": 10,
+     "within": 4,
+     "unresolved: readings above U": 4
+    },
+    "p95": {
+     "above": 20,
+     "unresolved: too few isolates": 13,
+     "unresolved: readings above U": 2,
+     "within": 1
+    },
+    "p99": {
+     "above": 24,
+     "unresolved: too few isolates": 12
+    }
+   },
+   "C. jejuni": {
+    "groups": 210,
+    "countries": 25,
+    "median_n": 156.0,
+    "mic90": {
+     "above": 108,
+     "within": 80,
+     "unresolved: readings above U": 12,
+     "unresolved: too few isolates": 10
+    },
+    "p95": {
+     "above": 117,
+     "within": 56,
+     "unresolved: readings above U": 20,
+     "unresolved: too few isolates": 17
+    },
+    "p99": {
+     "above": 128,
+     "unresolved: too few isolates": 82
+    }
+   },
+   "E. coli": {
+    "groups": 602,
+    "countries": 28,
+    "median_n": 170.0,
+    "mic90": {
+     "within": 274,
+     "above": 238,
+     "unresolved: readings above U": 70,
+     "unresolved: too few isolates": 20
+    },
+    "p95": {
+     "above": 271,
+     "within": 199,
+     "unresolved: readings above U": 98,
+     "unresolved: too few isolates": 34
+    },
+    "p99": {
+     "above": 344,
+     "unresolved: too few isolates": 252,
+     "unresolved: readings above U": 3,
+     "within": 3
+    }
+   },
+   "Salmonella": {
+    "groups": 1414,
+    "countries": 27,
+    "median_n": 28.0,
+    "mic90": {
+     "unresolved: too few isolates": 711,
+     "within": 356,
+     "above": 229,
+     "unresolved: readings above U": 118
+    },
+    "p95": {
+     "unresolved: too few isolates": 812,
+     "above": 306,
+     "within": 195,
+     "unresolved: readings above U": 101
+    },
+    "p99": {
+     "unresolved: too few isolates": 985,
+     "above": 429
+    }
+   }
+  }
+ },
+ "n170": {
+  "0.9": {
+   "w": 9,
+   "b": 26
+  },
+  "0.95": {
+   "w": 2,
+   "b": 15
+  },
+  "0.99": {
+   "w": null,
+   "b": 6
+  }
+ },
+ "min_n_within": {
+  "0.9": 36,
+  "0.95": 72,
+  "0.99": 368
+ },
+ "planning": {
+  "0.9|0.2": {
+   "share": 0.019999999999999997,
+   "n_for_prob": {
+    "0.5": 54,
+    "0.8": 70,
+    "0.9": 85
+   },
+   "prob_at_170": 0.9975954970520714
+  },
+  "0.9|0.5": {
+   "share": 0.04999999999999999,
+   "n_for_prob": {
+    "0.5": 127,
+    "0.8": 231,
+    "0.9": 292
+   },
+   "prob_at_170": 0.6546905086467159
+  },
+  "0.9|0.8": {
+   "share": 0.07999999999999999,
+   "n_for_prob": {
+    "0.5": 820,
+    "0.8": null,
+    "0.9": null
+   },
+   "prob_at_170": 0.11946722259268178
+  },
+  "0.9|1.2": {
+   "share": 0.11999999999999997,
+   "n_for_prob": {
+    "0.5": 922,
+    "0.8": null,
+    "0.9": null
+   },
+   "prob_at_170": 0.11641964258458011
+  },
+  "0.9|2.0": {
+   "share": 0.19999999999999996,
+   "n_for_prob": {
+    "0.5": 49,
+    "0.8": 94,
+    "0.9": 132
+   },
+   "prob_at_170": 0.9522400798510838
+  },
+  "0.95|0.2": {
+   "share": 0.010000000000000009,
+   "n_for_prob": {
+    "0.5": 110,
+    "0.8": 142,
+    "0.9": 173
+   },
+   "prob_at_170": 0.7576247903634612
+  },
+  "0.95|0.5": {
+   "share": 0.025000000000000022,
+   "n_for_prob": {
+    "0.5": 258,
+    "0.8": 465,
+    "0.9": 613
+   },
+   "prob_at_170": 0.20005374910701124
+  },
+  "0.95|0.8": {
+   "share": 0.040000000000000036,
+   "n_for_prob": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "prob_at_170": 0.03198309432309977
+  },
+  "0.95|1.2": {
+   "share": 0.06000000000000005,
+   "n_for_prob": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "prob_at_170": 0.08768669941087233
+  },
+  "0.95|2.0": {
+   "share": 0.10000000000000009,
+   "n_for_prob": {
+    "0.5": 97,
+    "0.8": 213,
+    "0.9": 279
+   },
+   "prob_at_170": 0.7318765619349135
+  },
+  "0.99|0.2": {
+   "share": 0.0020000000000000018,
+   "n_for_prob": {
+    "0.5": 555,
+    "0.8": 720,
+    "0.9": null
+   },
+   "prob_at_170": 0.0
+  },
+  "0.99|0.5": {
+   "share": 0.0050000000000000044,
+   "n_for_prob": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "prob_at_170": 0.0
+  },
+  "0.99|0.8": {
+   "share": 0.008000000000000007,
+   "n_for_prob": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "prob_at_170": 0.0
+  },
+  "0.99|1.2": {
+   "share": 0.01200000000000001,
+   "n_for_prob": {
+    "0.5": null,
+    "0.8": null,
+    "0.9": null
+   },
+   "prob_at_170": 0.0173715553824362
+  },
+  "0.99|2.0": {
+   "share": 0.020000000000000018,
+   "n_for_prob": {
+    "0.5": 534,
+    "0.8": null,
+    "0.9": null
+   },
+   "prob_at_170": 0.12740493347137397
+  }
+ },
+ "decisions_checked": 9383
+}

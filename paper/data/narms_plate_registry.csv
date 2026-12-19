@@ -137,22 +137,22 @@ CMV2AGPF,TET,4.0,32.0,U7a;fda08,"FDA retail 2007, table 1."
 CMV2AGPF,TGC,0.015,0.5,U7a;fda08,"FDA retail 2007, table 1."
 CMV2AGPF,TYL,0.25,32.0,U7a;fda08,"FDA retail 2007, table 1."
 CMV2AGPF,VAN,0.25,32.0,U7a;fda08,"FDA retail 2007, table 1."
-CMV3AGPF,CHL,2.0,32.0,P3phys,Manufacturer plate map. CVM3AGPF spelling excluded from primary analysis.
-CMV3AGPF,CIP,0.12,4.0,P3phys,Manufacturer plate map. CVM3AGPF spelling excluded from primary analysis.
-CMV3AGPF,DAP,0.25,16.0,P3phys,Manufacturer plate map. CVM3AGPF spelling excluded from primary analysis.
-CMV3AGPF,ERY,0.25,8.0,P3phys,Manufacturer plate map. CVM3AGPF spelling excluded from primary analysis.
-CMV3AGPF,GEN,128.0,1024.0,P3phys,Manufacturer plate map. CVM3AGPF spelling excluded from primary analysis.
-CMV3AGPF,KAN,128.0,1024.0,P3phys,Manufacturer plate map. CVM3AGPF spelling excluded from primary analysis.
-CMV3AGPF,LIN,1.0,8.0,P3phys,Manufacturer plate map. CVM3AGPF spelling excluded from primary analysis.
-CMV3AGPF,LZD,0.5,8.0,P3phys,Manufacturer plate map. CVM3AGPF spelling excluded from primary analysis.
-CMV3AGPF,NIT,2.0,64.0,P3phys,Manufacturer plate map. CVM3AGPF spelling excluded from primary analysis.
-CMV3AGPF,PEN,0.25,16.0,P3phys,Manufacturer plate map. CVM3AGPF spelling excluded from primary analysis.
-CMV3AGPF,QDA,0.5,32.0,P3phys,Manufacturer plate map. CVM3AGPF spelling excluded from primary analysis.
-CMV3AGPF,STR,512.0,2048.0,P3phys,Manufacturer plate map. CVM3AGPF spelling excluded from primary analysis.
-CMV3AGPF,TET,1.0,32.0,P3phys,Manufacturer plate map. CVM3AGPF spelling excluded from primary analysis.
-CMV3AGPF,TGC,0.015,0.5,P3phys,Manufacturer plate map. CVM3AGPF spelling excluded from primary analysis.
-CMV3AGPF,TYL,0.25,32.0,P3phys,Manufacturer plate map. CVM3AGPF spelling excluded from primary analysis.
-CMV3AGPF,VAN,0.25,32.0,P3phys,Manufacturer plate map. CVM3AGPF spelling excluded from primary analysis.
+CMV3AGPF,CHL,2.0,32.0,P3phys,Manufacturer plate map. Readings under the spelling CVM3AGPF (2013 and 2017) are read as this plate.
+CMV3AGPF,CIP,0.12,4.0,P3phys,Manufacturer plate map. Readings under the spelling CVM3AGPF (2013 and 2017) are read as this plate.
+CMV3AGPF,DAP,0.25,16.0,P3phys,Manufacturer plate map. Readings under the spelling CVM3AGPF (2013 and 2017) are read as this plate.
+CMV3AGPF,ERY,0.25,8.0,P3phys,Manufacturer plate map. Readings under the spelling CVM3AGPF (2013 and 2017) are read as this plate.
+CMV3AGPF,GEN,128.0,1024.0,P3phys,Manufacturer plate map. Readings under the spelling CVM3AGPF (2013 and 2017) are read as this plate.
+CMV3AGPF,KAN,128.0,1024.0,P3phys,Manufacturer plate map. Readings under the spelling CVM3AGPF (2013 and 2017) are read as this plate.
+CMV3AGPF,LIN,1.0,8.0,P3phys,Manufacturer plate map. Readings under the spelling CVM3AGPF (2013 and 2017) are read as this plate.
+CMV3AGPF,LZD,0.5,8.0,P3phys,Manufacturer plate map. Readings under the spelling CVM3AGPF (2013 and 2017) are read as this plate.
+CMV3AGPF,NIT,2.0,64.0,P3phys,Manufacturer plate map. Readings under the spelling CVM3AGPF (2013 and 2017) are read as this plate.
+CMV3AGPF,PEN,0.25,16.0,P3phys,Manufacturer plate map. Readings under the spelling CVM3AGPF (2013 and 2017) are read as this plate.
+CMV3AGPF,QDA,0.5,32.0,P3phys,Manufacturer plate map. Readings under the spelling CVM3AGPF (2013 and 2017) are read as this plate.
+CMV3AGPF,STR,512.0,2048.0,P3phys,Manufacturer plate map. Readings under the spelling CVM3AGPF (2013 and 2017) are read as this plate.
+CMV3AGPF,TET,1.0,32.0,P3phys,Manufacturer plate map. Readings under the spelling CVM3AGPF (2013 and 2017) are read as this plate.
+CMV3AGPF,TGC,0.015,0.5,P3phys,Manufacturer plate map. Readings under the spelling CVM3AGPF (2013 and 2017) are read as this plate.
+CMV3AGPF,TYL,0.25,32.0,P3phys,Manufacturer plate map. Readings under the spelling CVM3AGPF (2013 and 2017) are read as this plate.
+CMV3AGPF,VAN,0.25,32.0,P3phys,Manufacturer plate map. Readings under the spelling CVM3AGPF (2013 and 2017) are read as this plate.
 CMV4AGP,CHL,2.0,64.0,G4w,Manufacturer plate map.
 CMV4AGP,CIP,0.12,16.0,G4w,Manufacturer plate map.
 CMV4AGP,DAP,0.25,16.0,G4w,Manufacturer plate map.

@@ -1,0 +1,202 @@
+{
+ "panel_mic_version": "3.1.1",
+ "a": {
+  "first_above_all": 2018,
+  "first_above_infantis": 2016,
+  "other_within_years": 17,
+  "years": 17,
+  "inf_share_of_above": {
+   "2018": [
+    39,
+    53
+   ],
+   "2019": [
+    391,
+    439
+   ]
+  },
+  "all_2019": {
+   "n": 1389,
+   "A": 439
+  },
+  "inf_2016": {
+   "n": 12,
+   "A": 5
+  },
+  "infantis_isolates": {
+   "2002": 1,
+   "2003": 0,
+   "2004": 0,
+   "2005": 0,
+   "2006": 1,
+   "2007": 1,
+   "2008": 5,
+   "2009": 3,
+   "2010": 3,
+   "2011": 4,
+   "2012": 3,
+   "2013": 8,
+   "2014": 4,
+   "2016": 12,
+   "2017": 27,
+   "2018": 43,
+   "2019": 398
+  }
+ },
+ "b": {
+  "serovars": [
+   "Kentucky",
+   "Infantis",
+   "Reading",
+   "Enteritidis",
+   "Typhimurium",
+   "Hadar",
+   "Schwarzengrund",
+   "Heidelberg",
+   "I 4,5,12:i:-"
+  ],
+  "drugs": [
+   "AMP",
+   "CHL",
+   "CIP",
+   "GEN",
+   "MER",
+   "NAL",
+   "TET"
+  ],
+  "cells": 63,
+  "isolates": {
+   "Kentucky": 845,
+   "Infantis": 562,
+   "Reading": 382,
+   "Enteritidis": 350,
+   "Typhimurium": 270,
+   "Hadar": 133,
+   "Schwarzengrund": 122,
+   "Heidelberg": 79,
+   "I 4,5,12:i:-": 72
+  },
+  "above_per_serovar": {
+   "Kentucky": 1,
+   "Infantis": 6,
+   "Reading": 2,
+   "Enteritidis": 0,
+   "Typhimurium": 2,
+   "Hadar": 1,
+   "Schwarzengrund": 1,
+   "Heidelberg": 2,
+   "I 4,5,12:i:-": 2
+  },
+  "within_per_serovar": {
+   "Kentucky": 6,
+   "Infantis": 1,
+   "Reading": 5,
+   "Enteritidis": 5,
+   "Typhimurium": 4,
+   "Hadar": 5,
+   "Schwarzengrund": 5,
+   "Heidelberg": 4,
+   "I 4,5,12:i:-": 3
+  },
+  "above_drugs": {
+   "Kentucky": [
+    "TET"
+   ],
+   "Infantis": [
+    "AMP",
+    "CHL",
+    "CIP",
+    "GEN",
+    "NAL",
+    "TET"
+   ],
+   "Reading": [
+    "AMP",
+    "TET"
+   ],
+   "Enteritidis": [],
+   "Typhimurium": [
+    "AMP",
+    "TET"
+   ],
+   "Hadar": [
+    "TET"
+   ],
+   "Schwarzengrund": [
+    "TET"
+   ],
+   "Heidelberg": [
+    "GEN",
+    "TET"
+   ],
+   "I 4,5,12:i:-": [
+    "AMP",
+    "TET"
+   ]
+  },
+  "mer_within": 9
+ },
+ "scan": {
+  "disjoint_pairs": 167,
+  "most_consistent": [
+   "E. coli",
+   "GEN"
+  ],
+  "years_most_consistent": 17
+ },
+ "c": {
+  "Retail Chickens": {
+   "years": 17,
+   "above": 17,
+   "within": 0,
+   "share_min": 16,
+   "share_max": 43
+  },
+  "Retail Ground Turkey": {
+   "years": 17,
+   "above": 17,
+   "within": 0,
+   "share_min": 23,
+   "share_max": 45
+  },
+  "Retail Ground Beef": {
+   "years": 17,
+   "above": 0,
+   "within": 17,
+   "share_min": 0,
+   "share_max": 6
+  },
+  "Retail Pork Chops": {
+   "years": 17,
+   "above": 0,
+   "within": 17,
+   "share_min": 1,
+   "share_max": 5
+  }
+ },
+ "d": {
+  "NARMS C. jejuni": {
+   "rounds": 12,
+   "above": 0,
+   "within": 12
+  },
+  "NARMS C. coli": {
+   "rounds": 12,
+   "above": 6,
+   "within": 0
+  },
+  "Spain C. jejuni": {
+   "rounds": 5,
+   "above": 0,
+   "within": 5
+  },
+  "Spain C. coli": {
+   "rounds": 2,
+   "above": 2,
+   "within": 0
+  },
+  "narms_years_both": 12
+ },
+ "decisions": 210,
+ "decisions_checked": 1322
+}

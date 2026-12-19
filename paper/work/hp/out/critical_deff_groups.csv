@@ -2851,881 +2851,1265 @@ NARMS,E. faecalis,CHL,Retail Chickens|2009|CMV3AGPF,138,1,0,within,3.38015875324
 NARMS,E. faecalis,CHL,Retail Chickens|2010|CMV3AGPF,214,2,0,within,5.002942206412478,True,False,False,E. faecalis CHL
 NARMS,E. faecalis,CHL,Retail Chickens|2011|CMV3AGPF,186,0,0,within,5.312468503274222,True,False,False,E. faecalis CHL
 NARMS,E. faecalis,CHL,Retail Chickens|2012|CMV3AGPF,204,0,0,within,5.826578358429792,True,False,False,E. faecalis CHL
+NARMS,E. faecalis,CHL,Retail Chickens|2013|CMV3AGPF,202,1,0,within,5.20072993609045,True,False,False,E. faecalis CHL
+NARMS,E. faecalis,CHL,Retail Chickens|2017|CMV3AGPF,198,4,0,within,3.5742268824644046,True,False,False,E. faecalis CHL
 NARMS,E. faecalis,CHL,Retail Ground Beef|2008|CMV3AGPF,13,0,0,unresolved,,True,True,True,E. faecalis CHL
 NARMS,E. faecalis,CHL,Retail Ground Beef|2009|CMV3AGPF,227,0,0,within,6.483496506684131,True,False,False,E. faecalis CHL
 NARMS,E. faecalis,CHL,Retail Ground Beef|2010|CMV3AGPF,285,2,0,within,7.0159042441041795,True,False,False,E. faecalis CHL
 NARMS,E. faecalis,CHL,Retail Ground Beef|2011|CMV3AGPF,269,1,0,within,7.110392088999226,True,False,False,E. faecalis CHL
 NARMS,E. faecalis,CHL,Retail Ground Beef|2012|CMV3AGPF,277,0,0,within,7.911579437671826,True,False,False,E. faecalis CHL
+NARMS,E. faecalis,CHL,Retail Ground Beef|2013|CMV3AGPF,304,1,0,within,8.108671286088887,True,False,False,E. faecalis CHL
+NARMS,E. faecalis,CHL,Retail Ground Beef|2017|CMV3AGPF,369,1,0,within,9.963311452283131,True,False,False,E. faecalis CHL
 NARMS,E. faecalis,CHL,Retail Ground Turkey|2008|CMV3AGPF,17,0,0,unresolved,,True,True,True,E. faecalis CHL
 NARMS,E. faecalis,CHL,Retail Ground Turkey|2009|CMV3AGPF,260,0,0,within,7.426031241136009,True,False,False,E. faecalis CHL
 NARMS,E. faecalis,CHL,Retail Ground Turkey|2010|CMV3AGPF,369,1,0,within,9.963311452283131,True,False,False,E. faecalis CHL
 NARMS,E. faecalis,CHL,Retail Ground Turkey|2011|CMV3AGPF,392,1,0,within,10.619716930140445,True,False,False,E. faecalis CHL
 NARMS,E. faecalis,CHL,Retail Ground Turkey|2012|CMV3AGPF,384,1,0,within,10.391395023469123,True,False,False,E. faecalis CHL
+NARMS,E. faecalis,CHL,Retail Ground Turkey|2013|CMV3AGPF,407,3,0,within,9.94174380285222,True,False,False,E. faecalis CHL
+NARMS,E. faecalis,CHL,Retail Ground Turkey|2017|CMV3AGPF,403,3,0,within,9.828201006578903,True,False,False,E. faecalis CHL
 NARMS,E. faecalis,CHL,Retail Pork Chops|2008|CMV3AGPF,25,0,0,unresolved,,True,True,True,E. faecalis CHL
 NARMS,E. faecalis,CHL,Retail Pork Chops|2009|CMV3AGPF,259,3,0,within,5.755013557162523,True,False,False,E. faecalis CHL
 NARMS,E. faecalis,CHL,Retail Pork Chops|2010|CMV3AGPF,353,0,0,within,10.08226549277312,True,False,False,E. faecalis CHL
 NARMS,E. faecalis,CHL,Retail Pork Chops|2011|CMV3AGPF,334,2,0,within,8.408814638642166,True,False,False,E. faecalis CHL
 NARMS,E. faecalis,CHL,Retail Pork Chops|2012|CMV3AGPF,350,6,0,within,6.817413490533548,True,False,False,E. faecalis CHL
+NARMS,E. faecalis,CHL,Retail Pork Chops|2013|CMV3AGPF,328,7,0,within,5.7514687611877395,True,False,False,E. faecalis CHL
+NARMS,E. faecalis,CHL,Retail Pork Chops|2017|CMV3AGPF,366,20,0,within,2.132834487445159,True,False,False,E. faecalis CHL
 NARMS,E. faecium,CHL,Retail Chickens|2008|CMV3AGPF,13,0,0,unresolved,,True,True,True,E. faecium CHL
 NARMS,E. faecium,CHL,Retail Chickens|2009|CMV3AGPF,202,0,0,within,5.769455041190284,True,False,False,E. faecium CHL
 NARMS,E. faecium,CHL,Retail Chickens|2010|CMV3AGPF,197,0,0,within,5.626646748091515,True,False,False,E. faecium CHL
 NARMS,E. faecium,CHL,Retail Chickens|2011|CMV3AGPF,221,0,0,within,6.312126554965608,True,False,False,E. faecium CHL
 NARMS,E. faecium,CHL,Retail Chickens|2012|CMV3AGPF,235,0,0,within,6.711989775642162,True,False,False,E. faecium CHL
+NARMS,E. faecium,CHL,Retail Chickens|2013|CMV3AGPF,213,0,0,within,6.083633286007577,True,False,False,E. faecium CHL
+NARMS,E. faecium,CHL,Retail Chickens|2017|CMV3AGPF,111,0,0,within,3.170344106792681,True,False,False,E. faecium CHL
 NARMS,E. faecium,CHL,Retail Ground Beef|2008|CMV3AGPF,14,0,0,unresolved,,True,True,True,E. faecium CHL
 NARMS,E. faecium,CHL,Retail Ground Beef|2009|CMV3AGPF,59,0,0,within,1.685137858565479,True,False,False,E. faecium CHL
 NARMS,E. faecium,CHL,Retail Ground Beef|2010|CMV3AGPF,61,1,0,within,1.2100353069447864,True,False,False,E. faecium CHL
 NARMS,E. faecium,CHL,Retail Ground Beef|2011|CMV3AGPF,82,0,0,within,2.3420560068198184,True,False,False,E. faecium CHL
 NARMS,E. faecium,CHL,Retail Ground Beef|2012|CMV3AGPF,91,0,0,within,2.5991109343976033,True,False,False,E. faecium CHL
+NARMS,E. faecium,CHL,Retail Ground Beef|2013|CMV3AGPF,80,0,0,within,2.2849326895803106,True,False,False,E. faecium CHL
+NARMS,E. faecium,CHL,Retail Ground Beef|2017|CMV3AGPF,64,0,0,within,1.8279461516642483,True,False,False,E. faecium CHL
 NARMS,E. faecium,CHL,Retail Ground Turkey|2008|CMV3AGPF,11,0,0,unresolved,,True,True,True,E. faecium CHL
 NARMS,E. faecium,CHL,Retail Ground Turkey|2009|CMV3AGPF,66,0,0,within,1.8850694689037562,True,False,False,E. faecium CHL
 NARMS,E. faecium,CHL,Retail Ground Turkey|2010|CMV3AGPF,45,0,0,within,1.2852746378889246,True,False,False,E. faecium CHL
 NARMS,E. faecium,CHL,Retail Ground Turkey|2011|CMV3AGPF,40,0,0,within,1.1424663447901553,True,False,False,E. faecium CHL
 NARMS,E. faecium,CHL,Retail Ground Turkey|2012|CMV3AGPF,73,0,0,within,2.0850010792420335,True,False,False,E. faecium CHL
+NARMS,E. faecium,CHL,Retail Ground Turkey|2013|CMV3AGPF,48,0,0,within,1.3709596137481863,True,False,False,E. faecium CHL
+NARMS,E. faecium,CHL,Retail Ground Turkey|2017|CMV3AGPF,80,0,0,within,2.2849326895803106,True,False,False,E. faecium CHL
 NARMS,E. faecium,CHL,Retail Pork Chops|2008|CMV3AGPF,4,0,0,unresolved,,True,True,True,E. faecium CHL
 NARMS,E. faecium,CHL,Retail Pork Chops|2009|CMV3AGPF,26,0,0,unresolved,,True,True,True,E. faecium CHL
 NARMS,E. faecium,CHL,Retail Pork Chops|2010|CMV3AGPF,32,0,0,unresolved,,True,True,True,E. faecium CHL
 NARMS,E. faecium,CHL,Retail Pork Chops|2011|CMV3AGPF,37,0,0,within,1.0567813689308936,True,False,False,E. faecium CHL
 NARMS,E. faecium,CHL,Retail Pork Chops|2012|CMV3AGPF,52,0,0,within,1.485206248227202,True,False,False,E. faecium CHL
+NARMS,E. faecium,CHL,Retail Pork Chops|2013|CMV3AGPF,50,0,0,within,1.4280829309876941,True,False,False,E. faecium CHL
+NARMS,E. faecium,CHL,Retail Pork Chops|2017|CMV3AGPF,47,0,0,within,1.3423979551284324,True,False,False,E. faecium CHL
 NARMS,E. hirae,CHL,Retail Chickens|2009|CMV3AGPF,8,0,0,unresolved,,True,True,True,E. hirae CHL
 NARMS,E. hirae,CHL,Retail Chickens|2010|CMV3AGPF,24,0,0,unresolved,,True,True,True,E. hirae CHL
 NARMS,E. hirae,CHL,Retail Chickens|2011|CMV3AGPF,18,0,0,unresolved,,True,True,True,E. hirae CHL
 NARMS,E. hirae,CHL,Retail Chickens|2012|CMV3AGPF,10,0,0,unresolved,,True,True,True,E. hirae CHL
+NARMS,E. hirae,CHL,Retail Chickens|2013|CMV3AGPF,15,0,0,unresolved,,True,True,True,E. hirae CHL
+NARMS,E. hirae,CHL,Retail Chickens|2017|CMV3AGPF,21,0,0,unresolved,,True,True,True,E. hirae CHL
 NARMS,E. hirae,CHL,Retail Ground Beef|2008|CMV3AGPF,5,0,0,unresolved,,True,True,True,E. hirae CHL
 NARMS,E. hirae,CHL,Retail Ground Beef|2009|CMV3AGPF,26,0,0,unresolved,,True,True,True,E. hirae CHL
 NARMS,E. hirae,CHL,Retail Ground Beef|2010|CMV3AGPF,41,0,0,within,1.1710280034099092,True,False,False,E. hirae CHL
 NARMS,E. hirae,CHL,Retail Ground Beef|2011|CMV3AGPF,44,0,0,within,1.2567129792691707,True,False,False,E. hirae CHL
 NARMS,E. hirae,CHL,Retail Ground Beef|2012|CMV3AGPF,57,0,0,within,1.6280145413259712,True,False,False,E. hirae CHL
+NARMS,E. hirae,CHL,Retail Ground Beef|2013|CMV3AGPF,38,0,0,within,1.0853430275506475,True,False,False,E. hirae CHL
+NARMS,E. hirae,CHL,Retail Ground Beef|2017|CMV3AGPF,32,0,0,unresolved,,True,True,True,E. hirae CHL
 NARMS,E. hirae,CHL,Retail Ground Turkey|2010|CMV3AGPF,2,0,0,unresolved,,True,True,True,E. hirae CHL
 NARMS,E. hirae,CHL,Retail Ground Turkey|2012|CMV3AGPF,3,0,0,unresolved,,True,True,True,E. hirae CHL
+NARMS,E. hirae,CHL,Retail Ground Turkey|2013|CMV3AGPF,1,0,0,unresolved,,True,True,True,E. hirae CHL
+NARMS,E. hirae,CHL,Retail Ground Turkey|2017|CMV3AGPF,4,0,0,unresolved,,True,True,True,E. hirae CHL
 NARMS,E. hirae,CHL,Retail Pork Chops|2009|CMV3AGPF,2,0,0,unresolved,,True,True,True,E. hirae CHL
 NARMS,E. hirae,CHL,Retail Pork Chops|2010|CMV3AGPF,7,0,0,unresolved,,True,True,True,E. hirae CHL
 NARMS,E. hirae,CHL,Retail Pork Chops|2011|CMV3AGPF,2,0,0,unresolved,,True,True,True,E. hirae CHL
 NARMS,E. hirae,CHL,Retail Pork Chops|2012|CMV3AGPF,5,0,0,unresolved,,True,True,True,E. hirae CHL
+NARMS,E. hirae,CHL,Retail Pork Chops|2013|CMV3AGPF,2,0,0,unresolved,,True,True,True,E. hirae CHL
+NARMS,E. hirae,CHL,Retail Pork Chops|2017|CMV3AGPF,4,0,0,unresolved,,True,True,True,E. hirae CHL
 NARMS,E. faecalis,CIP,Retail Chickens|2008|CMV3AGPF,14,1,0,unresolved,,True,True,True,E. faecalis CIP
 NARMS,E. faecalis,CIP,Retail Chickens|2009|CMV3AGPF,138,0,0,within,3.9415088895260357,True,False,False,E. faecalis CIP
 NARMS,E. faecalis,CIP,Retail Chickens|2010|CMV3AGPF,214,0,0,within,6.112194944627331,True,False,False,E. faecalis CIP
 NARMS,E. faecalis,CIP,Retail Chickens|2011|CMV3AGPF,186,0,0,within,5.312468503274222,True,False,False,E. faecalis CIP
 NARMS,E. faecalis,CIP,Retail Chickens|2012|CMV3AGPF,204,0,0,within,5.826578358429792,True,False,False,E. faecalis CIP
+NARMS,E. faecalis,CIP,Retail Chickens|2013|CMV3AGPF,202,1,0,within,5.20072993609045,True,False,False,E. faecalis CIP
+NARMS,E. faecalis,CIP,Retail Chickens|2017|CMV3AGPF,198,0,0,within,5.655208406711268,True,False,False,E. faecalis CIP
 NARMS,E. faecalis,CIP,Retail Ground Beef|2008|CMV3AGPF,13,0,0,unresolved,,True,True,True,E. faecalis CIP
 NARMS,E. faecalis,CIP,Retail Ground Beef|2009|CMV3AGPF,227,1,0,within,5.913017074339371,True,False,False,E. faecalis CIP
 NARMS,E. faecalis,CIP,Retail Ground Beef|2010|CMV3AGPF,285,0,0,within,8.140072706629857,True,False,False,E. faecalis CIP
 NARMS,E. faecalis,CIP,Retail Ground Beef|2011|CMV3AGPF,269,0,0,within,7.683086168713794,True,False,False,E. faecalis CIP
 NARMS,E. faecalis,CIP,Retail Ground Beef|2012|CMV3AGPF,277,0,0,within,7.911579437671826,True,False,False,E. faecalis CIP
+NARMS,E. faecalis,CIP,Retail Ground Beef|2013|CMV3AGPF,304,0,0,within,8.68274422040518,True,False,False,E. faecalis CIP
+NARMS,E. faecalis,CIP,Retail Ground Beef|2017|CMV3AGPF,369,1,0,within,9.963311452283131,True,False,False,E. faecalis CIP
 NARMS,E. faecalis,CIP,Retail Ground Turkey|2008|CMV3AGPF,17,0,0,unresolved,,True,True,True,E. faecalis CIP
 NARMS,E. faecalis,CIP,Retail Ground Turkey|2009|CMV3AGPF,260,0,0,within,7.426031241136009,True,False,False,E. faecalis CIP
 NARMS,E. faecalis,CIP,Retail Ground Turkey|2010|CMV3AGPF,369,0,0,within,10.539252030689182,True,False,False,E. faecalis CIP
 NARMS,E. faecalis,CIP,Retail Ground Turkey|2011|CMV3AGPF,392,0,0,within,11.196170178943522,True,False,False,E. faecalis CIP
 NARMS,E. faecalis,CIP,Retail Ground Turkey|2012|CMV3AGPF,384,0,0,within,10.96767690998549,True,False,False,E. faecalis CIP
+NARMS,E. faecalis,CIP,Retail Ground Turkey|2013|CMV3AGPF,407,0,0,within,11.62459505823983,True,False,False,E. faecalis CIP
+NARMS,E. faecalis,CIP,Retail Ground Turkey|2017|CMV3AGPF,403,0,0,within,11.510348423760814,True,False,False,E. faecalis CIP
 NARMS,E. faecalis,CIP,Retail Pork Chops|2008|CMV3AGPF,25,1,0,unresolved,,True,True,True,E. faecalis CIP
 NARMS,E. faecalis,CIP,Retail Pork Chops|2009|CMV3AGPF,259,0,0,within,7.397469582516256,True,False,False,E. faecalis CIP
 NARMS,E. faecalis,CIP,Retail Pork Chops|2010|CMV3AGPF,353,0,0,within,10.08226549277312,True,False,False,E. faecalis CIP
 NARMS,E. faecalis,CIP,Retail Pork Chops|2011|CMV3AGPF,334,0,0,within,9.539593978997797,True,False,False,E. faecalis CIP
 NARMS,E. faecalis,CIP,Retail Pork Chops|2012|CMV3AGPF,350,0,0,within,9.996580516913859,True,False,False,E. faecalis CIP
+NARMS,E. faecalis,CIP,Retail Pork Chops|2013|CMV3AGPF,328,0,0,within,9.368224027279274,True,False,False,E. faecalis CIP
+NARMS,E. faecalis,CIP,Retail Pork Chops|2017|CMV3AGPF,366,1,0,within,9.877698091206392,True,False,False,E. faecalis CIP
 NARMS,E. faecium,CIP,Retail Chickens|2008|CMV3AGPF,13,3,0,unresolved,,False,True,False,E. faecium CIP
 NARMS,E. faecium,CIP,Retail Chickens|2009|CMV3AGPF,202,7,0,within,2.439883943728774,True,False,False,E. faecium CIP
 NARMS,E. faecium,CIP,Retail Chickens|2010|CMV3AGPF,197,28,0,unresolved,,False,True,False,E. faecium CIP
 NARMS,E. faecium,CIP,Retail Chickens|2011|CMV3AGPF,221,20,0,unresolved,,True,True,True,E. faecium CIP
 NARMS,E. faecium,CIP,Retail Chickens|2012|CMV3AGPF,235,11,0,within,1.8812845203135449,True,False,False,E. faecium CIP
+NARMS,E. faecium,CIP,Retail Chickens|2013|CMV3AGPF,213,11,0,within,1.4101930079797056,True,False,False,E. faecium CIP
+NARMS,E. faecium,CIP,Retail Chickens|2017|CMV3AGPF,111,11,0,unresolved,,True,True,True,E. faecium CIP
 NARMS,E. faecium,CIP,Retail Ground Beef|2008|CMV3AGPF,14,1,0,unresolved,,True,True,True,E. faecium CIP
 NARMS,E. faecium,CIP,Retail Ground Beef|2009|CMV3AGPF,59,0,0,within,1.685137858565479,True,False,False,E. faecium CIP
 NARMS,E. faecium,CIP,Retail Ground Beef|2010|CMV3AGPF,61,1,0,within,1.2100353069447864,True,False,False,E. faecium CIP
 NARMS,E. faecium,CIP,Retail Ground Beef|2011|CMV3AGPF,82,3,0,unresolved,,True,True,True,E. faecium CIP
 NARMS,E. faecium,CIP,Retail Ground Beef|2012|CMV3AGPF,91,0,0,within,2.5991109343976033,True,False,False,E. faecium CIP
+NARMS,E. faecium,CIP,Retail Ground Beef|2013|CMV3AGPF,80,1,0,within,1.7403665431004303,True,False,False,E. faecium CIP
+NARMS,E. faecium,CIP,Retail Ground Beef|2017|CMV3AGPF,64,2,0,unresolved,,True,True,True,E. faecium CIP
 NARMS,E. faecium,CIP,Retail Ground Turkey|2008|CMV3AGPF,11,2,0,unresolved,,False,True,False,E. faecium CIP
 NARMS,E. faecium,CIP,Retail Ground Turkey|2009|CMV3AGPF,66,4,0,unresolved,,True,True,True,E. faecium CIP
 NARMS,E. faecium,CIP,Retail Ground Turkey|2010|CMV3AGPF,45,0,0,within,1.2852746378889246,True,False,False,E. faecium CIP
 NARMS,E. faecium,CIP,Retail Ground Turkey|2011|CMV3AGPF,40,2,0,unresolved,,True,True,True,E. faecium CIP
 NARMS,E. faecium,CIP,Retail Ground Turkey|2012|CMV3AGPF,73,4,0,unresolved,,True,True,True,E. faecium CIP
+NARMS,E. faecium,CIP,Retail Ground Turkey|2013|CMV3AGPF,48,3,0,unresolved,,True,True,True,E. faecium CIP
+NARMS,E. faecium,CIP,Retail Ground Turkey|2017|CMV3AGPF,80,8,0,unresolved,,True,True,True,E. faecium CIP
 NARMS,E. faecium,CIP,Retail Pork Chops|2008|CMV3AGPF,4,1,0,unresolved,,False,True,False,E. faecium CIP
 NARMS,E. faecium,CIP,Retail Pork Chops|2009|CMV3AGPF,26,0,0,unresolved,,True,True,True,E. faecium CIP
 NARMS,E. faecium,CIP,Retail Pork Chops|2010|CMV3AGPF,32,0,0,unresolved,,True,True,True,E. faecium CIP
 NARMS,E. faecium,CIP,Retail Pork Chops|2011|CMV3AGPF,37,0,0,within,1.0567813689308936,True,False,False,E. faecium CIP
 NARMS,E. faecium,CIP,Retail Pork Chops|2012|CMV3AGPF,52,0,0,within,1.485206248227202,True,False,False,E. faecium CIP
+NARMS,E. faecium,CIP,Retail Pork Chops|2013|CMV3AGPF,50,1,0,unresolved,,True,True,True,E. faecium CIP
+NARMS,E. faecium,CIP,Retail Pork Chops|2017|CMV3AGPF,47,0,0,within,1.3423979551284324,True,False,False,E. faecium CIP
 NARMS,E. hirae,CIP,Retail Chickens|2009|CMV3AGPF,8,0,0,unresolved,,True,True,True,E. hirae CIP
 NARMS,E. hirae,CIP,Retail Chickens|2010|CMV3AGPF,24,0,0,unresolved,,True,True,True,E. hirae CIP
 NARMS,E. hirae,CIP,Retail Chickens|2011|CMV3AGPF,18,0,0,unresolved,,True,True,True,E. hirae CIP
 NARMS,E. hirae,CIP,Retail Chickens|2012|CMV3AGPF,10,0,0,unresolved,,True,True,True,E. hirae CIP
+NARMS,E. hirae,CIP,Retail Chickens|2013|CMV3AGPF,15,0,0,unresolved,,True,True,True,E. hirae CIP
+NARMS,E. hirae,CIP,Retail Chickens|2017|CMV3AGPF,21,0,0,unresolved,,True,True,True,E. hirae CIP
 NARMS,E. hirae,CIP,Retail Ground Beef|2008|CMV3AGPF,5,0,0,unresolved,,True,True,True,E. hirae CIP
 NARMS,E. hirae,CIP,Retail Ground Beef|2009|CMV3AGPF,26,0,0,unresolved,,True,True,True,E. hirae CIP
 NARMS,E. hirae,CIP,Retail Ground Beef|2010|CMV3AGPF,41,0,0,within,1.1710280034099092,True,False,False,E. hirae CIP
 NARMS,E. hirae,CIP,Retail Ground Beef|2011|CMV3AGPF,44,0,0,within,1.2567129792691707,True,False,False,E. hirae CIP
 NARMS,E. hirae,CIP,Retail Ground Beef|2012|CMV3AGPF,57,0,0,within,1.6280145413259712,True,False,False,E. hirae CIP
+NARMS,E. hirae,CIP,Retail Ground Beef|2013|CMV3AGPF,38,0,0,within,1.0853430275506475,True,False,False,E. hirae CIP
+NARMS,E. hirae,CIP,Retail Ground Beef|2017|CMV3AGPF,32,0,0,unresolved,,True,True,True,E. hirae CIP
 NARMS,E. hirae,CIP,Retail Ground Turkey|2010|CMV3AGPF,2,0,0,unresolved,,True,True,True,E. hirae CIP
 NARMS,E. hirae,CIP,Retail Ground Turkey|2012|CMV3AGPF,3,0,0,unresolved,,True,True,True,E. hirae CIP
+NARMS,E. hirae,CIP,Retail Ground Turkey|2013|CMV3AGPF,1,0,0,unresolved,,True,True,True,E. hirae CIP
+NARMS,E. hirae,CIP,Retail Ground Turkey|2017|CMV3AGPF,4,0,0,unresolved,,True,True,True,E. hirae CIP
 NARMS,E. hirae,CIP,Retail Pork Chops|2009|CMV3AGPF,2,0,0,unresolved,,True,True,True,E. hirae CIP
 NARMS,E. hirae,CIP,Retail Pork Chops|2010|CMV3AGPF,7,0,0,unresolved,,True,True,True,E. hirae CIP
 NARMS,E. hirae,CIP,Retail Pork Chops|2011|CMV3AGPF,2,0,0,unresolved,,True,True,True,E. hirae CIP
 NARMS,E. hirae,CIP,Retail Pork Chops|2012|CMV3AGPF,5,0,0,unresolved,,True,True,True,E. hirae CIP
+NARMS,E. hirae,CIP,Retail Pork Chops|2013|CMV3AGPF,2,0,0,unresolved,,True,True,True,E. hirae CIP
+NARMS,E. hirae,CIP,Retail Pork Chops|2017|CMV3AGPF,4,0,0,unresolved,,True,True,True,E. hirae CIP
 NARMS,E. faecalis,DAP,Retail Chickens|2008|CMV3AGPF,14,0,0,unresolved,,True,True,True,E. faecalis DAP
 NARMS,E. faecalis,DAP,Retail Chickens|2009|CMV3AGPF,138,0,0,within,3.9415088895260357,True,False,False,E. faecalis DAP
 NARMS,E. faecalis,DAP,Retail Chickens|2010|CMV3AGPF,214,0,0,within,6.112194944627331,True,False,False,E. faecalis DAP
 NARMS,E. faecalis,DAP,Retail Chickens|2011|CMV3AGPF,186,0,0,within,5.312468503274222,True,False,False,E. faecalis DAP
 NARMS,E. faecalis,DAP,Retail Chickens|2012|CMV3AGPF,204,0,0,within,5.826578358429792,True,False,False,E. faecalis DAP
+NARMS,E. faecalis,DAP,Retail Chickens|2013|CMV3AGPF,202,0,0,within,5.769455041190284,True,False,False,E. faecalis DAP
+NARMS,E. faecalis,DAP,Retail Chickens|2017|CMV3AGPF,198,0,0,within,5.655208406711268,True,False,False,E. faecalis DAP
 NARMS,E. faecalis,DAP,Retail Ground Beef|2008|CMV3AGPF,13,0,0,unresolved,,True,True,True,E. faecalis DAP
 NARMS,E. faecalis,DAP,Retail Ground Beef|2009|CMV3AGPF,227,0,0,within,6.483496506684131,True,False,False,E. faecalis DAP
 NARMS,E. faecalis,DAP,Retail Ground Beef|2010|CMV3AGPF,285,0,0,within,8.140072706629857,True,False,False,E. faecalis DAP
 NARMS,E. faecalis,DAP,Retail Ground Beef|2011|CMV3AGPF,269,0,0,within,7.683086168713794,True,False,False,E. faecalis DAP
 NARMS,E. faecalis,DAP,Retail Ground Beef|2012|CMV3AGPF,277,0,0,within,7.911579437671826,True,False,False,E. faecalis DAP
+NARMS,E. faecalis,DAP,Retail Ground Beef|2013|CMV3AGPF,304,0,0,within,8.68274422040518,True,False,False,E. faecalis DAP
+NARMS,E. faecalis,DAP,Retail Ground Beef|2017|CMV3AGPF,369,0,0,within,10.539252030689182,True,False,False,E. faecalis DAP
 NARMS,E. faecalis,DAP,Retail Ground Turkey|2008|CMV3AGPF,17,0,0,unresolved,,True,True,True,E. faecalis DAP
 NARMS,E. faecalis,DAP,Retail Ground Turkey|2009|CMV3AGPF,260,0,0,within,7.426031241136009,True,False,False,E. faecalis DAP
 NARMS,E. faecalis,DAP,Retail Ground Turkey|2010|CMV3AGPF,369,0,0,within,10.539252030689182,True,False,False,E. faecalis DAP
 NARMS,E. faecalis,DAP,Retail Ground Turkey|2011|CMV3AGPF,392,0,0,within,11.196170178943522,True,False,False,E. faecalis DAP
 NARMS,E. faecalis,DAP,Retail Ground Turkey|2012|CMV3AGPF,384,0,0,within,10.96767690998549,True,False,False,E. faecalis DAP
+NARMS,E. faecalis,DAP,Retail Ground Turkey|2013|CMV3AGPF,407,0,0,within,11.62459505823983,True,False,False,E. faecalis DAP
+NARMS,E. faecalis,DAP,Retail Ground Turkey|2017|CMV3AGPF,403,0,0,within,11.510348423760814,True,False,False,E. faecalis DAP
 NARMS,E. faecalis,DAP,Retail Pork Chops|2008|CMV3AGPF,25,0,0,unresolved,,True,True,True,E. faecalis DAP
 NARMS,E. faecalis,DAP,Retail Pork Chops|2009|CMV3AGPF,259,0,0,within,7.397469582516256,True,False,False,E. faecalis DAP
 NARMS,E. faecalis,DAP,Retail Pork Chops|2010|CMV3AGPF,353,0,0,within,10.08226549277312,True,False,False,E. faecalis DAP
 NARMS,E. faecalis,DAP,Retail Pork Chops|2011|CMV3AGPF,334,0,0,within,9.539593978997797,True,False,False,E. faecalis DAP
 NARMS,E. faecalis,DAP,Retail Pork Chops|2012|CMV3AGPF,350,0,0,within,9.996580516913859,True,False,False,E. faecalis DAP
+NARMS,E. faecalis,DAP,Retail Pork Chops|2013|CMV3AGPF,328,0,0,within,9.368224027279274,True,False,False,E. faecalis DAP
+NARMS,E. faecalis,DAP,Retail Pork Chops|2017|CMV3AGPF,366,0,0,within,10.45356705482992,True,False,False,E. faecalis DAP
 NARMS,E. faecium,DAP,Retail Chickens|2008|CMV3AGPF,13,0,0,unresolved,,True,True,True,E. faecium DAP
 NARMS,E. faecium,DAP,Retail Chickens|2009|CMV3AGPF,202,0,0,within,5.769455041190284,True,False,False,E. faecium DAP
 NARMS,E. faecium,DAP,Retail Chickens|2010|CMV3AGPF,197,0,0,within,5.626646748091515,True,False,False,E. faecium DAP
 NARMS,E. faecium,DAP,Retail Chickens|2011|CMV3AGPF,221,0,0,within,6.312126554965608,True,False,False,E. faecium DAP
 NARMS,E. faecium,DAP,Retail Chickens|2012|CMV3AGPF,235,0,0,within,6.711989775642162,True,False,False,E. faecium DAP
+NARMS,E. faecium,DAP,Retail Chickens|2013|CMV3AGPF,213,0,0,within,6.083633286007577,True,False,False,E. faecium DAP
+NARMS,E. faecium,DAP,Retail Chickens|2017|CMV3AGPF,111,0,0,within,3.170344106792681,True,False,False,E. faecium DAP
 NARMS,E. faecium,DAP,Retail Ground Beef|2008|CMV3AGPF,14,0,0,unresolved,,True,True,True,E. faecium DAP
 NARMS,E. faecium,DAP,Retail Ground Beef|2009|CMV3AGPF,59,0,0,within,1.685137858565479,True,False,False,E. faecium DAP
 NARMS,E. faecium,DAP,Retail Ground Beef|2010|CMV3AGPF,61,0,0,within,1.7422611758049869,True,False,False,E. faecium DAP
 NARMS,E. faecium,DAP,Retail Ground Beef|2011|CMV3AGPF,82,0,0,within,2.3420560068198184,True,False,False,E. faecium DAP
 NARMS,E. faecium,DAP,Retail Ground Beef|2012|CMV3AGPF,91,0,0,within,2.5991109343976033,True,False,False,E. faecium DAP
+NARMS,E. faecium,DAP,Retail Ground Beef|2013|CMV3AGPF,80,0,0,within,2.2849326895803106,True,False,False,E. faecium DAP
+NARMS,E. faecium,DAP,Retail Ground Beef|2017|CMV3AGPF,64,0,0,within,1.8279461516642483,True,False,False,E. faecium DAP
 NARMS,E. faecium,DAP,Retail Ground Turkey|2008|CMV3AGPF,11,0,0,unresolved,,True,True,True,E. faecium DAP
 NARMS,E. faecium,DAP,Retail Ground Turkey|2009|CMV3AGPF,66,0,0,within,1.8850694689037562,True,False,False,E. faecium DAP
 NARMS,E. faecium,DAP,Retail Ground Turkey|2010|CMV3AGPF,45,0,0,within,1.2852746378889246,True,False,False,E. faecium DAP
 NARMS,E. faecium,DAP,Retail Ground Turkey|2011|CMV3AGPF,40,0,0,within,1.1424663447901553,True,False,False,E. faecium DAP
 NARMS,E. faecium,DAP,Retail Ground Turkey|2012|CMV3AGPF,73,0,0,within,2.0850010792420335,True,False,False,E. faecium DAP
+NARMS,E. faecium,DAP,Retail Ground Turkey|2013|CMV3AGPF,48,0,0,within,1.3709596137481863,True,False,False,E. faecium DAP
+NARMS,E. faecium,DAP,Retail Ground Turkey|2017|CMV3AGPF,80,0,0,within,2.2849326895803106,True,False,False,E. faecium DAP
 NARMS,E. faecium,DAP,Retail Pork Chops|2008|CMV3AGPF,4,1,0,unresolved,,False,True,False,E. faecium DAP
 NARMS,E. faecium,DAP,Retail Pork Chops|2009|CMV3AGPF,26,0,0,unresolved,,True,True,True,E. faecium DAP
 NARMS,E. faecium,DAP,Retail Pork Chops|2010|CMV3AGPF,32,0,0,unresolved,,True,True,True,E. faecium DAP
 NARMS,E. faecium,DAP,Retail Pork Chops|2011|CMV3AGPF,37,0,0,within,1.0567813689308936,True,False,False,E. faecium DAP
 NARMS,E. faecium,DAP,Retail Pork Chops|2012|CMV3AGPF,52,0,0,within,1.485206248227202,True,False,False,E. faecium DAP
+NARMS,E. faecium,DAP,Retail Pork Chops|2013|CMV3AGPF,50,0,0,within,1.4280829309876941,True,False,False,E. faecium DAP
+NARMS,E. faecium,DAP,Retail Pork Chops|2017|CMV3AGPF,47,0,0,within,1.3423979551284324,True,False,False,E. faecium DAP
 NARMS,E. hirae,DAP,Retail Chickens|2009|CMV3AGPF,8,0,0,unresolved,,True,True,True,E. hirae DAP
 NARMS,E. hirae,DAP,Retail Chickens|2010|CMV3AGPF,24,0,0,unresolved,,True,True,True,E. hirae DAP
 NARMS,E. hirae,DAP,Retail Chickens|2011|CMV3AGPF,18,0,0,unresolved,,True,True,True,E. hirae DAP
 NARMS,E. hirae,DAP,Retail Chickens|2012|CMV3AGPF,10,0,0,unresolved,,True,True,True,E. hirae DAP
+NARMS,E. hirae,DAP,Retail Chickens|2013|CMV3AGPF,15,0,0,unresolved,,True,True,True,E. hirae DAP
+NARMS,E. hirae,DAP,Retail Chickens|2017|CMV3AGPF,21,0,0,unresolved,,True,True,True,E. hirae DAP
 NARMS,E. hirae,DAP,Retail Ground Beef|2008|CMV3AGPF,5,0,0,unresolved,,True,True,True,E. hirae DAP
 NARMS,E. hirae,DAP,Retail Ground Beef|2009|CMV3AGPF,26,0,0,unresolved,,True,True,True,E. hirae DAP
 NARMS,E. hirae,DAP,Retail Ground Beef|2010|CMV3AGPF,41,0,0,within,1.1710280034099092,True,False,False,E. hirae DAP
 NARMS,E. hirae,DAP,Retail Ground Beef|2011|CMV3AGPF,44,0,0,within,1.2567129792691707,True,False,False,E. hirae DAP
 NARMS,E. hirae,DAP,Retail Ground Beef|2012|CMV3AGPF,57,0,0,within,1.6280145413259712,True,False,False,E. hirae DAP
+NARMS,E. hirae,DAP,Retail Ground Beef|2013|CMV3AGPF,38,0,0,within,1.0853430275506475,True,False,False,E. hirae DAP
+NARMS,E. hirae,DAP,Retail Ground Beef|2017|CMV3AGPF,32,0,0,unresolved,,True,True,True,E. hirae DAP
 NARMS,E. hirae,DAP,Retail Ground Turkey|2010|CMV3AGPF,2,0,0,unresolved,,True,True,True,E. hirae DAP
 NARMS,E. hirae,DAP,Retail Ground Turkey|2012|CMV3AGPF,3,0,0,unresolved,,True,True,True,E. hirae DAP
+NARMS,E. hirae,DAP,Retail Ground Turkey|2013|CMV3AGPF,1,0,0,unresolved,,True,True,True,E. hirae DAP
+NARMS,E. hirae,DAP,Retail Ground Turkey|2017|CMV3AGPF,4,0,0,unresolved,,True,True,True,E. hirae DAP
 NARMS,E. hirae,DAP,Retail Pork Chops|2009|CMV3AGPF,2,0,0,unresolved,,True,True,True,E. hirae DAP
 NARMS,E. hirae,DAP,Retail Pork Chops|2010|CMV3AGPF,7,0,0,unresolved,,True,True,True,E. hirae DAP
 NARMS,E. hirae,DAP,Retail Pork Chops|2011|CMV3AGPF,2,0,0,unresolved,,True,True,True,E. hirae DAP
 NARMS,E. hirae,DAP,Retail Pork Chops|2012|CMV3AGPF,5,0,0,unresolved,,True,True,True,E. hirae DAP
+NARMS,E. hirae,DAP,Retail Pork Chops|2013|CMV3AGPF,2,0,0,unresolved,,True,True,True,E. hirae DAP
+NARMS,E. hirae,DAP,Retail Pork Chops|2017|CMV3AGPF,4,0,0,unresolved,,True,True,True,E. hirae DAP
 NARMS,E. faecalis,ERY,Retail Chickens|2008|CMV3AGPF,14,3,0,unresolved,,False,True,False,E. faecalis ERY
 NARMS,E. faecalis,ERY,Retail Chickens|2009|CMV3AGPF,138,55,0,above,14.192535481869236,False,True,False,E. faecalis ERY
 NARMS,E. faecalis,ERY,Retail Chickens|2010|CMV3AGPF,214,69,0,above,13.809144971212609,False,True,False,E. faecalis ERY
 NARMS,E. faecalis,ERY,Retail Chickens|2011|CMV3AGPF,186,65,0,above,14.410169388156438,False,True,False,E. faecalis ERY
 NARMS,E. faecalis,ERY,Retail Chickens|2012|CMV3AGPF,204,70,0,above,15.162873730934157,False,True,False,E. faecalis ERY
+NARMS,E. faecalis,ERY,Retail Chickens|2013|CMV3AGPF,202,71,0,above,15.835208436066367,False,True,False,E. faecalis ERY
+NARMS,E. faecalis,ERY,Retail Chickens|2017|CMV3AGPF,198,50,0,above,6.974145992116427,False,True,False,E. faecalis ERY
 NARMS,E. faecalis,ERY,Retail Ground Beef|2008|CMV3AGPF,13,0,0,unresolved,,True,True,True,E. faecalis ERY
 NARMS,E. faecalis,ERY,Retail Ground Beef|2009|CMV3AGPF,227,5,0,within,3.910797873836465,True,False,False,E. faecalis ERY
 NARMS,E. faecalis,ERY,Retail Ground Beef|2010|CMV3AGPF,285,2,0,within,7.0159042441041795,True,False,False,E. faecalis ERY
 NARMS,E. faecalis,ERY,Retail Ground Beef|2011|CMV3AGPF,269,8,0,within,3.757797697030479,True,False,False,E. faecalis ERY
 NARMS,E. faecalis,ERY,Retail Ground Beef|2012|CMV3AGPF,277,0,0,within,7.911579437671826,True,False,False,E. faecalis ERY
+NARMS,E. faecalis,ERY,Retail Ground Beef|2013|CMV3AGPF,304,9,0,within,4.263077265383378,True,False,False,E. faecalis ERY
+NARMS,E. faecalis,ERY,Retail Ground Beef|2017|CMV3AGPF,369,11,0,within,5.144361878162,True,False,False,E. faecalis ERY
 NARMS,E. faecalis,ERY,Retail Ground Turkey|2008|CMV3AGPF,17,5,0,above,1.0361609142670136,False,True,False,E. faecalis ERY
 NARMS,E. faecalis,ERY,Retail Ground Turkey|2009|CMV3AGPF,260,98,0,above,23.652928304893177,False,True,False,E. faecalis ERY
 NARMS,E. faecalis,ERY,Retail Ground Turkey|2010|CMV3AGPF,369,149,0,above,38.703856177891616,False,True,False,E. faecalis ERY
 NARMS,E. faecalis,ERY,Retail Ground Turkey|2011|CMV3AGPF,392,184,0,above,55.54187097918584,False,True,False,E. faecalis ERY
 NARMS,E. faecalis,ERY,Retail Ground Turkey|2012|CMV3AGPF,384,142,0,above,33.45697844369141,False,True,False,E. faecalis ERY
+NARMS,E. faecalis,ERY,Retail Ground Turkey|2013|CMV3AGPF,407,159,0,above,39.8360191793015,False,True,False,E. faecalis ERY
+NARMS,E. faecalis,ERY,Retail Ground Turkey|2017|CMV3AGPF,403,136,0,above,28.697313899094635,False,True,False,E. faecalis ERY
 NARMS,E. faecalis,ERY,Retail Pork Chops|2008|CMV3AGPF,25,0,0,unresolved,,True,True,True,E. faecalis ERY
 NARMS,E. faecalis,ERY,Retail Pork Chops|2009|CMV3AGPF,259,17,0,unresolved,,True,True,True,E. faecalis ERY
 NARMS,E. faecalis,ERY,Retail Pork Chops|2010|CMV3AGPF,353,16,0,within,2.985256789373079,True,False,False,E. faecalis ERY
 NARMS,E. faecalis,ERY,Retail Pork Chops|2011|CMV3AGPF,334,15,0,within,2.867584262327003,True,False,False,E. faecalis ERY
 NARMS,E. faecalis,ERY,Retail Pork Chops|2012|CMV3AGPF,350,17,0,within,2.6197936193095477,True,False,False,E. faecalis ERY
+NARMS,E. faecalis,ERY,Retail Pork Chops|2013|CMV3AGPF,328,22,0,within,1.01084190949301,True,False,False,E. faecalis ERY
+NARMS,E. faecalis,ERY,Retail Pork Chops|2017|CMV3AGPF,366,33,0,unresolved,,True,True,True,E. faecalis ERY
 NARMS,E. faecium,ERY,Retail Chickens|2008|CMV3AGPF,13,5,0,above,1.3926522200085683,False,True,False,E. faecium ERY
 NARMS,E. faecium,ERY,Retail Chickens|2009|CMV3AGPF,202,39,0,above,3.159900502426038,False,True,False,E. faecium ERY
 NARMS,E. faecium,ERY,Retail Chickens|2010|CMV3AGPF,197,24,0,unresolved,,False,True,False,E. faecium ERY
 NARMS,E. faecium,ERY,Retail Chickens|2011|CMV3AGPF,221,44,0,above,3.818339128181117,False,True,False,E. faecium ERY
 NARMS,E. faecium,ERY,Retail Chickens|2012|CMV3AGPF,235,49,0,above,4.707841484762719,False,True,False,E. faecium ERY
+NARMS,E. faecium,ERY,Retail Chickens|2013|CMV3AGPF,213,60,0,above,9.944872082707338,False,True,False,E. faecium ERY
+NARMS,E. faecium,ERY,Retail Chickens|2017|CMV3AGPF,111,22,0,above,1.9721028627622041,False,True,False,E. faecium ERY
 NARMS,E. faecium,ERY,Retail Ground Beef|2008|CMV3AGPF,14,1,0,unresolved,,True,True,True,E. faecium ERY
 NARMS,E. faecium,ERY,Retail Ground Beef|2009|CMV3AGPF,59,2,0,unresolved,,True,True,True,E. faecium ERY
 NARMS,E. faecium,ERY,Retail Ground Beef|2010|CMV3AGPF,61,1,0,within,1.2100353069447864,True,False,False,E. faecium ERY
 NARMS,E. faecium,ERY,Retail Ground Beef|2011|CMV3AGPF,82,3,0,unresolved,,True,True,True,E. faecium ERY
 NARMS,E. faecium,ERY,Retail Ground Beef|2012|CMV3AGPF,91,2,0,within,1.569729255263102,True,False,False,E. faecium ERY
+NARMS,E. faecium,ERY,Retail Ground Beef|2013|CMV3AGPF,80,5,0,unresolved,,True,True,True,E. faecium ERY
+NARMS,E. faecium,ERY,Retail Ground Beef|2017|CMV3AGPF,63,1,0,within,1.2655144165792251,True,False,False,E. faecium ERY
 NARMS,E. faecium,ERY,Retail Ground Turkey|2008|CMV3AGPF,11,3,0,unresolved,,False,True,False,E. faecium ERY
 NARMS,E. faecium,ERY,Retail Ground Turkey|2009|CMV3AGPF,66,33,0,above,10.693191405337798,False,True,False,E. faecium ERY
 NARMS,E. faecium,ERY,Retail Ground Turkey|2010|CMV3AGPF,45,13,0,above,2.368043161429509,False,True,False,E. faecium ERY
 NARMS,E. faecium,ERY,Retail Ground Turkey|2011|CMV3AGPF,40,10,0,above,1.504164448416442,False,True,False,E. faecium ERY
 NARMS,E. faecium,ERY,Retail Ground Turkey|2012|CMV3AGPF,73,17,0,above,2.1583847538210867,False,True,False,E. faecium ERY
+NARMS,E. faecium,ERY,Retail Ground Turkey|2013|CMV3AGPF,48,14,0,above,2.571401780727788,False,True,False,E. faecium ERY
+NARMS,E. faecium,ERY,Retail Ground Turkey|2017|CMV3AGPF,80,16,0,above,1.5095067029877778,False,True,False,E. faecium ERY
 NARMS,E. faecium,ERY,Retail Pork Chops|2008|CMV3AGPF,4,0,0,unresolved,,True,True,True,E. faecium ERY
 NARMS,E. faecium,ERY,Retail Pork Chops|2009|CMV3AGPF,26,0,0,unresolved,,True,True,True,E. faecium ERY
 NARMS,E. faecium,ERY,Retail Pork Chops|2010|CMV3AGPF,32,1,0,unresolved,,True,True,True,E. faecium ERY
 NARMS,E. faecium,ERY,Retail Pork Chops|2011|CMV3AGPF,37,3,0,unresolved,,True,True,True,E. faecium ERY
 NARMS,E. faecium,ERY,Retail Pork Chops|2012|CMV3AGPF,52,1,0,unresolved,,True,True,True,E. faecium ERY
+NARMS,E. faecium,ERY,Retail Pork Chops|2013|CMV3AGPF,50,2,0,unresolved,,True,True,True,E. faecium ERY
+NARMS,E. faecium,ERY,Retail Pork Chops|2017|CMV3AGPF,47,3,0,unresolved,,True,True,True,E. faecium ERY
 NARMS,E. hirae,ERY,Retail Chickens|2009|CMV3AGPF,8,2,0,unresolved,,False,True,False,E. hirae ERY
 NARMS,E. hirae,ERY,Retail Chickens|2010|CMV3AGPF,24,9,0,above,2.310975536529558,False,True,False,E. hirae ERY
 NARMS,E. hirae,ERY,Retail Chickens|2011|CMV3AGPF,18,3,0,unresolved,,False,True,False,E. hirae ERY
 NARMS,E. hirae,ERY,Retail Chickens|2012|CMV3AGPF,10,1,0,unresolved,,True,True,True,E. hirae ERY
+NARMS,E. hirae,ERY,Retail Chickens|2013|CMV3AGPF,15,4,0,unresolved,,False,True,False,E. hirae ERY
+NARMS,E. hirae,ERY,Retail Chickens|2017|CMV3AGPF,21,7,0,above,1.612200760030131,False,True,False,E. hirae ERY
 NARMS,E. hirae,ERY,Retail Ground Beef|2008|CMV3AGPF,5,1,0,unresolved,,False,True,False,E. hirae ERY
 NARMS,E. hirae,ERY,Retail Ground Beef|2009|CMV3AGPF,26,1,0,unresolved,,True,True,True,E. hirae ERY
 NARMS,E. hirae,ERY,Retail Ground Beef|2010|CMV3AGPF,41,5,0,unresolved,,False,True,False,E. hirae ERY
 NARMS,E. hirae,ERY,Retail Ground Beef|2011|CMV3AGPF,44,6,0,unresolved,,False,True,False,E. hirae ERY
 NARMS,E. hirae,ERY,Retail Ground Beef|2012|CMV3AGPF,57,8,0,unresolved,,False,True,False,E. hirae ERY
+NARMS,E. hirae,ERY,Retail Ground Beef|2013|CMV3AGPF,38,8,0,unresolved,,False,True,False,E. hirae ERY
+NARMS,E. hirae,ERY,Retail Ground Beef|2017|CMV3AGPF,32,10,0,above,2.0619719466479953,False,True,False,E. hirae ERY
 NARMS,E. hirae,ERY,Retail Ground Turkey|2010|CMV3AGPF,2,1,0,unresolved,,False,True,False,E. hirae ERY
 NARMS,E. hirae,ERY,Retail Ground Turkey|2012|CMV3AGPF,3,0,0,unresolved,,True,True,True,E. hirae ERY
+NARMS,E. hirae,ERY,Retail Ground Turkey|2013|CMV3AGPF,1,0,0,unresolved,,True,True,True,E. hirae ERY
+NARMS,E. hirae,ERY,Retail Ground Turkey|2017|CMV3AGPF,4,0,0,unresolved,,True,True,True,E. hirae ERY
 NARMS,E. hirae,ERY,Retail Pork Chops|2009|CMV3AGPF,2,0,0,unresolved,,True,True,True,E. hirae ERY
 NARMS,E. hirae,ERY,Retail Pork Chops|2010|CMV3AGPF,7,0,0,unresolved,,True,True,True,E. hirae ERY
 NARMS,E. hirae,ERY,Retail Pork Chops|2011|CMV3AGPF,2,1,0,unresolved,,False,True,False,E. hirae ERY
 NARMS,E. hirae,ERY,Retail Pork Chops|2012|CMV3AGPF,5,1,0,unresolved,,False,True,False,E. hirae ERY
+NARMS,E. hirae,ERY,Retail Pork Chops|2013|CMV3AGPF,2,0,0,unresolved,,True,True,True,E. hirae ERY
+NARMS,E. hirae,ERY,Retail Pork Chops|2017|CMV3AGPF,4,0,0,unresolved,,True,True,True,E. hirae ERY
 NARMS,E. faecalis,GEN,Retail Chickens|2008|CMV3AGPF,14,4,0,unresolved,,False,True,False,E. faecalis GEN
 NARMS,E. faecalis,GEN,Retail Chickens|2009|CMV3AGPF,138,27,0,above,2.3112505797153937,False,True,False,E. faecalis GEN
 NARMS,E. faecalis,GEN,Retail Chickens|2010|CMV3AGPF,214,58,0,above,9.061356241771833,False,True,False,E. faecalis GEN
 NARMS,E. faecalis,GEN,Retail Chickens|2011|CMV3AGPF,186,36,0,above,2.9475559217446854,False,True,False,E. faecalis GEN
 NARMS,E. faecalis,GEN,Retail Chickens|2012|CMV3AGPF,204,52,0,above,7.363311980856458,False,True,False,E. faecalis GEN
+NARMS,E. faecalis,GEN,Retail Chickens|2013|CMV3AGPF,202,46,0,above,5.321517054197447,False,True,False,E. faecalis GEN
+NARMS,E. faecalis,GEN,Retail Chickens|2017|CMV3AGPF,198,24,0,unresolved,,False,True,False,E. faecalis GEN
 NARMS,E. faecalis,GEN,Retail Ground Beef|2008|CMV3AGPF,13,0,0,unresolved,,True,True,True,E. faecalis GEN
 NARMS,E. faecalis,GEN,Retail Ground Beef|2009|CMV3AGPF,227,2,0,within,5.370819437702699,True,False,False,E. faecalis GEN
 NARMS,E. faecalis,GEN,Retail Ground Beef|2010|CMV3AGPF,285,1,0,within,7.566706342427407,True,False,False,E. faecalis GEN
 NARMS,E. faecalis,GEN,Retail Ground Beef|2011|CMV3AGPF,269,0,0,within,7.683086168713794,True,False,False,E. faecalis GEN
 NARMS,E. faecalis,GEN,Retail Ground Beef|2012|CMV3AGPF,277,0,0,within,7.911579437671826,True,False,False,E. faecalis GEN
+NARMS,E. faecalis,GEN,Retail Ground Beef|2013|CMV3AGPF,304,0,0,within,8.68274422040518,True,False,False,E. faecalis GEN
+NARMS,E. faecalis,GEN,Retail Ground Beef|2017|CMV3AGPF,369,0,0,within,10.539252030689182,True,False,False,E. faecalis GEN
 NARMS,E. faecalis,GEN,Retail Ground Turkey|2008|CMV3AGPF,17,6,0,above,1.4974506674891843,False,True,False,E. faecalis GEN
 NARMS,E. faecalis,GEN,Retail Ground Turkey|2009|CMV3AGPF,260,76,0,above,13.26340538900478,False,True,False,E. faecalis GEN
 NARMS,E. faecalis,GEN,Retail Ground Turkey|2010|CMV3AGPF,369,138,0,above,32.9437186890294,False,True,False,E. faecalis GEN
 NARMS,E. faecalis,GEN,Retail Ground Turkey|2011|CMV3AGPF,392,126,0,above,24.976010129063848,False,True,False,E. faecalis GEN
 NARMS,E. faecalis,GEN,Retail Ground Turkey|2012|CMV3AGPF,384,124,0,above,24.732783092336383,False,True,False,E. faecalis GEN
+NARMS,E. faecalis,GEN,Retail Ground Turkey|2013|CMV3AGPF,407,132,0,above,26.468839253606742,False,True,False,E. faecalis GEN
+NARMS,E. faecalis,GEN,Retail Ground Turkey|2017|CMV3AGPF,403,124,0,above,23.16900130952284,False,True,False,E. faecalis GEN
 NARMS,E. faecalis,GEN,Retail Pork Chops|2008|CMV3AGPF,25,0,0,unresolved,,True,True,True,E. faecalis GEN
 NARMS,E. faecalis,GEN,Retail Pork Chops|2009|CMV3AGPF,259,4,0,within,5.256562819626344,True,False,False,E. faecalis GEN
 NARMS,E. faecalis,GEN,Retail Pork Chops|2010|CMV3AGPF,353,4,0,within,7.889117477206184,True,False,False,E. faecalis GEN
 NARMS,E. faecalis,GEN,Retail Pork Chops|2011|CMV3AGPF,334,3,0,within,7.872224356562002,True,False,False,E. faecalis GEN
 NARMS,E. faecalis,GEN,Retail Pork Chops|2012|CMV3AGPF,350,3,0,within,8.325268512708918,True,False,False,E. faecalis GEN
+NARMS,E. faecalis,GEN,Retail Pork Chops|2013|CMV3AGPF,328,1,0,within,8.793375421529426,True,False,False,E. faecalis GEN
+NARMS,E. faecalis,GEN,Retail Pork Chops|2017|CMV3AGPF,366,3,0,within,8.778655256039162,True,False,False,E. faecalis GEN
 NARMS,E. faecium,GEN,Retail Chickens|2008|CMV3AGPF,13,1,0,unresolved,,True,True,True,E. faecium GEN
 NARMS,E. faecium,GEN,Retail Chickens|2009|CMV3AGPF,202,14,0,unresolved,,True,True,True,E. faecium GEN
 NARMS,E. faecium,GEN,Retail Chickens|2010|CMV3AGPF,197,11,0,within,1.088685350511257,True,False,False,E. faecium GEN
 NARMS,E. faecium,GEN,Retail Chickens|2011|CMV3AGPF,221,20,0,unresolved,,True,True,True,E. faecium GEN
 NARMS,E. faecium,GEN,Retail Chickens|2012|CMV3AGPF,235,13,0,within,1.3292080251009806,True,False,False,E. faecium GEN
+NARMS,E. faecium,GEN,Retail Chickens|2013|CMV3AGPF,213,13,0,unresolved,,True,True,True,E. faecium GEN
+NARMS,E. faecium,GEN,Retail Chickens|2017|CMV3AGPF,111,4,0,within,1.284512979050027,True,False,False,E. faecium GEN
 NARMS,E. faecium,GEN,Retail Ground Beef|2008|CMV3AGPF,14,0,0,unresolved,,True,True,True,E. faecium GEN
 NARMS,E. faecium,GEN,Retail Ground Beef|2009|CMV3AGPF,59,1,0,within,1.1546658103206846,True,False,False,E. faecium GEN
 NARMS,E. faecium,GEN,Retail Ground Beef|2010|CMV3AGPF,61,0,0,within,1.7422611758049869,True,False,False,E. faecium GEN
 NARMS,E. faecium,GEN,Retail Ground Beef|2011|CMV3AGPF,82,0,0,within,2.3420560068198184,True,False,False,E. faecium GEN
 NARMS,E. faecium,GEN,Retail Ground Beef|2012|CMV3AGPF,91,0,0,within,2.5991109343976033,True,False,False,E. faecium GEN
+NARMS,E. faecium,GEN,Retail Ground Beef|2013|CMV3AGPF,80,0,0,within,2.2849326895803106,True,False,False,E. faecium GEN
+NARMS,E. faecium,GEN,Retail Ground Beef|2017|CMV3AGPF,64,0,0,within,1.8279461516642483,True,False,False,E. faecium GEN
 NARMS,E. faecium,GEN,Retail Ground Turkey|2008|CMV3AGPF,11,0,0,unresolved,,True,True,True,E. faecium GEN
 NARMS,E. faecium,GEN,Retail Ground Turkey|2009|CMV3AGPF,66,10,0,unresolved,,False,True,False,E. faecium GEN
 NARMS,E. faecium,GEN,Retail Ground Turkey|2010|CMV3AGPF,45,3,0,unresolved,,True,True,True,E. faecium GEN
 NARMS,E. faecium,GEN,Retail Ground Turkey|2011|CMV3AGPF,40,3,0,unresolved,,True,True,True,E. faecium GEN
 NARMS,E. faecium,GEN,Retail Ground Turkey|2012|CMV3AGPF,73,7,0,unresolved,,True,True,True,E. faecium GEN
+NARMS,E. faecium,GEN,Retail Ground Turkey|2013|CMV3AGPF,48,4,0,unresolved,,True,True,True,E. faecium GEN
+NARMS,E. faecium,GEN,Retail Ground Turkey|2017|CMV3AGPF,80,5,0,unresolved,,True,True,True,E. faecium GEN
 NARMS,E. faecium,GEN,Retail Pork Chops|2008|CMV3AGPF,4,0,0,unresolved,,True,True,True,E. faecium GEN
 NARMS,E. faecium,GEN,Retail Pork Chops|2009|CMV3AGPF,26,0,0,unresolved,,True,True,True,E. faecium GEN
 NARMS,E. faecium,GEN,Retail Pork Chops|2010|CMV3AGPF,32,0,0,unresolved,,True,True,True,E. faecium GEN
 NARMS,E. faecium,GEN,Retail Pork Chops|2011|CMV3AGPF,37,0,0,within,1.0567813689308936,True,False,False,E. faecium GEN
 NARMS,E. faecium,GEN,Retail Pork Chops|2012|CMV3AGPF,52,0,0,within,1.485206248227202,True,False,False,E. faecium GEN
+NARMS,E. faecium,GEN,Retail Pork Chops|2013|CMV3AGPF,50,0,0,within,1.4280829309876941,True,False,False,E. faecium GEN
+NARMS,E. faecium,GEN,Retail Pork Chops|2017|CMV3AGPF,47,0,0,within,1.3423979551284324,True,False,False,E. faecium GEN
 NARMS,E. hirae,GEN,Retail Chickens|2009|CMV3AGPF,8,1,0,unresolved,,False,True,False,E. hirae GEN
 NARMS,E. hirae,GEN,Retail Chickens|2010|CMV3AGPF,24,1,0,unresolved,,True,True,True,E. hirae GEN
 NARMS,E. hirae,GEN,Retail Chickens|2011|CMV3AGPF,18,0,0,unresolved,,True,True,True,E. hirae GEN
 NARMS,E. hirae,GEN,Retail Chickens|2012|CMV3AGPF,10,2,0,unresolved,,False,True,False,E. hirae GEN
+NARMS,E. hirae,GEN,Retail Chickens|2013|CMV3AGPF,15,2,0,unresolved,,False,True,False,E. hirae GEN
+NARMS,E. hirae,GEN,Retail Chickens|2017|CMV3AGPF,21,0,0,unresolved,,True,True,True,E. hirae GEN
 NARMS,E. hirae,GEN,Retail Ground Beef|2008|CMV3AGPF,5,0,0,unresolved,,True,True,True,E. hirae GEN
 NARMS,E. hirae,GEN,Retail Ground Beef|2009|CMV3AGPF,26,0,0,unresolved,,True,True,True,E. hirae GEN
 NARMS,E. hirae,GEN,Retail Ground Beef|2010|CMV3AGPF,41,0,0,within,1.1710280034099092,True,False,False,E. hirae GEN
 NARMS,E. hirae,GEN,Retail Ground Beef|2011|CMV3AGPF,44,0,0,within,1.2567129792691707,True,False,False,E. hirae GEN
 NARMS,E. hirae,GEN,Retail Ground Beef|2012|CMV3AGPF,57,0,0,within,1.6280145413259712,True,False,False,E. hirae GEN
+NARMS,E. hirae,GEN,Retail Ground Beef|2013|CMV3AGPF,38,0,0,within,1.0853430275506475,True,False,False,E. hirae GEN
+NARMS,E. hirae,GEN,Retail Ground Beef|2017|CMV3AGPF,32,0,0,unresolved,,True,True,True,E. hirae GEN
 NARMS,E. hirae,GEN,Retail Ground Turkey|2010|CMV3AGPF,2,0,0,unresolved,,True,True,True,E. hirae GEN
 NARMS,E. hirae,GEN,Retail Ground Turkey|2012|CMV3AGPF,3,0,0,unresolved,,True,True,True,E. hirae GEN
+NARMS,E. hirae,GEN,Retail Ground Turkey|2013|CMV3AGPF,1,0,0,unresolved,,True,True,True,E. hirae GEN
+NARMS,E. hirae,GEN,Retail Ground Turkey|2017|CMV3AGPF,4,0,0,unresolved,,True,True,True,E. hirae GEN
 NARMS,E. hirae,GEN,Retail Pork Chops|2009|CMV3AGPF,2,0,0,unresolved,,True,True,True,E. hirae GEN
 NARMS,E. hirae,GEN,Retail Pork Chops|2010|CMV3AGPF,7,0,0,unresolved,,True,True,True,E. hirae GEN
 NARMS,E. hirae,GEN,Retail Pork Chops|2011|CMV3AGPF,2,0,0,unresolved,,True,True,True,E. hirae GEN
 NARMS,E. hirae,GEN,Retail Pork Chops|2012|CMV3AGPF,5,0,0,unresolved,,True,True,True,E. hirae GEN
+NARMS,E. hirae,GEN,Retail Pork Chops|2013|CMV3AGPF,2,0,0,unresolved,,True,True,True,E. hirae GEN
+NARMS,E. hirae,GEN,Retail Pork Chops|2017|CMV3AGPF,4,0,0,unresolved,,True,True,True,E. hirae GEN
 NARMS,E. faecalis,KAN,Retail Chickens|2008|CMV3AGPF,14,4,0,unresolved,,False,True,False,E. faecalis KAN
 NARMS,E. faecalis,KAN,Retail Chickens|2009|CMV3AGPF,138,40,0,above,6.9740101848154055,False,True,False,E. faecalis KAN
 NARMS,E. faecalis,KAN,Retail Chickens|2010|CMV3AGPF,214,76,0,above,17.150593974624908,False,True,False,E. faecalis KAN
 NARMS,E. faecalis,KAN,Retail Chickens|2011|CMV3AGPF,186,61,0,above,12.500726140378672,False,True,False,E. faecalis KAN
 NARMS,E. faecalis,KAN,Retail Chickens|2012|CMV3AGPF,204,67,0,above,13.739510769750853,False,True,False,E. faecalis KAN
+NARMS,E. faecalis,KAN,Retail Chickens|2013|CMV3AGPF,202,54,0,above,8.264930254974162,False,True,False,E. faecalis KAN
+NARMS,E. faecalis,KAN,Retail Chickens|2017|CMV3AGPF,198,34,0,above,2.021317856949195,False,True,False,E. faecalis KAN
 NARMS,E. faecalis,KAN,Retail Ground Beef|2008|CMV3AGPF,13,0,0,unresolved,,True,True,True,E. faecalis KAN
 NARMS,E. faecalis,KAN,Retail Ground Beef|2009|CMV3AGPF,227,4,0,within,4.370081190720856,True,False,False,E. faecalis KAN
 NARMS,E. faecalis,KAN,Retail Ground Beef|2010|CMV3AGPF,285,2,0,within,7.0159042441041795,True,False,False,E. faecalis KAN
 NARMS,E. faecalis,KAN,Retail Ground Beef|2011|CMV3AGPF,269,3,0,within,6.036513013899266,True,False,False,E. faecalis KAN
 NARMS,E. faecalis,KAN,Retail Ground Beef|2012|CMV3AGPF,277,0,0,within,7.911579437671826,True,False,False,E. faecalis KAN
+NARMS,E. faecalis,KAN,Retail Ground Beef|2013|CMV3AGPF,304,7,0,within,5.102790086199498,True,False,False,E. faecalis KAN
+NARMS,E. faecalis,KAN,Retail Ground Beef|2017|CMV3AGPF,369,0,0,within,10.539252030689182,True,False,False,E. faecalis KAN
 NARMS,E. faecalis,KAN,Retail Ground Turkey|2008|CMV3AGPF,17,9,0,above,3.1853685516059316,False,True,False,E. faecalis KAN
 NARMS,E. faecalis,KAN,Retail Ground Turkey|2009|CMV3AGPF,260,99,0,above,24.16797209574757,False,True,False,E. faecalis KAN
 NARMS,E. faecalis,KAN,Retail Ground Turkey|2010|CMV3AGPF,369,162,0,above,45.855318791958716,False,True,False,E. faecalis KAN
 NARMS,E. faecalis,KAN,Retail Ground Turkey|2011|CMV3AGPF,392,168,0,above,46.409770106462005,False,True,False,E. faecalis KAN
 NARMS,E. faecalis,KAN,Retail Ground Turkey|2012|CMV3AGPF,384,147,0,above,36.020883005988246,False,True,False,E. faecalis KAN
+NARMS,E. faecalis,KAN,Retail Ground Turkey|2013|CMV3AGPF,407,174,0,above,47.941275358689026,False,True,False,E. faecalis KAN
+NARMS,E. faecalis,KAN,Retail Ground Turkey|2017|CMV3AGPF,403,140,0,above,30.621764348994205,False,True,False,E. faecalis KAN
 NARMS,E. faecalis,KAN,Retail Pork Chops|2008|CMV3AGPF,25,0,0,unresolved,,True,True,True,E. faecalis KAN
 NARMS,E. faecalis,KAN,Retail Pork Chops|2009|CMV3AGPF,259,7,0,within,3.9043712338461534,True,False,False,E. faecalis KAN
 NARMS,E. faecalis,KAN,Retail Pork Chops|2010|CMV3AGPF,353,6,0,within,6.900341863568418,True,False,False,E. faecalis KAN
 NARMS,E. faecalis,KAN,Retail Pork Chops|2011|CMV3AGPF,334,8,0,within,5.471263639888141,True,False,False,E. faecalis KAN
 NARMS,E. faecalis,KAN,Retail Pork Chops|2012|CMV3AGPF,350,7,0,within,6.350430869298407,True,False,False,E. faecalis KAN
+NARMS,E. faecalis,KAN,Retail Pork Chops|2013|CMV3AGPF,328,9,0,within,4.888543231075543,True,False,False,E. faecalis KAN
+NARMS,E. faecalis,KAN,Retail Pork Chops|2017|CMV3AGPF,366,21,0,within,1.8847282444242923,True,False,False,E. faecalis KAN
 NARMS,E. faecium,KAN,Retail Chickens|2008|CMV3AGPF,13,1,0,unresolved,,True,True,True,E. faecium KAN
 NARMS,E. faecium,KAN,Retail Chickens|2009|CMV3AGPF,202,11,0,within,1.1869430739345797,True,False,False,E. faecium KAN
 NARMS,E. faecium,KAN,Retail Chickens|2010|CMV3AGPF,197,9,0,within,1.644207658934018,True,False,False,E. faecium KAN
 NARMS,E. faecium,KAN,Retail Chickens|2011|CMV3AGPF,221,20,0,unresolved,,True,True,True,E. faecium KAN
 NARMS,E. faecium,KAN,Retail Chickens|2012|CMV3AGPF,235,15,0,unresolved,,True,True,True,E. faecium KAN
+NARMS,E. faecium,KAN,Retail Chickens|2013|CMV3AGPF,213,16,0,unresolved,,True,True,True,E. faecium KAN
+NARMS,E. faecium,KAN,Retail Chickens|2017|CMV3AGPF,111,1,0,within,2.6146405300507016,True,False,False,E. faecium KAN
 NARMS,E. faecium,KAN,Retail Ground Beef|2008|CMV3AGPF,14,0,0,unresolved,,True,True,True,E. faecium KAN
 NARMS,E. faecium,KAN,Retail Ground Beef|2009|CMV3AGPF,59,3,0,unresolved,,True,True,True,E. faecium KAN
 NARMS,E. faecium,KAN,Retail Ground Beef|2010|CMV3AGPF,61,3,0,unresolved,,True,True,True,E. faecium KAN
 NARMS,E. faecium,KAN,Retail Ground Beef|2011|CMV3AGPF,82,4,0,unresolved,,True,True,True,E. faecium KAN
 NARMS,E. faecium,KAN,Retail Ground Beef|2012|CMV3AGPF,91,3,0,within,1.156751426550909,True,False,False,E. faecium KAN
+NARMS,E. faecium,KAN,Retail Ground Beef|2013|CMV3AGPF,80,3,0,unresolved,,True,True,True,E. faecium KAN
+NARMS,E. faecium,KAN,Retail Ground Beef|2017|CMV3AGPF,64,1,0,within,1.2932919200642254,True,False,False,E. faecium KAN
 NARMS,E. faecium,KAN,Retail Ground Turkey|2008|CMV3AGPF,11,1,0,unresolved,,True,True,True,E. faecium KAN
 NARMS,E. faecium,KAN,Retail Ground Turkey|2009|CMV3AGPF,66,20,0,above,3.797792561652812,False,True,False,E. faecium KAN
 NARMS,E. faecium,KAN,Retail Ground Turkey|2010|CMV3AGPF,45,5,0,unresolved,,False,True,False,E. faecium KAN
 NARMS,E. faecium,KAN,Retail Ground Turkey|2011|CMV3AGPF,40,9,0,above,1.1508189831317353,False,True,False,E. faecium KAN
 NARMS,E. faecium,KAN,Retail Ground Turkey|2012|CMV3AGPF,73,19,0,above,2.8919623051158982,False,True,False,E. faecium KAN
+NARMS,E. faecium,KAN,Retail Ground Turkey|2013|CMV3AGPF,48,12,0,above,1.7716640047663963,False,True,False,E. faecium KAN
+NARMS,E. faecium,KAN,Retail Ground Turkey|2017|CMV3AGPF,80,7,0,unresolved,,True,True,True,E. faecium KAN
 NARMS,E. faecium,KAN,Retail Pork Chops|2008|CMV3AGPF,4,1,0,unresolved,,False,True,False,E. faecium KAN
 NARMS,E. faecium,KAN,Retail Pork Chops|2009|CMV3AGPF,26,0,0,unresolved,,True,True,True,E. faecium KAN
 NARMS,E. faecium,KAN,Retail Pork Chops|2010|CMV3AGPF,32,0,0,unresolved,,True,True,True,E. faecium KAN
 NARMS,E. faecium,KAN,Retail Pork Chops|2011|CMV3AGPF,37,2,0,unresolved,,True,True,True,E. faecium KAN
 NARMS,E. faecium,KAN,Retail Pork Chops|2012|CMV3AGPF,52,0,0,within,1.485206248227202,True,False,False,E. faecium KAN
+NARMS,E. faecium,KAN,Retail Pork Chops|2013|CMV3AGPF,50,2,0,unresolved,,True,True,True,E. faecium KAN
+NARMS,E. faecium,KAN,Retail Pork Chops|2017|CMV3AGPF,47,0,0,within,1.3423979551284324,True,False,False,E. faecium KAN
 NARMS,E. hirae,KAN,Retail Chickens|2009|CMV3AGPF,8,1,0,unresolved,,False,True,False,E. hirae KAN
 NARMS,E. hirae,KAN,Retail Chickens|2010|CMV3AGPF,24,1,0,unresolved,,True,True,True,E. hirae KAN
 NARMS,E. hirae,KAN,Retail Chickens|2011|CMV3AGPF,18,3,0,unresolved,,False,True,False,E. hirae KAN
 NARMS,E. hirae,KAN,Retail Chickens|2012|CMV3AGPF,10,2,0,unresolved,,False,True,False,E. hirae KAN
+NARMS,E. hirae,KAN,Retail Chickens|2013|CMV3AGPF,15,4,0,unresolved,,False,True,False,E. hirae KAN
+NARMS,E. hirae,KAN,Retail Chickens|2017|CMV3AGPF,21,0,0,unresolved,,True,True,True,E. hirae KAN
 NARMS,E. hirae,KAN,Retail Ground Beef|2008|CMV3AGPF,5,0,0,unresolved,,True,True,True,E. hirae KAN
 NARMS,E. hirae,KAN,Retail Ground Beef|2009|CMV3AGPF,26,0,0,unresolved,,True,True,True,E. hirae KAN
 NARMS,E. hirae,KAN,Retail Ground Beef|2010|CMV3AGPF,41,0,0,within,1.1710280034099092,True,False,False,E. hirae KAN
 NARMS,E. hirae,KAN,Retail Ground Beef|2011|CMV3AGPF,44,0,0,within,1.2567129792691707,True,False,False,E. hirae KAN
 NARMS,E. hirae,KAN,Retail Ground Beef|2012|CMV3AGPF,57,0,0,within,1.6280145413259712,True,False,False,E. hirae KAN
+NARMS,E. hirae,KAN,Retail Ground Beef|2013|CMV3AGPF,38,0,0,within,1.0853430275506475,True,False,False,E. hirae KAN
+NARMS,E. hirae,KAN,Retail Ground Beef|2017|CMV3AGPF,32,0,0,unresolved,,True,True,True,E. hirae KAN
 NARMS,E. hirae,KAN,Retail Ground Turkey|2010|CMV3AGPF,2,0,0,unresolved,,True,True,True,E. hirae KAN
 NARMS,E. hirae,KAN,Retail Ground Turkey|2012|CMV3AGPF,3,0,0,unresolved,,True,True,True,E. hirae KAN
+NARMS,E. hirae,KAN,Retail Ground Turkey|2013|CMV3AGPF,1,0,0,unresolved,,True,True,True,E. hirae KAN
+NARMS,E. hirae,KAN,Retail Ground Turkey|2017|CMV3AGPF,4,0,0,unresolved,,True,True,True,E. hirae KAN
 NARMS,E. hirae,KAN,Retail Pork Chops|2009|CMV3AGPF,2,0,0,unresolved,,True,True,True,E. hirae KAN
 NARMS,E. hirae,KAN,Retail Pork Chops|2010|CMV3AGPF,7,0,0,unresolved,,True,True,True,E. hirae KAN
 NARMS,E. hirae,KAN,Retail Pork Chops|2011|CMV3AGPF,2,0,0,unresolved,,True,True,True,E. hirae KAN
 NARMS,E. hirae,KAN,Retail Pork Chops|2012|CMV3AGPF,5,0,0,unresolved,,True,True,True,E. hirae KAN
+NARMS,E. hirae,KAN,Retail Pork Chops|2013|CMV3AGPF,2,0,0,unresolved,,True,True,True,E. hirae KAN
+NARMS,E. hirae,KAN,Retail Pork Chops|2017|CMV3AGPF,4,0,0,unresolved,,True,True,True,E. hirae KAN
 NARMS,E. faecalis,LIN,Retail Chickens|2008|CMV3AGPF,14,14,0,above,7.448957423454155,False,True,False,E. faecalis LIN
 NARMS,E. faecalis,LIN,Retail Chickens|2009|CMV3AGPF,138,136,0,above,70.34084003317321,False,True,False,E. faecalis LIN
 NARMS,E. faecalis,LIN,Retail Chickens|2010|CMV3AGPF,214,212,0,above,109.87199099574127,False,True,False,E. faecalis LIN
 NARMS,E. faecalis,LIN,Retail Chickens|2011|CMV3AGPF,186,184,0,above,95.30775986532427,False,True,False,E. faecalis LIN
 NARMS,E. faecalis,LIN,Retail Chickens|2012|CMV3AGPF,204,202,0,above,104.67046877456893,False,True,False,E. faecalis LIN
+NARMS,E. faecalis,LIN,Retail Chickens|2013|CMV3AGPF,202,202,0,above,105.23971901460044,False,True,False,E. faecalis LIN
+NARMS,E. faecalis,LIN,Retail Chickens|2017|CMV3AGPF,198,194,0,above,99.94511815020276,False,True,False,E. faecalis LIN
 NARMS,E. faecalis,LIN,Retail Ground Beef|2008|CMV3AGPF,13,13,0,above,6.928793797969336,False,True,False,E. faecalis LIN
 NARMS,E. faecalis,LIN,Retail Ground Beef|2009|CMV3AGPF,227,221,0,above,113.42761563945744,False,True,False,E. faecalis LIN
 NARMS,E. faecalis,LIN,Retail Ground Beef|2010|CMV3AGPF,285,281,0,above,145.19625696980657,False,True,False,E. faecalis LIN
 NARMS,E. faecalis,LIN,Retail Ground Beef|2011|CMV3AGPF,269,260,0,above,132.87444562131836,False,True,False,E. faecalis LIN
 NARMS,E. faecalis,LIN,Retail Ground Beef|2012|CMV3AGPF,277,274,0,above,141.83800824106308,False,True,False,E. faecalis LIN
+NARMS,E. faecalis,LIN,Retail Ground Beef|2013|CMV3AGPF,304,293,0,above,149.4804070718863,False,True,False,E. faecalis LIN
+NARMS,E. faecalis,LIN,Retail Ground Beef|2017|CMV3AGPF,369,362,0,above,186.4815528414958,False,True,False,E. faecalis LIN
 NARMS,E. faecalis,LIN,Retail Ground Turkey|2008|CMV3AGPF,17,17,0,above,9.009448299908618,False,True,False,E. faecalis LIN
 NARMS,E. faecalis,LIN,Retail Ground Turkey|2009|CMV3AGPF,260,253,0,above,129.7907527927637,False,True,False,E. faecalis LIN
 NARMS,E. faecalis,LIN,Retail Ground Turkey|2010|CMV3AGPF,369,357,0,above,182.4839588312062,False,True,False,E. faecalis LIN
 NARMS,E. faecalis,LIN,Retail Ground Turkey|2011|CMV3AGPF,392,385,0,above,198.44433671865988,False,True,False,E. faecalis LIN
 NARMS,E. faecalis,LIN,Retail Ground Turkey|2012|CMV3AGPF,384,379,0,above,195.88756114951244,False,True,False,E. faecalis LIN
+NARMS,E. faecalis,LIN,Retail Ground Turkey|2013|CMV3AGPF,407,406,0,above,211.06756269970208,False,True,False,E. faecalis LIN
+NARMS,E. faecalis,LIN,Retail Ground Turkey|2017|CMV3AGPF,403,401,0,above,208.18182822702317,False,True,False,E. faecalis LIN
 NARMS,E. faecalis,LIN,Retail Pork Chops|2008|CMV3AGPF,25,25,0,above,13.170757303787184,False,True,False,E. faecalis LIN
 NARMS,E. faecalis,LIN,Retail Pork Chops|2009|CMV3AGPF,259,252,0,above,129.27068154615756,False,True,False,E. faecalis LIN
 NARMS,E. faecalis,LIN,Retail Pork Chops|2010|CMV3AGPF,353,343,0,above,175.75984576158578,False,True,False,E. faecalis LIN
 NARMS,E. faecalis,LIN,Retail Pork Chops|2011|CMV3AGPF,334,324,0,above,165.8787878340574,False,True,False,E. faecalis LIN
 NARMS,E. faecalis,LIN,Retail Pork Chops|2012|CMV3AGPF,350,343,0,above,176.59935132613694,False,True,False,E. faecalis LIN
+NARMS,E. faecalis,LIN,Retail Pork Chops|2013|CMV3AGPF,328,326,0,above,169.16983747910123,False,True,False,E. faecalis LIN
+NARMS,E. faecalis,LIN,Retail Pork Chops|2017|CMV3AGPF,366,349,0,above,176.9443432189033,False,True,False,E. faecalis LIN
 NARMS,E. faecium,LIN,Retail Chickens|2008|CMV3AGPF,13,10,0,above,4.608559892402837,False,True,False,E. faecium LIN
 NARMS,E. faecium,LIN,Retail Chickens|2009|CMV3AGPF,202,167,0,above,77.85625266538146,False,True,False,E. faecium LIN
 NARMS,E. faecium,LIN,Retail Chickens|2010|CMV3AGPF,197,160,0,above,73.77250199108285,False,True,False,E. faecium LIN
 NARMS,E. faecium,LIN,Retail Chickens|2011|CMV3AGPF,221,177,0,above,80.87183637852556,False,True,False,E. faecium LIN
 NARMS,E. faecium,LIN,Retail Chickens|2012|CMV3AGPF,235,181,0,above,80.63234470184518,False,True,False,E. faecium LIN
+NARMS,E. faecium,LIN,Retail Chickens|2013|CMV3AGPF,213,175,0,above,81.26040126388217,False,True,False,E. faecium LIN
+NARMS,E. faecium,LIN,Retail Chickens|2017|CMV3AGPF,111,79,0,above,33.46396405112044,False,True,False,E. faecium LIN
 NARMS,E. faecium,LIN,Retail Ground Beef|2008|CMV3AGPF,14,8,0,above,3.0266132145479934,False,True,False,E. faecium LIN
 NARMS,E. faecium,LIN,Retail Ground Beef|2009|CMV3AGPF,59,36,0,above,13.722657210323751,False,True,False,E. faecium LIN
 NARMS,E. faecium,LIN,Retail Ground Beef|2010|CMV3AGPF,61,31,0,above,10.199769922716818,False,True,False,E. faecium LIN
 NARMS,E. faecium,LIN,Retail Ground Beef|2011|CMV3AGPF,82,38,0,above,11.464608669462791,False,True,False,E. faecium LIN
 NARMS,E. faecium,LIN,Retail Ground Beef|2012|CMV3AGPF,91,53,0,above,19.40676360887258,False,True,False,E. faecium LIN
+NARMS,E. faecium,LIN,Retail Ground Beef|2013|CMV3AGPF,80,40,0,above,12.926090592328645,False,True,False,E. faecium LIN
+NARMS,E. faecium,LIN,Retail Ground Beef|2017|CMV3AGPF,64,47,0,above,20.40698993859508,False,True,False,E. faecium LIN
 NARMS,E. faecium,LIN,Retail Ground Turkey|2008|CMV3AGPF,11,10,0,above,5.094259736256334,False,True,False,E. faecium LIN
 NARMS,E. faecium,LIN,Retail Ground Turkey|2009|CMV3AGPF,66,59,0,above,28.95264525967886,False,True,False,E. faecium LIN
 NARMS,E. faecium,LIN,Retail Ground Turkey|2010|CMV3AGPF,45,36,0,above,16.56941206805811,False,True,False,E. faecium LIN
 NARMS,E. faecium,LIN,Retail Ground Turkey|2011|CMV3AGPF,40,32,0,above,14.746884801236842,False,True,False,E. faecium LIN
 NARMS,E. faecium,LIN,Retail Ground Turkey|2012|CMV3AGPF,73,59,0,above,27.224720021720263,False,True,False,E. faecium LIN
+NARMS,E. faecium,LIN,Retail Ground Turkey|2013|CMV3AGPF,48,43,0,above,21.172618344104063,False,True,False,E. faecium LIN
+NARMS,E. faecium,LIN,Retail Ground Turkey|2017|CMV3AGPF,80,70,0,above,33.88523183462539,False,True,False,E. faecium LIN
 NARMS,E. faecium,LIN,Retail Pork Chops|2008|CMV3AGPF,4,3,0,above,1.4770545292401283,False,True,False,E. faecium LIN
 NARMS,E. faecium,LIN,Retail Pork Chops|2009|CMV3AGPF,26,18,0,above,7.607987969338195,False,True,False,E. faecium LIN
 NARMS,E. faecium,LIN,Retail Pork Chops|2010|CMV3AGPF,32,11,0,above,2.5284662845303183,False,True,False,E. faecium LIN
 NARMS,E. faecium,LIN,Retail Pork Chops|2011|CMV3AGPF,37,15,0,above,4.062836115117441,False,True,False,E. faecium LIN
 NARMS,E. faecium,LIN,Retail Pork Chops|2012|CMV3AGPF,52,28,0,above,9.69506155263822,False,True,False,E. faecium LIN
+NARMS,E. faecium,LIN,Retail Pork Chops|2013|CMV3AGPF,50,22,0,above,6.385051199906486,False,True,False,E. faecium LIN
+NARMS,E. faecium,LIN,Retail Pork Chops|2017|CMV3AGPF,47,11,0,above,1.468038649449774,False,True,False,E. faecium LIN
 NARMS,E. hirae,LIN,Retail Chickens|2009|CMV3AGPF,8,8,0,above,4.327975670545232,False,True,False,E. hirae LIN
 NARMS,E. hirae,LIN,Retail Chickens|2010|CMV3AGPF,24,22,0,above,11.060118064614477,False,True,False,E. hirae LIN
 NARMS,E. hirae,LIN,Retail Chickens|2011|CMV3AGPF,18,18,0,above,9.529611925393437,False,True,False,E. hirae LIN
 NARMS,E. hirae,LIN,Retail Chickens|2012|CMV3AGPF,10,10,0,above,5.368302921514873,False,True,False,E. hirae LIN
+NARMS,E. hirae,LIN,Retail Chickens|2013|CMV3AGPF,15,15,0,above,7.969121048938977,False,True,False,E. hirae LIN
+NARMS,E. hirae,LIN,Retail Chickens|2017|CMV3AGPF,21,21,0,above,11.0901028018479,False,True,False,E. hirae LIN
 NARMS,E. hirae,LIN,Retail Ground Beef|2008|CMV3AGPF,5,4,0,above,1.9891939334879385,False,True,False,E. hirae LIN
 NARMS,E. hirae,LIN,Retail Ground Beef|2009|CMV3AGPF,26,23,0,above,11.318482580613592,False,True,False,E. hirae LIN
 NARMS,E. hirae,LIN,Retail Ground Beef|2010|CMV3AGPF,41,39,0,above,19.893721694314394,False,True,False,E. hirae LIN
 NARMS,E. hirae,LIN,Retail Ground Beef|2011|CMV3AGPF,44,33,0,above,14.580933154974744,False,True,False,E. hirae LIN
 NARMS,E. hirae,LIN,Retail Ground Beef|2012|CMV3AGPF,57,53,0,above,26.627965240237195,False,True,False,E. hirae LIN
+NARMS,E. hirae,LIN,Retail Ground Beef|2013|CMV3AGPF,38,35,0,above,17.545392773793782,False,True,False,E. hirae LIN
+NARMS,E. hirae,LIN,Retail Ground Beef|2017|CMV3AGPF,32,29,0,above,14.430449186988954,False,True,False,E. hirae LIN
 NARMS,E. hirae,LIN,Retail Ground Turkey|2010|CMV3AGPF,2,1,0,unresolved,,False,True,False,E. hirae LIN
 NARMS,E. hirae,LIN,Retail Ground Turkey|2012|CMV3AGPF,3,2,0,unresolved,,False,True,False,E. hirae LIN
+NARMS,E. hirae,LIN,Retail Ground Turkey|2013|CMV3AGPF,1,1,0,unresolved,,False,True,False,E. hirae LIN
+NARMS,E. hirae,LIN,Retail Ground Turkey|2017|CMV3AGPF,4,4,0,above,2.247321168605949,False,True,False,E. hirae LIN
 NARMS,E. hirae,LIN,Retail Pork Chops|2009|CMV3AGPF,2,1,0,unresolved,,False,True,False,E. hirae LIN
 NARMS,E. hirae,LIN,Retail Pork Chops|2010|CMV3AGPF,7,4,0,above,1.5966399406073302,False,True,False,E. hirae LIN
 NARMS,E. hirae,LIN,Retail Pork Chops|2011|CMV3AGPF,2,2,0,above,1.206993917636308,False,True,False,E. hirae LIN
 NARMS,E. hirae,LIN,Retail Pork Chops|2012|CMV3AGPF,5,4,0,above,1.9891939334879385,False,True,False,E. hirae LIN
+NARMS,E. hirae,LIN,Retail Pork Chops|2013|CMV3AGPF,2,1,0,unresolved,,False,True,False,E. hirae LIN
+NARMS,E. hirae,LIN,Retail Pork Chops|2017|CMV3AGPF,4,2,0,unresolved,,False,True,False,E. hirae LIN
 NARMS,E. faecalis,LZD,Retail Chickens|2008|CMV3AGPF,14,0,0,unresolved,,True,True,True,E. faecalis LZD
 NARMS,E. faecalis,LZD,Retail Chickens|2009|CMV3AGPF,138,0,0,within,3.9415088895260357,True,False,False,E. faecalis LZD
 NARMS,E. faecalis,LZD,Retail Chickens|2010|CMV3AGPF,214,0,0,within,6.112194944627331,True,False,False,E. faecalis LZD
 NARMS,E. faecalis,LZD,Retail Chickens|2011|CMV3AGPF,186,0,0,within,5.312468503274222,True,False,False,E. faecalis LZD
 NARMS,E. faecalis,LZD,Retail Chickens|2012|CMV3AGPF,204,0,0,within,5.826578358429792,True,False,False,E. faecalis LZD
+NARMS,E. faecalis,LZD,Retail Chickens|2013|CMV3AGPF,202,0,0,within,5.769455041190284,True,False,False,E. faecalis LZD
+NARMS,E. faecalis,LZD,Retail Chickens|2017|CMV3AGPF,198,0,0,within,5.655208406711268,True,False,False,E. faecalis LZD
 NARMS,E. faecalis,LZD,Retail Ground Beef|2008|CMV3AGPF,13,0,0,unresolved,,True,True,True,E. faecalis LZD
 NARMS,E. faecalis,LZD,Retail Ground Beef|2009|CMV3AGPF,227,0,0,within,6.483496506684131,True,False,False,E. faecalis LZD
 NARMS,E. faecalis,LZD,Retail Ground Beef|2010|CMV3AGPF,285,0,0,within,8.140072706629857,True,False,False,E. faecalis LZD
 NARMS,E. faecalis,LZD,Retail Ground Beef|2011|CMV3AGPF,269,0,0,within,7.683086168713794,True,False,False,E. faecalis LZD
 NARMS,E. faecalis,LZD,Retail Ground Beef|2012|CMV3AGPF,277,0,0,within,7.911579437671826,True,False,False,E. faecalis LZD
+NARMS,E. faecalis,LZD,Retail Ground Beef|2013|CMV3AGPF,304,0,0,within,8.68274422040518,True,False,False,E. faecalis LZD
+NARMS,E. faecalis,LZD,Retail Ground Beef|2017|CMV3AGPF,369,0,0,within,10.539252030689182,True,False,False,E. faecalis LZD
 NARMS,E. faecalis,LZD,Retail Ground Turkey|2008|CMV3AGPF,17,0,0,unresolved,,True,True,True,E. faecalis LZD
 NARMS,E. faecalis,LZD,Retail Ground Turkey|2009|CMV3AGPF,260,0,0,within,7.426031241136009,True,False,False,E. faecalis LZD
 NARMS,E. faecalis,LZD,Retail Ground Turkey|2010|CMV3AGPF,369,0,0,within,10.539252030689182,True,False,False,E. faecalis LZD
 NARMS,E. faecalis,LZD,Retail Ground Turkey|2011|CMV3AGPF,392,0,0,within,11.196170178943522,True,False,False,E. faecalis LZD
 NARMS,E. faecalis,LZD,Retail Ground Turkey|2012|CMV3AGPF,384,0,0,within,10.96767690998549,True,False,False,E. faecalis LZD
+NARMS,E. faecalis,LZD,Retail Ground Turkey|2013|CMV3AGPF,407,0,0,within,11.62459505823983,True,False,False,E. faecalis LZD
+NARMS,E. faecalis,LZD,Retail Ground Turkey|2017|CMV3AGPF,403,0,0,within,11.510348423760814,True,False,False,E. faecalis LZD
 NARMS,E. faecalis,LZD,Retail Pork Chops|2008|CMV3AGPF,25,0,0,unresolved,,True,True,True,E. faecalis LZD
 NARMS,E. faecalis,LZD,Retail Pork Chops|2009|CMV3AGPF,259,0,0,within,7.397469582516256,True,False,False,E. faecalis LZD
 NARMS,E. faecalis,LZD,Retail Pork Chops|2010|CMV3AGPF,353,0,0,within,10.08226549277312,True,False,False,E. faecalis LZD
 NARMS,E. faecalis,LZD,Retail Pork Chops|2011|CMV3AGPF,334,0,0,within,9.539593978997797,True,False,False,E. faecalis LZD
 NARMS,E. faecalis,LZD,Retail Pork Chops|2012|CMV3AGPF,350,0,0,within,9.996580516913859,True,False,False,E. faecalis LZD
+NARMS,E. faecalis,LZD,Retail Pork Chops|2013|CMV3AGPF,328,0,0,within,9.368224027279274,True,False,False,E. faecalis LZD
+NARMS,E. faecalis,LZD,Retail Pork Chops|2017|CMV3AGPF,366,0,0,within,10.45356705482992,True,False,False,E. faecalis LZD
 NARMS,E. faecium,LZD,Retail Chickens|2008|CMV3AGPF,13,0,0,unresolved,,True,True,True,E. faecium LZD
 NARMS,E. faecium,LZD,Retail Chickens|2009|CMV3AGPF,202,0,0,within,5.769455041190284,True,False,False,E. faecium LZD
 NARMS,E. faecium,LZD,Retail Chickens|2010|CMV3AGPF,197,0,0,within,5.626646748091515,True,False,False,E. faecium LZD
 NARMS,E. faecium,LZD,Retail Chickens|2011|CMV3AGPF,221,0,0,within,6.312126554965608,True,False,False,E. faecium LZD
 NARMS,E. faecium,LZD,Retail Chickens|2012|CMV3AGPF,235,0,0,within,6.711989775642162,True,False,False,E. faecium LZD
+NARMS,E. faecium,LZD,Retail Chickens|2013|CMV3AGPF,213,0,0,within,6.083633286007577,True,False,False,E. faecium LZD
+NARMS,E. faecium,LZD,Retail Chickens|2017|CMV3AGPF,111,0,0,within,3.170344106792681,True,False,False,E. faecium LZD
 NARMS,E. faecium,LZD,Retail Ground Beef|2008|CMV3AGPF,14,0,0,unresolved,,True,True,True,E. faecium LZD
 NARMS,E. faecium,LZD,Retail Ground Beef|2009|CMV3AGPF,59,0,0,within,1.685137858565479,True,False,False,E. faecium LZD
 NARMS,E. faecium,LZD,Retail Ground Beef|2010|CMV3AGPF,61,0,0,within,1.7422611758049869,True,False,False,E. faecium LZD
 NARMS,E. faecium,LZD,Retail Ground Beef|2011|CMV3AGPF,82,0,0,within,2.3420560068198184,True,False,False,E. faecium LZD
 NARMS,E. faecium,LZD,Retail Ground Beef|2012|CMV3AGPF,91,0,0,within,2.5991109343976033,True,False,False,E. faecium LZD
+NARMS,E. faecium,LZD,Retail Ground Beef|2013|CMV3AGPF,80,0,0,within,2.2849326895803106,True,False,False,E. faecium LZD
+NARMS,E. faecium,LZD,Retail Ground Beef|2017|CMV3AGPF,64,0,0,within,1.8279461516642483,True,False,False,E. faecium LZD
 NARMS,E. faecium,LZD,Retail Ground Turkey|2008|CMV3AGPF,11,0,0,unresolved,,True,True,True,E. faecium LZD
 NARMS,E. faecium,LZD,Retail Ground Turkey|2009|CMV3AGPF,66,0,0,within,1.8850694689037562,True,False,False,E. faecium LZD
 NARMS,E. faecium,LZD,Retail Ground Turkey|2010|CMV3AGPF,45,0,0,within,1.2852746378889246,True,False,False,E. faecium LZD
 NARMS,E. faecium,LZD,Retail Ground Turkey|2011|CMV3AGPF,40,0,0,within,1.1424663447901553,True,False,False,E. faecium LZD
 NARMS,E. faecium,LZD,Retail Ground Turkey|2012|CMV3AGPF,73,0,0,within,2.0850010792420335,True,False,False,E. faecium LZD
+NARMS,E. faecium,LZD,Retail Ground Turkey|2013|CMV3AGPF,48,0,0,within,1.3709596137481863,True,False,False,E. faecium LZD
+NARMS,E. faecium,LZD,Retail Ground Turkey|2017|CMV3AGPF,80,0,0,within,2.2849326895803106,True,False,False,E. faecium LZD
 NARMS,E. faecium,LZD,Retail Pork Chops|2008|CMV3AGPF,4,0,0,unresolved,,True,True,True,E. faecium LZD
 NARMS,E. faecium,LZD,Retail Pork Chops|2009|CMV3AGPF,26,0,0,unresolved,,True,True,True,E. faecium LZD
 NARMS,E. faecium,LZD,Retail Pork Chops|2010|CMV3AGPF,32,0,0,unresolved,,True,True,True,E. faecium LZD
 NARMS,E. faecium,LZD,Retail Pork Chops|2011|CMV3AGPF,37,0,0,within,1.0567813689308936,True,False,False,E. faecium LZD
 NARMS,E. faecium,LZD,Retail Pork Chops|2012|CMV3AGPF,52,0,0,within,1.485206248227202,True,False,False,E. faecium LZD
+NARMS,E. faecium,LZD,Retail Pork Chops|2013|CMV3AGPF,50,0,0,within,1.4280829309876941,True,False,False,E. faecium LZD
+NARMS,E. faecium,LZD,Retail Pork Chops|2017|CMV3AGPF,47,0,0,within,1.3423979551284324,True,False,False,E. faecium LZD
 NARMS,E. hirae,LZD,Retail Chickens|2009|CMV3AGPF,8,0,0,unresolved,,True,True,True,E. hirae LZD
 NARMS,E. hirae,LZD,Retail Chickens|2010|CMV3AGPF,24,0,0,unresolved,,True,True,True,E. hirae LZD
 NARMS,E. hirae,LZD,Retail Chickens|2011|CMV3AGPF,18,0,0,unresolved,,True,True,True,E. hirae LZD
 NARMS,E. hirae,LZD,Retail Chickens|2012|CMV3AGPF,10,0,0,unresolved,,True,True,True,E. hirae LZD
+NARMS,E. hirae,LZD,Retail Chickens|2013|CMV3AGPF,15,0,0,unresolved,,True,True,True,E. hirae LZD
+NARMS,E. hirae,LZD,Retail Chickens|2017|CMV3AGPF,21,0,0,unresolved,,True,True,True,E. hirae LZD
 NARMS,E. hirae,LZD,Retail Ground Beef|2008|CMV3AGPF,5,0,0,unresolved,,True,True,True,E. hirae LZD
 NARMS,E. hirae,LZD,Retail Ground Beef|2009|CMV3AGPF,26,0,0,unresolved,,True,True,True,E. hirae LZD
 NARMS,E. hirae,LZD,Retail Ground Beef|2010|CMV3AGPF,41,0,0,within,1.1710280034099092,True,False,False,E. hirae LZD
 NARMS,E. hirae,LZD,Retail Ground Beef|2011|CMV3AGPF,44,0,0,within,1.2567129792691707,True,False,False,E. hirae LZD
 NARMS,E. hirae,LZD,Retail Ground Beef|2012|CMV3AGPF,57,0,0,within,1.6280145413259712,True,False,False,E. hirae LZD
+NARMS,E. hirae,LZD,Retail Ground Beef|2013|CMV3AGPF,38,0,0,within,1.0853430275506475,True,False,False,E. hirae LZD
+NARMS,E. hirae,LZD,Retail Ground Beef|2017|CMV3AGPF,32,0,0,unresolved,,True,True,True,E. hirae LZD
 NARMS,E. hirae,LZD,Retail Ground Turkey|2010|CMV3AGPF,2,0,0,unresolved,,True,True,True,E. hirae LZD
 NARMS,E. hirae,LZD,Retail Ground Turkey|2012|CMV3AGPF,3,0,0,unresolved,,True,True,True,E. hirae LZD
+NARMS,E. hirae,LZD,Retail Ground Turkey|2013|CMV3AGPF,1,0,0,unresolved,,True,True,True,E. hirae LZD
+NARMS,E. hirae,LZD,Retail Ground Turkey|2017|CMV3AGPF,4,0,0,unresolved,,True,True,True,E. hirae LZD
 NARMS,E. hirae,LZD,Retail Pork Chops|2009|CMV3AGPF,2,0,0,unresolved,,True,True,True,E. hirae LZD
 NARMS,E. hirae,LZD,Retail Pork Chops|2010|CMV3AGPF,7,0,0,unresolved,,True,True,True,E. hirae LZD
 NARMS,E. hirae,LZD,Retail Pork Chops|2011|CMV3AGPF,2,0,0,unresolved,,True,True,True,E. hirae LZD
 NARMS,E. hirae,LZD,Retail Pork Chops|2012|CMV3AGPF,5,0,0,unresolved,,True,True,True,E. hirae LZD
+NARMS,E. hirae,LZD,Retail Pork Chops|2013|CMV3AGPF,2,0,0,unresolved,,True,True,True,E. hirae LZD
+NARMS,E. hirae,LZD,Retail Pork Chops|2017|CMV3AGPF,4,0,0,unresolved,,True,True,True,E. hirae LZD
 NARMS,E. faecalis,NIT,Retail Chickens|2008|CMV3AGPF,14,1,0,unresolved,,True,True,True,E. faecalis NIT
 NARMS,E. faecalis,NIT,Retail Chickens|2009|CMV3AGPF,138,0,0,within,3.9415088895260357,True,False,False,E. faecalis NIT
 NARMS,E. faecalis,NIT,Retail Chickens|2010|CMV3AGPF,214,0,0,within,6.112194944627331,True,False,False,E. faecalis NIT
 NARMS,E. faecalis,NIT,Retail Chickens|2011|CMV3AGPF,186,1,0,within,4.745112908954786,True,False,False,E. faecalis NIT
 NARMS,E. faecalis,NIT,Retail Chickens|2012|CMV3AGPF,204,0,0,within,5.826578358429792,True,False,False,E. faecalis NIT
+NARMS,E. faecalis,NIT,Retail Chickens|2013|CMV3AGPF,202,0,0,within,5.769455041190284,True,False,False,E. faecalis NIT
+NARMS,E. faecalis,NIT,Retail Chickens|2017|CMV3AGPF,198,3,0,within,4.046751509006699,True,False,False,E. faecalis NIT
 NARMS,E. faecalis,NIT,Retail Ground Beef|2008|CMV3AGPF,13,0,0,unresolved,,True,True,True,E. faecalis NIT
 NARMS,E. faecalis,NIT,Retail Ground Beef|2009|CMV3AGPF,227,0,0,within,6.483496506684131,True,False,False,E. faecalis NIT
 NARMS,E. faecalis,NIT,Retail Ground Beef|2010|CMV3AGPF,285,0,0,within,8.140072706629857,True,False,False,E. faecalis NIT
 NARMS,E. faecalis,NIT,Retail Ground Beef|2011|CMV3AGPF,269,0,0,within,7.683086168713794,True,False,False,E. faecalis NIT
 NARMS,E. faecalis,NIT,Retail Ground Beef|2012|CMV3AGPF,277,0,0,within,7.911579437671826,True,False,False,E. faecalis NIT
+NARMS,E. faecalis,NIT,Retail Ground Beef|2013|CMV3AGPF,304,0,0,within,8.68274422040518,True,False,False,E. faecalis NIT
+NARMS,E. faecalis,NIT,Retail Ground Beef|2017|CMV3AGPF,369,3,0,within,8.863699817803225,True,False,False,E. faecalis NIT
 NARMS,E. faecalis,NIT,Retail Ground Turkey|2008|CMV3AGPF,17,0,0,unresolved,,True,True,True,E. faecalis NIT
 NARMS,E. faecalis,NIT,Retail Ground Turkey|2009|CMV3AGPF,260,1,0,within,6.853751613829066,True,False,False,E. faecalis NIT
 NARMS,E. faecalis,NIT,Retail Ground Turkey|2010|CMV3AGPF,369,0,0,within,10.539252030689182,True,False,False,E. faecalis NIT
 NARMS,E. faecalis,NIT,Retail Ground Turkey|2011|CMV3AGPF,392,0,0,within,11.196170178943522,True,False,False,E. faecalis NIT
 NARMS,E. faecalis,NIT,Retail Ground Turkey|2012|CMV3AGPF,384,0,0,within,10.96767690998549,True,False,False,E. faecalis NIT
+NARMS,E. faecalis,NIT,Retail Ground Turkey|2013|CMV3AGPF,407,0,0,within,11.62459505823983,True,False,False,E. faecalis NIT
+NARMS,E. faecalis,NIT,Retail Ground Turkey|2017|CMV3AGPF,403,0,0,within,11.510348423760814,True,False,False,E. faecalis NIT
 NARMS,E. faecalis,NIT,Retail Pork Chops|2008|CMV3AGPF,25,0,0,unresolved,,True,True,True,E. faecalis NIT
 NARMS,E. faecalis,NIT,Retail Pork Chops|2009|CMV3AGPF,259,0,0,within,7.397469582516256,True,False,False,E. faecalis NIT
 NARMS,E. faecalis,NIT,Retail Pork Chops|2010|CMV3AGPF,353,0,0,within,10.08226549277312,True,False,False,E. faecalis NIT
 NARMS,E. faecalis,NIT,Retail Pork Chops|2011|CMV3AGPF,334,0,0,within,9.539593978997797,True,False,False,E. faecalis NIT
 NARMS,E. faecalis,NIT,Retail Pork Chops|2012|CMV3AGPF,350,1,0,within,9.421114207036862,True,False,False,E. faecalis NIT
+NARMS,E. faecalis,NIT,Retail Pork Chops|2013|CMV3AGPF,328,0,0,within,9.368224027279274,True,False,False,E. faecalis NIT
+NARMS,E. faecalis,NIT,Retail Pork Chops|2017|CMV3AGPF,366,0,0,within,10.45356705482992,True,False,False,E. faecalis NIT
 NARMS,E. faecium,NIT,Retail Chickens|2008|CMV3AGPF,13,6,0,above,1.9436459756436821,False,True,False,E. faecium NIT
 NARMS,E. faecium,NIT,Retail Chickens|2009|CMV3AGPF,202,104,0,above,34.21471298780065,False,True,False,E. faecium NIT
 NARMS,E. faecium,NIT,Retail Chickens|2010|CMV3AGPF,197,79,0,above,20.447823730336673,False,True,False,E. faecium NIT
 NARMS,E. faecium,NIT,Retail Chickens|2011|CMV3AGPF,221,92,0,above,24.741817480429386,False,True,False,E. faecium NIT
 NARMS,E. faecium,NIT,Retail Chickens|2012|CMV3AGPF,235,86,0,above,20.0844074998907,False,True,False,E. faecium NIT
+NARMS,E. faecium,NIT,Retail Chickens|2013|CMV3AGPF,213,49,0,above,5.770631969511723,False,True,False,E. faecium NIT
+NARMS,E. faecium,NIT,Retail Chickens|2017|CMV3AGPF,111,40,0,above,9.263416646803817,False,True,False,E. faecium NIT
 NARMS,E. faecium,NIT,Retail Ground Beef|2008|CMV3AGPF,14,3,0,unresolved,,False,True,False,E. faecium NIT
 NARMS,E. faecium,NIT,Retail Ground Beef|2009|CMV3AGPF,59,10,0,unresolved,,False,True,False,E. faecium NIT
 NARMS,E. faecium,NIT,Retail Ground Beef|2010|CMV3AGPF,61,4,0,unresolved,,True,True,True,E. faecium NIT
 NARMS,E. faecium,NIT,Retail Ground Beef|2011|CMV3AGPF,82,23,0,above,3.890298326804095,False,True,False,E. faecium NIT
 NARMS,E. faecium,NIT,Retail Ground Beef|2012|CMV3AGPF,91,20,0,above,2.2490123167680487,False,True,False,E. faecium NIT
+NARMS,E. faecium,NIT,Retail Ground Beef|2013|CMV3AGPF,80,16,0,above,1.5095067029877778,False,True,False,E. faecium NIT
+NARMS,E. faecium,NIT,Retail Ground Beef|2017|CMV3AGPF,64,19,0,above,3.5160592465079503,False,True,False,E. faecium NIT
 NARMS,E. faecium,NIT,Retail Ground Turkey|2008|CMV3AGPF,11,5,0,above,1.625852630832092,False,True,False,E. faecium NIT
 NARMS,E. faecium,NIT,Retail Ground Turkey|2009|CMV3AGPF,66,27,0,above,7.24769644855533,False,True,False,E. faecium NIT
 NARMS,E. faecium,NIT,Retail Ground Turkey|2010|CMV3AGPF,45,10,0,above,1.2323764558062553,False,True,False,E. faecium NIT
 NARMS,E. faecium,NIT,Retail Ground Turkey|2011|CMV3AGPF,40,16,0,above,4.263003653863995,False,True,False,E. faecium NIT
 NARMS,E. faecium,NIT,Retail Ground Turkey|2012|CMV3AGPF,73,29,0,above,7.536094877492372,False,True,False,E. faecium NIT
+NARMS,E. faecium,NIT,Retail Ground Turkey|2013|CMV3AGPF,48,14,0,above,2.571401780727788,False,True,False,E. faecium NIT
+NARMS,E. faecium,NIT,Retail Ground Turkey|2017|CMV3AGPF,80,31,0,above,7.831496882611738,False,True,False,E. faecium NIT
 NARMS,E. faecium,NIT,Retail Pork Chops|2008|CMV3AGPF,4,1,0,unresolved,,False,True,False,E. faecium NIT
 NARMS,E. faecium,NIT,Retail Pork Chops|2009|CMV3AGPF,26,3,0,unresolved,,False,True,False,E. faecium NIT
 NARMS,E. faecium,NIT,Retail Pork Chops|2010|CMV3AGPF,32,2,0,unresolved,,True,True,True,E. faecium NIT
 NARMS,E. faecium,NIT,Retail Pork Chops|2011|CMV3AGPF,37,7,0,unresolved,,False,True,False,E. faecium NIT
 NARMS,E. faecium,NIT,Retail Pork Chops|2012|CMV3AGPF,52,3,0,unresolved,,True,True,True,E. faecium NIT
+NARMS,E. faecium,NIT,Retail Pork Chops|2013|CMV3AGPF,50,8,0,unresolved,,False,True,False,E. faecium NIT
+NARMS,E. faecium,NIT,Retail Pork Chops|2017|CMV3AGPF,47,10,0,above,1.1368487229828348,False,True,False,E. faecium NIT
 NARMS,E. hirae,NIT,Retail Chickens|2009|CMV3AGPF,8,0,0,unresolved,,True,True,True,E. hirae NIT
 NARMS,E. hirae,NIT,Retail Chickens|2010|CMV3AGPF,24,1,0,unresolved,,True,True,True,E. hirae NIT
 NARMS,E. hirae,NIT,Retail Chickens|2011|CMV3AGPF,18,1,0,unresolved,,True,True,True,E. hirae NIT
 NARMS,E. hirae,NIT,Retail Chickens|2012|CMV3AGPF,10,1,0,unresolved,,True,True,True,E. hirae NIT
+NARMS,E. hirae,NIT,Retail Chickens|2013|CMV3AGPF,15,2,0,unresolved,,False,True,False,E. hirae NIT
+NARMS,E. hirae,NIT,Retail Chickens|2017|CMV3AGPF,21,0,0,unresolved,,True,True,True,E. hirae NIT
 NARMS,E. hirae,NIT,Retail Ground Beef|2008|CMV3AGPF,5,0,0,unresolved,,True,True,True,E. hirae NIT
 NARMS,E. hirae,NIT,Retail Ground Beef|2009|CMV3AGPF,26,0,0,unresolved,,True,True,True,E. hirae NIT
 NARMS,E. hirae,NIT,Retail Ground Beef|2010|CMV3AGPF,41,0,0,within,1.1710280034099092,True,False,False,E. hirae NIT
 NARMS,E. hirae,NIT,Retail Ground Beef|2011|CMV3AGPF,44,1,0,unresolved,,True,True,True,E. hirae NIT
 NARMS,E. hirae,NIT,Retail Ground Beef|2012|CMV3AGPF,57,1,0,within,1.0994172416787193,True,False,False,E. hirae NIT
+NARMS,E. hirae,NIT,Retail Ground Beef|2013|CMV3AGPF,38,1,0,unresolved,,True,True,True,E. hirae NIT
+NARMS,E. hirae,NIT,Retail Ground Beef|2017|CMV3AGPF,32,0,0,unresolved,,True,True,True,E. hirae NIT
 NARMS,E. hirae,NIT,Retail Ground Turkey|2010|CMV3AGPF,2,0,0,unresolved,,True,True,True,E. hirae NIT
 NARMS,E. hirae,NIT,Retail Ground Turkey|2012|CMV3AGPF,3,0,0,unresolved,,True,True,True,E. hirae NIT
+NARMS,E. hirae,NIT,Retail Ground Turkey|2013|CMV3AGPF,1,0,0,unresolved,,True,True,True,E. hirae NIT
+NARMS,E. hirae,NIT,Retail Ground Turkey|2017|CMV3AGPF,4,0,0,unresolved,,True,True,True,E. hirae NIT
 NARMS,E. hirae,NIT,Retail Pork Chops|2009|CMV3AGPF,2,0,0,unresolved,,True,True,True,E. hirae NIT
 NARMS,E. hirae,NIT,Retail Pork Chops|2010|CMV3AGPF,7,0,0,unresolved,,True,True,True,E. hirae NIT
 NARMS,E. hirae,NIT,Retail Pork Chops|2011|CMV3AGPF,2,0,0,unresolved,,True,True,True,E. hirae NIT
 NARMS,E. hirae,NIT,Retail Pork Chops|2012|CMV3AGPF,5,0,0,unresolved,,True,True,True,E. hirae NIT
+NARMS,E. hirae,NIT,Retail Pork Chops|2013|CMV3AGPF,2,0,0,unresolved,,True,True,True,E. hirae NIT
+NARMS,E. hirae,NIT,Retail Pork Chops|2017|CMV3AGPF,4,1,0,unresolved,,False,True,False,E. hirae NIT
 NARMS,E. faecalis,PEN,Retail Chickens|2008|CMV3AGPF,14,0,0,unresolved,,True,True,True,E. faecalis PEN
 NARMS,E. faecalis,PEN,Retail Chickens|2009|CMV3AGPF,138,0,0,within,3.9415088895260357,True,False,False,E. faecalis PEN
 NARMS,E. faecalis,PEN,Retail Chickens|2010|CMV3AGPF,214,0,0,within,6.112194944627331,True,False,False,E. faecalis PEN
 NARMS,E. faecalis,PEN,Retail Chickens|2011|CMV3AGPF,186,0,0,within,5.312468503274222,True,False,False,E. faecalis PEN
 NARMS,E. faecalis,PEN,Retail Chickens|2012|CMV3AGPF,204,0,0,within,5.826578358429792,True,False,False,E. faecalis PEN
+NARMS,E. faecalis,PEN,Retail Chickens|2013|CMV3AGPF,202,0,0,within,5.769455041190284,True,False,False,E. faecalis PEN
+NARMS,E. faecalis,PEN,Retail Chickens|2017|CMV3AGPF,198,0,0,within,5.655208406711268,True,False,False,E. faecalis PEN
 NARMS,E. faecalis,PEN,Retail Ground Beef|2008|CMV3AGPF,13,0,0,unresolved,,True,True,True,E. faecalis PEN
 NARMS,E. faecalis,PEN,Retail Ground Beef|2009|CMV3AGPF,227,1,0,within,5.913017074339371,True,False,False,E. faecalis PEN
 NARMS,E. faecalis,PEN,Retail Ground Beef|2010|CMV3AGPF,285,0,0,within,8.140072706629857,True,False,False,E. faecalis PEN
 NARMS,E. faecalis,PEN,Retail Ground Beef|2011|CMV3AGPF,269,0,0,within,7.683086168713794,True,False,False,E. faecalis PEN
 NARMS,E. faecalis,PEN,Retail Ground Beef|2012|CMV3AGPF,277,0,0,within,7.911579437671826,True,False,False,E. faecalis PEN
+NARMS,E. faecalis,PEN,Retail Ground Beef|2013|CMV3AGPF,304,0,0,within,8.68274422040518,True,False,False,E. faecalis PEN
+NARMS,E. faecalis,PEN,Retail Ground Beef|2017|CMV3AGPF,369,0,0,within,10.539252030689182,True,False,False,E. faecalis PEN
 NARMS,E. faecalis,PEN,Retail Ground Turkey|2008|CMV3AGPF,17,0,0,unresolved,,True,True,True,E. faecalis PEN
 NARMS,E. faecalis,PEN,Retail Ground Turkey|2009|CMV3AGPF,260,0,0,within,7.426031241136009,True,False,False,E. faecalis PEN
 NARMS,E. faecalis,PEN,Retail Ground Turkey|2010|CMV3AGPF,369,1,0,within,9.963311452283131,True,False,False,E. faecalis PEN
 NARMS,E. faecalis,PEN,Retail Ground Turkey|2011|CMV3AGPF,392,0,0,within,11.196170178943522,True,False,False,E. faecalis PEN
 NARMS,E. faecalis,PEN,Retail Ground Turkey|2012|CMV3AGPF,384,0,0,within,10.96767690998549,True,False,False,E. faecalis PEN
+NARMS,E. faecalis,PEN,Retail Ground Turkey|2013|CMV3AGPF,407,0,0,within,11.62459505823983,True,False,False,E. faecalis PEN
+NARMS,E. faecalis,PEN,Retail Ground Turkey|2017|CMV3AGPF,403,0,0,within,11.510348423760814,True,False,False,E. faecalis PEN
 NARMS,E. faecalis,PEN,Retail Pork Chops|2008|CMV3AGPF,25,0,0,unresolved,,True,True,True,E. faecalis PEN
 NARMS,E. faecalis,PEN,Retail Pork Chops|2009|CMV3AGPF,259,0,0,within,7.397469582516256,True,False,False,E. faecalis PEN
 NARMS,E. faecalis,PEN,Retail Pork Chops|2010|CMV3AGPF,353,1,0,within,9.506720908424498,True,False,False,E. faecalis PEN
 NARMS,E. faecalis,PEN,Retail Pork Chops|2011|CMV3AGPF,334,0,0,within,9.539593978997797,True,False,False,E. faecalis PEN
 NARMS,E. faecalis,PEN,Retail Pork Chops|2012|CMV3AGPF,350,0,0,within,9.996580516913859,True,False,False,E. faecalis PEN
+NARMS,E. faecalis,PEN,Retail Pork Chops|2013|CMV3AGPF,328,0,0,within,9.368224027279274,True,False,False,E. faecalis PEN
+NARMS,E. faecalis,PEN,Retail Pork Chops|2017|CMV3AGPF,366,0,0,within,10.45356705482992,True,False,False,E. faecalis PEN
 NARMS,E. faecium,PEN,Retail Chickens|2008|CMV3AGPF,13,1,0,unresolved,,True,True,True,E. faecium PEN
 NARMS,E. faecium,PEN,Retail Chickens|2009|CMV3AGPF,202,28,0,unresolved,,False,True,False,E. faecium PEN
 NARMS,E. faecium,PEN,Retail Chickens|2010|CMV3AGPF,197,25,0,unresolved,,False,True,False,E. faecium PEN
 NARMS,E. faecium,PEN,Retail Chickens|2011|CMV3AGPF,221,18,0,unresolved,,True,True,True,E. faecium PEN
 NARMS,E. faecium,PEN,Retail Chickens|2012|CMV3AGPF,235,12,0,within,1.5932029255915923,True,False,False,E. faecium PEN
+NARMS,E. faecium,PEN,Retail Chickens|2013|CMV3AGPF,213,9,0,within,2.009028366329034,True,False,False,E. faecium PEN
+NARMS,E. faecium,PEN,Retail Chickens|2017|CMV3AGPF,111,1,0,within,2.6146405300507016,True,False,False,E. faecium PEN
 NARMS,E. faecium,PEN,Retail Ground Beef|2008|CMV3AGPF,14,0,0,unresolved,,True,True,True,E. faecium PEN
 NARMS,E. faecium,PEN,Retail Ground Beef|2009|CMV3AGPF,59,2,0,unresolved,,True,True,True,E. faecium PEN
 NARMS,E. faecium,PEN,Retail Ground Beef|2010|CMV3AGPF,61,1,0,within,1.2100353069447864,True,False,False,E. faecium PEN
 NARMS,E. faecium,PEN,Retail Ground Beef|2011|CMV3AGPF,82,0,0,within,2.3420560068198184,True,False,False,E. faecium PEN
 NARMS,E. faecium,PEN,Retail Ground Beef|2012|CMV3AGPF,91,0,0,within,2.5991109343976033,True,False,False,E. faecium PEN
+NARMS,E. faecium,PEN,Retail Ground Beef|2013|CMV3AGPF,80,1,0,within,1.7403665431004303,True,False,False,E. faecium PEN
+NARMS,E. faecium,PEN,Retail Ground Beef|2017|CMV3AGPF,64,0,0,within,1.8279461516642483,True,False,False,E. faecium PEN
 NARMS,E. faecium,PEN,Retail Ground Turkey|2008|CMV3AGPF,11,4,0,above,1.0861586523704885,False,True,False,E. faecium PEN
 NARMS,E. faecium,PEN,Retail Ground Turkey|2009|CMV3AGPF,66,37,0,above,13.18889731557722,False,True,False,E. faecium PEN
 NARMS,E. faecium,PEN,Retail Ground Turkey|2010|CMV3AGPF,45,15,0,above,3.2642397238740912,False,True,False,E. faecium PEN
 NARMS,E. faecium,PEN,Retail Ground Turkey|2011|CMV3AGPF,40,22,0,above,7.788018515898055,False,True,False,E. faecium PEN
 NARMS,E. faecium,PEN,Retail Ground Turkey|2012|CMV3AGPF,73,37,0,above,12.113471431559127,False,True,False,E. faecium PEN
+NARMS,E. faecium,PEN,Retail Ground Turkey|2013|CMV3AGPF,48,20,0,above,5.51414489388647,False,True,False,E. faecium PEN
+NARMS,E. faecium,PEN,Retail Ground Turkey|2017|CMV3AGPF,80,26,0,above,5.361655412153623,False,True,False,E. faecium PEN
 NARMS,E. faecium,PEN,Retail Pork Chops|2008|CMV3AGPF,4,0,0,unresolved,,True,True,True,E. faecium PEN
 NARMS,E. faecium,PEN,Retail Pork Chops|2009|CMV3AGPF,26,2,0,unresolved,,True,True,True,E. faecium PEN
 NARMS,E. faecium,PEN,Retail Pork Chops|2010|CMV3AGPF,32,1,0,unresolved,,True,True,True,E. faecium PEN
 NARMS,E. faecium,PEN,Retail Pork Chops|2011|CMV3AGPF,37,0,0,within,1.0567813689308936,True,False,False,E. faecium PEN
 NARMS,E. faecium,PEN,Retail Pork Chops|2012|CMV3AGPF,52,0,0,within,1.485206248227202,True,False,False,E. faecium PEN
+NARMS,E. faecium,PEN,Retail Pork Chops|2013|CMV3AGPF,50,0,0,within,1.4280829309876941,True,False,False,E. faecium PEN
+NARMS,E. faecium,PEN,Retail Pork Chops|2017|CMV3AGPF,47,0,0,within,1.3423979551284324,True,False,False,E. faecium PEN
 NARMS,E. hirae,PEN,Retail Chickens|2009|CMV3AGPF,8,0,0,unresolved,,True,True,True,E. hirae PEN
 NARMS,E. hirae,PEN,Retail Chickens|2010|CMV3AGPF,24,1,0,unresolved,,True,True,True,E. hirae PEN
 NARMS,E. hirae,PEN,Retail Chickens|2011|CMV3AGPF,18,1,0,unresolved,,True,True,True,E. hirae PEN
 NARMS,E. hirae,PEN,Retail Chickens|2012|CMV3AGPF,10,1,0,unresolved,,True,True,True,E. hirae PEN
+NARMS,E. hirae,PEN,Retail Chickens|2013|CMV3AGPF,15,2,0,unresolved,,False,True,False,E. hirae PEN
+NARMS,E. hirae,PEN,Retail Chickens|2017|CMV3AGPF,21,0,0,unresolved,,True,True,True,E. hirae PEN
 NARMS,E. hirae,PEN,Retail Ground Beef|2008|CMV3AGPF,5,0,0,unresolved,,True,True,True,E. hirae PEN
 NARMS,E. hirae,PEN,Retail Ground Beef|2009|CMV3AGPF,26,0,0,unresolved,,True,True,True,E. hirae PEN
 NARMS,E. hirae,PEN,Retail Ground Beef|2010|CMV3AGPF,41,0,0,within,1.1710280034099092,True,False,False,E. hirae PEN
 NARMS,E. hirae,PEN,Retail Ground Beef|2011|CMV3AGPF,44,0,0,within,1.2567129792691707,True,False,False,E. hirae PEN
 NARMS,E. hirae,PEN,Retail Ground Beef|2012|CMV3AGPF,57,0,0,within,1.6280145413259712,True,False,False,E. hirae PEN
+NARMS,E. hirae,PEN,Retail Ground Beef|2013|CMV3AGPF,38,0,0,within,1.0853430275506475,True,False,False,E. hirae PEN
+NARMS,E. hirae,PEN,Retail Ground Beef|2017|CMV3AGPF,32,0,0,unresolved,,True,True,True,E. hirae PEN
 NARMS,E. hirae,PEN,Retail Ground Turkey|2010|CMV3AGPF,2,0,0,unresolved,,True,True,True,E. hirae PEN
 NARMS,E. hirae,PEN,Retail Ground Turkey|2012|CMV3AGPF,3,0,0,unresolved,,True,True,True,E. hirae PEN
+NARMS,E. hirae,PEN,Retail Ground Turkey|2013|CMV3AGPF,1,0,0,unresolved,,True,True,True,E. hirae PEN
+NARMS,E. hirae,PEN,Retail Ground Turkey|2017|CMV3AGPF,4,0,0,unresolved,,True,True,True,E. hirae PEN
 NARMS,E. hirae,PEN,Retail Pork Chops|2009|CMV3AGPF,2,0,0,unresolved,,True,True,True,E. hirae PEN
 NARMS,E. hirae,PEN,Retail Pork Chops|2010|CMV3AGPF,7,0,0,unresolved,,True,True,True,E. hirae PEN
 NARMS,E. hirae,PEN,Retail Pork Chops|2011|CMV3AGPF,2,0,0,unresolved,,True,True,True,E. hirae PEN
 NARMS,E. hirae,PEN,Retail Pork Chops|2012|CMV3AGPF,5,0,0,unresolved,,True,True,True,E. hirae PEN
+NARMS,E. hirae,PEN,Retail Pork Chops|2013|CMV3AGPF,2,0,0,unresolved,,True,True,True,E. hirae PEN
+NARMS,E. hirae,PEN,Retail Pork Chops|2017|CMV3AGPF,4,0,0,unresolved,,True,True,True,E. hirae PEN
 NARMS,E. faecalis,QDA,Retail Chickens|2008|CMV3AGPF,14,0,0,unresolved,,True,True,True,E. faecalis QDA
 NARMS,E. faecalis,QDA,Retail Chickens|2009|CMV3AGPF,138,0,0,within,3.9415088895260357,True,False,False,E. faecalis QDA
 NARMS,E. faecalis,QDA,Retail Chickens|2010|CMV3AGPF,214,0,0,within,6.112194944627331,True,False,False,E. faecalis QDA
 NARMS,E. faecalis,QDA,Retail Chickens|2011|CMV3AGPF,186,0,0,within,5.312468503274222,True,False,False,E. faecalis QDA
 NARMS,E. faecalis,QDA,Retail Chickens|2012|CMV3AGPF,204,0,0,within,5.826578358429792,True,False,False,E. faecalis QDA
+NARMS,E. faecalis,QDA,Retail Chickens|2013|CMV3AGPF,202,2,0,within,4.663751424168441,True,False,False,E. faecalis QDA
+NARMS,E. faecalis,QDA,Retail Chickens|2017|CMV3AGPF,198,0,0,within,5.655208406711268,True,False,False,E. faecalis QDA
 NARMS,E. faecalis,QDA,Retail Ground Beef|2008|CMV3AGPF,13,0,0,unresolved,,True,True,True,E. faecalis QDA
 NARMS,E. faecalis,QDA,Retail Ground Beef|2009|CMV3AGPF,227,0,0,within,6.483496506684131,True,False,False,E. faecalis QDA
 NARMS,E. faecalis,QDA,Retail Ground Beef|2010|CMV3AGPF,285,0,0,within,8.140072706629857,True,False,False,E. faecalis QDA
 NARMS,E. faecalis,QDA,Retail Ground Beef|2011|CMV3AGPF,269,0,0,within,7.683086168713794,True,False,False,E. faecalis QDA
 NARMS,E. faecalis,QDA,Retail Ground Beef|2012|CMV3AGPF,277,0,0,within,7.911579437671826,True,False,False,E. faecalis QDA
+NARMS,E. faecalis,QDA,Retail Ground Beef|2013|CMV3AGPF,304,0,0,within,8.68274422040518,True,False,False,E. faecalis QDA
+NARMS,E. faecalis,QDA,Retail Ground Beef|2017|CMV3AGPF,369,0,0,within,10.539252030689182,True,False,False,E. faecalis QDA
 NARMS,E. faecalis,QDA,Retail Ground Turkey|2008|CMV3AGPF,17,0,0,unresolved,,True,True,True,E. faecalis QDA
 NARMS,E. faecalis,QDA,Retail Ground Turkey|2009|CMV3AGPF,260,1,0,within,6.853751613829066,True,False,False,E. faecalis QDA
 NARMS,E. faecalis,QDA,Retail Ground Turkey|2010|CMV3AGPF,369,0,0,within,10.539252030689182,True,False,False,E. faecalis QDA
 NARMS,E. faecalis,QDA,Retail Ground Turkey|2011|CMV3AGPF,392,1,0,within,10.619716930140445,True,False,False,E. faecalis QDA
 NARMS,E. faecalis,QDA,Retail Ground Turkey|2012|CMV3AGPF,384,0,0,within,10.96767690998549,True,False,False,E. faecalis QDA
+NARMS,E. faecalis,QDA,Retail Ground Turkey|2013|CMV3AGPF,407,0,0,within,11.62459505823983,True,False,False,E. faecalis QDA
+NARMS,E. faecalis,QDA,Retail Ground Turkey|2017|CMV3AGPF,403,1,0,within,10.933670648909178,True,False,False,E. faecalis QDA
 NARMS,E. faecalis,QDA,Retail Pork Chops|2008|CMV3AGPF,25,0,0,unresolved,,True,True,True,E. faecalis QDA
 NARMS,E. faecalis,QDA,Retail Pork Chops|2009|CMV3AGPF,259,1,0,within,6.8252377800366855,True,False,False,E. faecalis QDA
 NARMS,E. faecalis,QDA,Retail Pork Chops|2010|CMV3AGPF,353,0,0,within,10.08226549277312,True,False,False,E. faecalis QDA
 NARMS,E. faecalis,QDA,Retail Pork Chops|2011|CMV3AGPF,334,1,0,within,8.964568849202456,True,False,False,E. faecalis QDA
 NARMS,E. faecalis,QDA,Retail Pork Chops|2012|CMV3AGPF,350,0,0,within,9.996580516913859,True,False,False,E. faecalis QDA
+NARMS,E. faecalis,QDA,Retail Pork Chops|2013|CMV3AGPF,328,0,0,within,9.368224027279274,True,False,False,E. faecalis QDA
+NARMS,E. faecalis,QDA,Retail Pork Chops|2017|CMV3AGPF,366,0,0,within,10.45356705482992,True,False,False,E. faecalis QDA
 NARMS,E. faecium,QDA,Retail Chickens|2008|CMV3AGPF,13,0,0,unresolved,,True,True,True,E. faecium QDA
 NARMS,E. faecium,QDA,Retail Chickens|2009|CMV3AGPF,202,0,0,within,5.769455041190284,True,False,False,E. faecium QDA
 NARMS,E. faecium,QDA,Retail Chickens|2010|CMV3AGPF,197,0,0,within,5.626646748091515,True,False,False,E. faecium QDA
 NARMS,E. faecium,QDA,Retail Chickens|2011|CMV3AGPF,221,0,0,within,6.312126554965608,True,False,False,E. faecium QDA
 NARMS,E. faecium,QDA,Retail Chickens|2012|CMV3AGPF,235,0,0,within,6.711989775642162,True,False,False,E. faecium QDA
+NARMS,E. faecium,QDA,Retail Chickens|2013|CMV3AGPF,213,0,0,within,6.083633286007577,True,False,False,E. faecium QDA
+NARMS,E. faecium,QDA,Retail Chickens|2017|CMV3AGPF,111,1,0,within,2.6146405300507016,True,False,False,E. faecium QDA
 NARMS,E. faecium,QDA,Retail Ground Beef|2008|CMV3AGPF,14,0,0,unresolved,,True,True,True,E. faecium QDA
 NARMS,E. faecium,QDA,Retail Ground Beef|2009|CMV3AGPF,59,0,0,within,1.685137858565479,True,False,False,E. faecium QDA
 NARMS,E. faecium,QDA,Retail Ground Beef|2010|CMV3AGPF,61,0,0,within,1.7422611758049869,True,False,False,E. faecium QDA
 NARMS,E. faecium,QDA,Retail Ground Beef|2011|CMV3AGPF,82,0,0,within,2.3420560068198184,True,False,False,E. faecium QDA
 NARMS,E. faecium,QDA,Retail Ground Beef|2012|CMV3AGPF,91,0,0,within,2.5991109343976033,True,False,False,E. faecium QDA
+NARMS,E. faecium,QDA,Retail Ground Beef|2013|CMV3AGPF,80,0,0,within,2.2849326895803106,True,False,False,E. faecium QDA
+NARMS,E. faecium,QDA,Retail Ground Beef|2017|CMV3AGPF,64,0,0,within,1.8279461516642483,True,False,False,E. faecium QDA
 NARMS,E. faecium,QDA,Retail Ground Turkey|2008|CMV3AGPF,11,0,0,unresolved,,True,True,True,E. faecium QDA
 NARMS,E. faecium,QDA,Retail Ground Turkey|2009|CMV3AGPF,66,0,0,within,1.8850694689037562,True,False,False,E. faecium QDA
 NARMS,E. faecium,QDA,Retail Ground Turkey|2010|CMV3AGPF,45,0,0,within,1.2852746378889246,True,False,False,E. faecium QDA
 NARMS,E. faecium,QDA,Retail Ground Turkey|2011|CMV3AGPF,40,0,0,within,1.1424663447901553,True,False,False,E. faecium QDA
 NARMS,E. faecium,QDA,Retail Ground Turkey|2012|CMV3AGPF,73,0,0,within,2.0850010792420335,True,False,False,E. faecium QDA
+NARMS,E. faecium,QDA,Retail Ground Turkey|2013|CMV3AGPF,48,0,0,within,1.3709596137481863,True,False,False,E. faecium QDA
+NARMS,E. faecium,QDA,Retail Ground Turkey|2017|CMV3AGPF,80,0,0,within,2.2849326895803106,True,False,False,E. faecium QDA
 NARMS,E. faecium,QDA,Retail Pork Chops|2008|CMV3AGPF,4,0,0,unresolved,,True,True,True,E. faecium QDA
 NARMS,E. faecium,QDA,Retail Pork Chops|2009|CMV3AGPF,26,0,0,unresolved,,True,True,True,E. faecium QDA
 NARMS,E. faecium,QDA,Retail Pork Chops|2010|CMV3AGPF,32,0,0,unresolved,,True,True,True,E. faecium QDA
 NARMS,E. faecium,QDA,Retail Pork Chops|2011|CMV3AGPF,37,0,0,within,1.0567813689308936,True,False,False,E. faecium QDA
 NARMS,E. faecium,QDA,Retail Pork Chops|2012|CMV3AGPF,52,0,0,within,1.485206248227202,True,False,False,E. faecium QDA
+NARMS,E. faecium,QDA,Retail Pork Chops|2013|CMV3AGPF,50,0,0,within,1.4280829309876941,True,False,False,E. faecium QDA
+NARMS,E. faecium,QDA,Retail Pork Chops|2017|CMV3AGPF,47,0,0,within,1.3423979551284324,True,False,False,E. faecium QDA
 NARMS,E. hirae,QDA,Retail Chickens|2009|CMV3AGPF,8,0,0,unresolved,,True,True,True,E. hirae QDA
 NARMS,E. hirae,QDA,Retail Chickens|2010|CMV3AGPF,24,0,0,unresolved,,True,True,True,E. hirae QDA
 NARMS,E. hirae,QDA,Retail Chickens|2011|CMV3AGPF,18,0,0,unresolved,,True,True,True,E. hirae QDA
 NARMS,E. hirae,QDA,Retail Chickens|2012|CMV3AGPF,10,0,0,unresolved,,True,True,True,E. hirae QDA
+NARMS,E. hirae,QDA,Retail Chickens|2013|CMV3AGPF,15,0,0,unresolved,,True,True,True,E. hirae QDA
+NARMS,E. hirae,QDA,Retail Chickens|2017|CMV3AGPF,21,0,0,unresolved,,True,True,True,E. hirae QDA
 NARMS,E. hirae,QDA,Retail Ground Beef|2008|CMV3AGPF,5,0,0,unresolved,,True,True,True,E. hirae QDA
 NARMS,E. hirae,QDA,Retail Ground Beef|2009|CMV3AGPF,26,0,0,unresolved,,True,True,True,E. hirae QDA
 NARMS,E. hirae,QDA,Retail Ground Beef|2010|CMV3AGPF,41,0,0,within,1.1710280034099092,True,False,False,E. hirae QDA
 NARMS,E. hirae,QDA,Retail Ground Beef|2011|CMV3AGPF,44,0,0,within,1.2567129792691707,True,False,False,E. hirae QDA
 NARMS,E. hirae,QDA,Retail Ground Beef|2012|CMV3AGPF,57,0,0,within,1.6280145413259712,True,False,False,E. hirae QDA
+NARMS,E. hirae,QDA,Retail Ground Beef|2013|CMV3AGPF,38,0,0,within,1.0853430275506475,True,False,False,E. hirae QDA
+NARMS,E. hirae,QDA,Retail Ground Beef|2017|CMV3AGPF,32,0,0,unresolved,,True,True,True,E. hirae QDA
 NARMS,E. hirae,QDA,Retail Ground Turkey|2010|CMV3AGPF,2,0,0,unresolved,,True,True,True,E. hirae QDA
 NARMS,E. hirae,QDA,Retail Ground Turkey|2012|CMV3AGPF,3,0,0,unresolved,,True,True,True,E. hirae QDA
+NARMS,E. hirae,QDA,Retail Ground Turkey|2013|CMV3AGPF,1,0,0,unresolved,,True,True,True,E. hirae QDA
+NARMS,E. hirae,QDA,Retail Ground Turkey|2017|CMV3AGPF,4,0,0,unresolved,,True,True,True,E. hirae QDA
 NARMS,E. hirae,QDA,Retail Pork Chops|2009|CMV3AGPF,2,0,0,unresolved,,True,True,True,E. hirae QDA
 NARMS,E. hirae,QDA,Retail Pork Chops|2010|CMV3AGPF,7,0,0,unresolved,,True,True,True,E. hirae QDA
 NARMS,E. hirae,QDA,Retail Pork Chops|2011|CMV3AGPF,2,0,0,unresolved,,True,True,True,E. hirae QDA
 NARMS,E. hirae,QDA,Retail Pork Chops|2012|CMV3AGPF,5,0,0,unresolved,,True,True,True,E. hirae QDA
+NARMS,E. hirae,QDA,Retail Pork Chops|2013|CMV3AGPF,2,0,0,unresolved,,True,True,True,E. hirae QDA
+NARMS,E. hirae,QDA,Retail Pork Chops|2017|CMV3AGPF,4,0,0,unresolved,,True,True,True,E. hirae QDA
 NARMS,E. faecalis,STR,Retail Chickens|2008|CMV3AGPF,14,0,0,unresolved,,True,True,True,E. faecalis STR
 NARMS,E. faecalis,STR,Retail Chickens|2009|CMV3AGPF,138,16,0,unresolved,,False,True,False,E. faecalis STR
 NARMS,E. faecalis,STR,Retail Chickens|2010|CMV3AGPF,214,30,0,unresolved,,False,True,False,E. faecalis STR
 NARMS,E. faecalis,STR,Retail Chickens|2011|CMV3AGPF,186,30,0,above,1.4820184829847998,False,True,False,E. faecalis STR
 NARMS,E. faecalis,STR,Retail Chickens|2012|CMV3AGPF,204,33,0,above,1.6294607551210205,False,True,False,E. faecalis STR
+NARMS,E. faecalis,STR,Retail Chickens|2013|CMV3AGPF,202,32,0,above,1.4766744453539244,False,True,False,E. faecalis STR
+NARMS,E. faecalis,STR,Retail Chickens|2017|CMV3AGPF,198,14,0,unresolved,,True,True,True,E. faecalis STR
 NARMS,E. faecalis,STR,Retail Ground Beef|2008|CMV3AGPF,13,0,0,unresolved,,True,True,True,E. faecalis STR
 NARMS,E. faecalis,STR,Retail Ground Beef|2009|CMV3AGPF,227,8,0,within,2.6925777313991315,True,False,False,E. faecalis STR
 NARMS,E. faecalis,STR,Retail Ground Beef|2010|CMV3AGPF,285,2,0,within,7.0159042441041795,True,False,False,E. faecalis STR
 NARMS,E. faecalis,STR,Retail Ground Beef|2011|CMV3AGPF,269,5,0,within,5.0565201483171585,True,False,False,E. faecalis STR
 NARMS,E. faecalis,STR,Retail Ground Beef|2012|CMV3AGPF,277,2,0,within,6.788711344611705,True,False,False,E. faecalis STR
+NARMS,E. faecalis,STR,Retail Ground Beef|2013|CMV3AGPF,304,8,0,within,4.673047215842592,True,False,False,E. faecalis STR
+NARMS,E. faecalis,STR,Retail Ground Beef|2017|CMV3AGPF,369,3,0,within,8.863699817803225,True,False,False,E. faecalis STR
 NARMS,E. faecalis,STR,Retail Ground Turkey|2008|CMV3AGPF,17,3,0,unresolved,,False,True,False,E. faecalis STR
 NARMS,E. faecalis,STR,Retail Ground Turkey|2009|CMV3AGPF,260,69,0,above,10.391017442701916,False,True,False,E. faecalis STR
 NARMS,E. faecalis,STR,Retail Ground Turkey|2010|CMV3AGPF,369,99,0,above,15.101294695655817,False,True,False,E. faecalis STR
 NARMS,E. faecalis,STR,Retail Ground Turkey|2011|CMV3AGPF,392,105,0,above,15.964454111098114,False,True,False,E. faecalis STR
 NARMS,E. faecalis,STR,Retail Ground Turkey|2012|CMV3AGPF,384,77,0,above,6.6704890295683015,False,True,False,E. faecalis STR
+NARMS,E. faecalis,STR,Retail Ground Turkey|2013|CMV3AGPF,407,100,0,above,13.130224275643341,False,True,False,E. faecalis STR
+NARMS,E. faecalis,STR,Retail Ground Turkey|2017|CMV3AGPF,403,56,0,above,1.4116025065797442,False,True,False,E. faecalis STR
 NARMS,E. faecalis,STR,Retail Pork Chops|2008|CMV3AGPF,25,1,0,unresolved,,True,True,True,E. faecalis STR
 NARMS,E. faecalis,STR,Retail Pork Chops|2009|CMV3AGPF,259,22,0,unresolved,,True,True,True,E. faecalis STR
 NARMS,E. faecalis,STR,Retail Pork Chops|2010|CMV3AGPF,353,23,0,within,1.2174867409756696,True,False,False,E. faecalis STR
 NARMS,E. faecalis,STR,Retail Pork Chops|2011|CMV3AGPF,334,19,0,within,1.7595831821536312,True,False,False,E. faecalis STR
 NARMS,E. faecalis,STR,Retail Pork Chops|2012|CMV3AGPF,350,10,0,within,5.054054154231382,True,False,False,E. faecalis STR
+NARMS,E. faecalis,STR,Retail Pork Chops|2013|CMV3AGPF,328,12,0,within,3.730693731799746,True,False,False,E. faecalis STR
+NARMS,E. faecalis,STR,Retail Pork Chops|2017|CMV3AGPF,366,21,0,within,1.8847282444242923,True,False,False,E. faecalis STR
 NARMS,E. faecium,STR,Retail Chickens|2008|CMV3AGPF,13,0,0,unresolved,,True,True,True,E. faecium STR
 NARMS,E. faecium,STR,Retail Chickens|2009|CMV3AGPF,202,7,0,within,2.439883943728774,True,False,False,E. faecium STR
 NARMS,E. faecium,STR,Retail Chickens|2010|CMV3AGPF,197,4,0,within,3.546950379257653,True,False,False,E. faecium STR
 NARMS,E. faecium,STR,Retail Chickens|2011|CMV3AGPF,221,7,0,within,2.9189877125157815,True,False,False,E. faecium STR
 NARMS,E. faecium,STR,Retail Chickens|2012|CMV3AGPF,235,6,0,within,3.6901582782250695,True,False,False,E. faecium STR
+NARMS,E. faecium,STR,Retail Chickens|2013|CMV3AGPF,213,3,0,within,4.465033731879379,True,False,False,E. faecium STR
+NARMS,E. faecium,STR,Retail Chickens|2017|CMV3AGPF,111,1,0,within,2.6146405300507016,True,False,False,E. faecium STR
 NARMS,E. faecium,STR,Retail Ground Beef|2008|CMV3AGPF,14,0,0,unresolved,,True,True,True,E. faecium STR
 NARMS,E. faecium,STR,Retail Ground Beef|2009|CMV3AGPF,59,3,0,unresolved,,True,True,True,E. faecium STR
 NARMS,E. faecium,STR,Retail Ground Beef|2010|CMV3AGPF,61,2,0,unresolved,,True,True,True,E. faecium STR
 NARMS,E. faecium,STR,Retail Ground Beef|2011|CMV3AGPF,82,2,0,within,1.3276961949247523,True,False,False,E. faecium STR
 NARMS,E. faecium,STR,Retail Ground Beef|2012|CMV3AGPF,91,0,0,within,2.5991109343976033,True,False,False,E. faecium STR
+NARMS,E. faecium,STR,Retail Ground Beef|2013|CMV3AGPF,80,0,0,within,2.2849326895803106,True,False,False,E. faecium STR
+NARMS,E. faecium,STR,Retail Ground Beef|2017|CMV3AGPF,64,1,0,within,1.2932919200642254,True,False,False,E. faecium STR
 NARMS,E. faecium,STR,Retail Ground Turkey|2008|CMV3AGPF,11,0,0,unresolved,,True,True,True,E. faecium STR
 NARMS,E. faecium,STR,Retail Ground Turkey|2009|CMV3AGPF,66,14,0,above,1.5157352767047088,False,True,False,E. faecium STR
 NARMS,E. faecium,STR,Retail Ground Turkey|2010|CMV3AGPF,45,8,0,unresolved,,False,True,False,E. faecium STR
 NARMS,E. faecium,STR,Retail Ground Turkey|2011|CMV3AGPF,40,7,0,unresolved,,False,True,False,E. faecium STR
 NARMS,E. faecium,STR,Retail Ground Turkey|2012|CMV3AGPF,73,10,0,unresolved,,False,True,False,E. faecium STR
+NARMS,E. faecium,STR,Retail Ground Turkey|2013|CMV3AGPF,48,3,0,unresolved,,True,True,True,E. faecium STR
+NARMS,E. faecium,STR,Retail Ground Turkey|2017|CMV3AGPF,80,2,0,within,1.2743578148097652,True,False,False,E. faecium STR
 NARMS,E. faecium,STR,Retail Pork Chops|2008|CMV3AGPF,4,0,0,unresolved,,True,True,True,E. faecium STR
 NARMS,E. faecium,STR,Retail Pork Chops|2009|CMV3AGPF,26,0,0,unresolved,,True,True,True,E. faecium STR
 NARMS,E. faecium,STR,Retail Pork Chops|2010|CMV3AGPF,32,0,0,unresolved,,True,True,True,E. faecium STR
 NARMS,E. faecium,STR,Retail Pork Chops|2011|CMV3AGPF,37,1,0,unresolved,,True,True,True,E. faecium STR
 NARMS,E. faecium,STR,Retail Pork Chops|2012|CMV3AGPF,52,0,0,within,1.485206248227202,True,False,False,E. faecium STR
+NARMS,E. faecium,STR,Retail Pork Chops|2013|CMV3AGPF,50,2,0,unresolved,,True,True,True,E. faecium STR
+NARMS,E. faecium,STR,Retail Pork Chops|2017|CMV3AGPF,47,0,0,within,1.3423979551284324,True,False,False,E. faecium STR
 NARMS,E. hirae,STR,Retail Chickens|2009|CMV3AGPF,8,2,0,unresolved,,False,True,False,E. hirae STR
 NARMS,E. hirae,STR,Retail Chickens|2010|CMV3AGPF,24,1,0,unresolved,,True,True,True,E. hirae STR
 NARMS,E. hirae,STR,Retail Chickens|2011|CMV3AGPF,18,0,0,unresolved,,True,True,True,E. hirae STR
 NARMS,E. hirae,STR,Retail Chickens|2012|CMV3AGPF,10,0,0,unresolved,,True,True,True,E. hirae STR
+NARMS,E. hirae,STR,Retail Chickens|2013|CMV3AGPF,15,0,0,unresolved,,True,True,True,E. hirae STR
+NARMS,E. hirae,STR,Retail Chickens|2017|CMV3AGPF,21,0,0,unresolved,,True,True,True,E. hirae STR
 NARMS,E. hirae,STR,Retail Ground Beef|2008|CMV3AGPF,5,0,0,unresolved,,True,True,True,E. hirae STR
 NARMS,E. hirae,STR,Retail Ground Beef|2009|CMV3AGPF,26,0,0,unresolved,,True,True,True,E. hirae STR
 NARMS,E. hirae,STR,Retail Ground Beef|2010|CMV3AGPF,41,0,0,within,1.1710280034099092,True,False,False,E. hirae STR
 NARMS,E. hirae,STR,Retail Ground Beef|2011|CMV3AGPF,44,0,0,within,1.2567129792691707,True,False,False,E. hirae STR
 NARMS,E. hirae,STR,Retail Ground Beef|2012|CMV3AGPF,57,0,0,within,1.6280145413259712,True,False,False,E. hirae STR
+NARMS,E. hirae,STR,Retail Ground Beef|2013|CMV3AGPF,38,0,0,within,1.0853430275506475,True,False,False,E. hirae STR
+NARMS,E. hirae,STR,Retail Ground Beef|2017|CMV3AGPF,32,0,0,unresolved,,True,True,True,E. hirae STR
 NARMS,E. hirae,STR,Retail Ground Turkey|2010|CMV3AGPF,2,0,0,unresolved,,True,True,True,E. hirae STR
 NARMS,E. hirae,STR,Retail Ground Turkey|2012|CMV3AGPF,3,0,0,unresolved,,True,True,True,E. hirae STR
+NARMS,E. hirae,STR,Retail Ground Turkey|2013|CMV3AGPF,1,0,0,unresolved,,True,True,True,E. hirae STR
+NARMS,E. hirae,STR,Retail Ground Turkey|2017|CMV3AGPF,4,0,0,unresolved,,True,True,True,E. hirae STR
 NARMS,E. hirae,STR,Retail Pork Chops|2009|CMV3AGPF,2,0,0,unresolved,,True,True,True,E. hirae STR
 NARMS,E. hirae,STR,Retail Pork Chops|2010|CMV3AGPF,7,0,0,unresolved,,True,True,True,E. hirae STR
 NARMS,E. hirae,STR,Retail Pork Chops|2011|CMV3AGPF,2,0,0,unresolved,,True,True,True,E. hirae STR
 NARMS,E. hirae,STR,Retail Pork Chops|2012|CMV3AGPF,5,0,0,unresolved,,True,True,True,E. hirae STR
+NARMS,E. hirae,STR,Retail Pork Chops|2013|CMV3AGPF,2,0,0,unresolved,,True,True,True,E. hirae STR
+NARMS,E. hirae,STR,Retail Pork Chops|2017|CMV3AGPF,4,1,0,unresolved,,False,True,False,E. hirae STR
 NARMS,E. faecalis,TET,Retail Chickens|2008|CMV3AGPF,14,6,0,above,1.8182060752307856,False,True,False,E. faecalis TET
 NARMS,E. faecalis,TET,Retail Chickens|2009|CMV3AGPF,138,93,0,above,37.881791498686944,False,True,False,E. faecalis TET
 NARMS,E. faecalis,TET,Retail Chickens|2010|CMV3AGPF,214,145,0,above,59.199051132660756,False,True,False,E. faecalis TET
 NARMS,E. faecalis,TET,Retail Chickens|2011|CMV3AGPF,186,109,0,above,39.93119887867732,False,True,False,E. faecalis TET
 NARMS,E. faecalis,TET,Retail Chickens|2012|CMV3AGPF,204,106,0,above,35.14976548519557,False,True,False,E. faecalis TET
+NARMS,E. faecalis,TET,Retail Chickens|2013|CMV3AGPF,202,116,0,above,41.80203886658716,False,True,False,E. faecalis TET
+NARMS,E. faecalis,TET,Retail Chickens|2017|CMV3AGPF,198,110,0,above,38.593226002109276,False,True,False,E. faecalis TET
 NARMS,E. faecalis,TET,Retail Ground Beef|2008|CMV3AGPF,13,5,0,above,1.3926522200085683,False,True,False,E. faecalis TET
 NARMS,E. faecalis,TET,Retail Ground Beef|2009|CMV3AGPF,227,43,0,above,3.3041422684314123,False,True,False,E. faecalis TET
 NARMS,E. faecalis,TET,Retail Ground Beef|2010|CMV3AGPF,285,41,0,above,1.2625925325479594,False,True,False,E. faecalis TET
 NARMS,E. faecalis,TET,Retail Ground Beef|2011|CMV3AGPF,269,46,0,above,2.6419484766059327,False,True,False,E. faecalis TET
 NARMS,E. faecalis,TET,Retail Ground Beef|2012|CMV3AGPF,277,55,0,above,4.700606770498755,False,True,False,E. faecalis TET
+NARMS,E. faecalis,TET,Retail Ground Beef|2013|CMV3AGPF,304,57,0,above,4.211338714779061,False,True,False,E. faecalis TET
+NARMS,E. faecalis,TET,Retail Ground Beef|2017|CMV3AGPF,369,67,0,above,4.507362321304235,False,True,False,E. faecalis TET
 NARMS,E. faecalis,TET,Retail Ground Turkey|2008|CMV3AGPF,17,14,0,above,6.663744914778137,False,True,False,E. faecalis TET
 NARMS,E. faecalis,TET,Retail Ground Turkey|2009|CMV3AGPF,260,221,0,above,104.76135266071354,False,True,False,E. faecalis TET
 NARMS,E. faecalis,TET,Retail Ground Turkey|2010|CMV3AGPF,369,316,0,above,150.4081131983379,False,True,False,E. faecalis TET
 NARMS,E. faecalis,TET,Retail Ground Turkey|2011|CMV3AGPF,392,349,0,above,170.03155062372596,False,True,False,E. faecalis TET
 NARMS,E. faecalis,TET,Retail Ground Turkey|2012|CMV3AGPF,384,333,0,above,159.70437181538983,False,True,False,E. faecalis TET
+NARMS,E. faecalis,TET,Retail Ground Turkey|2013|CMV3AGPF,407,339,0,above,158.60789445885345,False,True,False,E. faecalis TET
+NARMS,E. faecalis,TET,Retail Ground Turkey|2017|CMV3AGPF,403,324,0,above,148.2589339274836,False,True,False,E. faecalis TET
 NARMS,E. faecalis,TET,Retail Pork Chops|2008|CMV3AGPF,25,18,0,above,7.814298519012375,False,True,False,E. faecalis TET
 NARMS,E. faecalis,TET,Retail Pork Chops|2009|CMV3AGPF,259,217,0,above,101.95906835308551,False,True,False,E. faecalis TET
 NARMS,E. faecalis,TET,Retail Pork Chops|2010|CMV3AGPF,353,271,0,above,120.38493077414678,False,True,False,E. faecalis TET
 NARMS,E. faecalis,TET,Retail Pork Chops|2011|CMV3AGPF,334,253,0,above,111.40985824575809,False,True,False,E. faecalis TET
 NARMS,E. faecalis,TET,Retail Pork Chops|2012|CMV3AGPF,350,272,0,above,121.79861222574591,False,True,False,E. faecalis TET
+NARMS,E. faecalis,TET,Retail Pork Chops|2013|CMV3AGPF,328,245,0,above,106.89015730261357,False,True,False,E. faecalis TET
+NARMS,E. faecalis,TET,Retail Pork Chops|2017|CMV3AGPF,366,256,0,above,106.76699346712525,False,True,False,E. faecalis TET
 NARMS,E. faecium,TET,Retail Chickens|2008|CMV3AGPF,13,6,0,above,1.9436459756436821,False,True,False,E. faecium TET
 NARMS,E. faecium,TET,Retail Chickens|2009|CMV3AGPF,202,111,0,above,38.59094965312015,False,True,False,E. faecium TET
 NARMS,E. faecium,TET,Retail Chickens|2010|CMV3AGPF,197,65,0,above,13.413641238340855,False,True,False,E. faecium TET
 NARMS,E. faecium,TET,Retail Chickens|2011|CMV3AGPF,221,90,0,above,23.656587794155477,False,True,False,E. faecium TET
 NARMS,E. faecium,TET,Retail Chickens|2012|CMV3AGPF,235,128,0,above,44.14953237593811,False,True,False,E. faecium TET
+NARMS,E. faecium,TET,Retail Chickens|2013|CMV3AGPF,213,118,0,above,41.29156926815296,False,True,False,E. faecium TET
+NARMS,E. faecium,TET,Retail Chickens|2017|CMV3AGPF,111,45,0,above,11.855175012018993,False,True,False,E. faecium TET
 NARMS,E. faecium,TET,Retail Ground Beef|2008|CMV3AGPF,14,2,0,unresolved,,False,True,False,E. faecium TET
 NARMS,E. faecium,TET,Retail Ground Beef|2009|CMV3AGPF,59,18,0,above,3.4660728957367235,False,True,False,E. faecium TET
 NARMS,E. faecium,TET,Retail Ground Beef|2010|CMV3AGPF,61,14,0,above,1.7603320690087911,False,True,False,E. faecium TET
 NARMS,E. faecium,TET,Retail Ground Beef|2011|CMV3AGPF,82,17,0,above,1.7214034290465436,False,True,False,E. faecium TET
 NARMS,E. faecium,TET,Retail Ground Beef|2012|CMV3AGPF,91,21,0,above,2.583366487556411,False,True,False,E. faecium TET
+NARMS,E. faecium,TET,Retail Ground Beef|2013|CMV3AGPF,80,13,0,unresolved,,False,True,False,E. faecium TET
+NARMS,E. faecium,TET,Retail Ground Beef|2017|CMV3AGPF,64,14,0,above,1.6097767159586185,False,True,False,E. faecium TET
 NARMS,E. faecium,TET,Retail Ground Turkey|2008|CMV3AGPF,11,10,0,above,5.094259736256334,False,True,False,E. faecium TET
 NARMS,E. faecium,TET,Retail Ground Turkey|2009|CMV3AGPF,66,60,0,above,29.732225084204675,False,True,False,E. faecium TET
 NARMS,E. faecium,TET,Retail Ground Turkey|2010|CMV3AGPF,45,30,0,above,12.238108397557115,False,True,False,E. faecium TET
 NARMS,E. faecium,TET,Retail Ground Turkey|2011|CMV3AGPF,40,33,0,above,15.498347976208239,False,True,False,E. faecium TET
 NARMS,E. faecium,TET,Retail Ground Turkey|2012|CMV3AGPF,73,57,0,above,25.7342742700711,False,True,False,E. faecium TET
+NARMS,E. faecium,TET,Retail Ground Turkey|2013|CMV3AGPF,48,36,0,above,15.891321017548206,False,True,False,E. faecium TET
+NARMS,E. faecium,TET,Retail Ground Turkey|2017|CMV3AGPF,80,53,0,above,21.395844609324488,False,True,False,E. faecium TET
 NARMS,E. faecium,TET,Retail Pork Chops|2008|CMV3AGPF,4,3,0,above,1.4770545292401283,False,True,False,E. faecium TET
 NARMS,E. faecium,TET,Retail Pork Chops|2009|CMV3AGPF,26,12,0,above,3.7206252846206977,False,True,False,E. faecium TET
 NARMS,E. faecium,TET,Retail Pork Chops|2010|CMV3AGPF,32,15,0,above,4.675152005734075,False,True,False,E. faecium TET
 NARMS,E. faecium,TET,Retail Pork Chops|2011|CMV3AGPF,37,17,0,above,5.179677981736248,False,True,False,E. faecium TET
 NARMS,E. faecium,TET,Retail Pork Chops|2012|CMV3AGPF,52,16,0,above,3.134709846390043,False,True,False,E. faecium TET
+NARMS,E. faecium,TET,Retail Pork Chops|2013|CMV3AGPF,50,30,0,above,11.316598526789248,False,True,False,E. faecium TET
+NARMS,E. faecium,TET,Retail Pork Chops|2017|CMV3AGPF,47,13,0,above,2.22592223457139,False,True,False,E. faecium TET
 NARMS,E. hirae,TET,Retail Chickens|2009|CMV3AGPF,8,5,0,above,2.0844196632139753,False,True,False,E. hirae TET
 NARMS,E. hirae,TET,Retail Chickens|2010|CMV3AGPF,24,10,0,above,2.840405780276568,False,True,False,E. hirae TET
 NARMS,E. hirae,TET,Retail Chickens|2011|CMV3AGPF,18,9,0,above,3.0375370499406116,False,True,False,E. hirae TET
 NARMS,E. hirae,TET,Retail Chickens|2012|CMV3AGPF,10,8,0,above,3.8117212003092105,False,True,False,E. hirae TET
+NARMS,E. hirae,TET,Retail Chickens|2013|CMV3AGPF,15,10,0,above,4.190480576963483,False,True,False,E. hirae TET
+NARMS,E. hirae,TET,Retail Chickens|2017|CMV3AGPF,21,6,0,above,1.165914469780363,False,True,False,E. hirae TET
 NARMS,E. hirae,TET,Retail Ground Beef|2008|CMV3AGPF,5,2,0,unresolved,,False,True,False,E. hirae TET
 NARMS,E. hirae,TET,Retail Ground Beef|2009|CMV3AGPF,26,11,0,above,3.154720899008932,False,True,False,E. hirae TET
 NARMS,E. hirae,TET,Retail Ground Beef|2010|CMV3AGPF,41,14,0,above,3.147600711021269,False,True,False,E. hirae TET
 NARMS,E. hirae,TET,Retail Ground Beef|2011|CMV3AGPF,44,13,0,above,2.4424075628744024,False,True,False,E. hirae TET
 NARMS,E. hirae,TET,Retail Ground Beef|2012|CMV3AGPF,57,23,0,above,6.110849308604579,False,True,False,E. hirae TET
+NARMS,E. hirae,TET,Retail Ground Beef|2013|CMV3AGPF,38,21,0,above,7.470583530339827,False,True,False,E. hirae TET
+NARMS,E. hirae,TET,Retail Ground Beef|2017|CMV3AGPF,32,15,0,above,4.675152005734075,False,True,False,E. hirae TET
 NARMS,E. hirae,TET,Retail Ground Turkey|2010|CMV3AGPF,2,1,0,unresolved,,False,True,False,E. hirae TET
 NARMS,E. hirae,TET,Retail Ground Turkey|2012|CMV3AGPF,3,1,0,unresolved,,False,True,False,E. hirae TET
+NARMS,E. hirae,TET,Retail Ground Turkey|2013|CMV3AGPF,1,1,0,unresolved,,False,True,False,E. hirae TET
+NARMS,E. hirae,TET,Retail Ground Turkey|2017|CMV3AGPF,4,4,0,above,2.247321168605949,False,True,False,E. hirae TET
 NARMS,E. hirae,TET,Retail Pork Chops|2009|CMV3AGPF,2,2,0,above,1.206993917636308,False,True,False,E. hirae TET
 NARMS,E. hirae,TET,Retail Pork Chops|2010|CMV3AGPF,7,6,0,above,3.0209271892428036,False,True,False,E. hirae TET
 NARMS,E. hirae,TET,Retail Pork Chops|2011|CMV3AGPF,2,1,0,unresolved,,False,True,False,E. hirae TET
 NARMS,E. hirae,TET,Retail Pork Chops|2012|CMV3AGPF,5,3,0,above,1.2816598526789251,False,True,False,E. hirae TET
+NARMS,E. hirae,TET,Retail Pork Chops|2013|CMV3AGPF,2,2,0,above,1.206993917636308,False,True,False,E. hirae TET
+NARMS,E. hirae,TET,Retail Pork Chops|2017|CMV3AGPF,4,4,0,above,2.247321168605949,False,True,False,E. hirae TET
 NARMS,E. faecalis,TGC,Retail Chickens|2008|CMV3AGPF,14,0,0,unresolved,,True,True,True,E. faecalis TGC
 NARMS,E. faecalis,TGC,Retail Chickens|2009|CMV3AGPF,138,0,0,within,3.9415088895260357,True,False,False,E. faecalis TGC
 NARMS,E. faecalis,TGC,Retail Chickens|2010|CMV3AGPF,214,0,0,within,6.112194944627331,True,False,False,E. faecalis TGC
 NARMS,E. faecalis,TGC,Retail Chickens|2011|CMV3AGPF,186,0,0,within,5.312468503274222,True,False,False,E. faecalis TGC
 NARMS,E. faecalis,TGC,Retail Chickens|2012|CMV3AGPF,204,0,0,within,5.826578358429792,True,False,False,E. faecalis TGC
+NARMS,E. faecalis,TGC,Retail Chickens|2013|CMV3AGPF,202,0,0,within,5.769455041190284,True,False,False,E. faecalis TGC
+NARMS,E. faecalis,TGC,Retail Chickens|2017|CMV3AGPF,198,0,0,within,5.655208406711268,True,False,False,E. faecalis TGC
 NARMS,E. faecalis,TGC,Retail Ground Beef|2008|CMV3AGPF,13,0,0,unresolved,,True,True,True,E. faecalis TGC
 NARMS,E. faecalis,TGC,Retail Ground Beef|2009|CMV3AGPF,227,0,0,within,6.483496506684131,True,False,False,E. faecalis TGC
 NARMS,E. faecalis,TGC,Retail Ground Beef|2010|CMV3AGPF,285,0,0,within,8.140072706629857,True,False,False,E. faecalis TGC
 NARMS,E. faecalis,TGC,Retail Ground Beef|2011|CMV3AGPF,269,0,0,within,7.683086168713794,True,False,False,E. faecalis TGC
 NARMS,E. faecalis,TGC,Retail Ground Beef|2012|CMV3AGPF,277,0,0,within,7.911579437671826,True,False,False,E. faecalis TGC
+NARMS,E. faecalis,TGC,Retail Ground Beef|2013|CMV3AGPF,304,0,0,within,8.68274422040518,True,False,False,E. faecalis TGC
+NARMS,E. faecalis,TGC,Retail Ground Beef|2017|CMV3AGPF,369,0,0,within,10.539252030689182,True,False,False,E. faecalis TGC
 NARMS,E. faecalis,TGC,Retail Ground Turkey|2008|CMV3AGPF,17,0,0,unresolved,,True,True,True,E. faecalis TGC
 NARMS,E. faecalis,TGC,Retail Ground Turkey|2009|CMV3AGPF,260,0,0,within,7.426031241136009,True,False,False,E. faecalis TGC
 NARMS,E. faecalis,TGC,Retail Ground Turkey|2010|CMV3AGPF,369,0,0,within,10.539252030689182,True,False,False,E. faecalis TGC
 NARMS,E. faecalis,TGC,Retail Ground Turkey|2011|CMV3AGPF,392,0,0,within,11.196170178943522,True,False,False,E. faecalis TGC
 NARMS,E. faecalis,TGC,Retail Ground Turkey|2012|CMV3AGPF,384,0,0,within,10.96767690998549,True,False,False,E. faecalis TGC
+NARMS,E. faecalis,TGC,Retail Ground Turkey|2013|CMV3AGPF,407,0,0,within,11.62459505823983,True,False,False,E. faecalis TGC
+NARMS,E. faecalis,TGC,Retail Ground Turkey|2017|CMV3AGPF,403,0,0,within,11.510348423760814,True,False,False,E. faecalis TGC
 NARMS,E. faecalis,TGC,Retail Pork Chops|2008|CMV3AGPF,25,0,0,unresolved,,True,True,True,E. faecalis TGC
 NARMS,E. faecalis,TGC,Retail Pork Chops|2009|CMV3AGPF,259,0,0,within,7.397469582516256,True,False,False,E. faecalis TGC
 NARMS,E. faecalis,TGC,Retail Pork Chops|2010|CMV3AGPF,353,0,0,within,10.08226549277312,True,False,False,E. faecalis TGC
 NARMS,E. faecalis,TGC,Retail Pork Chops|2011|CMV3AGPF,334,0,0,within,9.539593978997797,True,False,False,E. faecalis TGC
 NARMS,E. faecalis,TGC,Retail Pork Chops|2012|CMV3AGPF,350,0,0,within,9.996580516913859,True,False,False,E. faecalis TGC
+NARMS,E. faecalis,TGC,Retail Pork Chops|2013|CMV3AGPF,328,0,0,within,9.368224027279274,True,False,False,E. faecalis TGC
+NARMS,E. faecalis,TGC,Retail Pork Chops|2017|CMV3AGPF,366,0,0,within,10.45356705482992,True,False,False,E. faecalis TGC
 NARMS,E. faecium,TGC,Retail Chickens|2008|CMV3AGPF,13,0,0,unresolved,,True,True,True,E. faecium TGC
 NARMS,E. faecium,TGC,Retail Chickens|2009|CMV3AGPF,202,0,0,within,5.769455041190284,True,False,False,E. faecium TGC
 NARMS,E. faecium,TGC,Retail Chickens|2010|CMV3AGPF,197,0,0,within,5.626646748091515,True,False,False,E. faecium TGC
 NARMS,E. faecium,TGC,Retail Chickens|2011|CMV3AGPF,221,0,0,within,6.312126554965608,True,False,False,E. faecium TGC
 NARMS,E. faecium,TGC,Retail Chickens|2012|CMV3AGPF,235,0,0,within,6.711989775642162,True,False,False,E. faecium TGC
+NARMS,E. faecium,TGC,Retail Chickens|2013|CMV3AGPF,213,0,0,within,6.083633286007577,True,False,False,E. faecium TGC
+NARMS,E. faecium,TGC,Retail Chickens|2017|CMV3AGPF,111,0,0,within,3.170344106792681,True,False,False,E. faecium TGC
 NARMS,E. faecium,TGC,Retail Ground Beef|2008|CMV3AGPF,14,0,0,unresolved,,True,True,True,E. faecium TGC
 NARMS,E. faecium,TGC,Retail Ground Beef|2009|CMV3AGPF,59,0,0,within,1.685137858565479,True,False,False,E. faecium TGC
 NARMS,E. faecium,TGC,Retail Ground Beef|2010|CMV3AGPF,61,0,0,within,1.7422611758049869,True,False,False,E. faecium TGC
 NARMS,E. faecium,TGC,Retail Ground Beef|2011|CMV3AGPF,82,0,0,within,2.3420560068198184,True,False,False,E. faecium TGC
 NARMS,E. faecium,TGC,Retail Ground Beef|2012|CMV3AGPF,91,0,0,within,2.5991109343976033,True,False,False,E. faecium TGC
+NARMS,E. faecium,TGC,Retail Ground Beef|2013|CMV3AGPF,80,0,0,within,2.2849326895803106,True,False,False,E. faecium TGC
+NARMS,E. faecium,TGC,Retail Ground Beef|2017|CMV3AGPF,64,0,0,within,1.8279461516642483,True,False,False,E. faecium TGC
 NARMS,E. faecium,TGC,Retail Ground Turkey|2008|CMV3AGPF,11,0,0,unresolved,,True,True,True,E. faecium TGC
 NARMS,E. faecium,TGC,Retail Ground Turkey|2009|CMV3AGPF,66,0,0,within,1.8850694689037562,True,False,False,E. faecium TGC
 NARMS,E. faecium,TGC,Retail Ground Turkey|2010|CMV3AGPF,45,0,0,within,1.2852746378889246,True,False,False,E. faecium TGC
 NARMS,E. faecium,TGC,Retail Ground Turkey|2011|CMV3AGPF,40,0,0,within,1.1424663447901553,True,False,False,E. faecium TGC
 NARMS,E. faecium,TGC,Retail Ground Turkey|2012|CMV3AGPF,73,0,0,within,2.0850010792420335,True,False,False,E. faecium TGC
+NARMS,E. faecium,TGC,Retail Ground Turkey|2013|CMV3AGPF,48,0,0,within,1.3709596137481863,True,False,False,E. faecium TGC
+NARMS,E. faecium,TGC,Retail Ground Turkey|2017|CMV3AGPF,80,0,0,within,2.2849326895803106,True,False,False,E. faecium TGC
 NARMS,E. faecium,TGC,Retail Pork Chops|2008|CMV3AGPF,4,0,0,unresolved,,True,True,True,E. faecium TGC
 NARMS,E. faecium,TGC,Retail Pork Chops|2009|CMV3AGPF,26,0,0,unresolved,,True,True,True,E. faecium TGC
 NARMS,E. faecium,TGC,Retail Pork Chops|2010|CMV3AGPF,32,0,0,unresolved,,True,True,True,E. faecium TGC
 NARMS,E. faecium,TGC,Retail Pork Chops|2011|CMV3AGPF,37,0,0,within,1.0567813689308936,True,False,False,E. faecium TGC
 NARMS,E. faecium,TGC,Retail Pork Chops|2012|CMV3AGPF,52,0,0,within,1.485206248227202,True,False,False,E. faecium TGC
+NARMS,E. faecium,TGC,Retail Pork Chops|2013|CMV3AGPF,50,0,0,within,1.4280829309876941,True,False,False,E. faecium TGC
+NARMS,E. faecium,TGC,Retail Pork Chops|2017|CMV3AGPF,47,0,0,within,1.3423979551284324,True,False,False,E. faecium TGC
 NARMS,E. hirae,TGC,Retail Chickens|2009|CMV3AGPF,8,0,0,unresolved,,True,True,True,E. hirae TGC
 NARMS,E. hirae,TGC,Retail Chickens|2010|CMV3AGPF,24,0,0,unresolved,,True,True,True,E. hirae TGC
 NARMS,E. hirae,TGC,Retail Chickens|2011|CMV3AGPF,18,0,0,unresolved,,True,True,True,E. hirae TGC
 NARMS,E. hirae,TGC,Retail Chickens|2012|CMV3AGPF,10,0,0,unresolved,,True,True,True,E. hirae TGC
+NARMS,E. hirae,TGC,Retail Chickens|2013|CMV3AGPF,15,0,0,unresolved,,True,True,True,E. hirae TGC
+NARMS,E. hirae,TGC,Retail Chickens|2017|CMV3AGPF,21,0,0,unresolved,,True,True,True,E. hirae TGC
 NARMS,E. hirae,TGC,Retail Ground Beef|2008|CMV3AGPF,5,0,0,unresolved,,True,True,True,E. hirae TGC
 NARMS,E. hirae,TGC,Retail Ground Beef|2009|CMV3AGPF,26,0,0,unresolved,,True,True,True,E. hirae TGC
 NARMS,E. hirae,TGC,Retail Ground Beef|2010|CMV3AGPF,41,0,0,within,1.1710280034099092,True,False,False,E. hirae TGC
 NARMS,E. hirae,TGC,Retail Ground Beef|2011|CMV3AGPF,44,0,0,within,1.2567129792691707,True,False,False,E. hirae TGC
 NARMS,E. hirae,TGC,Retail Ground Beef|2012|CMV3AGPF,57,0,0,within,1.6280145413259712,True,False,False,E. hirae TGC
+NARMS,E. hirae,TGC,Retail Ground Beef|2013|CMV3AGPF,38,0,0,within,1.0853430275506475,True,False,False,E. hirae TGC
+NARMS,E. hirae,TGC,Retail Ground Beef|2017|CMV3AGPF,32,0,0,unresolved,,True,True,True,E. hirae TGC
 NARMS,E. hirae,TGC,Retail Ground Turkey|2010|CMV3AGPF,2,0,0,unresolved,,True,True,True,E. hirae TGC
 NARMS,E. hirae,TGC,Retail Ground Turkey|2012|CMV3AGPF,3,0,0,unresolved,,True,True,True,E. hirae TGC
+NARMS,E. hirae,TGC,Retail Ground Turkey|2013|CMV3AGPF,1,0,0,unresolved,,True,True,True,E. hirae TGC
+NARMS,E. hirae,TGC,Retail Ground Turkey|2017|CMV3AGPF,4,0,0,unresolved,,True,True,True,E. hirae TGC
 NARMS,E. hirae,TGC,Retail Pork Chops|2009|CMV3AGPF,2,0,0,unresolved,,True,True,True,E. hirae TGC
 NARMS,E. hirae,TGC,Retail Pork Chops|2010|CMV3AGPF,7,0,0,unresolved,,True,True,True,E. hirae TGC
 NARMS,E. hirae,TGC,Retail Pork Chops|2011|CMV3AGPF,2,0,0,unresolved,,True,True,True,E. hirae TGC
 NARMS,E. hirae,TGC,Retail Pork Chops|2012|CMV3AGPF,5,0,0,unresolved,,True,True,True,E. hirae TGC
+NARMS,E. hirae,TGC,Retail Pork Chops|2013|CMV3AGPF,2,0,0,unresolved,,True,True,True,E. hirae TGC
+NARMS,E. hirae,TGC,Retail Pork Chops|2017|CMV3AGPF,4,0,0,unresolved,,True,True,True,E. hirae TGC
 NARMS,E. faecalis,TYL,Retail Chickens|2008|CMV3AGPF,14,4,0,unresolved,,False,True,False,E. faecalis TYL
 NARMS,E. faecalis,TYL,Retail Chickens|2009|CMV3AGPF,138,55,0,above,14.192535481869236,False,True,False,E. faecalis TYL
 NARMS,E. faecalis,TYL,Retail Chickens|2010|CMV3AGPF,214,69,0,above,13.809144971212609,False,True,False,E. faecalis TYL
 NARMS,E. faecalis,TYL,Retail Chickens|2011|CMV3AGPF,186,66,0,above,14.900737624320366,False,True,False,E. faecalis TYL
 NARMS,E. faecalis,TYL,Retail Chickens|2012|CMV3AGPF,204,70,0,above,15.162873730934157,False,True,False,E. faecalis TYL
+NARMS,E. faecalis,TYL,Retail Chickens|2013|CMV3AGPF,202,71,0,above,15.835208436066367,False,True,False,E. faecalis TYL
+NARMS,E. faecalis,TYL,Retail Chickens|2017|CMV3AGPF,198,50,0,above,6.974145992116427,False,True,False,E. faecalis TYL
 NARMS,E. faecalis,TYL,Retail Ground Beef|2008|CMV3AGPF,13,0,0,unresolved,,True,True,True,E. faecalis TYL
 NARMS,E. faecalis,TYL,Retail Ground Beef|2009|CMV3AGPF,227,5,0,within,3.910797873836465,True,False,False,E. faecalis TYL
 NARMS,E. faecalis,TYL,Retail Ground Beef|2010|CMV3AGPF,285,2,0,within,7.0159042441041795,True,False,False,E. faecalis TYL
 NARMS,E. faecalis,TYL,Retail Ground Beef|2011|CMV3AGPF,269,8,0,within,3.757797697030479,True,False,False,E. faecalis TYL
 NARMS,E. faecalis,TYL,Retail Ground Beef|2012|CMV3AGPF,277,0,0,within,7.911579437671826,True,False,False,E. faecalis TYL
+NARMS,E. faecalis,TYL,Retail Ground Beef|2013|CMV3AGPF,304,9,0,within,4.263077265383378,True,False,False,E. faecalis TYL
+NARMS,E. faecalis,TYL,Retail Ground Beef|2017|CMV3AGPF,369,12,0,within,4.753460376804732,True,False,False,E. faecalis TYL
 NARMS,E. faecalis,TYL,Retail Ground Turkey|2008|CMV3AGPF,17,5,0,above,1.0361609142670136,False,True,False,E. faecalis TYL
 NARMS,E. faecalis,TYL,Retail Ground Turkey|2009|CMV3AGPF,260,98,0,above,23.652928304893177,False,True,False,E. faecalis TYL
 NARMS,E. faecalis,TYL,Retail Ground Turkey|2010|CMV3AGPF,369,149,0,above,38.703856177891616,False,True,False,E. faecalis TYL
 NARMS,E. faecalis,TYL,Retail Ground Turkey|2011|CMV3AGPF,392,185,0,above,56.12799878270707,False,True,False,E. faecalis TYL
 NARMS,E. faecalis,TYL,Retail Ground Turkey|2012|CMV3AGPF,384,142,0,above,33.45697844369141,False,True,False,E. faecalis TYL
+NARMS,E. faecalis,TYL,Retail Ground Turkey|2013|CMV3AGPF,407,159,0,above,39.8360191793015,False,True,False,E. faecalis TYL
+NARMS,E. faecalis,TYL,Retail Ground Turkey|2017|CMV3AGPF,403,137,0,above,29.174739563567726,False,True,False,E. faecalis TYL
 NARMS,E. faecalis,TYL,Retail Pork Chops|2008|CMV3AGPF,25,0,0,unresolved,,True,True,True,E. faecalis TYL
 NARMS,E. faecalis,TYL,Retail Pork Chops|2009|CMV3AGPF,259,17,0,unresolved,,True,True,True,E. faecalis TYL
 NARMS,E. faecalis,TYL,Retail Pork Chops|2010|CMV3AGPF,353,16,0,within,2.985256789373079,True,False,False,E. faecalis TYL
 NARMS,E. faecalis,TYL,Retail Pork Chops|2011|CMV3AGPF,334,16,0,within,2.565115364534369,True,False,False,E. faecalis TYL
 NARMS,E. faecalis,TYL,Retail Pork Chops|2012|CMV3AGPF,350,18,0,within,2.337751365890124,True,False,False,E. faecalis TYL
+NARMS,E. faecalis,TYL,Retail Pork Chops|2013|CMV3AGPF,328,23,0,unresolved,,True,True,True,E. faecalis TYL
+NARMS,E. faecalis,TYL,Retail Pork Chops|2017|CMV3AGPF,366,37,0,unresolved,,False,True,False,E. faecalis TYL
 NARMS,E. faecium,TYL,Retail Chickens|2008|CMV3AGPF,13,5,0,above,1.3926522200085683,False,True,False,E. faecium TYL
 NARMS,E. faecium,TYL,Retail Chickens|2009|CMV3AGPF,202,39,0,above,3.159900502426038,False,True,False,E. faecium TYL
 NARMS,E. faecium,TYL,Retail Chickens|2010|CMV3AGPF,197,24,0,unresolved,,False,True,False,E. faecium TYL
 NARMS,E. faecium,TYL,Retail Chickens|2011|CMV3AGPF,221,45,0,above,4.111323297145913,False,True,False,E. faecium TYL
 NARMS,E. faecium,TYL,Retail Chickens|2012|CMV3AGPF,235,49,0,above,4.707841484762719,False,True,False,E. faecium TYL
+NARMS,E. faecium,TYL,Retail Chickens|2013|CMV3AGPF,213,59,0,above,9.533754052420706,False,True,False,E. faecium TYL
+NARMS,E. faecium,TYL,Retail Chickens|2017|CMV3AGPF,111,20,0,above,1.4334210382251338,False,True,False,E. faecium TYL
 NARMS,E. faecium,TYL,Retail Ground Beef|2008|CMV3AGPF,14,0,0,unresolved,,True,True,True,E. faecium TYL
 NARMS,E. faecium,TYL,Retail Ground Beef|2009|CMV3AGPF,59,2,0,unresolved,,True,True,True,E. faecium TYL
 NARMS,E. faecium,TYL,Retail Ground Beef|2010|CMV3AGPF,61,2,0,unresolved,,True,True,True,E. faecium TYL
 NARMS,E. faecium,TYL,Retail Ground Beef|2011|CMV3AGPF,82,3,0,unresolved,,True,True,True,E. faecium TYL
 NARMS,E. faecium,TYL,Retail Ground Beef|2012|CMV3AGPF,91,2,0,within,1.569729255263102,True,False,False,E. faecium TYL
+NARMS,E. faecium,TYL,Retail Ground Beef|2013|CMV3AGPF,80,4,0,unresolved,,True,True,True,E. faecium TYL
+NARMS,E. faecium,TYL,Retail Ground Beef|2017|CMV3AGPF,64,1,0,within,1.2932919200642254,True,False,False,E. faecium TYL
 NARMS,E. faecium,TYL,Retail Ground Turkey|2008|CMV3AGPF,11,0,0,unresolved,,True,True,True,E. faecium TYL
 NARMS,E. faecium,TYL,Retail Ground Turkey|2009|CMV3AGPF,66,16,0,above,2.190305723093443,False,True,False,E. faecium TYL
 NARMS,E. faecium,TYL,Retail Ground Turkey|2010|CMV3AGPF,45,7,0,unresolved,,False,True,False,E. faecium TYL
 NARMS,E. faecium,TYL,Retail Ground Turkey|2011|CMV3AGPF,40,9,0,above,1.1508189831317353,False,True,False,E. faecium TYL
 NARMS,E. faecium,TYL,Retail Ground Turkey|2012|CMV3AGPF,73,13,0,unresolved,,False,True,False,E. faecium TYL
+NARMS,E. faecium,TYL,Retail Ground Turkey|2013|CMV3AGPF,48,10,0,above,1.0916229937138644,False,True,False,E. faecium TYL
+NARMS,E. faecium,TYL,Retail Ground Turkey|2017|CMV3AGPF,80,9,0,unresolved,,False,True,False,E. faecium TYL
 NARMS,E. faecium,TYL,Retail Pork Chops|2008|CMV3AGPF,4,0,0,unresolved,,True,True,True,E. faecium TYL
 NARMS,E. faecium,TYL,Retail Pork Chops|2009|CMV3AGPF,26,0,0,unresolved,,True,True,True,E. faecium TYL
 NARMS,E. faecium,TYL,Retail Pork Chops|2010|CMV3AGPF,32,1,0,unresolved,,True,True,True,E. faecium TYL
 NARMS,E. faecium,TYL,Retail Pork Chops|2011|CMV3AGPF,37,2,0,unresolved,,True,True,True,E. faecium TYL
 NARMS,E. faecium,TYL,Retail Pork Chops|2012|CMV3AGPF,52,0,0,within,1.485206248227202,True,False,False,E. faecium TYL
+NARMS,E. faecium,TYL,Retail Pork Chops|2013|CMV3AGPF,50,2,0,unresolved,,True,True,True,E. faecium TYL
+NARMS,E. faecium,TYL,Retail Pork Chops|2017|CMV3AGPF,47,2,0,unresolved,,True,True,True,E. faecium TYL
 NARMS,E. hirae,TYL,Retail Chickens|2009|CMV3AGPF,8,2,0,unresolved,,False,True,False,E. hirae TYL
 NARMS,E. hirae,TYL,Retail Chickens|2010|CMV3AGPF,24,10,0,above,2.840405780276568,False,True,False,E. hirae TYL
 NARMS,E. hirae,TYL,Retail Chickens|2011|CMV3AGPF,18,3,0,unresolved,,False,True,False,E. hirae TYL
 NARMS,E. hirae,TYL,Retail Chickens|2012|CMV3AGPF,10,2,0,unresolved,,False,True,False,E. hirae TYL
+NARMS,E. hirae,TYL,Retail Chickens|2013|CMV3AGPF,15,4,0,unresolved,,False,True,False,E. hirae TYL
+NARMS,E. hirae,TYL,Retail Chickens|2017|CMV3AGPF,21,8,0,above,2.107221379245386,False,True,False,E. hirae TYL
 NARMS,E. hirae,TYL,Retail Ground Beef|2008|CMV3AGPF,5,1,0,unresolved,,False,True,False,E. hirae TYL
 NARMS,E. hirae,TYL,Retail Ground Beef|2009|CMV3AGPF,26,1,0,unresolved,,True,True,True,E. hirae TYL
 NARMS,E. hirae,TYL,Retail Ground Beef|2010|CMV3AGPF,41,6,0,unresolved,,False,True,False,E. hirae TYL
 NARMS,E. hirae,TYL,Retail Ground Beef|2011|CMV3AGPF,44,6,0,unresolved,,False,True,False,E. hirae TYL
 NARMS,E. hirae,TYL,Retail Ground Beef|2012|CMV3AGPF,57,8,0,unresolved,,False,True,False,E. hirae TYL
+NARMS,E. hirae,TYL,Retail Ground Beef|2013|CMV3AGPF,38,8,0,unresolved,,False,True,False,E. hirae TYL
+NARMS,E. hirae,TYL,Retail Ground Beef|2017|CMV3AGPF,32,10,0,above,2.0619719466479953,False,True,False,E. hirae TYL
 NARMS,E. hirae,TYL,Retail Ground Turkey|2010|CMV3AGPF,2,1,0,unresolved,,False,True,False,E. hirae TYL
 NARMS,E. hirae,TYL,Retail Ground Turkey|2012|CMV3AGPF,3,0,0,unresolved,,True,True,True,E. hirae TYL
+NARMS,E. hirae,TYL,Retail Ground Turkey|2013|CMV3AGPF,1,0,0,unresolved,,True,True,True,E. hirae TYL
+NARMS,E. hirae,TYL,Retail Ground Turkey|2017|CMV3AGPF,4,0,0,unresolved,,True,True,True,E. hirae TYL
 NARMS,E. hirae,TYL,Retail Pork Chops|2009|CMV3AGPF,2,0,0,unresolved,,True,True,True,E. hirae TYL
 NARMS,E. hirae,TYL,Retail Pork Chops|2010|CMV3AGPF,7,0,0,unresolved,,True,True,True,E. hirae TYL
 NARMS,E. hirae,TYL,Retail Pork Chops|2011|CMV3AGPF,2,1,0,unresolved,,False,True,False,E. hirae TYL
 NARMS,E. hirae,TYL,Retail Pork Chops|2012|CMV3AGPF,5,1,0,unresolved,,False,True,False,E. hirae TYL
+NARMS,E. hirae,TYL,Retail Pork Chops|2013|CMV3AGPF,2,0,0,unresolved,,True,True,True,E. hirae TYL
+NARMS,E. hirae,TYL,Retail Pork Chops|2017|CMV3AGPF,4,0,0,unresolved,,True,True,True,E. hirae TYL
 NARMS,E. faecalis,VAN,Retail Chickens|2008|CMV3AGPF,14,0,0,unresolved,,True,True,True,E. faecalis VAN
 NARMS,E. faecalis,VAN,Retail Chickens|2009|CMV3AGPF,138,0,0,within,3.9415088895260357,True,False,False,E. faecalis VAN
 NARMS,E. faecalis,VAN,Retail Chickens|2010|CMV3AGPF,214,0,0,within,6.112194944627331,True,False,False,E. faecalis VAN
 NARMS,E. faecalis,VAN,Retail Chickens|2011|CMV3AGPF,186,0,0,within,5.312468503274222,True,False,False,E. faecalis VAN
 NARMS,E. faecalis,VAN,Retail Chickens|2012|CMV3AGPF,204,0,0,within,5.826578358429792,True,False,False,E. faecalis VAN
+NARMS,E. faecalis,VAN,Retail Chickens|2013|CMV3AGPF,202,0,0,within,5.769455041190284,True,False,False,E. faecalis VAN
+NARMS,E. faecalis,VAN,Retail Chickens|2017|CMV3AGPF,198,0,0,within,5.655208406711268,True,False,False,E. faecalis VAN
 NARMS,E. faecalis,VAN,Retail Ground Beef|2008|CMV3AGPF,13,0,0,unresolved,,True,True,True,E. faecalis VAN
 NARMS,E. faecalis,VAN,Retail Ground Beef|2009|CMV3AGPF,227,0,0,within,6.483496506684131,True,False,False,E. faecalis VAN
 NARMS,E. faecalis,VAN,Retail Ground Beef|2010|CMV3AGPF,285,0,0,within,8.140072706629857,True,False,False,E. faecalis VAN
 NARMS,E. faecalis,VAN,Retail Ground Beef|2011|CMV3AGPF,269,0,0,within,7.683086168713794,True,False,False,E. faecalis VAN
 NARMS,E. faecalis,VAN,Retail Ground Beef|2012|CMV3AGPF,277,0,0,within,7.911579437671826,True,False,False,E. faecalis VAN
+NARMS,E. faecalis,VAN,Retail Ground Beef|2013|CMV3AGPF,304,0,0,within,8.68274422040518,True,False,False,E. faecalis VAN
+NARMS,E. faecalis,VAN,Retail Ground Beef|2017|CMV3AGPF,369,0,0,within,10.539252030689182,True,False,False,E. faecalis VAN
 NARMS,E. faecalis,VAN,Retail Ground Turkey|2008|CMV3AGPF,17,0,0,unresolved,,True,True,True,E. faecalis VAN
 NARMS,E. faecalis,VAN,Retail Ground Turkey|2009|CMV3AGPF,260,0,0,within,7.426031241136009,True,False,False,E. faecalis VAN
 NARMS,E. faecalis,VAN,Retail Ground Turkey|2010|CMV3AGPF,369,0,0,within,10.539252030689182,True,False,False,E. faecalis VAN
 NARMS,E. faecalis,VAN,Retail Ground Turkey|2011|CMV3AGPF,392,0,0,within,11.196170178943522,True,False,False,E. faecalis VAN
 NARMS,E. faecalis,VAN,Retail Ground Turkey|2012|CMV3AGPF,384,0,0,within,10.96767690998549,True,False,False,E. faecalis VAN
+NARMS,E. faecalis,VAN,Retail Ground Turkey|2013|CMV3AGPF,407,0,0,within,11.62459505823983,True,False,False,E. faecalis VAN
+NARMS,E. faecalis,VAN,Retail Ground Turkey|2017|CMV3AGPF,403,0,0,within,11.510348423760814,True,False,False,E. faecalis VAN
 NARMS,E. faecalis,VAN,Retail Pork Chops|2008|CMV3AGPF,25,0,0,unresolved,,True,True,True,E. faecalis VAN
 NARMS,E. faecalis,VAN,Retail Pork Chops|2009|CMV3AGPF,259,0,0,within,7.397469582516256,True,False,False,E. faecalis VAN
 NARMS,E. faecalis,VAN,Retail Pork Chops|2010|CMV3AGPF,353,0,0,within,10.08226549277312,True,False,False,E. faecalis VAN
 NARMS,E. faecalis,VAN,Retail Pork Chops|2011|CMV3AGPF,334,0,0,within,9.539593978997797,True,False,False,E. faecalis VAN
 NARMS,E. faecalis,VAN,Retail Pork Chops|2012|CMV3AGPF,350,0,0,within,9.996580516913859,True,False,False,E. faecalis VAN
+NARMS,E. faecalis,VAN,Retail Pork Chops|2013|CMV3AGPF,328,0,0,within,9.368224027279274,True,False,False,E. faecalis VAN
+NARMS,E. faecalis,VAN,Retail Pork Chops|2017|CMV3AGPF,366,0,0,within,10.45356705482992,True,False,False,E. faecalis VAN
 NARMS,E. faecium,VAN,Retail Chickens|2008|CMV3AGPF,13,0,0,unresolved,,True,True,True,E. faecium VAN
 NARMS,E. faecium,VAN,Retail Chickens|2009|CMV3AGPF,202,0,0,within,5.769455041190284,True,False,False,E. faecium VAN
 NARMS,E. faecium,VAN,Retail Chickens|2010|CMV3AGPF,197,0,0,within,5.626646748091515,True,False,False,E. faecium VAN
 NARMS,E. faecium,VAN,Retail Chickens|2011|CMV3AGPF,221,0,0,within,6.312126554965608,True,False,False,E. faecium VAN
 NARMS,E. faecium,VAN,Retail Chickens|2012|CMV3AGPF,235,0,0,within,6.711989775642162,True,False,False,E. faecium VAN
+NARMS,E. faecium,VAN,Retail Chickens|2013|CMV3AGPF,213,0,0,within,6.083633286007577,True,False,False,E. faecium VAN
+NARMS,E. faecium,VAN,Retail Chickens|2017|CMV3AGPF,111,0,0,within,3.170344106792681,True,False,False,E. faecium VAN
 NARMS,E. faecium,VAN,Retail Ground Beef|2008|CMV3AGPF,14,0,0,unresolved,,True,True,True,E. faecium VAN
 NARMS,E. faecium,VAN,Retail Ground Beef|2009|CMV3AGPF,59,0,0,within,1.685137858565479,True,False,False,E. faecium VAN
 NARMS,E. faecium,VAN,Retail Ground Beef|2010|CMV3AGPF,61,0,0,within,1.7422611758049869,True,False,False,E. faecium VAN
 NARMS,E. faecium,VAN,Retail Ground Beef|2011|CMV3AGPF,82,0,0,within,2.3420560068198184,True,False,False,E. faecium VAN
 NARMS,E. faecium,VAN,Retail Ground Beef|2012|CMV3AGPF,91,0,0,within,2.5991109343976033,True,False,False,E. faecium VAN
+NARMS,E. faecium,VAN,Retail Ground Beef|2013|CMV3AGPF,80,0,0,within,2.2849326895803106,True,False,False,E. faecium VAN
+NARMS,E. faecium,VAN,Retail Ground Beef|2017|CMV3AGPF,64,0,0,within,1.8279461516642483,True,False,False,E. faecium VAN
 NARMS,E. faecium,VAN,Retail Ground Turkey|2008|CMV3AGPF,11,0,0,unresolved,,True,True,True,E. faecium VAN
 NARMS,E. faecium,VAN,Retail Ground Turkey|2009|CMV3AGPF,66,0,0,within,1.8850694689037562,True,False,False,E. faecium VAN
 NARMS,E. faecium,VAN,Retail Ground Turkey|2010|CMV3AGPF,45,0,0,within,1.2852746378889246,True,False,False,E. faecium VAN
 NARMS,E. faecium,VAN,Retail Ground Turkey|2011|CMV3AGPF,40,0,0,within,1.1424663447901553,True,False,False,E. faecium VAN
 NARMS,E. faecium,VAN,Retail Ground Turkey|2012|CMV3AGPF,73,0,0,within,2.0850010792420335,True,False,False,E. faecium VAN
+NARMS,E. faecium,VAN,Retail Ground Turkey|2013|CMV3AGPF,48,0,0,within,1.3709596137481863,True,False,False,E. faecium VAN
+NARMS,E. faecium,VAN,Retail Ground Turkey|2017|CMV3AGPF,80,0,0,within,2.2849326895803106,True,False,False,E. faecium VAN
 NARMS,E. faecium,VAN,Retail Pork Chops|2008|CMV3AGPF,4,0,0,unresolved,,True,True,True,E. faecium VAN
 NARMS,E. faecium,VAN,Retail Pork Chops|2009|CMV3AGPF,26,0,0,unresolved,,True,True,True,E. faecium VAN
 NARMS,E. faecium,VAN,Retail Pork Chops|2010|CMV3AGPF,32,0,0,unresolved,,True,True,True,E. faecium VAN
 NARMS,E. faecium,VAN,Retail Pork Chops|2011|CMV3AGPF,37,0,0,within,1.0567813689308936,True,False,False,E. faecium VAN
 NARMS,E. faecium,VAN,Retail Pork Chops|2012|CMV3AGPF,52,0,0,within,1.485206248227202,True,False,False,E. faecium VAN
+NARMS,E. faecium,VAN,Retail Pork Chops|2013|CMV3AGPF,50,0,0,within,1.4280829309876941,True,False,False,E. faecium VAN
+NARMS,E. faecium,VAN,Retail Pork Chops|2017|CMV3AGPF,47,0,0,within,1.3423979551284324,True,False,False,E. faecium VAN
 NARMS,E. hirae,VAN,Retail Chickens|2009|CMV3AGPF,8,0,0,unresolved,,True,True,True,E. hirae VAN
 NARMS,E. hirae,VAN,Retail Chickens|2010|CMV3AGPF,24,0,0,unresolved,,True,True,True,E. hirae VAN
 NARMS,E. hirae,VAN,Retail Chickens|2011|CMV3AGPF,18,0,0,unresolved,,True,True,True,E. hirae VAN
 NARMS,E. hirae,VAN,Retail Chickens|2012|CMV3AGPF,10,0,0,unresolved,,True,True,True,E. hirae VAN
+NARMS,E. hirae,VAN,Retail Chickens|2013|CMV3AGPF,15,0,0,unresolved,,True,True,True,E. hirae VAN
+NARMS,E. hirae,VAN,Retail Chickens|2017|CMV3AGPF,21,0,0,unresolved,,True,True,True,E. hirae VAN
 NARMS,E. hirae,VAN,Retail Ground Beef|2008|CMV3AGPF,5,0,0,unresolved,,True,True,True,E. hirae VAN
 NARMS,E. hirae,VAN,Retail Ground Beef|2009|CMV3AGPF,26,0,0,unresolved,,True,True,True,E. hirae VAN
 NARMS,E. hirae,VAN,Retail Ground Beef|2010|CMV3AGPF,41,0,0,within,1.1710280034099092,True,False,False,E. hirae VAN
 NARMS,E. hirae,VAN,Retail Ground Beef|2011|CMV3AGPF,44,0,0,within,1.2567129792691707,True,False,False,E. hirae VAN
 NARMS,E. hirae,VAN,Retail Ground Beef|2012|CMV3AGPF,57,0,0,within,1.6280145413259712,True,False,False,E. hirae VAN
+NARMS,E. hirae,VAN,Retail Ground Beef|2013|CMV3AGPF,38,0,0,within,1.0853430275506475,True,False,False,E. hirae VAN
+NARMS,E. hirae,VAN,Retail Ground Beef|2017|CMV3AGPF,32,0,0,unresolved,,True,True,True,E. hirae VAN
 NARMS,E. hirae,VAN,Retail Ground Turkey|2010|CMV3AGPF,2,0,0,unresolved,,True,True,True,E. hirae VAN
 NARMS,E. hirae,VAN,Retail Ground Turkey|2012|CMV3AGPF,3,0,0,unresolved,,True,True,True,E. hirae VAN
+NARMS,E. hirae,VAN,Retail Ground Turkey|2013|CMV3AGPF,1,0,0,unresolved,,True,True,True,E. hirae VAN
+NARMS,E. hirae,VAN,Retail Ground Turkey|2017|CMV3AGPF,4,0,0,unresolved,,True,True,True,E. hirae VAN
 NARMS,E. hirae,VAN,Retail Pork Chops|2009|CMV3AGPF,2,0,0,unresolved,,True,True,True,E. hirae VAN
 NARMS,E. hirae,VAN,Retail Pork Chops|2010|CMV3AGPF,7,0,0,unresolved,,True,True,True,E. hirae VAN
 NARMS,E. hirae,VAN,Retail Pork Chops|2011|CMV3AGPF,2,0,0,unresolved,,True,True,True,E. hirae VAN
 NARMS,E. hirae,VAN,Retail Pork Chops|2012|CMV3AGPF,5,0,0,unresolved,,True,True,True,E. hirae VAN
+NARMS,E. hirae,VAN,Retail Pork Chops|2013|CMV3AGPF,2,0,0,unresolved,,True,True,True,E. hirae VAN
+NARMS,E. hirae,VAN,Retail Pork Chops|2017|CMV3AGPF,4,0,0,unresolved,,True,True,True,E. hirae VAN
 NARMS,E. coli,AMC,Retail Chickens|2016|CMV4AGNF,211,4,0,within,3.92990810781589,True,False,False,E. coli AMC
 NARMS,E. coli,AMC,Retail Chickens|2017|CMV4AGNF,352,4,0,within,7.86096623221842,True,False,False,E. coli AMC
 NARMS,E. coli,AMC,Retail Chickens|2018|CMV4AGNF,128,1,0,within,3.0963572929160135,True,False,False,E. coli AMC

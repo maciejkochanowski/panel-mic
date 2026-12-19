@@ -25,7 +25,7 @@
  ],
  "minimum_n": 36,
  "p": 0.9,
- "panel_mic": "3.1.0",
+ "panel_mic": "3.1.1",
  "panels": [
   {
    "A": 2,
@@ -166,7 +166,7 @@
    "letter": "E",
    "line3": "MIC90 >16 mg/L",
    "n": 100,
-   "next_step": "only concentrations well above 16 mg/L would locate it",
+   "next_step": "a panel reaching higher places MIC90 within it if at least 15 of the 19 readings above 16 mg/L read at or below its highest concentration",
    "q_bounds": [
     0.118443,
     0.280698

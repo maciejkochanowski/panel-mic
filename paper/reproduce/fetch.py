@@ -1,4 +1,4 @@
-"""Files that are not part of S2 File: the raw CRyPTIC files and, on request, the eight large outputs of the
+"""Files that are not part of the reproducibility package: the raw CRyPTIC files and, on request, the eight large outputs of the
 clustered-sampling study. A file is accepted only when its size and SHA-256 equal the recorded values; a file
 that is present with other content is never overwritten.
 
@@ -15,7 +15,7 @@ from pathlib import Path
 from .compare import sha256_file
 
 # Where the eight large outputs of the clustered-sampling study are published: release assets of the Panel-MIC
-# repository, which holds this S2 File in its folder paper/. The tag is the one constant to change when another
+# repository, which holds this reproducibility package in its folder paper/. The tag is the one constant to change when another
 # release holds the assets.
 RELEASE_REPOSITORY = 'https://github.com/maciejkochanowski/panel-mic'
 RELEASE_TAG = 'paper-v1.0.0'

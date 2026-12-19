@@ -25,11 +25,11 @@ IDENTICAL = 'identical'
 WITHIN = 'agrees within tolerance'
 DIFFERS = 'differs'
 
-# SHA-256 of the Panel-MIC 3.0.0 wheel with which the stored clustered-sampling outputs were computed (S2 README,
-# "Panel-MIC wheel and provenance"). A full rerun uses the wheel of S2 File, whose SHA-256 differs.
-STUDY_WHEEL_SHA256 = '789d00e4d5bb3e2ea72cdbb1f9ce59f129891094ee4b2dc0435dbc4f831914b6'
-# Panel-MIC version that the stored outputs record with that wheel. The wheel of S2 File has version env.PANEL_MIC.
-STUDY_PANEL_MIC_VERSION = '3.0.0'
+# SHA-256 of the Panel-MIC wheel with which the stored clustered-sampling outputs were computed (S2 README,
+# "Panel-MIC wheel and provenance"): the wheel of the reproducibility package, Panel-MIC 3.1.1.
+STUDY_WHEEL_SHA256 = '4119396bea3d2a38f5904ebd99193bfe6e393bd7323df92cafb2d81ff85c05aa'
+# Panel-MIC version that the stored outputs record with that wheel.
+STUDY_PANEL_MIC_VERSION = '3.1.1'
 
 # Fields of the clustered-sampling outputs that record the Panel-MIC version, the wheel and the computer used. They
 # are the fields the S2 README lists as the only ones that differ in a run from zero, and they are ignored only in
@@ -57,7 +57,7 @@ CLUSTER_MASKS = {
     # the provenance line of the report (Panel-MIC version, wheel SHA-256, package versions and platform in one line)
     'work/hp/out/cluster_report.md': {'line_regex': [r'^Panel-MIC \d+\.\d+\.\d+ from `']},
 }
-# Columns masked in the eight outputs that are not part of S2 File (each has both columns).
+# Columns masked in the eight outputs that are not part of the reproducibility package (each has both columns).
 EXCLUDED_MASK_COLUMNS = ['wheel_sha256', 'panel_mic_version']
 
 # The record of the preflight self-test of the clustered-sampling study (key 'selftest' of cluster_checks.json, and
@@ -402,7 +402,7 @@ def compare_bytes(found, expected):
 
 
 def compare_sha256(found, expected_sha256, expected_bytes):
-    """Bytes against a recorded SHA-256 and size (used where the reference file itself is not in S2 File)."""
+    """Bytes against a recorded SHA-256 and size (used where the reference file itself is not in the reproducibility package)."""
     res = Result('bytes (SHA-256)')
     res.values = 1
     got = sha256_bytes(found)

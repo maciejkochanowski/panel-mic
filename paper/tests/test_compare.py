@@ -261,7 +261,7 @@ def test_mask_list_names_only_provenance_fields():
     assert [p for m in compare.CLUSTER_MASKS.values() for p in m.get('json', []) if 'max_rel_diff' in p] == [
         compare.SELFTEST_POINTER + '/' + compare.SELFTEST_RESIDUAL]
     assert compare.EXCLUDED_MASK_COLUMNS == ['wheel_sha256', 'panel_mic_version']
-    assert compare.STUDY_PANEL_MIC_VERSION == '3.0.0'
+    assert compare.STUDY_PANEL_MIC_VERSION == '3.1.1'
 
 
 # ---------------------------------------------------------------- Panel-MIC 3.1.0 against the stored 3.0.0 fields
@@ -296,7 +296,7 @@ def test_masked_digest_sets_back_both_columns():
     rerun = original.replace(study_wheel.encode(), s2_wheel.encode()).replace(b'3.0.0', b'3.1.0')
     digest, size, rows, replaced, problems = compare.masked_csv_digest_columns(
         io.BytesIO(rerun), [('wheel_sha256', s2_wheel, study_wheel),
-                            ('panel_mic_version', '3.1.0', compare.STUDY_PANEL_MIC_VERSION)])
+                            ('panel_mic_version', '3.1.0', '3.0.0')])
     assert (digest, size, rows, problems) == (compare.sha256_bytes(original), len(original), 2, [])
     assert replaced == {'wheel_sha256': 2, 'panel_mic_version': 2}
     one_column = compare.masked_csv_digest_columns(io.BytesIO(rerun), [('wheel_sha256', s2_wheel, study_wheel)])

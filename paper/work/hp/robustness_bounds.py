@@ -64,7 +64,7 @@ G = pd.concat([
     pd.DataFrame(dict(programme='CRyPTIC', organism='M. tuberculosis', drug=C.drug, group=C.site + '|' + C.plate,
                       isolate_set=C.site + '|' + C.plate, n=C.n, A=C.A, M=C.M)),
 ], ignore_index=True)
-assert len(G) == 5589
+assert len(G) == 5973          # 5,731 NARMS strata, 34 Spanish groups, 208 CRyPTIC units
 r = [critical(int(a), int(m), int(n)) for a, m, n in zip(G.A, G.M, G.n)]
 G['MIC90'] = [x[0] for x in r]
 G['critical_design_effect'] = [x[1] for x in r]

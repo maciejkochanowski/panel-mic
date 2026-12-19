@@ -1,7 +1,7 @@
 """Exact error of Panel-MIC's design-effect option under clustered sampling (driver).
 
 Isolates come in clusters (states). For every structure (equal clusters on a k x m grid, and the real
-NARMS state structure of the 5,347 MIC90 groups), cluster model (beta-binomial, logit-normal), intracluster
+NARMS state structure of the 5,731 MIC90 groups), cluster model (beta-binomial, logit-normal), intracluster
 correlation rho, percentile level p, per-tail error alpha and rule variant (the D given to Panel-MIC), the
 exact probabilities of a false "within the panel" (P(X <= W)) and of a false "above the panel" (P(X >= B))
 are computed at the worst case theta = 1 - p, with W and B taken from Panel-MIC: W = panel_mic.wording._W(n, p, alpha,
@@ -13,7 +13,7 @@ c' = 1.2) and checked against _B by V10 (cluster_verify.py).
 Run from the folder that contains work/ and data/ (data/narms_clean.parquet is built by narms_prep.py):
 
     python3 work/hp/cluster_exact.py --scale pilot --workers 16                     # local pilot
-    python3 work/hp/cluster_exact.py --scale full --workers 192 --wheel ./panel_mic-3.1.0-py3-none-any.whl
+    python3 work/hp/cluster_exact.py --scale full --workers 192 --wheel ./panel_mic-3.1.1-py3-none-any.whl
 
 Stages (default all, in this order): preflight, equal, narms, verify, mc, remedy, offgrid, summary, remedy2.
 Outputs: work/hp/out/cluster_* (see cluster_report.md); large intermediate pmfs in ./cluster_store/.
@@ -110,7 +110,7 @@ def stage_preflight(cfg, pool, args):
     n_bad = int((~both).sum() + (M.loc[both, 'n_paper'] != M.loc[both, 'n']).sum())
     mt_rel = (M.loc[both, 'm_tilde'] / M.loc[both, 'm_tilde_paper'] - 1).abs()
     mt_bad = int((mt_rel > 1e-9).sum())
-    v0 = dict(passed=bool(len(D) == 5347 and len(S) == 5347 and n_bad == 0 and mt_bad == 0), groups_paper=len(D),
+    v0 = dict(passed=bool(len(D) == 5731 and len(S) == 5731 and n_bad == 0 and mt_bad == 0), groups_paper=len(D),
               groups_rebuilt=len(S), n_mismatches=n_bad, m_tilde_mismatches=mt_bad, max_rel_m_tilde=float(mt_rel.max()),
               k_min=int(S.k.min()), k_median=float(S.k.median()), k_max=int(S.k.max()), groups_one_state=int((S.k == 1).sum()),
               n_min=int(S.n.min()), n_max=int(S.n.max()), m_tilde_max=float(S.m_tilde.max()),
@@ -314,7 +314,7 @@ def main():
     ap.add_argument('--scale', choices=['full', 'pilot'], default='pilot')
     ap.add_argument('--workers', type=int, default=max(1, (os.cpu_count() or 2) - 2))
     ap.add_argument('--stages', default=','.join(STAGES))
-    ap.add_argument('--wheel', default='./panel_mic-3.1.0-py3-none-any.whl')
+    ap.add_argument('--wheel', default='./panel_mic-3.1.1-py3-none-any.whl')
     ap.add_argument('--recheck-thresholds', default=None, help=argparse.SUPPRESS)
     args = ap.parse_args()
     if args.recheck_thresholds:

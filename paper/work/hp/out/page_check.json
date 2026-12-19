@@ -1,14 +1,14 @@
 {
  "n_max": 5000,
- "panel_mic_version": "3.1.0",
- "groups": 5589,
- "distinct_count_triples": 43290,
- "group_count_triples": 2428,
- "decisions_compared": 259740,
+ "panel_mic_version": "3.1.1",
+ "groups": 5973,
+ "distinct_count_triples": 43383,
+ "group_count_triples": 2553,
+ "decisions_compared": 260298,
  "differences": 0,
- "suggested_numbers_compared": 74137,
+ "suggested_numbers_compared": 74272,
  "suggested_number_differences": 0,
  "cases_confirmed_with_certify": 300,
- "suggested_numbers_confirmed_with_certify": 364,
+ "suggested_numbers_confirmed_with_certify": 367,
  "self_check": true
 }

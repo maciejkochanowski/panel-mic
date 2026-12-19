@@ -68,7 +68,7 @@ IMPORTANT = {'analysis': ['numpy', 'scipy', 'pandas', 'pyarrow', 'statsmodels', 
              'cluster': ['numpy', 'scipy', 'pandas', 'pyarrow', 'mpmath', 'matplotlib', 'scienceplots', 'pillow',
                          'panel-mic'],
              'page': ['numpy', 'scipy', 'panel-mic']}
-PANEL_MIC = '3.1.0'
+PANEL_MIC = '3.1.1'
 
 
 def _norm(name):
@@ -189,9 +189,11 @@ def find_pandoc():
 
 def child_environment(workdir_tmp, path_first):
     """Environment variables for the steps: non-interactive matplotlib, a fixed hash seed, no bytecode files,
-    temporary files inside the scratch folder, and the given folders first on PATH."""
+    temporary files inside the scratch folder, and the given folders first on PATH. PYTHONPATH and PYTHONSAFEPATH
+    are removed: the scripts import the modules next to them, which PYTHONSAFEPATH keeps off sys.path."""
     env = dict(os.environ)
     env.pop('PYTHONPATH', None)
+    env.pop('PYTHONSAFEPATH', None)
     env.update(MPLBACKEND='Agg', PYTHONHASHSEED='0', PYTHONDONTWRITEBYTECODE='1', PYTHONIOENCODING='utf-8',
                TMPDIR=str(workdir_tmp), TEMP=str(workdir_tmp), TMP=str(workdir_tmp))
     env['PATH'] = os.pathsep.join([str(p) for p in path_first] + [env.get('PATH', '')])

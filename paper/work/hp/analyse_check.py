@@ -1,6 +1,6 @@
 """Check `panel-mic analyse` against the paper.
 
-(1) NARMS: the isolate-level readings of the 5,347 groups are written as a laboratory table and read by Panel-MIC
+(1) NARMS: the isolate-level readings of the 5,731 groups are written as a laboratory table and read by Panel-MIC
 (panel_mic.lab_table.analyse_table, the reader behind `panel-mic analyse`), with each plate's panel declared from
 the plate registry. n, A, M and the decisions for MIC90, P95 and P99 at both confidence levels are compared with
 the paper's counts (data/narms_strata_audit.csv) and with the separate implementation (micstats.py). The sample

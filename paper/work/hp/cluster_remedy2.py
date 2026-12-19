@@ -9,7 +9,7 @@ design effect; family b with c' = 1.2 is the rule R4b that Panel-MIC 3.0.0 imple
 V10 in cluster_verify.py). The exact errors are evaluated with the stored pmfs of the
 grid (equal clusters and the NARMS structures, bases `true` and, for NARMS at rho = 0.033, `est031`), and with pmfs
 recomputed for the out-of-grid set of the offgrid stage. The stage also gives the paper-level effects with the exact
-rho of work/hp/out/design_effect.json: MIC90 decisions of the 5,347 NARMS groups, the critical design effects of
+rho of work/hp/out/design_effect.json: MIC90 decisions of the 5,731 NARMS groups, the critical design effects of
 work/hp/out/critical_deff_groups.csv (medians per programme) and the CRyPTIC decisions with the NARMS median and 90th
 percentile design effects.
 

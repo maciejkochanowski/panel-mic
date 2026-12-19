@@ -44,13 +44,13 @@ def test_every_compared_output_has_a_reference(shipped):
             assert len(rec['sha256']) == 64 and rec['bytes'] > 0
             assert rec['kind'] == out.kind
             if out.path.startswith(steps.SUPP):
-                assert out.path not in shipped['s2_tree']          # S1 to S4 Table and S1 File are not in S2 File
+                assert out.path not in shipped['s2_tree']          # S1 to S7 Table and S1 File are not in the reproducibility package
             else:
                 assert shipped['s2_tree'][out.path]['sha256'] == rec['sha256']
 
 
 def test_workbooks_are_recorded_by_member(shipped):
-    assert sorted(shipped['workbooks']) == [steps.SUPP + f'S{i}_Table.xlsx' for i in range(1, 5)]
+    assert sorted(shipped['workbooks']) == [steps.SUPP + f'S{i}_Table.xlsx' for i in range(1, 8)]
     for path, rec in shipped['workbooks'].items():
         assert rec['sha256'] == shipped['files'][path]['sha256']
         assert 'docProps/core.xml' in rec['members'] and rec['member_order'][0]
@@ -188,7 +188,7 @@ def test_printed_checks_match_the_lines_the_scripts_print():
     import re
     lines = {'narms_recount': 'strata only in one of the two: 0 | strata with different n/A/M: 0',
              'guarantees': 'violations 0', 'equivalence': 'mismatches 0', 'spain_check': 'mismatches: 0',
-             'check_numbers': 'numbers checked: 412; not traced: 0'}
+             'check_numbers': 'numbers checked: 412; not traced: 0', 's5_check': 'failed checks: 0'}
     for step in steps.MAIN:
         for e in step.expects:
             m = re.match(e.regex, lines[step.name])

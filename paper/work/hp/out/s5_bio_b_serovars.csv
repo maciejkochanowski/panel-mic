@@ -1,0 +1,64 @@
+serovar,drug,ecoff,n,A,M,share,decision
+Kentucky,AMP,8.0,845,34,0,0.040236686390532544,within
+Kentucky,CHL,16.0,845,1,0,0.001183431952662722,within
+Kentucky,CIP,0.06,844,6,0,0.0071090047393364926,within
+Kentucky,GEN,2.0,844,17,0,0.02014218009478673,within
+Kentucky,MER,0.125,845,0,0,0.0,within
+Kentucky,NAL,8.0,844,5,0,0.005924170616113744,within
+Kentucky,TET,8.0,845,548,0,0.6485207100591716,above
+Infantis,AMP,8.0,562,256,0,0.4555160142348754,above
+Infantis,CHL,16.0,561,301,0,0.5365418894830659,above
+Infantis,CIP,0.06,561,526,0,0.9376114081996435,above
+Infantis,GEN,2.0,561,354,0,0.6310160427807486,above
+Infantis,MER,0.125,562,0,0,0.0,within
+Infantis,NAL,8.0,561,528,0,0.9411764705882353,above
+Infantis,TET,8.0,561,491,0,0.875222816399287,above
+Reading,AMP,8.0,382,209,0,0.5471204188481675,above
+Reading,CHL,16.0,382,0,0,0.0,within
+Reading,CIP,0.06,382,4,0,0.010471204188481676,within
+Reading,GEN,2.0,382,11,0,0.028795811518324606,within
+Reading,MER,0.125,382,0,0,0.0,within
+Reading,NAL,8.0,382,3,0,0.007853403141361256,within
+Reading,TET,8.0,382,96,0,0.2513089005235602,above
+Enteritidis,AMP,8.0,350,6,0,0.017142857142857144,within
+Enteritidis,CHL,16.0,350,0,0,0.0,within
+Enteritidis,CIP,0.06,350,45,0,0.12857142857142856,unresolved: readings above U
+Enteritidis,GEN,2.0,350,0,0,0.0,within
+Enteritidis,MER,0.125,350,0,0,0.0,within
+Enteritidis,NAL,8.0,350,44,0,0.12571428571428572,unresolved: readings above U
+Enteritidis,TET,8.0,350,4,0,0.011428571428571429,within
+Typhimurium,AMP,8.0,270,52,0,0.1925925925925926,above
+Typhimurium,CHL,16.0,270,9,0,0.03333333333333333,within
+Typhimurium,CIP,0.06,270,2,0,0.007407407407407408,within
+Typhimurium,GEN,2.0,270,31,0,0.11481481481481481,unresolved: readings above U
+Typhimurium,MER,0.125,270,0,0,0.0,within
+Typhimurium,NAL,8.0,270,2,0,0.007407407407407408,within
+Typhimurium,TET,8.0,270,219,0,0.8111111111111111,above
+Hadar,AMP,8.0,133,11,0,0.08270676691729323,unresolved: readings above U
+Hadar,CHL,16.0,133,0,0,0.0,within
+Hadar,CIP,0.06,133,2,0,0.015037593984962405,within
+Hadar,GEN,2.0,133,3,0,0.022556390977443608,within
+Hadar,MER,0.125,133,0,0,0.0,within
+Hadar,NAL,8.0,133,0,0,0.0,within
+Hadar,TET,8.0,133,122,0,0.9172932330827067,above
+Schwarzengrund,AMP,8.0,122,6,0,0.04918032786885246,unresolved: readings above U
+Schwarzengrund,CHL,16.0,122,0,0,0.0,within
+Schwarzengrund,CIP,0.06,122,0,0,0.0,within
+Schwarzengrund,GEN,2.0,122,4,0,0.03278688524590164,within
+Schwarzengrund,MER,0.125,122,0,0,0.0,within
+Schwarzengrund,NAL,8.0,122,0,0,0.0,within
+Schwarzengrund,TET,8.0,122,42,0,0.3442622950819672,above
+Heidelberg,AMP,8.0,79,6,0,0.0759493670886076,unresolved: readings above U
+Heidelberg,CHL,16.0,79,1,0,0.012658227848101266,within
+Heidelberg,CIP,0.06,79,0,0,0.0,within
+Heidelberg,GEN,2.0,79,34,0,0.43037974683544306,above
+Heidelberg,MER,0.125,79,0,0,0.0,within
+Heidelberg,NAL,8.0,79,0,0,0.0,within
+Heidelberg,TET,8.0,79,21,0,0.26582278481012656,above
+"I 4,5,12:i:-",AMP,8.0,72,22,0,0.3055555555555556,above
+"I 4,5,12:i:-",CHL,16.0,72,0,0,0.0,within
+"I 4,5,12:i:-",CIP,0.06,72,3,0,0.041666666666666664,unresolved: readings above U
+"I 4,5,12:i:-",GEN,2.0,72,6,0,0.08333333333333333,unresolved: readings above U
+"I 4,5,12:i:-",MER,0.125,72,0,0,0.0,within
+"I 4,5,12:i:-",NAL,8.0,72,2,0,0.027777777777777776,within
+"I 4,5,12:i:-",TET,8.0,72,47,0,0.6527777777777778,above

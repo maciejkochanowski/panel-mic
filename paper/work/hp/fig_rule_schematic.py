@@ -60,7 +60,8 @@ PANELS = [  # letter, n, counts at 0.5 ... 16, A, M, expected decision, type, sa
      '4 mg/L for the 20 isolates tested; population MIC90 not determined (36 isolates needed)',
      'test at least 16 more isolates'),
     ('E', 100, [2, 10, 25, 24, 14, 6], 19, 0, 'above the panel', None, '>16', '>16 mg/L',
-     'only concentrations well above 16 mg/L would locate it'),
+     'a panel reaching higher places MIC90 within it if at least 15 of the 19 readings above 16 mg/L read at or below '
+     'its highest concentration'),
 ]
 # short in-panel line 3: the report for decided groups, the next step otherwise (C in the article's wording)
 LINE3 = {'A': 'MIC90 {report}', 'B': 're-read the {M} unclear readings', 'C': 'more isolates or a wider panel',

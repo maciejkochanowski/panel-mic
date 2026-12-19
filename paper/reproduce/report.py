@@ -17,14 +17,13 @@ from .compare import DIFFERS, IDENTICAL, WITHIN
 SCHEMA = 1
 ZIP_HASH_FILE = 'S2_File.zip.sha256'      # optional, next to reproduce.py: SHA-256 of the S2_File.zip this tree was packed into
 
-SOURCE_ORDER = ['Table S1', 'Table S2', 'Table S3', 'Table S4', 'S1 File', 'Fig 1', 'Fig 2', 'Fig 3', 'Fig 4',
-                'Fig 5', 'S1 Fig', steps.S_RESULTS] + ['README step %d' % i for i in range(1, 7)] + [steps.S_CHECKS,
+SOURCE_ORDER = ['Table S1', 'Table S2', 'Table S3', 'Table S4', 'Table S5', 'Table S6', 'Table S7', 'S1 File', 'Fig 1', 'Fig 2', 'Fig 3', 'Fig 4',
+                'Fig 5', 'S1 Fig', steps.S_S5, steps.S_RESULTS] + ['README step %d' % i for i in range(1, 7)] + [steps.S_CHECKS,
                                                                                                     steps.S_CLUSTER]
 
 STORED_ONLY_NOTES = {
     'work/hp/out/cluster_selftest_ref.csv': 'reference of the preflight self-test, written by a pilot run of the '
                                             'clustered-sampling study; an input of this run',
-    'data/narms_extension_strata_pre.csv': 'input of ceiling_check.py; no script of S2 File writes it',
 }
 
 
@@ -235,7 +234,7 @@ def build(run, undeclared, store_bytes, exit_status):
     finished = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
     a = run.args
     return dict(
-        schema=SCHEMA, title='Rerun of the analysis of S2 File', driver_version=__version__,
+        schema=SCHEMA, title='Rerun of the analysis of the reproducibility package', driver_version=__version__,
         started_utc=run.started.isoformat(), finished_utc=finished.isoformat(),
         elapsed_seconds=round((finished - run.started).total_seconds(), 1),
         step_seconds=round(sum(r['seconds'] or 0 for r in records if not r.get('earlier_invocation')), 1),
@@ -310,7 +309,7 @@ def markdown(d):
     L = []
     w = L.append
     t = d['totals']
-    w('# Rerun of the analysis of S2 File')
+    w('# Rerun of the analysis of the reproducibility package')
     w('')
     w(f'Exit status: {d["exit_status"]} ({exit_text(d)}).')
     w('')
@@ -318,7 +317,7 @@ def markdown(d):
     w(f'- Started (UTC): {d["started_utc"]}; finished: {d["finished_utc"]}; elapsed {duration(d["elapsed_seconds"])}, '
       f'of which {duration(d["step_seconds"])} in the steps')
     w(f'- Driver: reproduce.py {d["driver_version"]}')
-    w(f'- Analysis tree of S2 File: {d["reference_tree"]["files_checked"]} files, SHA-256 of the list of their checksums {d["s2_tree_sha256"]}')
+    w(f'- Analysis tree of the reproducibility package: {d["reference_tree"]["files_checked"]} files, SHA-256 of the list of their checksums {d["s2_tree_sha256"]}')
     if d['s2_zip_sha256']:
         w(f'- S2_File.zip: SHA-256 {d["s2_zip_sha256"]}')
     w(f'- Expected-outputs manifest: SHA-256 {d["manifest_sha256"]}')
@@ -411,7 +410,7 @@ def markdown(d):
     w('')
     w('Variables set for every step: ' + ', '.join(f'{k}={v}' for k, v in e['variables_set_for_the_steps'].items()) + '.')
     w('')
-    w('## Inputs that are not part of S2 File')
+    w('## Inputs that are not part of the reproducibility package')
     w('')
     if d['inputs']:
         L.extend(_table(['File', 'State', 'Source', 'Bytes', 'SHA-256 required'],
@@ -434,7 +433,7 @@ def markdown(d):
         n = len(d['steps_not_rerun_download_failed'])
         w('')
         w(f'This run is incomplete: {n} step{"s" if n != 1 else ""} ({", ".join(d["steps_not_rerun_download_failed"])}) '
-          'could not be rerun because a download failed (see "Inputs that are not part of S2 File").')
+          'could not be rerun because a download failed (see "Inputs that are not part of the reproducibility package").')
     if d['not_rerun_reasons']:
         w('')
         w('Reasons for steps that were not rerun:')
@@ -446,7 +445,7 @@ def markdown(d):
     if d['reference_tree']['problems']:
         w('## Stored files that do not match the manifest')
         w('')
-        w('These files of the S2 folder differ from the files as shipped. Any result that depends on them is affected.')
+        w('These files of the folder paper/ differ from the files as shipped. Any result that depends on them is affected.')
         w('')
         L.extend(_table(['File', 'Found'], [[p['file'], p['problem']] for p in d['reference_tree']['problems']]))
         w('')
@@ -455,7 +454,7 @@ def markdown(d):
     if converted:
         w('## Stored files with converted line ends')
         w('')
-        w(f'{len(converted)} of the {d["reference_tree"]["files_checked"]} stored files of the S2 folder have CRLF '
+        w(f'{len(converted)} of the {d["reference_tree"]["files_checked"]} stored files of the folder paper/ have CRLF '
           'line ends where the recorded files have LF (see the note at the top). With LF put back, each has the '
           'recorded size and SHA-256, and these restored bytes were used in the scratch copy and as the stored '
           'references. The files are listed in `report.json` (`reference_tree`, `line_ends_converted`). An output '
@@ -470,9 +469,9 @@ def markdown(d):
     w('')
     w('Figures are compared through their facts files (plotted values, limits and texts); the redrawn images are '
       'saved in `figures/` and are not compared, because their pixels depend on the fonts of the computer.'
-      + (' The workbooks S1 to S4 Table store the time of writing, so they are compared by content with the submitted '
+      + (' The workbooks S1 to S7 Table store the time of writing, so they are compared by content with the submitted '
          'workbooks; the regenerated workbooks and S1 File are saved in `tables/`.' if d['mode'] == 'standard' else
-         ' This mode runs only steps of the clustered-sampling study; the other outputs of S2 File are outside its scope.'))
+         ' This mode runs only steps of the clustered-sampling study; the other outputs of the reproducibility package are outside its scope.'))
     w('')
 
     w('## What this run did, step by step')
@@ -543,7 +542,7 @@ def markdown(d):
         w('Every step of this mode was run.')
     w('')
     if d['stored_files_not_written_in_this_run']:
-        w('Stored files of S2 File that no step of this run writes (not compared):')
+        w('Stored files of the reproducibility package that no step of this run writes (not compared):')
         w('')
         for s in d['stored_files_not_written_in_this_run']:
             w(f'- `{s["file"]}`: {s["note"]}')
@@ -555,7 +554,7 @@ def markdown(d):
         w('## Files written without a stored reference')
         w('')
         if extra:
-            w('Written, no stored reference (S2 File holds no copy to compare with):')
+            w('Written, no stored reference (the reproducibility package holds no copy to compare with):')
             w('')
             L.extend(_table(['Step', 'File', 'Bytes', 'SHA-256', 'Copy in the report folder'],
                             [[r['id'], e['file'], f'{e["bytes"]:,}', e['sha256'], e.get('saved_as', 'not copied (large)')]
@@ -586,7 +585,7 @@ def markdown(d):
             w('This run did the preflight of the study only: the NARMS cluster structure was rebuilt from the data '
               'and compared with the stored one (gate V0), and 20 scenarios were recomputed and compared with the '
               'stored self-test reference at the study\'s tolerance of 1e-10. The exact computation of the study '
-              '(about 29 core-hours on the cluster used for the paper) was not rerun; it runs with `--mode full-cluster`.')
+              '(about 36 core-hours on the computer used for the paper) was not rerun; it runs with `--mode full-cluster`.')
         elif pre:
             w(f'The preflight of the study was not run: {pre.get("reason")}. The exact computation of the study was '
               'not rerun; it runs with `--mode full-cluster`.')
@@ -594,7 +593,7 @@ def markdown(d):
         if gates and gates['status'] == 'ok':
             w('')
             w('The checks of the stored outputs (README steps 3 to 6: the stored-threshold check, S1 Fig, gates G1 '
-              'to G9 and the report) were run on the eight stored outputs that are not part of S2 File. These are '
+              'to G9 and the report) were run on the eight stored outputs that are not part of the reproducibility package. These are '
               'checks on stored results: the outputs themselves were not recomputed.')
         elif gates:
             w('')
@@ -602,16 +601,22 @@ def markdown(d):
               f'were not rerun: {gates.get("reason")}.')
     elif d['mode'] == 'cluster-stored':
         w('This run did README steps 3 to 6 of the study (the stored-threshold check, S1 Fig, gates G1 to G9 and the '
-          'report) on the eight stored outputs that are not part of S2 File. These are checks on stored results: '
+          'report) on the eight stored outputs that are not part of the reproducibility package. These are checks on stored results: '
           'the outputs themselves were not recomputed.')
     else:
         s2w = d.get('s2_wheel') or {}
-        w('This run did the whole study from zero (README steps 1 to 6). The stored outputs were computed with an '
-          f'earlier build of the Panel-MIC {compare.STUDY_PANEL_MIC_VERSION} wheel (SHA-256 '
-          f'{compare.STUDY_WHEEL_SHA256}); the wheel of S2 File is Panel-MIC {s2w.get("panel_mic", env.PANEL_MIC)} '
-          f'(SHA-256 {s2w.get("sha256") or "not recorded"}), which gives the same thresholds, so only the fields that '
-          'record the Panel-MIC version, the wheel and the computer cannot be equal. Exactly these fields were not '
-          'compared:')
+        if s2w.get('sha256') == compare.STUDY_WHEEL_SHA256:
+            w('This run did the whole study from zero (README steps 1 to 6). The stored outputs were computed with the '
+              f'wheel of the reproducibility package, Panel-MIC {compare.STUDY_PANEL_MIC_VERSION} (SHA-256 {compare.STUDY_WHEEL_SHA256}), '
+              'so of the fields that record the Panel-MIC version, the wheel and the computer only those of the '
+              'computer can differ. Exactly these fields were not compared:')
+        else:
+            w('This run did the whole study from zero (README steps 1 to 6). The stored outputs were computed with an '
+              f'earlier build of the Panel-MIC {compare.STUDY_PANEL_MIC_VERSION} wheel (SHA-256 '
+              f'{compare.STUDY_WHEEL_SHA256}); the wheel of the reproducibility package is Panel-MIC {s2w.get("panel_mic", env.PANEL_MIC)} '
+              f'(SHA-256 {s2w.get("sha256") or "not recorded"}), which gives the same thresholds, so only the fields '
+              'that record the Panel-MIC version, the wheel and the computer cannot be equal. Exactly these fields '
+              'were not compared:')
         w('')
         for path, mask in compare.CLUSTER_MASKS.items():
             what = ['value at ' + p + (' (the largest relative difference of the self-test depends on the computer '
@@ -621,7 +626,7 @@ def markdown(d):
                 + ['the provenance line (Panel-MIC version, wheel, package versions, platform)'
                    for _ in mask.get('line_regex', [])]
             w(f'- `{path}`: {"; ".join(what)}')
-        w('- the eight outputs that are not part of S2 File: columns ' + ' and '.join(compare.EXCLUDED_MASK_COLUMNS))
+        w('- the eight outputs that are not part of the reproducibility package: columns ' + ' and '.join(compare.EXCLUDED_MASK_COLUMNS))
         w('- the pixels of the figure files')
         w('')
         w('Everything else in these files was compared, including the other provenance fields (Python and package versions).')

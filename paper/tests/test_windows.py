@@ -122,7 +122,7 @@ def test_text_masked_line_with_crlf():
 
 
 PRINTED = ('strata only in one of the two: 0 | strata with different n/A/M: 0\nviolations 0\nmismatches 0\n'
-           'mismatches: 0\nnumbers checked: 412; not traced: 0\n')
+           'mismatches: 0\nnumbers checked: 412; not traced: 0\nfailed checks: 0\n')
 
 
 def test_printed_checks_give_the_same_verdict_for_crlf_and_lf():
@@ -135,7 +135,7 @@ def test_printed_checks_give_the_same_verdict_for_crlf_and_lf():
             assert a['verdict'] == b['verdict'] == IDENTICAL, (step.name, a, b)
             assert a['printed'] == b['printed']
             seen += 1
-    assert seen == 5
+    assert seen == 6
 
 
 def test_printed_check_with_a_mismatch_differs_also_with_crlf():

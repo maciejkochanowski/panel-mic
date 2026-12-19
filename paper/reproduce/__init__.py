@@ -1,4 +1,4 @@
-"""Rerun the analysis of S2 File and compare every regenerated output with the stored one.
+"""Rerun the analysis of the reproducibility package and compare every regenerated output with the stored one.
 
 Entry point: python3 reproduce.py (see README.md, "Rerun the analysis with one command").
 

@@ -1,4 +1,4 @@
-# Reruns the analysis of the article (folder paper/, S2 File) with reproduce.py and keeps the reports.
+# Reruns the analysis of the article (folder paper/, the reproducibility package) with reproduce.py and keeps the reports.
 # Author: Maciej Kochanowski. Licence: MIT.
 #
 # Every command runs in paper/ (defaults.run.working-directory); the paths given to actions are written from the
@@ -8,9 +8,9 @@
 # What runs
 #   standard  python reproduce.py in its standard mode (the full pipeline of README.md and the preflight of the
 #             clustered-sampling study), on Ubuntu 24.04 and on Windows Server 2022, with the same steps.
-#             uv, pinned in tools/requirements_uv.txt and installed with pip --require-hashes, installs the two
-#             interpreters (Python 3.13.18 for the analysis, 3.13.15 for the clustered-sampling study) and the
-#             two environments from their lock files, again with --require-hashes. The Panel-MIC wheel of
+#             uv, pinned in tools/requirements_uv.txt and installed with pip --require-hashes, installs the
+#             interpreters (Python 3.13.18 for the analysis and the clustered-sampling study, 3.12.13 for S1 File)
+#             and the three environments from their lock files, again with --require-hashes. The Panel-MIC wheel of
 #             paper/ is checked against the manifest before it is installed. The interpreter of the
 #             analysis environment runs the driver; the other one is passed with --cluster-python.
 #   docker    builds the target "analysis" of the Dockerfile and runs the same command inside the image.
@@ -85,7 +85,7 @@ jobs:
     env:
       REPORT_DIR: reports/${{ matrix.os }}
       PYTHON_ANALYSIS: '3.13.18'
-      PYTHON_CLUSTER: '3.13.15'
+      PYTHON_CLUSTER: '3.13.18'
       PYTHON_PAGE: '3.12.13'
       UV_PYTHON_PREFERENCE: only-managed
       UV_NO_PROGRESS: '1'
@@ -147,21 +147,21 @@ jobs:
           "$PY_ANALYSIS" tools/ci.py check-wheel
           "$UV" pip install --python "$PY_ANALYSIS" --require-hashes --only-binary :all: \
             -r requirements_analysis.lock.txt
-          "$UV" pip install --python "$PY_ANALYSIS" --no-deps --no-index ./panel_mic-3.1.0-py3-none-any.whl
+          "$UV" pip install --python "$PY_ANALYSIS" --no-deps --no-index ./panel_mic-3.1.1-py3-none-any.whl
           "$UV" pip check --python "$PY_ANALYSIS"
 
       - name: Install the environment of the clustered-sampling study
         run: |
           "$UV" pip install --python "$PY_CLUSTER" --require-hashes --only-binary :all: \
             -r requirements_cluster.lock.txt
-          "$UV" pip install --python "$PY_CLUSTER" --no-deps --no-index ./panel_mic-3.1.0-py3-none-any.whl
+          "$UV" pip install --python "$PY_CLUSTER" --no-deps --no-index ./panel_mic-3.1.1-py3-none-any.whl
           "$UV" pip check --python "$PY_CLUSTER"
 
       - name: Install the environment that builds S1 File
         run: |
           "$UV" pip install --python "$PY_PAGE" --require-hashes --only-binary :all: \
             -r requirements_page.lock.txt
-          "$UV" pip install --python "$PY_PAGE" --no-deps --no-index ./panel_mic-3.1.0-py3-none-any.whl
+          "$UV" pip install --python "$PY_PAGE" --no-deps --no-index ./panel_mic-3.1.1-py3-none-any.whl
           "$UV" pip check --python "$PY_PAGE"
 
       - name: Key of the raw CRyPTIC files

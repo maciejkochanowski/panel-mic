@@ -1,6 +1,6 @@
-"""Run the steps in a scratch copy of S2 File and compare every regenerated output with its stored reference.
+"""Run the steps in a scratch copy of the reproducibility package and compare every regenerated output with its stored reference.
 
-The S2 folder itself is only read. The steps run in a copy; every output a step is going to write is deleted
+The folder paper/ itself is only read. The steps run in a copy; every output a step is going to write is deleted
 from the copy before the first step starts, so a stored file can never stand in for a result that was not
 computed. Outputs of steps that are not run stay in the copy and are labelled as stored upstream files.
 
@@ -38,7 +38,7 @@ PYTHON_RECORDED_IN = [steps.OUT + 'cluster_checks.json', steps.OUT + 'cluster_su
 def parse_args(argv=None):
     ap = argparse.ArgumentParser(
         prog='python3 reproduce.py',
-        description='Rerun the analysis of S2 File in a scratch copy and compare every regenerated output with the '
+        description='Rerun the analysis of the reproducibility package in a scratch copy and compare every regenerated output with the '
                     'stored one. Writes report.md and report.json.',
         epilog='Exit status: 0 no compared output differs and no step failed; 1 an output differs or a step failed; '
                '2 wrong call or environment; 3 incomplete: nothing differs and no step failed, and a download that '
@@ -47,14 +47,14 @@ def parse_args(argv=None):
     ap.add_argument('--mode', choices=['standard', 'cluster-stored', 'full-cluster'], default='standard',
                     help='standard: the full pipeline of the README and the preflight of the clustered-sampling '
                          'study (default). cluster-stored: steps 3 to 6 of the clustered-sampling study on its '
-                         'eight stored outputs that are not part of S2 File. full-cluster: the clustered-sampling '
-                         'study from zero (about 29 core-hours).')
+                         'eight stored outputs that are not part of the reproducibility package. full-cluster: the clustered-sampling '
+                         'study from zero (about 36 core-hours).')
     ap.add_argument('--offline', action='store_true', help='use no network; steps that need an absent file are not rerun')
     ap.add_argument('--cryptic-dir', metavar='DIR',
                     help='folder that holds the raw CRyPTIC files, or receives them when they are downloaded '
-                         '(default: data/cryptic/ of the S2 folder; downloads go to the scratch copy)')
+                         '(default: data/cryptic/ of the folder paper/; downloads go to the scratch copy)')
     ap.add_argument('--reference-dir', metavar='DIR',
-                    help='folder with the submitted S1_Table.xlsx to S4_Table.xlsx and S1_File.html; adds a '
+                    help='folder with the submitted S1_Table.xlsx to S7_Table.xlsx and S1_File.html; adds a '
                          'cell-by-cell comparison of the workbooks')
     ap.add_argument('--manuscript', metavar='PATH', help='Manuscript.docx; enables check_numbers.py (needs pandoc)')
     ap.add_argument('--cluster-python', metavar='PATH',
@@ -65,10 +65,10 @@ def parse_args(argv=None):
                          'build_page.py, which writes S1 File (default: this interpreter)')
     ap.add_argument('--cluster-assets', metavar='DIR',
                     help='folder that holds the eight outputs of the clustered-sampling study that are not part of '
-                         'S2 File, or receives them with --fetch-assets')
+                         'the reproducibility package, or receives them with --fetch-assets')
     ap.add_argument('--fetch-assets', action='store_true',
                     help=f'download the eight outputs from the release assets of {fetch.RELEASE_REPOSITORY} (release '
-                         f'{fetch.RELEASE_TAG}) and verify size and SHA-256 (144,228,215 bytes in total)')
+                         f'{fetch.RELEASE_TAG}) and verify size and SHA-256 (151,440,167 bytes in total)')
     ap.add_argument('--workers', type=int, default=os.cpu_count() or 1,
                     help='processes for the clustered-sampling study (default: all CPUs); the results do not depend on it')
     ap.add_argument('--cluster-scale', choices=['full', 'pilot'], default='full',
@@ -266,7 +266,7 @@ class Runner:
         self.scrub = report.Scrubber(hide)
 
     def check_reference_tree(self):
-        self.say('checking the stored files of S2 File against the manifest')
+        self.say('checking the stored files of the reproducibility package against the manifest')
         problems = manifest.verify_tree(self.s2, self.manifest)
         # A checkout that turned LF into CRLF (Git on Windows with core.autocrlf on) changes the bytes of every
         # stored text file and nothing else. Such a file is recognised only when, with LF put back, its size and
@@ -282,16 +282,16 @@ class Runner:
             self.say(f'  {n} stored file{"s have" if n != 1 else " has"} CRLF line ends and otherwise the recorded '
                      'content (see the note before the first step)')
             self.notes.append(
-                f'{n} stored text file{"s" if n != 1 else ""} of the S2 folder ha{"ve" if n != 1 else "s"} CRLF line '
+                f'{n} stored text file{"s" if n != 1 else ""} of the folder paper/ ha{"ve" if n != 1 else "s"} CRLF line '
                 'ends where the recorded files have LF, so their bytes are not the recorded ones. This is what Git '
                 'on Windows writes at checkout when `core.autocrlf` is on. With LF put back, each of these files has '
                 'the recorded size and SHA-256; the run uses these restored bytes in its scratch copy and as the '
-                'stored references, and leaves the S2 folder as it is. No comparison is changed. To get the '
+                'stored references, and leaves the folder paper/ as it is. No comparison is changed. To get the '
                 'recorded bytes in the folder itself, check out again after `git config core.autocrlf false`, or '
                 'unpack S2_File.zip.')
 
     def stored_bytes(self, rel):
-        """Bytes of a stored file of the S2 folder, with LF put back where check_reference_tree found that only the
+        """Bytes of a stored file of the folder paper/, with LF put back where check_reference_tree found that only the
         line ends were converted (the result then has the recorded SHA-256)."""
         data = compare.read_bytes(self.s2 / rel)
         return manifest.with_lf(data) if rel in self.line_ends else data
@@ -336,7 +336,7 @@ class Runner:
         if self.mode == 'cluster-stored' or self.want_assets:
             folder = Path(a.cluster_assets) if a.cluster_assets else self.workdir / 'cluster_assets'
             can_fetch = a.fetch_assets and not a.offline
-            self.say('outputs of the clustered-sampling study that are not part of S2 File')
+            self.say('outputs of the clustered-sampling study that are not part of the reproducibility package')
             for name, exp in self.manifest['excluded_cluster'].items():
                 got = fetch.obtain(name, exp, [folder], folder if can_fetch else None, fetch.release_url(name), log=self.say)
                 self.inputs.append(dict(file=steps.OUT + name, status=got['status'], detail=got['detail'],
@@ -347,13 +347,13 @@ class Runner:
                 elif got['status'] == 'wrong':
                     self.assets_reason = self.assets_reason or 'a supplied output of the clustered-sampling study has other content than recorded'
                 elif got['status'] == 'absent':
-                    self.assets_reason = self.assets_reason or ('the eight outputs not included in S2 File were not supplied '
+                    self.assets_reason = self.assets_reason or ('the eight outputs not included in the reproducibility package were not supplied '
                                                                 '(--cluster-assets or --fetch-assets)')
                 else:
                     self.assets_reason = self.assets_reason or DOWNLOAD_FAILED
                     self.download_failures.append(dict(file=steps.OUT + name, detail=got['detail']))
         else:
-            self.assets_reason = 'inputs not in S2 File (the eight outputs larger than 1 MB; --cluster-assets or --fetch-assets)'
+            self.assets_reason = 'inputs not in the reproducibility package (the eight outputs larger than 1 MB; --cluster-assets or --fetch-assets)'
 
     def _source_text(self, got):
         if got['status'] == 'ok' and got['source'] == 'found':
@@ -366,7 +366,7 @@ class Runner:
         if self.args.reuse_workdir and self.run.is_dir():
             self.say('continuing in the scratch copy of an earlier run')
             return
-        self.say('copying S2 File to the scratch folder')
+        self.say('copying the reproducibility package to the scratch folder')
         for rel in self.manifest['s2_tree']:
             src = self.s2 / rel
             if src.is_file():
@@ -462,7 +462,7 @@ class Runner:
                 if not self.pandoc:
                     return 'pandoc not available'
             if need == 'spain' and not all((self.run / p).is_file() for p in steps.SPAIN_TEXTS):
-                return 'data/spain_pdf not in S2 File'
+                return 'data/spain_pdf not in the reproducibility package'
             if need == 'cluster_env' and self.cluster_reason:
                 return self.cluster_reason
             if need == 'page_env' and getattr(self, 'page_reason', None):
@@ -470,7 +470,7 @@ class Runner:
             if need == 'assets' and self.mode != 'full-cluster' and self.assets_reason:
                 return self.assets_reason
             if need == 'full':
-                return 'the clustered-sampling study itself is rerun only with --mode full-cluster (about 29 core-hours)'
+                return 'the clustered-sampling study itself is rerun only with --mode full-cluster (about 36 core-hours)'
         return None
 
     def plan(self):
@@ -538,8 +538,8 @@ class Runner:
                 a = self.args.cluster_scale
             elif a == '{stages}':
                 a = ','.join(self.remaining_stages())
-            elif a == '{helios}':
-                a = '"<Helios line of the stored cluster_report.md>"' if display else self.helios_text()
+            elif a == '{compute}':
+                a = '"<Compute line of the stored cluster_report.md>"' if display else self.compute_text()
             out.append(a)
         if step.name == 'check_numbers':
             out.append('../inputs/Manuscript.docx')
@@ -552,12 +552,12 @@ class Runner:
             finished = {line.split()[0] for line in done.read_text(encoding='utf-8').splitlines() if line.strip()}
         return [s for s in steps.CLUSTER_STAGES if s not in finished] or steps.CLUSTER_STAGES[-1:]
 
-    def helios_text(self):
-        """The text the stored cluster_report.md gives after 'Helios: ' (the original cluster jobs)."""
+    def compute_text(self):
+        """The text the stored cluster_report.md gives after 'Compute: ' (the computer and times of the original run)."""
         text = (self.s2 / steps.OUT / 'cluster_report.md').read_text(encoding='utf-8')
-        m = re.search(r'^Helios: (.*)\.$', text, re.M)
+        m = re.search(r'^Compute: (.*)\.$', text, re.M)
         if not m:
-            raise RuntimeError('the stored cluster_report.md has no line that starts with "Helios: "')
+            raise RuntimeError('the stored cluster_report.md has no line that starts with "Compute: "')
         return m.group(1)
 
     def blocked_by(self, step):
@@ -668,7 +668,7 @@ class Runner:
             status, reason = 'failed', f'exit status {code}'
         text = raw_log.read_bytes().decode('utf-8', errors='replace').replace('\r\n', '\n')
         raw_log.unlink()
-        head = (f'# step {s.label}\n# command: {self.command_text(s)}\n# working directory: the scratch copy of S2 File\n'
+        head = (f'# step {s.label}\n# command: {self.command_text(s)}\n# working directory: the scratch copy of the reproducibility package\n'
                 f'# start (UTC): {start.isoformat()}\n# seconds: {seconds:.2f}\n# exit status: {code}\n\n')
         log_path.write_text(head + self.scrub(text), encoding='utf-8', newline='\n')
         shutil.copyfile(log_path, self.out / log_rel)
@@ -751,7 +751,7 @@ class Runner:
         ref_path = self.s2 / o.path
         if not ref_path.is_file():
             res = compare.Result('existence')
-            res.structural('the stored reference is missing from the S2 folder')
+            res.structural('the stored reference is missing from the folder paper/')
             return self.item(s, o, res.close(), sha)
         ref = self.stored_bytes(o.path)
         mask = compare.CLUSTER_MASKS.get(o.path, {}) if masks_on else {}
@@ -770,7 +770,7 @@ class Runner:
         if o.path in self.tree_problems:
             same = 'equals' if sha == rec['sha256'] else 'also differs from'
             res.failed = max(res.failed, 1)
-            res.first = (f'the stored reference in the S2 folder does not match the manifest ({self.tree_problems[o.path]}); '
+            res.first = (f'the stored reference in the folder paper/ does not match the manifest ({self.tree_problems[o.path]}); '
                          f'the regenerated file {same} the manifest' + (f'; first difference: {res.first}' if res.first else ''))
             res.verdict = DIFFERS
         d = self.item(s, o, res, sha)

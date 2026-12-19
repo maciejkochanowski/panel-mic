@@ -140,6 +140,15 @@ for ax, (p, nm, key) in zip(axes, [(0.9, 'MIC90', '0.9'), (0.95, 'P95', '0.95'),
     ax.set_xlabel('Isolates in group (n)')
     ax.set_title(nm, fontsize=8.5, pad=11)
 axes[0].set_ylabel('Readings above U or unclear (%)')
+# the five groups of Table 4 (worked examples), labelled by drug, at their counts as reported (primary analysis)
+LABEL_POS = dict(within=(1.25, -1.2, 'left'), above=(1.25, -4.5, 'left'), unresolved_above_U=(1.25, 0.6, 'left'),
+                 too_few=(0.80, 2.0, 'right'), unclear=(0.80, 2.4, 'right'))   # (x factor, y offset in %, alignment)
+for key, (fx, dy, ha) in LABEL_POS.items():
+    ex = R['worked_examples'][key]
+    x, y = ex['n'], min(100 * (ex['A'] + ex['M']) / ex['n'], YMAX * 0.995)
+    axes[0].scatter([x], [y], s=26, facecolors='white', edgecolors=K, marker='o', lw=0.9, zorder=6, clip_on=False)
+    axes[0].text(x * fx, y + dy, ex['group'].split(', ')[1], fontsize=FS, ha=ha, va='center', zorder=7,
+                 bbox=dict(boxstyle='square,pad=0.1', fc='white', ec='none', alpha=0.85))
 axes[0].text(2.6, 44, 'above', fontsize=FS)
 axes[0].text(2.6, 22, 'unresolved', fontsize=FS)
 axes[0].text(1900, 4.2, 'within', fontsize=FS, ha='right', zorder=5, bbox=dict(boxstyle='square,pad=0.15', fc='white', ec='none', alpha=0.85))

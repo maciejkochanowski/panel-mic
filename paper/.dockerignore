@@ -1,4 +1,4 @@
-# Build context of the Dockerfile: only the files of S2 File that the images need.
+# Build context of the Dockerfile: only the files of the reproducibility package that the images need.
 # Everything else is left out, then the needed files are named.
 *
 
@@ -18,7 +18,7 @@
 !panel_mic-3.1.0-py3-none-any.whl
 !panel_mic-3.1.0.tar.gz
 
-# Files a run or a test leaves behind, and inputs that are not part of S2 File.
+# Files a run or a test leaves behind, and inputs that are not part of the reproducibility package.
 **/__pycache__
 **/*.pyc
 **/.pytest_cache

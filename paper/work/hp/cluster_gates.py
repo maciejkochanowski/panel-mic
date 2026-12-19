@@ -22,7 +22,7 @@ Reads work/hp/out/cluster_*.csv(.gz) and cluster_checks.json as written by clust
   G9  cluster_checks.json: gates V0 to V9 passed; V9 and V10 recomputed with the installed Panel-MIC (V10 only when it
       implements the R4b correction).
 Writes work/hp/out/cluster_gates.json and exits with status 1 if any gate fails. Run from the folder that contains
-work/ (Panel-MIC 3.1.0, NumPy, SciPy, pandas and mpmath installed):
+work/ (Panel-MIC 3.1.1, NumPy, SciPy, pandas and mpmath installed):
 
     python3 work/hp/cluster_gates.py --workers 8
 """

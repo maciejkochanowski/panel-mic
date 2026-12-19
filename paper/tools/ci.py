@@ -15,7 +15,7 @@
         exactly VERSION (for example 3.13.18), so that no other release stands in for it
 
 The first two read the values from the manifest of the driver, so they are written in one place only.
-This file belongs to the repository and is not part of S2 File. Standard library only.
+This file belongs to the repository and is not part of the reproducibility package. Standard library only.
 """
 import hashlib
 import json
@@ -24,7 +24,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-WHEEL = 'panel_mic-3.1.0-py3-none-any.whl'
+WHEEL = 'panel_mic-3.1.1-py3-none-any.whl'
 
 
 def manifest():

@@ -1,6 +1,6 @@
-"""Supporting tables S1-S4 (XLSX) for the PLOS ONE submission. The Summary sheets of S1-S3 Table and S4 Table take every
-value from out/results.json (the column source names the field or the derivation) and check the values the manuscript
-quotes."""
+"""Supporting tables S1-S7 (XLSX) for the PLOS ONE submission. The Summary sheets of S1-S3 Table, S4 Table and the
+Readings sheet of S7 Table take every value from out/results.json (the column source names the field or the derivation)
+and check the values the manuscript quotes."""
 import sys
 
 import pandas as pd
@@ -111,7 +111,7 @@ _unnamed = sorted(set(T1.drug) - set(DRUG))
 assert not _unnamed, f'drug codes without a name: {_unnamed}'
 T1.insert(3, 'drug_name', T1.drug.map(DRUG))
 assert T1.drug_name.notna().all() and (T1.drug_name != '').all()
-assert len(T1) == 5589
+assert len(T1) == 5973
 readme1 = pd.DataFrame({'column': ['programme', 'organism', 'drug', 'drug_name', 'source_or_laboratory', 'year_round_or_plate', 'plate', 'U_mg_L', 'n', 'A', 'M', 'MIC90, P95, P99'],
                         'meaning': ['data source', 'taxon', 'drug code as in the source data', 'drug name',
                                     'NARMS retail meat source; Spain host; CRyPTIC laboratory code (site.10 is laboratory 10 in Table 4 of the article)',
@@ -175,14 +175,14 @@ assert tuple(q.loc[('NARMS', 'MIC90'), ['groups', 'within', 'within_pct', 'above
                                         'unresolved_readings_above_U_pct', 'not_within_pct', 'sample_value_within',
                                         'not_confirmed', 'not_confirmed_pct', 'not_confirmed_too_few_isolates',
                                         'not_confirmed_readings_above_U']]) == \
-    (5347, 2352, 44.0, 1012, 18.9, 1491, 27.9, 492, 9.2, 56.0, 3835, 1483, 38.7, 1195, 288)
+    (5731, 2525, 44.1, 1094, 19.1, 1589, 27.7, 523, 9.1, 55.9, 4118, 1593, 38.7, 1281, 312)
 assert tuple(q.loc[('Spain', 'MIC90'), ['groups', 'within', 'above', 'unresolved_too_few_isolates', 'unresolved_readings_above_U',
                                         'not_within_pct']]) == (34, 19, 8, 0, 7, 44.1)
 assert tuple(q.loc[('CRyPTIC', 'MIC90'), ['groups', 'within', 'above', 'unresolved_too_few_isolates', 'unresolved_readings_above_U',
                                           'not_within_pct', 'sample_value_within', 'not_confirmed']]) == (208, 140, 39, 10, 19, 32.7, 157, 17)
-assert tuple(q.loc[('NARMS', 'P99'), ['within', 'within_pct', 'sample_value_within']]) == (92, 1.7, 2789)
+assert tuple(q.loc[('NARMS', 'P99'), ['within', 'within_pct', 'sample_value_within']]) == (115, 2.0, 3022)
 assert tuple(q.loc[('CRyPTIC', 'P99'), ['within', 'within_pct']]) == (41, 19.7)
-assert [r[2] for r in rows[:10]] == [1670, 31.2, 0, 13, 3677, 2352, 833, 492, 1325, 36.0] and rows[2][3] == 34
+assert [r[2] for r in rows[:10]] == [1782, 31.1, 0, 13, 3949, 2525, 901, 523, 1424, 36.1] and rows[2][3] == 34
 assert [r[2] for r in rows[10:]] == [116, 10, 13, 113, 5, 13, 111, 8, 13, 107, 3, 11]
 readme1 = pd.concat([readme1, pd.DataFrame({'column': ['Summary (sheet)'], 'meaning': [
     'Summary: decisions of the counting rule for MIC90, P95 and P99 in each programme (counts and percentages of groups), '
@@ -199,7 +199,7 @@ readme1 = pd.concat([readme1, pd.DataFrame({'column': ['Summary (sheet)'], 'mean
         'place within the panel; not_confirmed_pct gives them as % of sample_value_within, '
         'not_confirmed_too_few_isolates those with fewer isolates than the minimum for a decision within the panel '
         '(36, 72 and 368 for MIC90, P95 and P99), and not_confirmed_readings_above_U the others',
-        'where the value comes from: R.<key> is the key of results.json (work/hp/out/results.json in S2 File) that '
+        'where the value comes from: R.<key> is the key of results.json (work/hp/out/results.json in the reproducibility package) that '
         'holds it; "derived:" gives the calculation from such values or from sheet groups']})], ignore_index=True)
 with pd.ExcelWriter(S + 'S1_Table.xlsx') as w:
     readme1.to_excel(w, sheet_name='README', index=False)
@@ -307,18 +307,18 @@ assert tuple(xa.loc[(u, 1), ['within_after_extension', 'groups']]) == (6, 7) and
 a_ = 'above the panel, at least 36 isolates'
 assert xa.loc[(a_, 'all'), 'groups'] == 15 and [tuple(xa.loc[(a_, d), ['within_after_extension', 'groups']]) for d in (1, 2, 3)] == [(0, 8), (0, 1), (4, 6)]
 va_ = vex.set_index(['category_at_old_ceiling', 'added_dilutions'])
-assert tuple(va_.loc[(u, 1), ['within_after', 'groups', 'within_after_pct', 'combinations_with_any_within', 'combinations']]) == (184, 536, 34.3, 40, 74)
-assert tuple(va_.loc[(a_, 1), ['within_after', 'groups', 'within_after_pct', 'combinations_with_any_within', 'combinations']]) == (39, 1082, 3.6, 14, 66)
-assert [va_.loc[(c_, d), 'within_after_pct'] for d in (2, 3) for c_ in (u, a_)] == [56.1, 20.5, 61.1, 47.9]
-assert vex_text == '16,437 comparisons from 5,589 groups in 132 drug-organism combinations'
+assert tuple(va_.loc[(u, 1), ['within_after', 'groups', 'within_after_pct', 'combinations_with_any_within', 'combinations']]) == (203, 580, 35.0, 43, 76)
+assert tuple(va_.loc[(a_, 1), ['within_after', 'groups', 'within_after_pct', 'combinations_with_any_within', 'combinations']]) == (41, 1158, 3.5, 14, 66)
+assert [va_.loc[(c_, d), 'within_after_pct'] for d in (2, 3) for c_ in (u, a_)] == [56.4, 21.3, 60.7, 48.7]
+assert vex_text == '17,565 comparisons from 5,973 groups in 132 drug-organism combinations'
 assert list(shr.share_required_pct) == [100.0, 100.0, 76.5, 65.4, 54.8, 44.6, 32.5] and list(shr.n) == [36, 50, 100, 170, 300, 500, 1000]
-assert list(shr2.value) == [86.0, 8.5, 39]
+assert list(shr2.value) == [86.3, 8.0, 41]
 assert list(ncb.value) == [33, 898, 691, 182, 25]
 assert [tuple(r) for r in nct.itertuples(index=False)] == [('within', 'within', 9), ('within', 'unresolved', 1), ('within', 'above', 2),
                                                           ('unresolved', 'unresolved', 2), ('unresolved', 'above', 5), ('above', 'above', 14)]
 assert [tuple(r) for r in cct[cct.percentile == 'MIC90'].itertuples(index=False)] == [('MIC90', 'within', 'within', 24)]
 assert [tuple(r)[1:] for r in cct[cct.percentile == 'P99'].itertuples(index=False)][:2] == [('within', 'within', 11), ('within', 'unresolved', 1)]
-assert list(nfb.value) == [64, 138, 30.6, 0, '1, 2, 6'] and list(nfb.out_of) == ['', 451, '', 188, '']
+assert list(nfb.value) == [64, 100, 33.1, 0, '1, 2'] and list(nfb.out_of) == ['', 302, '', 188, '']
 readme2 = pd.concat([readme2, pd.DataFrame({'sheet': ['Summary'], 'content': [
     'Summary: counts behind the statements of the main text, with related counts: real extensions by category at the old ceiling and by number of '
     'added dilutions; NARMS readings recovered by extensions; virtual extensions by category and number of added dilutions; '
@@ -343,7 +343,7 @@ cols2 = pd.DataFrame([dict(sheet=s_, column=c_, meaning=m_) for s_, c_, m_ in [
     ('Summary', 'combinations_with_any_within', 'of these combinations, those with at least one group within the panel after the '
                                                  'extension (real extensions: rows "all" only)'),
     ('Summary', 'item, value, out_of', 'a quantity, its value and, where given, the number it is out of'),
-    ('Summary', 'source', 'R.<key> is the key of results.json (work/hp/out/results.json in S2 File) that holds the value'),
+    ('Summary', 'source', 'R.<key> is the key of results.json (work/hp/out/results.json in the reproducibility package) that holds the value'),
     ('Summary', 'within_after, within_after_pct, above_after', 'groups with MIC90 within the panel at U, their % of groups, '
                                                                'and groups with MIC90 above the panel at U'),
     ('Summary', 'n', 'isolates'),
@@ -565,17 +565,17 @@ rows += [('groups with fewer than 29 isolates', 'NARMS', sg['lt29'], R['narms'][
 mins = long_block(rows)
 # text check
 assert [tuple(r) for r in de1[['estimate', 'upper_95_bound_of_rho']].itertuples(index=False)] == [
-    (0.0306, 0.0332), (1.65, 1.71), (3.69, 3.92), (4.22, 4.49), (473, 507), (8.8, 9.5), (387, 407), (86, 100), (0, 0), (2767, ''),
+    (0.0296, 0.0321), (1.6, 1.65), (3.58, 3.8), (4.12, 4.38), (496, 527), (8.7, 9.2), (404, 430), (92, 97), (0, 0), (2926, ''),
     (22, ''), (4, '')]
-assert [tuple(r)[1:4] for r in de2.itertuples(index=False)] == [(1.65, 5, 2.4), (3.69, 35, 16.8)]
-assert [tuple(r)[2:] for r in cde.itertuples(index=False)] == [(2352, 4.35), (1012, 9.67), (19, 4.86), (8, 13.43), (140, 12.88), (39, 25.0)]
+assert [tuple(r)[1:4] for r in de2.itertuples(index=False)] == [(1.6, 5, 2.4), (3.58, 35, 16.8)]
+assert [tuple(r)[2:] for r in cde.itertuples(index=False)] == [(2525, 4.35), (1094, 9.6), (19, 4.86), (8, 13.43), (140, 12.88), (39, 25.0)]
 l_ = lv.set_index(['programme', 'level'])
-assert tuple(l_.loc[('NARMS', '95%'), ['not_within_pct', 'sample_value_within', 'not_confirmed', 'not_confirmed_pct']]) == (56.0, 3835, 1483, 38.7)
+assert tuple(l_.loc[('NARMS', '95%'), ['not_within_pct', 'sample_value_within', 'not_confirmed', 'not_confirmed_pct']]) == (55.9, 4118, 1593, 38.7)
 assert tuple(l_.loc[('NARMS', '90%'), ['within', 'above', 'unresolved_too_few_isolates', 'unresolved_readings_above_U', 'not_within_pct',
                                        'sample_value_within', 'not_confirmed', 'not_confirmed_pct', 'decisions_changed_from_95',
-                                       'decisions_changed_pct']]) == (2465, 1075, 1375, 432, 53.9, 3835, 1370, 35.7, 176, 3.3)
+                                       'decisions_changed_pct']]) == (2655, 1159, 1461, 456, 53.7, 4118, 1463, 35.5, 195, 3.4)
 assert tuple(l_.loc[('CRyPTIC', '90%'), ['decisions_changed_from_95', 'decisions_changed_pct']]) == (2, 1.0)
-assert [r[2] for r in rows] == [36, 72, 368, 29, 59, 299, 54, 46, 1576, 29.5, 831, 80, 30, 50]
+assert [r[2] for r in rows] == [36, 72, 368, 29, 59, 299, 54, 46, 1672, 29.2, 863, 96, 34, 62]
 note = pd.concat([note, pd.DataFrame({'note': [
     'Summary: sensitivity results behind the statements of the main text, with related counts: design effects and the decisions they make unresolved '
     '(NARMS, and the NARMS design effects applied to CRyPTIC), median critical design effects, MIC90 decisions at the 90% level '
@@ -616,16 +616,16 @@ cmp_ = pd.DataFrame(cmp_)
 c_ = cmp_.set_index(['programme', 'n_isolates_per_sample'])
 assert list(c_.loc['NARMS'].index) == [36, 50, 100, 170, 300] and list(c_.loc['CRyPTIC'].index) == [36, 100, 170, 300]
 assert tuple(c_.loc[('NARMS', 100), ['gtU_replaced_by_U_wrong_category_pct', 'sample_percentile_with_sign_wrong_category_pct',
-                                     'rule_single_wrong_category_pct', 'rule_interval_misses_population_category_pct']]) == (35.76, 9.46, 0.13, 0.21)
+                                     'rule_single_wrong_category_pct', 'rule_interval_misses_population_category_pct']]) == (35.42, 9.18, 0.13, 0.21)
 assert tuple(c_.loc[('CRyPTIC', 100), ['gtU_replaced_by_U_wrong_category_pct', 'sample_percentile_with_sign_wrong_category_pct',
                                        'rule_single_wrong_category_pct']]) == (40.08, 19.01, 0.22)
 short = cmp_[['gtU_replaced_by_U_wrong_category_pct', 'sample_percentile_with_sign_wrong_category_pct']]
-assert (short.min().min(), short.max().max()) == (5.77, 47.65)
-assert c_.loc[('NARMS', 300), 'sample_percentile_with_sign_wrong_category_pct'] == 5.77
+assert (short.min().min(), short.max().max()) == (5.61, 47.65)
+assert c_.loc[('NARMS', 300), 'sample_percentile_with_sign_wrong_category_pct'] == 5.61
 assert c_.loc[('CRyPTIC', 36), 'gtU_replaced_by_U_wrong_category_pct'] == 47.65
 assert c_.loc[('CRyPTIC', 36), 'sample_percentile_with_sign_wrong_category_pct'] == 27.70
-assert cmp_.gtU_replaced_by_U_wrong_category_pct.min() == 32.99 and cmp_.rule_single_wrong_category_pct.max() == 0.28
-for prog, lo, hi, plo, phi in (('NARMS', 0.10, 0.35, 46.99, 73.68), ('CRyPTIC', 0.18, 0.70, 21.40, 51.16)):
+assert cmp_.gtU_replaced_by_U_wrong_category_pct.min() == 32.73 and cmp_.rule_single_wrong_category_pct.max() == 0.28
+for prog, lo, hi, plo, phi in (('NARMS', 0.09, 0.34, 48.05, 74.43), ('CRyPTIC', 0.18, 0.70, 21.40, 51.16)):
     m_ = c_.loc[prog]
     assert (m_.rule_interval_misses_population_category_pct.min(), m_.rule_interval_misses_population_category_pct.max()) == (lo, hi)
     assert (m_.rule_population_category_alone_pct.min(), m_.rule_population_category_alone_pct.max()) == (plo, phi)
@@ -649,6 +649,86 @@ readme4 = pd.DataFrame({'column': [
 with pd.ExcelWriter(S + 'S4_Table.xlsx') as w:
     readme4.to_excel(w, sheet_name='README', index=False)
     cmp_.to_excel(w, sheet_name='Comparison with shortcuts', index=False)
+
+# ---- S5 Table: side of U (side_of_u.py, R.side_of_u)
+su = pd.DataFrame(R['side_of_u']['table'])
+su = su.rename(columns=dict(n='n_isolates_per_sample', min_group_n='smallest_group_kept', groups='populations',
+                            sample_wrong='sample_percentile_wrong_side_pct', rule_wrong='rule_wrong_side_pct',
+                            no_decision='rule_no_decision_pct', rule_right='rule_right_side_pct',
+                            rule_wrong_if_decided='rule_wrong_side_among_decisions_pct'))
+readme5 = pd.DataFrame({'column': [
+    'programme, n_isolates_per_sample', 'smallest_group_kept', 'populations', 'sample_percentile_wrong_side_pct',
+    'rule_wrong_side_pct', 'rule_no_decision_pct', 'rule_right_side_pct', 'rule_wrong_side_among_decisions_pct', '(note)'],
+    'meaning': [
+    'source of the groups treated as populations, and the number of isolates in each new sample',
+    '1: every group without unclear readings; 36 or 170: groups with fewer isolates left out (sensitivity rows, 170 isolates per sample)',
+    'number of groups treated as populations; results are averaged over them with equal weight',
+    '% of samples in which the sample 90th percentile, its sign kept, lies on the other side of U than the population MIC90',
+    '% of samples in which the rule places MIC90 on the other side of U (within the panel when it lies above U, or above when it lies at or below U)',
+    '% of samples in which the rule gives no decision',
+    '% of samples in which the rule places MIC90 on its side of U',
+    "the rule's errors as a share of the samples it decides",
+    'Each group is a population whose share above U is its observed share; its MIC90 lies at or below U when at most one '
+    'tenth of its readings lie above U. Probabilities are binomial and exact (Methods; work/hp/side_of_u.py). Values are percentages.']})
+with pd.ExcelWriter(S + 'S5_Table.xlsx') as w:
+    readme5.to_excel(w, sheet_name='README', index=False)
+    su.to_excel(w, sheet_name='Side of U', index=False)
+
+# ---- S6 Table: probabilities of the three decisions at a given true share (decision_probabilities.py)
+dp = pd.DataFrame(R['decision_probabilities']).rename(columns=dict(n='n_isolates', W='W_largest_A_within', B='B_smallest_A_above',
+                                                                   theta_pct='true_share_above_U_pct', within='within_pct',
+                                                                   no_decision='no_decision_pct', above='above_pct', wrong='wrong_side_pct'))
+readme6 = pd.DataFrame({'column': ['n_isolates', 'W_largest_A_within, B_smallest_A_above', 'true_share_above_U_pct',
+                                   'within_pct, no_decision_pct, above_pct', 'wrong_side_pct', '(note)'], 'meaning': [
+    'isolates tested, independent, no unclear readings',
+    'thresholds of the rule for MIC90 (largest count above U that places MIC90 within the panel, smallest that places it above)',
+    'true share of the population above U; MIC90 lies at or below U when it is at most 10%',
+    'probability (%) that the rule places MIC90 within the panel, gives no decision, or places it above the panel',
+    'probability (%) of a decision on the wrong side of U: above for a share of at most 10%, within for a larger share',
+    'Properties of the rule at a stated true share (as Fig 3C), from the binomial distribution; not a sample size to plan '
+    'from a share estimated in a small sample (work/hp/decision_probabilities.py).']})
+with pd.ExcelWriter(S + 'S6_Table.xlsx') as w:
+    readme6.to_excel(w, sheet_name='README', index=False)
+    dp.to_excel(w, sheet_name='Decision probabilities', index=False)
+
+# ---- S7 Table: second reading of the top wells, CRyPTIC (second_reading.py)
+sr = R['second_reading']
+summ7 = long_block([
+    ('readings with an MIC (13 drugs, isolates of the plan)', sr['readings_with_mic'], '', 'R.second_reading.readings_with_mic'),
+    ('readings with both a worker and a software reading', sr['readings_both'], sr['readings_with_mic'], 'R.second_reading.readings_both'),
+    ('above U by both readers', sr['both_above'], sr['readings_both'], 'R.second_reading.both_above'),
+    ('above U by the worker only', sr['worker_only'], sr['readings_both'], 'R.second_reading.worker_only'),
+    ('above U by the software only', sr['software_only'], sr['readings_both'], 'R.second_reading.software_only'),
+    ("Cohen's kappa (above U or not)", round(sr['kappa'], 3), '', 'R.second_reading.kappa'),
+    ('disagreements, % of readings that either reader puts above U', round(sr['disagreements_pct_of_any_above'], 1), '',
+     'R.second_reading.disagreements_pct_of_any_above'),
+    ('disagreements one well apart', sr['one_well_apart'], sr['disagreements'], 'R.second_reading.one_well_apart'),
+    ('disagreements labelled HIGH quality', sr['quality_high_among_disagreements'], sr['disagreements'],
+     'R.second_reading.quality_high_among_disagreements'),
+    ('readings whose first reading is at U or above U', sr['first_reading_at_or_above_U'], sr['readings_both'],
+     'R.second_reading.first_reading_at_or_above_U'),
+    ('disagreements among them', sr['disagreements_in_first_reading_at_or_above_U'], sr['disagreements'],
+     'R.second_reading.disagreements_in_first_reading_at_or_above_U')], programme=False)
+dec7 = pd.DataFrame([dict(percentile=f'P{k}' if k != 90 else 'MIC90', units=v['units'], worker_and_software_differ=v['worker_software_differ'],
+                          opposite_decisions=v['opposite'], disagreements_unclear_within=v['disagree_unclear']['within'],
+                          disagreements_unclear_unresolved=v['disagree_unclear']['unresolved'], disagreements_unclear_above=v['disagree_unclear']['above'],
+                          worker_within_becomes_unresolved=v['worker_within_to_unresolved'], worker_above_becomes_unresolved=v['worker_above_to_unresolved'],
+                          second_reading_of_top_wells_gives_full_result=v['second_top_equals_full'])
+                     for k, v in ((90, sr['P90']), (95, sr['P95']), (99, sr['P99']))])
+units7 = pd.read_csv(O + 'second_reading.csv')
+readme7 = pd.DataFrame({'sheet': ['Readings', 'Decisions', 'Units'], 'content': [
+    'readings of the top wells by the trained worker (Vizion) and by the software (AMyGDA) on the same plates; a reading is '
+    'above U when its well is the well of the readings reported as >; value and out_of, source names the field of results.json',
+    'MIC90, P95 and P99 decisions of the 208 units: worker alone against software alone; the decision when a reading on which '
+    'the readers disagree counts as unclear (A = above U by both, M = disagreements); and when only the readings whose first '
+    'reading is at U or above U are read again',
+    'one row per site x plate x drug: n, readings above U by the worker, by the software, by both, disagreements, and the counts '
+    'and decisions of each way of counting (work/hp/second_reading.py)']})
+with pd.ExcelWriter(S + 'S7_Table.xlsx') as w:
+    readme7.to_excel(w, sheet_name='README', index=False)
+    summ7.to_excel(w, sheet_name='Readings', index=False)
+    dec7.to_excel(w, sheet_name='Decisions', index=False)
+    units7.to_excel(w, sheet_name='Units', index=False)
 
 print(pd.DataFrame(chg).to_string(index=False))
 print(T1.groupby('programme').MIC90.value_counts().unstack().to_string())

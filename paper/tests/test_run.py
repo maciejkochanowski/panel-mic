@@ -48,7 +48,7 @@ def record(status='ok', reason=None, verdicts=()):
 def test_exit_status_zero_when_nothing_differs():
     r = bare()
     r.records = {'01': record(verdicts=[compare.IDENTICAL, compare.WITHIN]),
-                 '29': record('not rerun', 'data/spain_pdf not in S2 File')}
+                 '29': record('not rerun', 'data/spain_pdf not in the reproducibility package')}
     assert r.incomplete() == [] and r.exit_code() == 0
 
 
@@ -79,7 +79,7 @@ def test_exit_status_one_for_a_wrong_input_or_a_changed_stored_file():
 def test_exit_status_zero_when_the_files_are_absent_offline():
     r = bare(argv=['--offline'])
     r.records = {'05': record('not rerun', 'CRyPTIC raw files absent, offline'),
-                 '33': record('not rerun', 'the eight outputs not included in S2 File were not supplied')}
+                 '33': record('not rerun', 'the eight outputs not included in the reproducibility package were not supplied')}
     assert r.incomplete() == [] and r.exit_code() == 0
 
 
@@ -137,7 +137,7 @@ def test_failed_download_of_the_release_assets_is_recorded(tmp_path, monkeypatch
 
 
 # ---------------------------------------------------------------- the third raw CRyPTIC file
-CRYPTIC_STEPS = ['05', '06', '07', '08', '09', '10', '13', '31', '31a']
+CRYPTIC_STEPS = ['05', '06', '07', '08', '09', '10', '13', '21a', '21b', '31', '31a', '31b']
 
 
 def _with_third_file(tmp_path, monkeypatch, third, argv=()):
@@ -169,15 +169,17 @@ def _raw_only_steps(r):
     return [s for s in r.steps if s.needs and set(s.needs) <= {'raw', 'methods'}]
 
 
-def test_a_missing_third_file_leaves_only_step_31a_not_rerun(tmp_path, monkeypatch):
+def test_a_missing_third_file_leaves_only_steps_21a_21b_31a_not_rerun(tmp_path, monkeypatch):
     r, path, calls = _with_third_file(tmp_path, monkeypatch, None, ['--offline'])
     assert [s.id for s in _raw_only_steps(r)] == CRYPTIC_STEPS
     assert r.raw_reason is None and r.methods_reason == 'UKMYC_PHENOTYPES.csv.gz absent, offline'
     reasons = {s.id: r.unmet(s) for s in _raw_only_steps(r)}
-    assert reasons.pop('31a') == 'UKMYC_PHENOTYPES.csv.gz absent, offline'
+    for sid in ('21a', '21b', '31a'):
+        assert reasons.pop(sid) == 'UKMYC_PHENOTYPES.csv.gz absent, offline'
     assert set(reasons.values()) == {None}                     # every other CRyPTIC step still runs
     assert r.download_failures == [] and len(calls) == 3
-    r.records = {'31a': record('not rerun', r.methods_reason), '07': record(verdicts=[compare.IDENTICAL])}
+    r.records = {sid: record('not rerun', r.methods_reason) for sid in ('21a', '21b', '31a')}
+    r.records['07'] = record(verdicts=[compare.IDENTICAL])
     assert r.incomplete() == [] and r.exit_code() == 0          # offline: as for any absent file
 
 
@@ -190,8 +192,8 @@ def test_a_wrong_third_file_is_reported_and_never_overwritten(tmp_path, monkeypa
     assert rec['status'] == 'wrong'
     assert path.read_bytes() == content                        # left as it is
     reasons = {s.id: r.unmet(s) for s in _raw_only_steps(r)}
-    assert reasons.pop('31a') == r.methods_reason and set(reasons.values()) == {None}
-    r.records = {'31a': record('not rerun', r.methods_reason)}
+    assert [reasons.pop(sid) for sid in ('21a', '21b', '31a')] == [r.methods_reason] * 3 and set(reasons.values()) == {None}
+    r.records = {sid: record('not rerun', r.methods_reason) for sid in ('21a', '21b', '31a')}
     assert r.exit_code() == 1                                  # a file with other content than recorded
 
 
@@ -205,6 +207,8 @@ def test_list_steps_shows_step_31a_after_step_31():
     assert 'reads: ' + ', '.join(steps.RAW_CRYPTIC + [steps.CRYPTIC_METHODS, steps.OUT + 'cryptic_audit.csv']) in text
     ids = [s.id for s in steps.table('standard')]
     assert ids[ids.index('31') + 1] == '31a' and ids.count('31a') == 1
+    assert ids[ids.index('31a') + 1] == '31b' and ids.count('31b') == 1
+    assert '\n31b  cryptic_one_per_patient   (README step 6;' in text
 
 
 # ---------------------------------------------------------------- the interpreter that builds S1 File
@@ -251,8 +255,8 @@ def _pins(found):
     return env.against_pins(info, ROOT / 'requirements_cluster.txt', 'cluster')
 
 
-def test_cluster_requirements_pin_python_3_13_15():
-    assert _pins('3.13.15')['python_pinned'] == '3.13.15'
+def test_cluster_requirements_pin_python_3_13_18():
+    assert _pins('3.13.18')['python_pinned'] == '3.13.18'
 
 
 def test_full_cluster_mode_with_another_python_says_so_before_the_first_stage():
@@ -261,14 +265,14 @@ def test_full_cluster_mode_with_another_python_says_so_before_the_first_stage():
     r.announce()
     assert len(r.notes) == 1 and len(r.said) == 1
     note = r.notes[0]
-    assert 'Python 3.13.13' in note and 'Python 3.13.15' in note and '/provenance/python' in note
+    assert 'Python 3.13.13' in note and 'Python 3.13.18' in note and '/provenance/python' in note
     assert 'work/hp/out/cluster_checks.json' in note and 'work/hp/out/cluster_summary.json' in note
     assert '"differs"' in note and 'The run continues and no comparison is changed' in note
 
 
 def test_full_cluster_mode_with_the_pinned_python_says_nothing():
     r = bare('full-cluster')
-    r.cluster_pins = _pins('3.13.15')
+    r.cluster_pins = _pins('3.13.18')
     r.announce()
     assert r.notes == [] and r.said == []
 
@@ -279,10 +283,10 @@ def test_other_modes_state_the_python_of_the_cluster_environment_plainly():
         r.cluster_pins = _pins('3.13.13')
         r.announce()
         assert len(r.notes) == 1
-        assert 'Python 3.13.13' in r.notes[0] and 'names Python 3.13.15' in r.notes[0]
+        assert 'Python 3.13.13' in r.notes[0] and 'names Python 3.13.18' in r.notes[0]
         assert 'compared as usual' in r.notes[0] and '"differs"' not in r.notes[0]
         r = bare(mode)
-        r.cluster_pins = _pins('3.13.15')
+        r.cluster_pins = _pins('3.13.18')
         r.announce()
         assert r.notes == []
         r = bare(mode)                                     # no usable cluster environment: its steps are not rerun
@@ -310,7 +314,7 @@ def test_the_python_version_is_not_masked():
     for path in run_mod.PYTHON_RECORDED_IN:
         assert '/provenance/python' not in compare.CLUSTER_MASKS[path]['json']
         stored = json.loads((ROOT / path).read_text(encoding='utf-8'))
-        assert stored['provenance']['python'] == '3.13.15'
+        assert stored['provenance']['python'] == '3.13.18'
 
 
 # ---------------------------------------------------------------- platform facts
@@ -382,7 +386,7 @@ def test_report_of_an_incomplete_run():
     d = report.build(r, [], None, code)
     assert d['schema'] == 1 and d['exit_status'] == 3 and d['incomplete'] is True
     assert d['steps_not_rerun_download_failed'] == [s.id for s in r.steps if 'raw' in s.needs]
-    assert len(d['steps_not_rerun_download_failed']) == 9
+    assert len(d['steps_not_rerun_download_failed']) == 12
     assert [f['file'] for f in d['download_failures']] == steps.RAW_CRYPTIC
     assert d['totals'][compare.IDENTICAL] == d['totals'][compare.WITHIN] == d['totals'][compare.DIFFERS] == 0
     assert d['totals']['not rerun'] == d['totals']['items'] > 0                 # nothing is counted as agreeing
@@ -400,7 +404,7 @@ def test_report_of_an_incomplete_run():
     assert '- C library: glibc 2.41; Python 3.13.18; architecture x86_64' in lines
     assert '- Processor reports FMA: yes; AVX2: yes (flags of /proc/cpuinfo)' in lines
     assert 'not rerun (download failed)' in md
-    assert 'This run is incomplete: 9 steps (05, 06, 07, 08, 09, 10, 13, 31, 31a)' in md
+    assert 'This run is incomplete: 12 steps (05, 06, 07, 08, 09, 10, 13, 21a, 21b, 31, 31a, 31b)' in md
     assert any(line.startswith('Note: Download failed for `data/cryptic/') for line in lines)
     assert '\u00b7' not in md and 'reproduced' not in md
 
@@ -450,7 +454,7 @@ def crlf(data):
 
 
 def converted_tree(tmp_path):
-    """A small S2 folder as a checkout with line-end conversion leaves it, and its manifest."""
+    """A small copy of the folder paper/ as a checkout with line-end conversion leaves it, and its manifest."""
     s2 = tmp_path / 'S2'
     (s2 / 'data').mkdir(parents=True)
     (s2 / 'work').mkdir()
@@ -470,7 +474,7 @@ def test_converted_line_ends_are_named_and_are_not_a_changed_file(tmp_path):
     r.s2, r.manifest = s2, m
     r.check_reference_tree()
     assert r.line_ends == ['data/a.csv', 'work/b.py'] and r.tree_problems == {}
-    assert len(r.notes) == 1 and r.notes[0].startswith('2 stored text files of the S2 folder have CRLF line ends')
+    assert len(r.notes) == 1 and r.notes[0].startswith('2 stored text files of the folder paper/ have CRLF line ends')
     assert 'core.autocrlf' in r.notes[0] and 'No comparison is changed' in r.notes[0]
     assert any('CRLF' in line for line in r.said) and not any('DIFFERS FROM THE MANIFEST' in line for line in r.said)
     assert r.exit_code() == 0
@@ -511,7 +515,7 @@ def test_this_folder_holds_the_recorded_files():
     r.check_reference_tree()
     assert r.tree_problems == {}
     assert len(r.notes) == (1 if r.line_ends else 0)       # a remark only after a checkout that converted line ends
-    assert r.said[0] == 'checking the stored files of S2 File against the manifest' and len(r.said) == 1 + len(r.notes)
+    assert r.said[0] == 'checking the stored files of the reproducibility package against the manifest' and len(r.said) == 1 + len(r.notes)
     for rel in r.line_ends[:3] + ['LICENSE']:
         assert compare.sha256_bytes(r.stored_bytes(rel)) == r.manifest['s2_tree'][rel]['sha256']
 
@@ -548,20 +552,23 @@ def test_report_names_the_converted_files(tmp_path):
     assert d['reference_tree']['line_ends_converted'] == ['data/a.csv', 'work/b.py']
     assert d['reference_tree']['problems'] == []
     md = report.markdown(d)
-    assert '## Stored files with converted line ends' in md and '2 of the 102 stored files' in md
+    assert '## Stored files with converted line ends' in md and '2 of the 137 stored files' in md
     assert '## Stored files that do not match the manifest' not in md
     r.line_ends = []
     assert 'converted line ends' not in report.markdown(report.build(r, [], None, r.exit_code()))
 
 
-# ---------------------------------------------------------------- Panel-MIC 3.1.0: full rerun
-def test_excluded_output_of_a_full_rerun_has_both_columns_set_back(tmp_path):
+# ---------------------------------------------------------------- Panel-MIC 3.1.1: full rerun
+def test_excluded_output_of_a_full_rerun_has_both_columns_set_back(tmp_path, monkeypatch):
+    # the mechanism, for stored outputs computed with another wheel (the earlier 3.0.0 build of the Helios run)
+    monkeypatch.setattr(compare, 'STUDY_WHEEL_SHA256', '789d00e4d5bb3e2ea72cdbb1f9ce59f129891094ee4b2dc0435dbc4f831914b6')
+    monkeypatch.setattr(compare, 'STUDY_PANEL_MIC_VERSION', '3.0.0')
     r = bare('full-cluster')
     s2_wheel = r.manifest['s2_tree'][steps.WHEEL]['sha256']
     study = compare.STUDY_WHEEL_SHA256
     original = f'n,W,B,panel_mic_version,wheel_sha256\n1,-1,2,3.0.0,{study}\n2,0,3,3.0.0,{study}\n'.encode()
     rerun = original.replace(study.encode(), s2_wheel.encode()).replace(b'3.0.0', env.PANEL_MIC.encode())
-    assert env.PANEL_MIC == '3.1.0' and rerun != original
+    assert env.PANEL_MIC == '3.1.1' and rerun != original
     name = 'cluster_equal.csv'
     r.manifest = dict(r.manifest, excluded_cluster={name: dict(sha256=compare.sha256_bytes(original),
                                                                bytes=len(original))})
@@ -576,24 +583,33 @@ def test_excluded_output_of_a_full_rerun_has_both_columns_set_back(tmp_path):
     assert r.compare_excluded(step, out, p)['verdict'] == compare.DIFFERS
 
 
-def test_full_cluster_report_names_both_wheels_and_the_masked_fields():
+def test_full_cluster_report_names_both_wheels_and_the_masked_fields(monkeypatch):
     r = incomplete_run(dict(fma=True, avx2=True, source='/proc/cpuinfo'))
     d = report.build(r, [], None, r.exit_code())
-    assert d['s2_wheel'] == dict(file=steps.WHEEL, panel_mic='3.1.0',
+    assert d['s2_wheel'] == dict(file=steps.WHEEL, panel_mic='3.1.1',
                                  sha256=r.manifest['s2_tree'][steps.WHEEL]['sha256'])
     d['mode'] = 'full-cluster'
     md = report.markdown(d)
+    if d['s2_wheel']['sha256'] == compare.STUDY_WHEEL_SHA256:                 # the stored outputs: wheel of the reproducibility package
+        assert ('The stored outputs were computed with the wheel of the reproducibility package, Panel-MIC 3.1.1 (SHA-256 '
+                f'{compare.STUDY_WHEEL_SHA256}), so of the fields that record the Panel-MIC version, the wheel and '
+                'the computer only those of the computer can differ. Exactly these fields were not compared:') in md
+    # stored outputs computed with another wheel (the earlier 3.0.0 build of the Helios run)
+    monkeypatch.setattr(compare, 'STUDY_WHEEL_SHA256', '789d00e4d5bb3e2ea72cdbb1f9ce59f129891094ee4b2dc0435dbc4f831914b6')
+    monkeypatch.setattr(compare, 'STUDY_PANEL_MIC_VERSION', '3.0.0')
+    md = report.markdown(d)
     assert ('The stored outputs were computed with an earlier build of the Panel-MIC 3.0.0 wheel (SHA-256 '
-            f'{compare.STUDY_WHEEL_SHA256}); the wheel of S2 File is Panel-MIC 3.1.0 (SHA-256 '
+            f'{compare.STUDY_WHEEL_SHA256}); the wheel of the reproducibility package is Panel-MIC 3.1.1 (SHA-256 '
             f'{d["s2_wheel"]["sha256"]}), which gives the same thresholds, so only the fields that record the '
             'Panel-MIC version, the wheel and the computer cannot be equal. Exactly these fields were not '
             'compared:') in md
     assert '- `work/hp/out/cluster_mc.csv`: column panel_mic_version; column wheel_sha256' in md
-    assert '- the eight outputs that are not part of S2 File: columns wheel_sha256 and panel_mic_version' in md
+    assert '- the eight outputs that are not part of the reproducibility package: columns wheel_sha256 and panel_mic_version' in md
 
 
 # ---------------------------------------------------------------- max_rel_diff of the preflight self-test
-HELIOS_RESIDUAL, OTHER_RESIDUAL = 4.0296964629513265e-15, 2.9884143064568506e-15
+# stored: the computer of the run of the study (Colab); other: the Helios node of the earlier run
+STORED_RESIDUAL, OTHER_RESIDUAL = 2.9884143064568506e-15, 4.0296964629513265e-15
 
 
 def selftest_run(tmp_path, mode='standard', **changes):
@@ -601,7 +617,7 @@ def selftest_run(tmp_path, mode='standard', **changes):
     r = bare(mode)
     r.run = tmp_path / 'run'
     stored = json.loads((ROOT / compare.SELFTEST_FILE).read_text(encoding='utf-8'))
-    assert stored['selftest']['max_rel_diff'] == HELIOS_RESIDUAL and stored['selftest']['tolerance'] == 1e-10
+    assert stored['selftest']['max_rel_diff'] == STORED_RESIDUAL and stored['selftest']['tolerance'] == 1e-10
     return r, stored, dict(stored['selftest'], **changes)
 
 
@@ -621,7 +637,7 @@ def test_selftest_is_identical_when_only_max_rel_diff_differs(tmp_path):
     assert got['values_compared'] == 5 and got['values_differing_within_tolerance'] == 0 and got['values_differing'] == 0
     assert got['max_relative_difference'] == 0.0 and got['first_difference'] is None
     assert got['notes'] == [f'the field max_rel_diff (value {OTHER_RESIDUAL!r}) was checked against its tolerance (1e-12) and '
-                            f'not against the stored value ({HELIOS_RESIDUAL!r}), because it measures the rounding of '
+                            f'not against the stored value ({STORED_RESIDUAL!r}), because it measures the rounding of '
                             'the computer that ran the self-test, as the platform string names that computer']
     r.records = {'32': dict(status='ok', reason=None, items=[got])}
     assert r.exit_code() == 0
@@ -640,7 +656,7 @@ def test_report_states_in_one_line_why_max_rel_diff_was_not_compared(tmp_path):
     lines = [line for line in md.splitlines() if line.startswith('- `cluster_store/check_selftest.json` (step 32)')]
     assert lines == ['- `cluster_store/check_selftest.json` (step 32): identical. The field max_rel_diff (value '
                      f'{OTHER_RESIDUAL!r}) was checked against its tolerance (1e-12) and not against the stored value '
-                     f'({HELIOS_RESIDUAL!r}), because it measures the rounding of the computer that ran the self-test, '
+                     f'({STORED_RESIDUAL!r}), because it measures the rounding of the computer that ran the self-test, '
                      'as the platform string names that computer.']
 
 
@@ -729,3 +745,22 @@ def test_report_names_the_build_of_the_c_library_not_its_version_alone():
     assert 'the build of the C library and the processor decide the result, not the version number of the library' in md
     assert 'AlmaLinux 9.9 build of glibc 2.34 (2.34-290.el9_9) returned -0x1.8726ff57ab5dfp-4' in md
     assert 'the builds 2.34-125.el9_5.8 and 2.28 (RHEL 8) returned -0x1.8726ff57ab5e0p-4' in md
+
+
+def test_the_steps_run_without_pythonpath_or_pythonsafepath(tmp_path, monkeypatch):
+    # the analysis scripts import the modules next to them, which PYTHONSAFEPATH keeps off sys.path
+    monkeypatch.setenv('PYTHONSAFEPATH', '1')
+    monkeypatch.setenv('PYTHONPATH', str(tmp_path))
+    e = env.child_environment(tmp_path, [])
+    assert 'PYTHONSAFEPATH' not in e and 'PYTHONPATH' not in e
+
+
+def test_the_driver_starts_with_pythonsafepath_from_another_folder(tmp_path):
+    import os
+    import subprocess
+    e = dict(os.environ, PYTHONSAFEPATH='1')
+    e.pop('PYTHONPATH', None)
+    p = subprocess.run([sys.executable, str(ROOT / 'reproduce.py'), '--version'], cwd=tmp_path, env=e,
+                       capture_output=True, text=True)
+    assert p.returncode == 0, p.stderr
+    assert p.stdout.strip() == run_mod.__version__

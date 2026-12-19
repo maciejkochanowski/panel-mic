@@ -1,0 +1,235 @@
+{
+ "panel_mic_version": "3.1.1",
+ "thresholds_mic90": {
+  "36": {
+   "W": 0,
+   "B": 8,
+   "sample_max": 3
+  },
+  "100": {
+   "W": 4,
+   "B": 17,
+   "sample_max": 10
+  },
+  "170": {
+   "W": 9,
+   "B": 26,
+   "sample_max": 17
+  },
+  "300": {
+   "W": 19,
+   "B": 42,
+   "sample_max": 30
+  }
+ },
+ "groups_with_M": {
+  "NARMS": 7,
+  "CRyPTIC": 0,
+  "Spain": 0
+ },
+ "boundary_groups": {
+  "NARMS": 19,
+  "CRyPTIC": 0,
+  "Spain": 0
+ },
+ "table": [
+  {
+   "programme": "NARMS",
+   "n": 36,
+   "min_group_n": 1,
+   "groups": 5724,
+   "sample_wrong": 4.2870205724,
+   "rule_wrong": 0.0924475024,
+   "no_decision": 23.6762882052,
+   "rule_right": 76.2312642924,
+   "rule_wrong_if_decided": 0.1211255326
+  },
+  {
+   "programme": "NARMS",
+   "n": 100,
+   "min_group_n": 1,
+   "groups": 5724,
+   "sample_wrong": 2.5164072282,
+   "rule_wrong": 0.0519934028,
+   "no_decision": 13.9060931339,
+   "rule_right": 86.0419134633,
+   "rule_wrong_if_decided": 0.0603915012
+  },
+  {
+   "programme": "NARMS",
+   "n": 170,
+   "min_group_n": 1,
+   "groups": 5724,
+   "sample_wrong": 1.9076085002,
+   "rule_wrong": 0.0358184466,
+   "no_decision": 10.6296035968,
+   "rule_right": 89.3345779566,
+   "rule_wrong_if_decided": 0.040078648
+  },
+  {
+   "programme": "NARMS",
+   "n": 300,
+   "min_group_n": 1,
+   "groups": 5724,
+   "sample_wrong": 1.4199921383,
+   "rule_wrong": 0.0229599153,
+   "no_decision": 8.0641865679,
+   "rule_right": 91.9128535168,
+   "rule_wrong_if_decided": 0.0249738534
+  },
+  {
+   "programme": "NARMS",
+   "n": 170,
+   "min_group_n": 36,
+   "groups": 3942,
+   "sample_wrong": 2.0791422585,
+   "rule_wrong": 0.0386335636,
+   "no_decision": 11.9348080807,
+   "rule_right": 88.0265583557,
+   "rule_wrong_if_decided": 0.0438692777
+  },
+  {
+   "programme": "NARMS",
+   "n": 170,
+   "min_group_n": 170,
+   "groups": 2254,
+   "sample_wrong": 1.9901423882,
+   "rule_wrong": 0.0369649927,
+   "no_decision": 11.7594706738,
+   "rule_right": 88.2035643334,
+   "rule_wrong_if_decided": 0.0418911729
+  },
+  {
+   "programme": "CRyPTIC",
+   "n": 36,
+   "min_group_n": 1,
+   "groups": 208,
+   "sample_wrong": 6.0451134415,
+   "rule_wrong": 0.1360990784,
+   "no_decision": 35.6022698269,
+   "rule_right": 64.2616310947,
+   "rule_wrong_if_decided": 0.2113414216
+  },
+  {
+   "programme": "CRyPTIC",
+   "n": 100,
+   "min_group_n": 1,
+   "groups": 208,
+   "sample_wrong": 3.7327478898,
+   "rule_wrong": 0.0883930811,
+   "no_decision": 19.5866929146,
+   "rule_right": 80.3249140043,
+   "rule_wrong_if_decided": 0.1099234497
+  },
+  {
+   "programme": "CRyPTIC",
+   "n": 170,
+   "min_group_n": 1,
+   "groups": 208,
+   "sample_wrong": 2.9804924787,
+   "rule_wrong": 0.064071204,
+   "no_decision": 15.0402429187,
+   "rule_right": 84.8956858773,
+   "rule_wrong_if_decided": 0.0754135913
+  },
+  {
+   "programme": "CRyPTIC",
+   "n": 300,
+   "min_group_n": 1,
+   "groups": 208,
+   "sample_wrong": 2.3759958511,
+   "rule_wrong": 0.042410038,
+   "no_decision": 11.3628351382,
+   "rule_right": 88.5947548237,
+   "rule_wrong_if_decided": 0.0478467899
+  },
+  {
+   "programme": "CRyPTIC",
+   "n": 170,
+   "min_group_n": 36,
+   "groups": 195,
+   "sample_wrong": 3.1786636813,
+   "rule_wrong": 0.0683425515,
+   "no_decision": 15.9694490458,
+   "rule_right": 83.9622084027,
+   "rule_wrong_if_decided": 0.0813306003
+  },
+  {
+   "programme": "CRyPTIC",
+   "n": 170,
+   "min_group_n": 170,
+   "groups": 169,
+   "sample_wrong": 3.3268441507,
+   "rule_wrong": 0.073380139,
+   "no_decision": 16.383461651,
+   "rule_right": 83.5431582101,
+   "rule_wrong_if_decided": 0.0877579249
+  },
+  {
+   "programme": "Spain",
+   "n": 36,
+   "min_group_n": 1,
+   "groups": 34,
+   "sample_wrong": 7.1840344805,
+   "rule_wrong": 0.2013280657,
+   "no_decision": 27.5395605336,
+   "rule_right": 72.2591114007,
+   "rule_wrong_if_decided": 0.2778454936
+  },
+  {
+   "programme": "Spain",
+   "n": 100,
+   "min_group_n": 1,
+   "groups": 34,
+   "sample_wrong": 5.1531007503,
+   "rule_wrong": 0.1385576148,
+   "no_decision": 20.1196971262,
+   "rule_right": 79.741745259,
+   "rule_wrong_if_decided": 0.1734565466
+  },
+  {
+   "programme": "Spain",
+   "n": 170,
+   "min_group_n": 1,
+   "groups": 34,
+   "sample_wrong": 4.5016823716,
+   "rule_wrong": 0.1015674484,
+   "no_decision": 17.4128915031,
+   "rule_right": 82.4855410486,
+   "rule_wrong_if_decided": 0.1229822065
+  },
+  {
+   "programme": "Spain",
+   "n": 300,
+   "min_group_n": 1,
+   "groups": 34,
+   "sample_wrong": 3.7985452385,
+   "rule_wrong": 0.0657986751,
+   "no_decision": 15.2669861625,
+   "rule_right": 84.6672151625,
+   "rule_wrong_if_decided": 0.0776541186
+  },
+  {
+   "programme": "Spain",
+   "n": 170,
+   "min_group_n": 36,
+   "groups": 34,
+   "sample_wrong": 4.5016823716,
+   "rule_wrong": 0.1015674484,
+   "no_decision": 17.4128915031,
+   "rule_right": 82.4855410486,
+   "rule_wrong_if_decided": 0.1229822065
+  },
+  {
+   "programme": "Spain",
+   "n": 170,
+   "min_group_n": 170,
+   "groups": 18,
+   "sample_wrong": 2.0190787376,
+   "rule_wrong": 0.0524783196,
+   "no_decision": 9.0056493797,
+   "rule_right": 90.9418723007,
+   "rule_wrong_if_decided": 0.0576720634
+  }
+ ]
+}

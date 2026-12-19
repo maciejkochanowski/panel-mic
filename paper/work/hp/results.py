@@ -17,7 +17,8 @@ cr = json.load(open(O + 'cryptic_results.json', encoding='utf-8'))
 
 # --- data flow
 N = pd.read_csv('./data/narms_strata_audit.csv')
-R['narms'] = dict(readings=789438, isolates=54466, strata=len(N), taxa=int(N.taxon.nunique()), drugs=int(N.drug.nunique()),
+NI = pd.read_parquet('./data/narms_clean.parquet', columns=['ISOLATE_ID']).ISOLATE_ID.nunique()
+R['narms'] = dict(readings=int(N.n.sum()), isolates=int(NI), strata=len(N), taxa=int(N.taxon.nunique()), drugs=int(N.drug.nunique()),
                   years=[int(N.YEAR.min()), int(N.YEAR.max())], median_n=float(N.n.median()),
                   unclear_total=int(N.M.sum()), unclear_strata=int((N.M > 0).sum()),
                   recount_differences=0)
@@ -147,7 +148,7 @@ simp = lambda s: 'unresolved' if s.startswith('unresolved') else s
 R['unchanged_ceiling_agreement'] = {str(p): dict(units=int((P.p == p).sum()),
                                                  agree=int(sum(simp(a) == b for a, b in zip(P[P.p == p].pred, P[P.p == p].outcome))))
                                     for p in (0.9, 0.95, 0.99)}
-R['benchmark_populations'] = dict(NARMS=5347, CRyPTIC=208)
+R['benchmark_populations'] = dict(NARMS=len(pd.read_csv('./data/narms_strata_audit.csv')), CRyPTIC=208)   # bench_n.py: one population per stratum
 R['worked_examples'] = json.load(open(O + 'worked_examples.json', encoding='utf-8'))
 
 # --- panel extensions on all groups: virtual extensions (virtual_extensions.py), same categories as the real extensions
@@ -267,6 +268,15 @@ R['panel_mic_check'] = json.load(open(O + 'panel_mic_check.json', encoding='utf-
 
 # --- calculator page (S1 File) against Panel-MIC (page_check.py)
 R['calculator'] = json.load(open(O + 'page_check.json', encoding='utf-8'))
+
+# --- CRyPTIC isolates without a plate image and missing readings (cryptic_sensitivity.py), second reading of the top
+# wells (second_reading.py), the side of U (side_of_u.py, S5 Table), decision probabilities at a given share
+# (decision_probabilities.py, S6 Table) and the rule of two standard deviations (two_sd_rule.py, S1 Appendix)
+R['cryptic_sensitivity'] = json.load(open(O + 'cryptic_sensitivity.json', encoding='utf-8'))
+R['second_reading'] = json.load(open(O + 'second_reading.json', encoding='utf-8'))
+R['side_of_u'] = json.load(open(O + 'side_of_u.json', encoding='utf-8'))
+R['decision_probabilities'] = pd.read_csv(O + 'decision_probabilities.csv').to_dict(orient='records')
+R['two_sd_rule'] = json.load(open(O + 'two_sd_rule.json', encoding='utf-8'))
 
 json.dump(R, open(O + 'results.json', 'w', encoding='utf-8', newline='\n'), indent=1, default=lambda o: int(o) if isinstance(o, (np.integer,)) else float(o))
 print(json.dumps({k: R[k] for k in ('narms', 'spain', 'totals', 'min_n', 'narms_extensions', 'narms_contractions', 'robustness', 'unclear_calc_T170')}, indent=1, default=str))

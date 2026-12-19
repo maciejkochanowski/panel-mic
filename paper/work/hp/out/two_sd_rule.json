@@ -1,0 +1,237 @@
+{
+ "panel_mic_version": "3.1.1",
+ "coefficient_2sqrt_q1mq": {
+  "0.9": 0.6,
+  "0.95": 0.43588989435406755,
+  "0.99": 0.1989974874213241
+ },
+ "P90": {
+  "1000": {
+   "within_same": 842,
+   "within_of": 1000,
+   "within_max_stricter": 1,
+   "above_same": 609,
+   "above_of": 999,
+   "above_max_stricter": 1
+  },
+  "10000": {
+   "within_same": 3194,
+   "within_of": 10000,
+   "within_max_stricter": 2,
+   "above_same": 1525,
+   "above_of": 9999,
+   "above_max_stricter": 2
+  },
+  "minimum_n_within": {
+   "package": 36,
+   "rule": 36,
+   "four_p_over_q": 36.00000000000001,
+   "log_ratio": 35.01197228470401
+  }
+ },
+ "P95": {
+  "1000": {
+   "within_same": 852,
+   "within_of": 1000,
+   "within_max_stricter": 1,
+   "above_same": 709,
+   "above_of": 999,
+   "above_max_stricter": 1
+  },
+  "10000": {
+   "within_same": 4797,
+   "within_of": 10000,
+   "within_max_stricter": 1,
+   "above_same": 3339,
+   "above_of": 9999,
+   "above_max_stricter": 1
+  },
+  "minimum_n_within": {
+   "package": 72,
+   "rule": 76,
+   "four_p_over_q": 75.99999999999993,
+   "log_ratio": 71.91738214828459
+  }
+ },
+ "P99": {
+  "1000": {
+   "within_same": 903,
+   "within_of": 1000,
+   "within_max_stricter": 1,
+   "above_same": 802,
+   "above_of": 1000,
+   "above_max_stricter": 1
+  },
+  "10000": {
+   "within_same": 7406,
+   "within_of": 10000,
+   "within_max_stricter": 1,
+   "above_same": 6725,
+   "above_of": 10000,
+   "above_max_stricter": 1
+  },
+  "minimum_n_within": {
+   "package": 368,
+   "rule": 396,
+   "four_p_over_q": 395.99999999999966,
+   "log_ratio": 367.0404161497511
+  }
+ },
+ "design_effect": {
+  "P90_grid": {
+   "cells": 910000,
+   "within_same": 221996,
+   "within_of": 873897,
+   "within_max_stricter": 2,
+   "above_same": 16966,
+   "above_of": 907666,
+   "above_max_stricter": 5
+  },
+  "P90_random": {
+   "cells": 300000,
+   "within_same": 73018,
+   "within_of": 287941,
+   "within_max_stricter": 2,
+   "above_same": 5920,
+   "above_of": 299203,
+   "above_max_stricter": 5
+  },
+  "P95_grid": {
+   "cells": 910000,
+   "within_same": 195470,
+   "within_of": 833662,
+   "within_max_stricter": 2,
+   "above_same": 44289,
+   "above_of": 908171,
+   "above_max_stricter": 4
+  },
+  "P95_random": {
+   "cells": 300000,
+   "within_same": 64773,
+   "within_of": 275032,
+   "within_max_stricter": 2,
+   "above_same": 14949,
+   "above_of": 299367,
+   "above_max_stricter": 4
+  },
+  "P99_grid": {
+   "cells": 910000,
+   "within_same": 191369,
+   "within_of": 511777,
+   "within_max_stricter": 2,
+   "above_same": 130216,
+   "above_of": 908646,
+   "above_max_stricter": 5
+  },
+  "P99_random": {
+   "cells": 300000,
+   "within_same": 63725,
+   "within_of": 169680,
+   "within_max_stricter": 2,
+   "above_same": 43728,
+   "above_of": 299546,
+   "above_max_stricter": 5
+  },
+  "fidelity_checks": {
+   "pairs": 1500,
+   "comparisons": 9000,
+   "mismatches": 0
+  },
+  "examples_MIC90": [
+   {
+    "n": 100,
+    "D": 1.65,
+    "W_package": 2,
+    "W_rule": 2,
+    "B_package": 20,
+    "B_rule": 20
+   },
+   {
+    "n": 170,
+    "D": 1.65,
+    "W_package": 7,
+    "W_rule": 6,
+    "B_package": 29,
+    "B_rule": 30
+   },
+   {
+    "n": 400,
+    "D": 2.0,
+    "W_package": 23,
+    "W_rule": 23,
+    "B_package": 60,
+    "B_rule": 60
+   },
+   {
+    "n": 767,
+    "D": 3.0,
+    "W_package": 48,
+    "W_rule": 47,
+    "B_package": 110,
+    "B_rule": 111
+   }
+  ]
+ },
+ "groups": {
+  "NARMS_P90": {
+   "groups": 5731,
+   "same": 5709,
+   "within_to_unresolved": 7,
+   "above_to_unresolved": 15
+  },
+  "NARMS_P95": {
+   "groups": 5731,
+   "same": 5650,
+   "within_to_unresolved": 50,
+   "above_to_unresolved": 31
+  },
+  "NARMS_P99": {
+   "groups": 5731,
+   "same": 5619,
+   "within_to_unresolved": 57,
+   "above_to_unresolved": 55
+  },
+  "CRyPTIC_P90": {
+   "groups": 208,
+   "same": 208,
+   "within_to_unresolved": 0,
+   "above_to_unresolved": 0
+  },
+  "CRyPTIC_P95": {
+   "groups": 208,
+   "same": 206,
+   "within_to_unresolved": 0,
+   "above_to_unresolved": 2
+  },
+  "CRyPTIC_P99": {
+   "groups": 208,
+   "same": 204,
+   "within_to_unresolved": 2,
+   "above_to_unresolved": 2
+  },
+  "Spain_P90": {
+   "groups": 34,
+   "same": 34,
+   "within_to_unresolved": 0,
+   "above_to_unresolved": 0
+  },
+  "Spain_P95": {
+   "groups": 34,
+   "same": 34,
+   "within_to_unresolved": 0,
+   "above_to_unresolved": 0
+  },
+  "Spain_P99": {
+   "groups": 34,
+   "same": 34,
+   "within_to_unresolved": 0,
+   "above_to_unresolved": 0
+  }
+ },
+ "examples_MIC90": {
+  "36": 0,
+  "100": 4,
+  "400": 28,
+  "900": 72
+ }
+}

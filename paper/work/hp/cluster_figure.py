@@ -18,7 +18,7 @@ W from D and B from 1 + 1.2 (D - 1) (remedy R4b of cluster_remedy2.*), the only 
 file also records every text of the figure (texts).
 A: exact false "above" error against the number of clusters k, logit-normal clusters of 20, 100 or 500 isolates,
    rho = 0.031, MIC90, alpha = 0.025, with the alpha line.
-B: share of the 5,347 NARMS MIC90 groups whose larger error exceeds x times alpha (rho = 0.031, alpha = 0.025),
+B: share of the 5,731 NARMS MIC90 groups whose larger error exceeds x times alpha (rho = 0.031, alpha = 0.025),
    logit-normal (solid) and beta-binomial (dashed) clusters.
 C: exact false "within" error for the settings of A; W is the same under both rules, so one curve per cluster size.
 """

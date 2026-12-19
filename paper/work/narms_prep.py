@@ -5,6 +5,9 @@ sys.path.insert(0, './work')
 from rule import decision  # noqa: E402
 
 df = pd.read_csv('./data/narms_fda_long.csv.gz', dtype=str)
+# The FDA file spells plate CMV3AGPF as CVM3AGPF in 2013 and 2017 (enterococci); same plate, same tested ranges (S2 Appendix).
+print('readings with plate code CVM3AGPF, read as CMV3AGPF:', int((df.PLATE == 'CVM3AGPF').sum()))
+df['PLATE'] = df.PLATE.replace('CVM3AGPF', 'CMV3AGPF')
 reg = pd.read_csv('./data/narms_plate_registry.csv')
 reg['U'] = reg['U'].astype(float); reg['L'] = reg['L'].astype(float)
 steps = [('raw MIC measurements', len(df))]

@@ -1,0 +1,74 @@
+{
+ "excluded_isolates": 1221,
+ "excluded_by_plate": {
+  "UKMYC5": 755,
+  "UKMYC6": 466
+ },
+ "excluded_by_site": {
+  "site.06": 484,
+  "site.11": 350,
+  "site.04": 190,
+  "site.17": 70,
+  "site.10": 67,
+  "site.02": 27,
+  "site.14": 9,
+  "site.03": 7,
+  "site.08": 6,
+  "site.20": 6,
+  "site.05": 5
+ },
+ "excluded_mic_readings": 15839,
+ "included_isolates": 11066,
+ "platedesign_agrees_with_image": 11066,
+ "plan": {
+  "units": 208,
+  "readings": 141536,
+  "missing": 2322,
+  "possible": 143858,
+  "missing_pct": 1.614091673733821
+ },
+ "all": {
+  "isolates": 12287,
+  "units": 221,
+  "readings": 157375,
+  "missing": 2356
+ },
+ "new_units": {
+  "count": 13,
+  "sites": [
+   "site.17"
+  ],
+  "plates": {
+   "UKMYC6": 13
+  },
+  "max_n": 70
+ },
+ "P90": {
+  "changed_existing": 10,
+  "changes": {
+   "unresolved->within": 6,
+   "unresolved->above": 4
+  },
+  "missing_can_change_plan": 19,
+  "missing_can_change_all": 19
+ },
+ "P95": {
+  "changed_existing": 16,
+  "changes": {
+   "unresolved->above": 8,
+   "unresolved->within": 6,
+   "above->unresolved": 2
+  },
+  "missing_can_change_plan": 35,
+  "missing_can_change_all": 30
+ },
+ "P99": {
+  "changed_existing": 6,
+  "changes": {
+   "unresolved->above": 5,
+   "unresolved->within": 1
+  },
+  "missing_can_change_plan": 63,
+  "missing_can_change_all": 64
+ }
+}

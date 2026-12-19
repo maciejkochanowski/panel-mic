@@ -1,12 +1,14 @@
 """Check the calculator page (S1 File) against Panel-MIC.
 
-Cases: the counts of all 5,589 groups, every pair of A and M for n = 1 to 60 and 1,500 random groups with
+Cases: the counts of all 5,973 groups, every pair of A and M for n = 1 to 60 and 1,500 random groups with
 n from 61 to 5,000, at the three percentiles and both confidence levels. The page's own rule script is run in
 Node (check_page.js) on every case. (1) Its decision and type of unresolved result are compared with
 panel_mic.certify. (2) The numbers it suggests (fewest extra isolates, unclear readings that may read above U,
 readings that must read at or below the top of a wider panel, isolates needed at an unchanged share) are
 recomputed here from thresholds found with Panel-MIC's numerical functions, and those of 300 random cases are
-confirmed with certify. Writes out/page_check.json."""
+confirmed with certify. The isolates needed at an unchanged share are the fewest isolates from which every larger
+number gives the decision; they are checked up to HORIZON = 20,000 isolates and are given only up to 5,000 (none
+otherwise), as in Panel-MIC 3.1.1. Writes out/page_check.json."""
 import json
 import os
 import random
@@ -25,6 +27,7 @@ from panel_mic.numerics import binomial_cutoff, excess_tail_significant  # noqa:
 
 H = './work/hp/'
 NMAX = 5000
+HORIZON = 20000     # numbers of isolates up to which a decision at an unchanged share is checked
 PS, LEVELS = (0.9, 0.95, 0.99), (0.025, 0.05)
 
 
@@ -51,7 +54,7 @@ for (sp, yr, dr), g in Sp.groupby(['species', 'year', 'drug']):
 C = pd.read_csv(H + 'out/cryptic_audit.csv')
 C = C[(C.variant == 'primary') & (C.p == 0.9)]
 groups += [(int(n), int(a), int(m)) for n, a, m in zip(C.n, C.A, C.M)]
-assert len(groups) == 5589
+assert len(groups) == 5973          # 5,731 NARMS strata, 34 Spanish groups, 208 CRyPTIC units
 triples = set(groups)
 group_triples = len(triples)
 for n in range(1, 61):
@@ -85,10 +88,10 @@ W, B = {}, {}
 for p in PS:
     for al in LEVELS:
         eps = round(1 - p, 12)
-        w = np.full(NMAX + 1, -1, dtype=np.int64)
-        b = np.full(NMAX + 1, 0, dtype=np.int64)
+        w = np.full(HORIZON + 1, -1, dtype=np.int64)
+        b = np.full(HORIZON + 1, 0, dtype=np.int64)
         prev = 0
-        for n in range(1, NMAX + 1):
+        for n in range(1, HORIZON + 1):
             c = binomial_cutoff(n, eps, al)
             w[n] = -1 if c is None else c
             k = max(prev, w[n] + 1)
@@ -96,7 +99,7 @@ for p in PS:
                 k += 1
             b[n] = prev = k  # n + 1 when no count gives above
         W[(p, al)], B[(p, al)] = w, b
-K = np.arange(NMAX + 1, dtype=np.int64)
+K = np.arange(HORIZON + 1, dtype=np.int64)
 
 
 def expected(n, a, m, p, al):
@@ -105,7 +108,7 @@ def expected(n, a, m, p, al):
     reread = extra = wider = share_within = share_above = None
     n0 = int(np.argmax(w >= 0))
     if t == 'too few isolates':
-        hit = np.nonzero(w[n:] >= a + m)[0]
+        hit = np.nonzero(w[n:NMAX + 1] >= a + m)[0]
         extra = int(n + hit[0]) if hit.size else None
     elif t == 'readings above U':
         if m > 0 and a <= w[n]:
@@ -123,11 +126,13 @@ def expected(n, a, m, p, al):
             if ok is not None and ks.size:
                 bad = np.nonzero(~ok)[0]
                 first = (int(ks[bad[-1] + 1]) if bad[-1] + 1 < ks.size else None) if bad.size else int(ks[0])
+                first = first if first is not None and first <= NMAX else None
                 if (a + m) * L < n:
                     share_within = first
                 else:
                     share_above = first
     assert n0 == next(nn for nn in range(1, NMAX + 1) if w[nn] >= 0)
+    assert extra is None or extra <= NMAX
     return [d, t, reread, extra, wider, share_within, share_above]
 
 

@@ -1,8 +1,8 @@
 """The ordered step table of the rerun.
 
-Each step is one script of S2 File, run from the S2 folder exactly as the README writes it. The table records
+Each step is one script of the reproducibility package, run from the folder paper/ exactly as the README writes it. The table records
 what the script reads and writes (taken from the scripts themselves), which of its outputs have a stored
-reference, and what the step needs beyond the files of S2 File. The order follows the dependencies between the
+reference, and what the step needs beyond the files of the reproducibility package. The order follows the dependencies between the
 scripts, which is the order of the README with prelim.py placed after extensions_pool.py.
 
 Standard library only.
@@ -18,19 +18,20 @@ REGISTRY = 'data/narms_plate_registry.csv'
 SPAIN = 'data/spain_histograms.csv'
 AUDIT = 'data/narms_strata_audit.csv'
 EXT_STRATA = 'data/narms_extension_strata.csv'
-EXT_STRATA_PRE = 'data/narms_extension_strata_pre.csv'       # shipped input; no script of S2 File writes it
+EXT_STRATA_PRE = 'data/narms_extension_strata_pre.csv'
 BENCH = 'data/benchmark_by_n.csv'
+EFSA = 'data/efsa_2018_occres_clean.csv'
 CRYPTIC_TABLE = 'data/cryptic/CRyPTIC_reuse_table_20240917.csv'
 CRYPTIC_INDEX = 'data/cryptic/cryptic-index_20231027.json'
 RAW_CRYPTIC = [CRYPTIC_TABLE, CRYPTIC_INDEX]
 CRYPTIC_METHODS = 'data/cryptic/UKMYC_PHENOTYPES.csv.gz'     # third raw file: the reads of each reading method
-WHEEL = 'panel_mic-3.1.0-py3-none-any.whl'
-SDIST = 'panel_mic-3.1.0.tar.gz'
+WHEEL = 'panel_mic-3.1.1-py3-none-any.whl'
+SDIST = 'panel_mic-3.1.1.tar.gz'
 S1_FILE = SUPP + 'S1_File.html'
 SPAIN_TEXTS = ['data/spain_pdf/efsa_es2016.txt', 'data/spain_pdf/efsa_es2018.txt', 'data/spain_pdf/efsa_es2020.txt',
                'data/spain_pdf/es2022.txt', 'data/spain_pdf/es2024.txt']
 
-# The eight outputs of the clustered-sampling study that are not part of S2 File (each larger than 1 MB).
+# The eight outputs of the clustered-sampling study that are not part of the reproducibility package (each larger than 1 MB).
 EXCLUDED_CLUSTER = ['cluster_equal.csv', 'cluster_narms.csv.gz', 'cluster_pmfchecks.csv.gz',
                     'cluster_monotonicity.csv', 'cluster_remedy.csv.gz', 'cluster_offgrid.csv.gz',
                     'cluster_thresholds.csv.gz', 'cluster_remedy2.csv.gz']
@@ -46,6 +47,7 @@ NOT_RERUN = 'not rerun'
 S_RESULTS = 'Numbers of the manuscript (results.json)'
 S_CHECKS = 'Independent checks (README step 5)'
 S_CLUSTER = 'Clustered-sampling study (S4 Appendix)'
+S_S5 = 'S5 Appendix'
 
 
 def _kind(path):
@@ -121,6 +123,11 @@ def _figure(stem, preview=True):
 R1, R2, R3, R4, R5, R6 = ('README step %d' % i for i in range(1, 7))
 RC = 'README, clustered-sampling study'
 
+S5_APPLICATIONS = ['s5_results.json', 's5_narms_timeline.csv', 's5_narms_changes.csv', 's5_ecoff_groups.csv',
+                   's5_efsa_groups.csv', 's5_planning.csv']
+S5_BIOLOGY = ['s5_bio_results.json', 's5_bio_a_infantis.csv', 's5_bio_b_serovars.csv', 's5_bio_c_hosts.csv',
+              's5_bio_d_species.csv', 's5_bio_scan_sources.csv']
+
 MAIN = [
     Step('01', 'narms_prep', 'work/narms_prep.py', reads=[NARMS_RAW, REGISTRY], extra=[PARQUET],
          seconds=6, readme=R1,
@@ -130,6 +137,8 @@ MAIN = [
          seconds=59, readme=R1),
     Step('03', 'narms_transitions', 'work/narms_transitions.py', reads=[PARQUET, REGISTRY],
          writes=[Output(EXT_STRATA, [R1])], seconds=2, readme=R1),
+    Step('03a', 'narms_extension_pre', 'work/narms_extension_pre.py', reads=[EXT_STRATA, PARQUET],
+         writes=[Output(EXT_STRATA_PRE, [R1])], seconds=2, readme=R1),
     Step('04', 'bench_n', 'work/bench_n.py', reads=[PARQUET], writes=[Output(BENCH, [R1])], seconds=9, readme=R1),
     Step('05', 'cryptic_load', 'work/hp/cryptic_load.py', reads=RAW_CRYPTIC, needs=['raw'], seconds=1, readme=R2,
          note='Prints the structure of the CRyPTIC files; writes no file.'),
@@ -174,9 +183,9 @@ MAIN = [
          note='The longest step (about 30 minutes, one process).'),
     Step('19', 'build_page', 'work/hp/build_page.py', args=[S1_FILE], reads=[],
          writes=[Output(S1_FILE, ['S1 File'])], needs=['page_env'], seconds=65, readme=R3, env='page',
-         note='S1 File is not stored in S2 File; the page is compared with the SHA-256 of the submitted S1 File. '
+         note='S1 File is not stored in the reproducibility package; the page is compared with the SHA-256 of the submitted S1 File. '
               'It is built with Python 3.12.13 (requirements_page.txt, --page-python), as the page of the '
-              'Panel-MIC 3.1.0 release was: the page holds the error messages of the json module of the Python '
+              'Panel-MIC 3.1.1 release was: the page holds the error messages of the json module of the Python '
               'that builds it, and those of Python 3.13 differ.'),
     Step('20', 'page_check', 'work/hp/page_check.py', reads=[AUDIT, SPAIN, OUT + 'cryptic_audit.csv', S1_FILE],
          writes=[_o('page_check.json', [R3])], needs=['node'], seconds=66, readme=R3),
@@ -184,12 +193,32 @@ MAIN = [
          reads=[PARQUET, REGISTRY, AUDIT, SPAIN, OUT + 'worked_examples.json', SDIST, OUT + 'cryptic_audit.csv',
                 S1_FILE, OUT + 'design_effect_groups.csv'],
          writes=[_o('analyse_check.json', [R3])], needs=['node'], seconds=118, readme=R3),
+    Step('21a', 'cryptic_sensitivity', 'work/hp/cryptic_sensitivity.py',
+         reads=RAW_CRYPTIC + [CRYPTIC_METHODS, OUT + 'cryptic_audit.csv'],
+         writes=[_o('cryptic_sensitivity.csv', [R3]), _o('cryptic_sensitivity.json', [R3])],
+         needs=['raw', 'methods'], seconds=6, readme=R3,
+         note='The 1,221 CRyPTIC isolates without a plate image and the effect of missing readings; needs the third '
+              'raw CRyPTIC file, UKMYC_PHENOTYPES.csv.gz.'),
+    Step('21b', 'second_reading', 'work/hp/second_reading.py',
+         reads=RAW_CRYPTIC + [CRYPTIC_METHODS, OUT + 'cryptic_audit.csv'],
+         writes=[_o('second_reading.csv', [R3]), _o('second_reading.json', [R3])],
+         needs=['raw', 'methods'], seconds=3, readme=R3,
+         note='Worker against software reading of the top wells of the CRyPTIC plates; needs the third raw CRyPTIC '
+              'file, UKMYC_PHENOTYPES.csv.gz.'),
+    Step('21c', 'side_of_u', 'work/hp/side_of_u.py', reads=[AUDIT, SPAIN, OUT + 'cryptic_audit.csv'],
+         writes=[_o('side_of_u.csv', [R3]), _o('side_of_u.json', [R3])], seconds=9, readme=R3),
+    Step('21d', 'decision_probabilities', 'work/hp/decision_probabilities.py', reads=[],
+         writes=[_o('decision_probabilities.csv', [R3])], seconds=1, readme=R3),
+    Step('21e', 'two_sd_rule', 'work/hp/two_sd_rule.py', reads=[AUDIT, SPAIN, OUT + 'cryptic_audit.csv'],
+         writes=[_o('two_sd_rule.csv', [R3]), _o('two_sd_rule.json', [R3])], seconds=36, readme=R3),
     Step('22', 'results', 'work/hp/results.py',
          reads=[OUT + n for n in ('prelim.json', 'cryptic_results.json', 'extensions_pooled_mic90.csv',
                                   'narms_contractions.csv', 'cryptic_info.csv', 'cryptic_audit.csv',
                                   'design_effect.json', 'cryptic_prior.csv', 'worked_examples.json',
                                   'virtual_extensions.csv', 'robustness_bounds.json', 'ceiling_check.json',
-                                  'panel_mic_check.json', 'page_check.json')] + [AUDIT, SPAIN, EXT_STRATA],
+                                  'panel_mic_check.json', 'page_check.json', 'cryptic_sensitivity.json',
+                                  'second_reading.json', 'side_of_u.json', 'decision_probabilities.csv',
+                                  'two_sd_rule.json')] + [AUDIT, SPAIN, EXT_STRATA, PARQUET],
          writes=[_o('results.json', [S_RESULTS, R3])], seconds=6, readme='README, Results file, and step 3'),
     Step('23', 'fig_rule_schematic', 'work/hp/fig_rule_schematic.py', reads=[],
          writes=[_o('fig_rule_schematic_facts.json', ['Fig 1'])],
@@ -203,13 +232,24 @@ MAIN = [
          reads=[OUT + n for n in ('results.json', 'cryptic_audit.csv', 'extensions_pooled_mic90.csv',
                                   'narms_contractions.csv', 'cryptic_info.csv', 'ceiling_check.json',
                                   'virtual_extensions.csv', 'ceiling_check_strata.csv', 'design_effect.json',
-                                  'design_effect_groups.csv', 'robustness_bounds.json', 'critical_deff_groups.csv')]
+                                  'design_effect_groups.csv', 'robustness_bounds.json', 'critical_deff_groups.csv',
+                                  'second_reading.csv')]
          + [AUDIT, SPAIN, EXT_STRATA],
          writes=[Output(SUPP + 'S1_Table.xlsx', ['Table S1']), Output(SUPP + 'S2_Table.xlsx', ['Table S2']),
-                 Output(SUPP + 'S3_Table.xlsx', ['Table S3']), Output(SUPP + 'S4_Table.xlsx', ['Table S4'])],
+                 Output(SUPP + 'S3_Table.xlsx', ['Table S3']), Output(SUPP + 'S4_Table.xlsx', ['Table S4']),
+                 Output(SUPP + 'S5_Table.xlsx', ['Table S5']), Output(SUPP + 'S6_Table.xlsx', ['Table S6']),
+                 Output(SUPP + 'S7_Table.xlsx', ['Table S7'])],
          seconds=8, readme=R4,
          note='The workbooks store the time of writing, so their bytes change with every run; their content is '
-              'compared with the content of the submitted S1 to S4 Table.'),
+              'compared with the content of the submitted S1 to S7 Table.'),
+    Step('25a', 's5_applications', 'work/hp/s5_applications.py', reads=[NARMS_RAW, REGISTRY, SPAIN, EFSA],
+         writes=[_o(n, [S_S5, R4]) for n in S5_APPLICATIONS], readme=R4),
+    Step('25b', 's5_biology', 'work/hp/s5_biology.py', reads=[NARMS_RAW, REGISTRY, SPAIN],
+         writes=[_o(n, [S_S5, R4]) for n in S5_BIOLOGY], readme=R4),
+    Step('25c', 's5_figures', 'work/hp/s5_figures.py',
+         reads=[OUT + n for n in S5_APPLICATIONS[1:] + S5_BIOLOGY[1:5]],
+         saved=[FIG + n + '.png' for n in ('S5_FigA_biology', 'S5_FigB_timelines', 'S5_FigC_practice')], readme=R4,
+         note='Figures A to C of S5 Appendix; the values they draw are the compared tables of steps 25a and 25b.'),
     Step('26', 'narms_recount', 'work/hp/narms_recount.py', reads=[NARMS_RAW, REGISTRY, AUDIT], seconds=4, readme=R5,
          expects=[Expect('strata only in one of the two counts, strata with different n, A or M',
                          r'^strata only in one of the two: (\d+) \| strata with different n/A/M: (\d+)\s*$', ('0', '0'))]),
@@ -219,11 +259,11 @@ MAIN = [
          expects=[Expect('mismatches with the order-statistic interval', r'^mismatches (\d+)\s*$', ('0',))]),
     Step('29', 'spain_check', 'work/hp/spain_check.py', reads=[SPAIN] + SPAIN_TEXTS, needs=['spain'], readme=R5,
          expects=[Expect('mismatches with the Spanish reports', r'^mismatches: (\d+)\s*$', ('0',))],
-         note='Needs the text of the five Spanish reports in data/spain_pdf/, which is not part of S2 File.'),
-    Step('30', 'check_numbers', 'work/hp/check_numbers.py', reads=[OUT + 'results.json'], needs=['manuscript'],
-         seconds=1, readme=R5,
-         expects=[Expect('numbers of the manuscript without a source', r'^numbers checked: \d+; not traced: (\d+)\s*$', ('0',))],
-         note='Run only when the manuscript is given with --manuscript (needs pandoc).'),
+         note='Needs the text of the five Spanish reports in data/spain_pdf/, which is not part of the reproducibility package.'),
+    Step('29a', 's5_check', 'work/hp/s5_check.py',
+         reads=[OUT + n for n in S5_APPLICATIONS + S5_BIOLOGY[1:5]] + [EFSA, SPAIN, NARMS_RAW, REGISTRY], readme=R5,
+         expects=[Expect('failed checks of S5 Appendix', r'^failed checks: (\d+)\s*$', ('0',))],
+         note='Recomputes every decision and count of S5 Appendix with the separate implementation work/micstats.py.'),
     Step('31', 'cryptic_analysis3', 'work/hp/cryptic_analysis3.py',
          reads=RAW_CRYPTIC + [OUT + 'cryptic_prior.csv', OUT + 'recount.json', OUT + 'results.json',
                               'work/hp/ANALYSIS_PLAN_CRyPTIC.md'],
@@ -236,7 +276,21 @@ MAIN = [
          needs=['raw', 'methods'], seconds=5, readme=R6,
          note='Definitions of unclear readings compared for S3 Appendix; needs the third raw CRyPTIC file, '
               'UKMYC_PHENOTYPES.csv.gz.'),
+    Step('31b', 'cryptic_one_per_patient', 'work/hp/cryptic_one_per_patient.py',
+         reads=RAW_CRYPTIC + [OUT + 'cryptic_audit.csv'],
+         writes=[_o('cryptic_one_per_patient.json', [R6]), _o('cryptic_one_per_patient.csv', [R6])],
+         needs=['raw'], seconds=4, readme=R6,
+         note='One isolate per patient in every CRyPTIC group, and whether the choice of the isolate can change a '
+              'decision (S3 Appendix).'),
 ]
+
+# check_numbers reads outputs of steps 31a, 31b and 34, so it runs after the stored-output steps of the study
+CHECK_NUMBERS = Step('36a', 'check_numbers', 'work/hp/check_numbers.py',
+         reads=[OUT + 'results.json', OUT + 'cryptic_unclear_definitions.json', OUT + 'cryptic_one_per_patient.json',
+                OUT + 'cluster_figure_facts.json', 'data/narms_strata_audit.csv'], needs=['manuscript'],
+         seconds=1, readme=R5,
+         expects=[Expect('numbers of the manuscript without a source', r'^numbers checked: \d+; not traced: (\d+)\s*$', ('0',))],
+         note='Run only when the manuscript is given with --manuscript (needs pandoc).')
 
 PREFLIGHT = Step(
     '32', 'cluster_preflight', 'work/hp/cluster_exact.py', args=['--stages', 'preflight', '--wheel', './' + WHEEL],
@@ -261,7 +315,7 @@ _CLUSTER_STORED_READS = EXCLUDED_PATHS + [OUT + n for n in ('cluster_mc.csv', 'c
 
 def stored_steps(first_id=33, fresh=False):
     """Steps 3 to 6 of the clustered-sampling study (README): they read the eight outputs that are not part of
-    S2 File. fresh=False: on the stored files (checks on stored results). fresh=True: after a full rerun."""
+    the reproducibility package. fresh=False: on the stored files (checks on stored results). fresh=True: after a full rerun."""
     ids = [f'{first_id + i:02d}' for i in range(4)]
     ev_check = None if fresh else ON_STORED
     ev_made = None if fresh else FROM_STORED
@@ -280,14 +334,14 @@ def stored_steps(first_id=33, fresh=False):
              reads=_CLUSTER_STORED_READS, writes=[_o('cluster_gates.json', [S_CLUSTER])],
              needs=['cluster_env', 'assets'], env='cluster', readme=RC + ', step 5', evidence=ev_check,
              modes=('cluster',)),
-        Step(ids[3], 'cluster_report', 'work/hp/cluster_report.py', args=['--helios', '{helios}'],
+        Step(ids[3], 'cluster_report', 'work/hp/cluster_report.py', args=['--compute', '{compute}'],
              reads=[OUT + n for n in ('cluster_checks.json', 'cluster_summary.json', 'cluster_remedy.json',
                                       'cluster_equal.csv', 'cluster_mc.csv', 'cluster_narms.csv.gz',
                                       'cluster_check_r4b.json', 'cluster_gates.json', 'cluster_remedy2.json')],
              writes=[_o('cluster_report.md', [S_CLUSTER])], needs=['cluster_env', 'assets'], env='cluster',
              readme=RC + ', step 6', evidence=ev_made, modes=('cluster',),
-             note='The text given to --helios (job numbers, elapsed times and core-hours of the original cluster '
-                  'jobs) is copied from the stored cluster_report.md; it describes the original jobs, not this run.'),
+             note='The text given to --compute (computer, elapsed times and core-hours of the original run of the '
+                  'study) is copied from the stored cluster_report.md; it describes the original run, not this run.'),
     ]
 
 
@@ -306,8 +360,8 @@ FULL_EXACT = Step(
     writes=[_o(n, [S_CLUSTER]) for n in _FULL_INCLUDED] + [_o(n, [S_CLUSTER]) for n in EXCLUDED_CLUSTER],
     needs=['cluster_env'], env='cluster', readme=RC + ', step 2', modes=('full-cluster',),
     note='The whole study from zero: stages preflight, equal, narms, verify, mc, remedy, offgrid, summary and '
-         'remedy2. About 29 core-hours on the cluster used for the paper. It reads design_effect_groups.csv, '
-         'design_effect.json and critical_deff_groups.csv as stored in S2 File.')
+         'remedy2. About 36 core-hours on the computer used for the paper. It reads design_effect_groups.csv, '
+         'design_effect.json and critical_deff_groups.csv as stored in the reproducibility package.')
 
 CLUSTER_STAGES = ['preflight', 'equal', 'narms', 'verify', 'mc', 'remedy', 'offgrid', 'summary', 'remedy2']
 
@@ -325,7 +379,7 @@ STUDY_NOT_RERUN = Step(
 def table(mode):
     """Steps of a mode, in order."""
     if mode == 'standard':
-        return MAIN + [PREFLIGHT] + stored_steps(33) + [STUDY_NOT_RERUN]
+        return MAIN + [PREFLIGHT] + stored_steps(33) + [CHECK_NUMBERS, STUDY_NOT_RERUN]
     if mode == 'cluster-stored':
         return stored_steps(33)
     if mode == 'full-cluster':
@@ -335,7 +389,7 @@ def table(mode):
 
 def all_steps():
     """Every step of every mode (used for the manifest and for --list-steps)."""
-    return MAIN + [PREFLIGHT] + stored_steps(33) + [STUDY_NOT_RERUN, FULL_PREP, FULL_EXACT] + stored_steps(42, fresh=True)
+    return MAIN + [PREFLIGHT] + stored_steps(33) + [CHECK_NUMBERS, STUDY_NOT_RERUN, FULL_PREP, FULL_EXACT] + stored_steps(42, fresh=True)
 
 
 def producers(steps):

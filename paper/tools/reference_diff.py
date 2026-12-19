@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Author: Maciej Kochanowski. Licence: MIT.
-"""Classify every difference between the outputs of S2 File with Panel-MIC 3.0.0 and with Panel-MIC 3.1.0.
+"""Classify every difference between the outputs of the reproducibility package with Panel-MIC 3.0.0 and with Panel-MIC 3.1.0.
 
     python3 tools/reference_diff.py --old DIR300 --new DIR310 --old-ref REF300 --new-ref REF310 \
         --sources SRC --out OUTDIR [--report REPORT_JSON]
@@ -41,7 +41,7 @@ Floating-point values of data/narms_strata_audit.csv that agree within the relat
 expm1 this file is not rewritten byte for byte. They are not an E category and not unexpected.
 
 Writes OUTDIR/reference_diff_OLD_to_NEW.md and .json, OLD and NEW given with --old-label and --new-label (default
-3.0.0 and 3.1.0). Exit status: 0 nothing unexpected, 1 something unexpected, 2 wrong call. Standard library only; this tool belongs to the repository and is not part of S2 File.
+3.0.0 and 3.1.0). Exit status: 0 nothing unexpected, 1 something unexpected, 2 wrong call. Standard library only; this tool belongs to the repository and is not part of the reproducibility package.
 """
 import argparse
 import difflib
@@ -101,7 +101,7 @@ REPORT_LINES = [
      "of `cluster_thresholds.csv.gz` and 2,000 rows of `cluster_remedy2.csv.gz`, 0 mismatches); only the recorded "
      "wheel SHA-256 differs.",
      "These outputs were computed with the Panel-MIC 3.0.0 wheel before the R4b correction (SHA-256 above). With "
-     "Panel-MIC 3.1.0, the wheel of S2 File, the scripts give the same thresholds, because they take B from `_B_at` "
+     "Panel-MIC 3.1.0, the wheel of the reproducibility package, the scripts give the same thresholds, because they take B from `_B_at` "
      "at the D of each rule (`python3 work/hp/cluster_verify.py --stored-only work/hp/out/cluster_check_r4b.json`: "
      "2,000 stored thresholds of `cluster_thresholds.csv.gz` and 2,000 rows of `cluster_remedy2.csv.gz`, 0 "
      "mismatches); only the recorded Panel-MIC version and wheel SHA-256 differ."),
@@ -749,7 +749,7 @@ def write_reports(a, results, page, numbers, sources):
                                         + '\n', encoding='utf-8', newline='\n')
     L = []
     w = L.append
-    w(f'# Outputs of S2 File: {a.old_label} against {a.new_label}')
+    w(f'# Outputs of the reproducibility package: {a.old_label} against {a.new_label}')
     w('')
     w(f'Result: {unexpected} unexpected difference{"s" if unexpected != 1 else ""}; '
       + ('no number of the article changed.' if not any_number_changed else 'NUMBERS OF THE ARTICLE CHANGED.'))
@@ -801,7 +801,7 @@ def write_reports(a, results, page, numbers, sources):
     w('')
     for cat in (E2, E3):
         found = [(fr.path, p, o, n) for fr in results for c2, p, o, n in fr.items if c2 == cat]
-        w(f'{cat}: ' + (f'{len(found)} differences.' if found else 'none (no output of S2 File has such a value).'))
+        w(f'{cat}: ' + (f'{len(found)} differences.' if found else 'none (no output of the reproducibility package has such a value).'))
         for f, p, o, n in found[:50]:
             w(f'- `{f}` {p}: {short(o)} -> {short(n)}')
     w('')

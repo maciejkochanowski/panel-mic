@@ -4,9 +4,9 @@
 #
 #     python -m pip install --require-hashes --only-binary=:all: --no-deps --target DIR -r tools/requirements_uv.txt
 #
-# and then lets uv install the three Python interpreters (3.13.18, 3.13.15 and 3.12.13) and the three environments
-# from requirements_analysis.lock.txt, requirements_cluster.lock.txt and requirements_page.lock.txt. uv 0.13.13 is
-# the version with which the environments of the article were made.
+# and then lets uv install the Python interpreters (3.13.18 for the analysis and the clustered-sampling study, 3.12.13
+# for S1 File) and the three environments from requirements_analysis.lock.txt, requirements_cluster.lock.txt and
+# requirements_page.lock.txt. uv 0.13.13 is the version with which the environments of the article were made.
 #
 # The two digests are those of the files on PyPI for Linux x86-64 and for Windows x86-64:
 #   uv-0.13.13-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl   17,864,788 bytes

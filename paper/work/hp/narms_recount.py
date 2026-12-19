@@ -1,7 +1,7 @@
 """Independent recount of NARMS strata (n, A, M) from the raw long file, standard library only.
 
 Rules restated from the data-flow table (S1 Table), implemented without pandas and without the earlier code:
-plate present; drug codes CIP2/SUF dropped; (plate, drug) in the registry; taxon in the 7 eligible taxa;
+plate present (plate code CVM3AGPF read as CMV3AGPF); drug codes CIP2/SUF dropped; (plate, drug) in the registry; taxon in the 7 eligible taxa;
 source present; sign in {=, <=, >} with numeric MIC; isolate ID present; an ID must map to one
 (taxon, source, year, state); identical readings collapsed; ID-drug pairs with more than one distinct
 reading dropped. A = '>' at or above U, or a numeric value above U; M = '>' below U.
@@ -35,6 +35,8 @@ rows = []
 with gzip.open(RAW, 'rt', newline='', encoding='utf-8') as fh:
     for r in csv.DictReader(fh):
         plate, drug = r['PLATE'], r['drug']
+        if plate == 'CVM3AGPF':
+            plate = 'CMV3AGPF'
         if not plate or drug in ('CIP2', 'SUF') or (plate, drug) not in U:
             continue
         tx = taxon(r['GENUS_NAME'], r['SPECIES'])

@@ -1,0 +1,37 @@
+{
+ "isolates": 11066,
+ "patients": 10736,
+ "patients_with_several": 211,
+ "isolates_of_patients_with_several": 541,
+ "most_isolates_of_one_patient": 6,
+ "groups": 208,
+ "readings": 141536,
+ "readings_first_isolate": 137828,
+ "P90": {
+  "groups": 208,
+  "groups_with_a_patient_of_several_isolates": 52,
+  "changed_first_isolate": 0,
+  "changes_first_isolate": {},
+  "same_for_every_choice": 208,
+  "can_change_with_the_choice": 0
+ },
+ "P95": {
+  "groups": 208,
+  "groups_with_a_patient_of_several_isolates": 52,
+  "changed_first_isolate": 0,
+  "changes_first_isolate": {},
+  "same_for_every_choice": 208,
+  "can_change_with_the_choice": 0
+ },
+ "P99": {
+  "groups": 208,
+  "groups_with_a_patient_of_several_isolates": 52,
+  "changed_first_isolate": 4,
+  "changes_first_isolate": {
+   "unresolved->above": 1,
+   "within->unresolved": 3
+  },
+  "same_for_every_choice": 205,
+  "can_change_with_the_choice": 5
+ }
+}

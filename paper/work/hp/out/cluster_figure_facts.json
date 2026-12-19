@@ -11,11 +11,11 @@
    "k_max": 500,
    "old_max_pct": 2.4708902212290003,
    "old_k_above_alpha": [],
-   "new_max_pct": 2.0592052938396743
+   "new_max_pct": 2.0592052938396708
   },
   "100": {
    "k_max": 100,
-   "old_max_pct": 2.60652644472689,
+   "old_max_pct": 2.6065264447268905,
    "old_k_above_alpha": [
     3,
     5,
@@ -26,7 +26,7 @@
   },
   "500": {
    "k_max": 20,
-   "old_max_pct": 2.668653972533419,
+   "old_max_pct": 2.6686539725334195,
    "old_k_above_alpha": [
     1,
     2,
@@ -44,60 +44,60 @@
  },
  "B": {
   "D = 1 | model 2": {
-   "groups": 5347,
-   "above_alpha": 3865,
-   "above_alpha_pct": 72.2835234711053,
+   "groups": 5731,
+   "above_alpha": 4137,
+   "above_alpha_pct": 72.18635491188275,
    "max_ratio": 6.915594392084993
   },
   "D = 1 | model 1": {
-   "groups": 5347,
-   "above_alpha": 3832,
-   "above_alpha_pct": 71.66635496540115,
+   "groups": 5731,
+   "above_alpha": 4104,
+   "above_alpha_pct": 71.6105391729192,
    "max_ratio": 7.05565736470025
   },
   "W and B from D | model 2": {
-   "groups": 5347,
-   "above_alpha": 663,
-   "above_alpha_pct": 12.399476341873948,
+   "groups": 5731,
+   "above_alpha": 695,
+   "above_alpha_pct": 12.127028441807711,
    "max_ratio": 1.0650452970954283
   },
   "W and B from D | model 1": {
-   "groups": 5347,
+   "groups": 5731,
    "above_alpha": 0,
    "above_alpha_pct": 0.0,
    "max_ratio": 0.9847558252780771
   },
   "implemented: W from D, B from 1 + 1.2 (D \u2212 1) | model 2": {
-   "groups": 5347,
+   "groups": 5731,
    "above_alpha": 0,
    "above_alpha_pct": 0.0,
    "max_ratio": 0.9443286488394316
   },
   "implemented: W from D, B from 1 + 1.2 (D \u2212 1) | model 1": {
-   "groups": 5347,
+   "groups": 5731,
    "above_alpha": 0,
    "above_alpha_pct": 0.0,
-   "max_ratio": 0.9418834975372001
+   "max_ratio": 0.9418834975372
   }
  },
  "C": {
   "20": {
-   "max_pct": 2.303366352337933
+   "max_pct": 2.3033663523379153
   },
   "100": {
-   "max_pct": 2.074843703165548
+   "max_pct": 2.07484370316554
   },
   "500": {
-   "max_pct": 1.5571858015521518
+   "max_pct": 1.5571858015521522
   },
   "all_rows_D_true": {
-   "rows": 144744,
+   "rows": 153960,
    "above_alpha": 0,
    "max_ratio": 0.9986525173839637
   }
  },
  "implemented_all_rows": {
-  "rows": 404472,
+  "rows": 432120,
   "base_variants": [
    "est031",
    "true"
@@ -113,7 +113,7 @@
   "note": "every row of the implemented rule in cluster_remedy2.csv.gz: D from the true rho and, for the NARMS structures at rho = 0.033, D from 0.031 (est031)"
  },
  "implemented_rows_D_from_true_rho": {
-  "rows": 340308,
+  "rows": 363348,
   "base_variants": [
    "true"
   ],
@@ -129,14 +129,14 @@
  },
  "implemented_rows_plotted": {
   "A": 38,
-  "B": 10694,
+  "B": 11462,
   "C": 38,
   "note": "rows of the implemented rule drawn in each panel"
  },
  "D_alone_all_grid_rows": {
-  "rows": 144744,
-  "above_alpha": 4267,
-  "max_ratio": 1.2014854996865676
+  "rows": 153960,
+  "above_alpha": 4443,
+  "max_ratio": 1.2014854996865678
  },
  "texts": [
   "\u03b1",

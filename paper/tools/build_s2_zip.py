@@ -13,7 +13,7 @@ with the move to Panel-MIC 3.1.0 and with the definition of unclear readings of
 the CRyPTIC sensitivity analysis S2) are replaced at their position by the file of
 this folder; they keep their attributes and get the time NEW_ENTRY_TIME. The
 entries in REMOVED (the Panel-MIC 3.0.0 wheel and source archive) are left out.
-The files that are new in S2 File are appended after the old entries in sorted
+The files that are new in the reproducibility package are appended after the old entries in sorted
 order.
 
 Which files are new is decided by the rule in ARCHIVE_RULE below, not by a list
@@ -40,7 +40,7 @@ reproduce/expected_manifest.json, and an extraction that is compared file by
 file with this folder. The archive gets its final name only when every check
 has passed. NEW/S2_File.zip.sha256 is written next to it.
 
-This tool belongs to the repository and is not part of S2 File.
+This tool belongs to the repository and is not part of the reproducibility package.
 Standard library only. Exit status: 0 built and checked, 1 refused or a check
 failed, 2 wrong call.
 """
@@ -104,7 +104,7 @@ REMOVED = (
     'panel_mic-3.0.0.tar.gz',
 )
 
-# Files of this folder that are new in S2 File.
+# Files of this folder that are new in the reproducibility package.
 ARCHIVE_RULE = (
     'panel_mic-3.1.0-py3-none-any.whl',
     'panel_mic-3.1.0.tar.gz',

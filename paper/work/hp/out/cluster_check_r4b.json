@@ -1,30 +1,30 @@
 {
- "panel_mic": "3.1.0",
+ "panel_mic": "3.1.1",
  "cluster_thresholds.csv.gz": {
-  "sha256": "2d5fe03210f92d7157390c123ef75d71373dd7b8ce3455351d4c4ad4ac1a0474",
-  "rows": 580566,
+  "sha256": "b89444584ef429ff405876565db278003e1a09357f8f5437c06a79b4b8c69970",
+  "rows": 596028,
   "sampled": 2000,
   "W_mismatches": 0,
   "B_mismatches": 0
  },
  "cluster_remedy2.csv.gz": {
-  "sha256": "fd4c23e20a0a8246f892c8a5ab2f15dea94db413fb43b90210626b0806f73a8f",
-  "rows": 2831304,
+  "sha256": "687b9ee8fafc6c00d2010d15e4614dd0f1f65266ddbc7abba8c70e6f220c4575",
+  "rows": 3024840,
   "sampled": 2000,
   "W_mismatches": 0,
   "B_mismatches": 0
  },
  "V10": {
   "passed": true,
-  "panel_mic": "3.1.0",
+  "panel_mic": "3.1.1",
   "above_slope": 1.2,
-  "rows_family_b_slope": 404472,
+  "rows_family_b_slope": 432120,
   "sampled": 5000,
   "seed": 20261207,
   "B_mismatches": 0,
   "D_above_mismatches": 0,
-  "distinct_thresholds": 3814,
-  "D_max": 500.95000000000005,
+  "distinct_thresholds": 3907,
+  "D_max": 400.8,
   "n_max": 10000
  },
  "passed": true

@@ -414,7 +414,10 @@ def v10(path=None, rows=5000, seed=20261207):
     import panel_mic
     from panel_mic.wording import ABOVE_SLOPE, _B, above_design_effect
     path = path or cg.OUT / 'cluster_remedy2.csv.gz'
-    X = pd.read_csv(path, usecols=['family', 'parameter', 'n', 'p', 'alpha', 'D', 'D_for_B', 'B'])
+    # round_trip: the default float parser of pandas can return a stored value one unit in the last place off,
+    # depending on the pandas build, which made the exact comparison below fail on some machines
+    X = pd.read_csv(path, usecols=['family', 'parameter', 'n', 'p', 'alpha', 'D', 'D_for_B', 'B'],
+                    float_precision='round_trip')
     X = X[(X.family == 'b') & (X.parameter == ABOVE_SLOPE)]
     S = X.sample(n=min(rows, len(X)), random_state=seed)
     B2 = np.array([int(_B(int(n), float(p), float(a), float(d))) for n, p, a, d in zip(S.n, S.p, S.alpha, S.D)])
@@ -436,7 +439,7 @@ def stored_only(report):
     out = dict(panel_mic=panel_mic.__version__)
     for name, cols, dcol in (('cluster_thresholds.csv.gz', ['n', 'p', 'alpha', 'D', 'W', 'B'], 'D'),
                              ('cluster_remedy2.csv.gz', ['n', 'p', 'alpha', 'D', 'D_for_B', 'W', 'B'], 'D_for_B')):
-        T = pd.read_csv(cg.OUT / name, usecols=cols)
+        T = pd.read_csv(cg.OUT / name, usecols=cols, float_precision='round_trip')
         S = T.sample(n=min(2000, len(T)), random_state=20261207)
         W2 = [int(_W(int(n), float(p), float(a), float(d))) for n, p, a, d in zip(S.n, S.p, S.alpha, S.D)]
         B2 = [int(_B_at(int(n), float(p), float(a), float(d))) for n, p, a, d in zip(S.n, S.p, S.alpha, S[dcol])]

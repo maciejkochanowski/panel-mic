@@ -1,0 +1,168 @@
+taxon,drug,year,higher,lower
+C. coli,GEN,2018,Retail Ground Turkey,Retail Chickens
+E. coli,AMP,2002,Retail Chickens,Retail Ground Beef
+E. coli,AMP,2002,Retail Ground Turkey,Retail Ground Beef
+E. coli,AMP,2002,Retail Pork Chops,Retail Ground Beef
+E. coli,AMP,2003,Retail Chickens,Retail Ground Beef
+E. coli,AMP,2003,Retail Ground Turkey,Retail Ground Beef
+E. coli,AMP,2003,Retail Pork Chops,Retail Ground Beef
+E. coli,AMP,2004,Retail Chickens,Retail Ground Beef
+E. coli,AMP,2004,Retail Ground Turkey,Retail Ground Beef
+E. coli,AMP,2004,Retail Pork Chops,Retail Ground Beef
+E. coli,AMP,2005,Retail Chickens,Retail Ground Beef
+E. coli,AMP,2005,Retail Ground Turkey,Retail Ground Beef
+E. coli,AMP,2005,Retail Pork Chops,Retail Ground Beef
+E. coli,AMP,2009,Retail Chickens,Retail Ground Beef
+E. coli,AMP,2009,Retail Ground Turkey,Retail Ground Beef
+E. coli,AMP,2010,Retail Chickens,Retail Ground Beef
+E. coli,AMP,2010,Retail Ground Turkey,Retail Ground Beef
+E. coli,AMP,2010,Retail Pork Chops,Retail Ground Beef
+E. coli,AMP,2011,Retail Chickens,Retail Ground Beef
+E. coli,AMP,2011,Retail Ground Turkey,Retail Ground Beef
+E. coli,AMP,2012,Retail Chickens,Retail Ground Beef
+E. coli,AMP,2012,Retail Ground Turkey,Retail Ground Beef
+E. coli,AMP,2013,Retail Chickens,Retail Ground Beef
+E. coli,AMP,2013,Retail Ground Turkey,Retail Ground Beef
+E. coli,AMP,2014,Retail Chickens,Retail Ground Beef
+E. coli,AMP,2014,Retail Ground Turkey,Retail Ground Beef
+E. coli,AMP,2017,Retail Ground Turkey,Retail Ground Beef
+E. coli,AMP,2017,Retail Pork Chops,Retail Ground Beef
+E. coli,AMP,2019,Retail Ground Turkey,Retail Ground Beef
+E. coli,AMP,2019,Retail Pork Chops,Retail Ground Beef
+E. coli,CHL,2018,Retail Veal,Retail Chickens
+E. coli,CHL,2018,Retail Veal,Retail Ground Beef
+E. coli,CHL,2018,Retail Veal,Retail Ground Turkey
+E. coli,GEN,2002,Retail Chickens,Retail Ground Beef
+E. coli,GEN,2002,Retail Chickens,Retail Pork Chops
+E. coli,GEN,2002,Retail Ground Turkey,Retail Ground Beef
+E. coli,GEN,2002,Retail Ground Turkey,Retail Pork Chops
+E. coli,GEN,2003,Retail Chickens,Retail Ground Beef
+E. coli,GEN,2003,Retail Chickens,Retail Pork Chops
+E. coli,GEN,2003,Retail Ground Turkey,Retail Ground Beef
+E. coli,GEN,2003,Retail Ground Turkey,Retail Pork Chops
+E. coli,GEN,2004,Retail Chickens,Retail Ground Beef
+E. coli,GEN,2004,Retail Chickens,Retail Pork Chops
+E. coli,GEN,2004,Retail Ground Turkey,Retail Ground Beef
+E. coli,GEN,2004,Retail Ground Turkey,Retail Pork Chops
+E. coli,GEN,2005,Retail Chickens,Retail Ground Beef
+E. coli,GEN,2005,Retail Chickens,Retail Pork Chops
+E. coli,GEN,2005,Retail Ground Turkey,Retail Ground Beef
+E. coli,GEN,2005,Retail Ground Turkey,Retail Pork Chops
+E. coli,GEN,2006,Retail Chickens,Retail Ground Beef
+E. coli,GEN,2006,Retail Chickens,Retail Pork Chops
+E. coli,GEN,2006,Retail Ground Turkey,Retail Ground Beef
+E. coli,GEN,2006,Retail Ground Turkey,Retail Pork Chops
+E. coli,GEN,2007,Retail Chickens,Retail Ground Beef
+E. coli,GEN,2007,Retail Chickens,Retail Pork Chops
+E. coli,GEN,2007,Retail Ground Turkey,Retail Ground Beef
+E. coli,GEN,2007,Retail Ground Turkey,Retail Pork Chops
+E. coli,GEN,2008,Retail Chickens,Retail Ground Beef
+E. coli,GEN,2008,Retail Chickens,Retail Pork Chops
+E. coli,GEN,2008,Retail Ground Turkey,Retail Ground Beef
+E. coli,GEN,2008,Retail Ground Turkey,Retail Pork Chops
+E. coli,GEN,2009,Retail Chickens,Retail Ground Beef
+E. coli,GEN,2009,Retail Chickens,Retail Pork Chops
+E. coli,GEN,2009,Retail Ground Turkey,Retail Ground Beef
+E. coli,GEN,2009,Retail Ground Turkey,Retail Pork Chops
+E. coli,GEN,2010,Retail Chickens,Retail Ground Beef
+E. coli,GEN,2010,Retail Chickens,Retail Pork Chops
+E. coli,GEN,2010,Retail Ground Turkey,Retail Ground Beef
+E. coli,GEN,2010,Retail Ground Turkey,Retail Pork Chops
+E. coli,GEN,2011,Retail Chickens,Retail Ground Beef
+E. coli,GEN,2011,Retail Chickens,Retail Pork Chops
+E. coli,GEN,2011,Retail Ground Turkey,Retail Ground Beef
+E. coli,GEN,2011,Retail Ground Turkey,Retail Pork Chops
+E. coli,GEN,2012,Retail Chickens,Retail Ground Beef
+E. coli,GEN,2012,Retail Chickens,Retail Pork Chops
+E. coli,GEN,2012,Retail Ground Turkey,Retail Ground Beef
+E. coli,GEN,2012,Retail Ground Turkey,Retail Pork Chops
+E. coli,GEN,2013,Retail Chickens,Retail Ground Beef
+E. coli,GEN,2013,Retail Chickens,Retail Pork Chops
+E. coli,GEN,2013,Retail Ground Turkey,Retail Ground Beef
+E. coli,GEN,2013,Retail Ground Turkey,Retail Pork Chops
+E. coli,GEN,2014,Retail Chickens,Retail Ground Beef
+E. coli,GEN,2014,Retail Chickens,Retail Pork Chops
+E. coli,GEN,2014,Retail Ground Turkey,Retail Ground Beef
+E. coli,GEN,2014,Retail Ground Turkey,Retail Pork Chops
+E. coli,GEN,2016,Retail Chickens,Retail Ground Beef
+E. coli,GEN,2016,Retail Chickens,Retail Pork Chops
+E. coli,GEN,2016,Retail Ground Turkey,Retail Ground Beef
+E. coli,GEN,2016,Retail Ground Turkey,Retail Pork Chops
+E. coli,GEN,2017,Retail Chickens,Retail Ground Beef
+E. coli,GEN,2017,Retail Chickens,Retail Pork Chops
+E. coli,GEN,2017,Retail Ground Turkey,Retail Ground Beef
+E. coli,GEN,2017,Retail Ground Turkey,Retail Pork Chops
+E. coli,GEN,2018,Retail Chickens,Retail Ground Beef
+E. coli,GEN,2018,Retail Chickens,Retail Pork Chops
+E. coli,GEN,2018,Retail Ground Turkey,Retail Ground Beef
+E. coli,GEN,2018,Retail Ground Turkey,Retail Pork Chops
+E. coli,GEN,2019,Retail Chickens,Retail Ground Beef
+E. coli,GEN,2019,Retail Chickens,Retail Pork Chops
+E. coli,GEN,2019,Retail Ground Turkey,Retail Ground Beef
+E. coli,GEN,2019,Retail Ground Turkey,Retail Pork Chops
+E. faecalis,ERY,2002,Retail Chickens,Retail Ground Beef
+E. faecalis,ERY,2002,Retail Ground Turkey,Retail Ground Beef
+E. faecalis,ERY,2003,Retail Chickens,Retail Ground Beef
+E. faecalis,ERY,2003,Retail Ground Turkey,Retail Ground Beef
+E. faecalis,ERY,2004,Retail Chickens,Retail Ground Beef
+E. faecalis,ERY,2004,Retail Ground Turkey,Retail Ground Beef
+E. faecalis,ERY,2005,Retail Chickens,Retail Ground Beef
+E. faecalis,ERY,2005,Retail Chickens,Retail Pork Chops
+E. faecalis,ERY,2005,Retail Ground Turkey,Retail Ground Beef
+E. faecalis,ERY,2005,Retail Ground Turkey,Retail Pork Chops
+E. faecalis,ERY,2006,Retail Chickens,Retail Ground Beef
+E. faecalis,ERY,2006,Retail Ground Turkey,Retail Ground Beef
+E. faecalis,ERY,2007,Retail Chickens,Retail Ground Beef
+E. faecalis,ERY,2007,Retail Ground Turkey,Retail Ground Beef
+E. faecalis,ERY,2008,Retail Chickens,Retail Ground Beef
+E. faecalis,ERY,2008,Retail Ground Turkey,Retail Ground Beef
+E. faecalis,ERY,2009,Retail Chickens,Retail Ground Beef
+E. faecalis,ERY,2009,Retail Ground Turkey,Retail Ground Beef
+E. faecalis,ERY,2010,Retail Chickens,Retail Ground Beef
+E. faecalis,ERY,2010,Retail Chickens,Retail Pork Chops
+E. faecalis,ERY,2010,Retail Ground Turkey,Retail Ground Beef
+E. faecalis,ERY,2010,Retail Ground Turkey,Retail Pork Chops
+E. faecalis,ERY,2011,Retail Chickens,Retail Ground Beef
+E. faecalis,ERY,2011,Retail Chickens,Retail Pork Chops
+E. faecalis,ERY,2011,Retail Ground Turkey,Retail Ground Beef
+E. faecalis,ERY,2011,Retail Ground Turkey,Retail Pork Chops
+E. faecalis,ERY,2012,Retail Chickens,Retail Ground Beef
+E. faecalis,ERY,2012,Retail Chickens,Retail Pork Chops
+E. faecalis,ERY,2012,Retail Ground Turkey,Retail Ground Beef
+E. faecalis,ERY,2012,Retail Ground Turkey,Retail Pork Chops
+E. faecalis,ERY,2013,Retail Chickens,Retail Ground Beef
+E. faecalis,ERY,2013,Retail Ground Turkey,Retail Ground Beef
+E. faecalis,ERY,2017,Retail Chickens,Retail Ground Beef
+E. faecalis,ERY,2017,Retail Ground Turkey,Retail Ground Beef
+E. faecalis,ERY,2018,Retail Chickens,Retail Ground Beef
+E. faecalis,ERY,2018,Retail Ground Turkey,Retail Ground Beef
+E. faecalis,ERY,2019,Retail Chickens,Retail Ground Beef
+E. faecalis,ERY,2019,Retail Ground Turkey,Retail Ground Beef
+E. faecalis,ERY,2020,Retail Ground Turkey,Retail Ground Beef
+E. faecalis,GEN,2018,Retail Ground Turkey,Retail Ground Beef
+E. faecalis,GEN,2018,Retail Ground Turkey,Retail Pork Chops
+E. faecalis,GEN,2018,Retail Ground Turkey,Retail Veal
+E. faecalis,GEN,2019,Retail Ground Turkey,Retail Ground Beef
+E. faecalis,GEN,2019,Retail Ground Turkey,Retail Pork Chops
+E. faecium,AMP,2019,Retail Ground Turkey,Retail Chickens
+E. faecium,AMP,2019,Retail Ground Turkey,Retail Ground Beef
+E. faecium,AMP,2020,Retail Ground Turkey,Retail Ground Beef
+E. faecium,ERY,2005,Retail Chickens,Retail Ground Beef
+E. faecium,ERY,2005,Retail Ground Turkey,Retail Ground Beef
+E. faecium,ERY,2012,Retail Chickens,Retail Ground Beef
+E. faecium,ERY,2012,Retail Ground Turkey,Retail Ground Beef
+E. faecium,ERY,2019,Retail Ground Turkey,Retail Ground Beef
+Salmonella,CHL,2002,Retail Pork Chops,Retail Chickens
+Salmonella,CHL,2002,Retail Pork Chops,Retail Ground Turkey
+Salmonella,CHL,2003,Retail Ground Beef,Retail Chickens
+Salmonella,CHL,2003,Retail Ground Beef,Retail Ground Turkey
+Salmonella,CHL,2014,Retail Ground Beef,Retail Chickens
+Salmonella,CHL,2014,Retail Ground Beef,Retail Ground Turkey
+Salmonella,CHL,2019,Retail Chickens,Retail Ground Turkey
+Salmonella,GEN,2004,Retail Ground Turkey,Retail Chickens
+Salmonella,GEN,2005,Retail Ground Turkey,Retail Chickens
+Salmonella,GEN,2009,Retail Ground Turkey,Retail Chickens
+Salmonella,GEN,2011,Retail Ground Turkey,Retail Chickens
+Salmonella,GEN,2012,Retail Ground Turkey,Retail Chickens
+Salmonella,GEN,2013,Retail Ground Turkey,Retail Chickens
+Salmonella,GEN,2016,Retail Ground Turkey,Retail Chickens

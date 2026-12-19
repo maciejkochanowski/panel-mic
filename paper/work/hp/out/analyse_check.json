@@ -1,18 +1,18 @@
 {
- "panel_mic_version": "3.1.0",
+ "panel_mic_version": "3.1.1",
  "narms": {
   "0.025": {
-   "groups": 5347,
-   "decisions_compared": 16041,
+   "groups": 5731,
+   "decisions_compared": 17193,
    "differences": 0,
    "paper_column_differences": 0,
    "panels_extended_below_registry_L": 6,
-   "sample_and_interval_groups_compared": 4856,
+   "sample_and_interval_groups_compared": 5239,
    "sample_and_interval_differences": 0
   },
   "0.05": {
-   "groups": 5347,
-   "decisions_compared": 16041,
+   "groups": 5731,
+   "decisions_compared": 17193,
    "differences": 0
   }
  },
@@ -65,14 +65,14 @@
   }
  },
  "page_phrases": {
-  "count_triples": 43290,
-  "cases_compared": 259740,
+  "count_triples": 43383,
+  "cases_compared": 260298,
   "differences": 0,
   "thresholds_compared": 60000,
   "threshold_differences": 0
  },
  "design_effect": {
-  "narms_mic90_decisions": 10694,
+  "narms_mic90_decisions": 11462,
   "differences_from_robustness_analysis": 0,
   "page_design_effects": [
    1.2,

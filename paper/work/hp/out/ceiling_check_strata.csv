@@ -83,39 +83,39 @@ NARMS,extended,AZI,Salmonella,Retail Chickens|2014->2016,16.0,CMV3AGNF,CMV4AGNF,
 NARMS,extended,AZI,Salmonella,Retail Ground Beef|2014->2016,16.0,CMV3AGNF,CMV4AGNF,0,13,0,8
 NARMS,extended,AZI,Salmonella,Retail Ground Turkey|2014->2016,16.0,CMV3AGNF,CMV4AGNF,0,86,0,152
 NARMS,extended,AZI,Salmonella,Retail Pork Chops|2014->2016,16.0,CMV3AGNF,CMV4AGNF,0,20,0,18
-NARMS,extended,CHL,E. faecalis,Retail Chickens|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,204,2,53
-NARMS,extended,CHL,E. faecalis,Retail Ground Beef|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,277,2,270
-NARMS,extended,CHL,E. faecalis,Retail Ground Turkey|2012->2018,32.0,CMV3AGPF,CMV4AGP,1,384,0,114
-NARMS,extended,CHL,E. faecalis,Retail Pork Chops|2012->2018,32.0,CMV3AGPF,CMV4AGP,6,350,6,261
-NARMS,extended,CHL,E. faecium,Retail Chickens|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,235,0,47
-NARMS,extended,CHL,E. faecium,Retail Ground Beef|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,91,0,65
-NARMS,extended,CHL,E. faecium,Retail Ground Turkey|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,73,0,19
-NARMS,extended,CHL,E. faecium,Retail Pork Chops|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,52,0,57
-NARMS,extended,CHL,E. hirae,Retail Chickens|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,10,0,7
-NARMS,extended,CHL,E. hirae,Retail Ground Beef|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,57,0,32
-NARMS,extended,CHL,E. hirae,Retail Pork Chops|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,5,0,2
-NARMS,extended,CIP,E. faecalis,Retail Chickens|2012->2018,4.0,CMV3AGPF,CMV4AGP,0,204,0,53
-NARMS,extended,CIP,E. faecalis,Retail Ground Beef|2012->2018,4.0,CMV3AGPF,CMV4AGP,0,277,0,270
-NARMS,extended,CIP,E. faecalis,Retail Ground Turkey|2012->2018,4.0,CMV3AGPF,CMV4AGP,0,384,0,114
-NARMS,extended,CIP,E. faecalis,Retail Pork Chops|2012->2018,4.0,CMV3AGPF,CMV4AGP,0,350,0,261
-NARMS,extended,CIP,E. faecium,Retail Chickens|2012->2018,4.0,CMV3AGPF,CMV4AGP,11,235,3,47
-NARMS,extended,CIP,E. faecium,Retail Ground Beef|2012->2018,4.0,CMV3AGPF,CMV4AGP,0,91,2,65
-NARMS,extended,CIP,E. faecium,Retail Ground Turkey|2012->2018,4.0,CMV3AGPF,CMV4AGP,4,73,0,19
-NARMS,extended,CIP,E. faecium,Retail Pork Chops|2012->2018,4.0,CMV3AGPF,CMV4AGP,0,52,0,57
-NARMS,extended,CIP,E. hirae,Retail Chickens|2012->2018,4.0,CMV3AGPF,CMV4AGP,0,10,0,7
-NARMS,extended,CIP,E. hirae,Retail Ground Beef|2012->2018,4.0,CMV3AGPF,CMV4AGP,0,57,0,32
-NARMS,extended,CIP,E. hirae,Retail Pork Chops|2012->2018,4.0,CMV3AGPF,CMV4AGP,0,5,0,2
-NARMS,extended,NIT,E. faecalis,Retail Chickens|2012->2018,64.0,CMV3AGPF,CMV4AGP,0,204,0,53
-NARMS,extended,NIT,E. faecalis,Retail Ground Beef|2012->2018,64.0,CMV3AGPF,CMV4AGP,0,277,0,270
-NARMS,extended,NIT,E. faecalis,Retail Ground Turkey|2012->2018,64.0,CMV3AGPF,CMV4AGP,0,384,0,114
-NARMS,extended,NIT,E. faecalis,Retail Pork Chops|2012->2018,64.0,CMV3AGPF,CMV4AGP,1,350,0,261
-NARMS,extended,NIT,E. faecium,Retail Chickens|2012->2018,64.0,CMV3AGPF,CMV4AGP,86,235,0,47
-NARMS,extended,NIT,E. faecium,Retail Ground Beef|2012->2018,64.0,CMV3AGPF,CMV4AGP,20,91,0,65
-NARMS,extended,NIT,E. faecium,Retail Ground Turkey|2012->2018,64.0,CMV3AGPF,CMV4AGP,29,73,0,19
-NARMS,extended,NIT,E. faecium,Retail Pork Chops|2012->2018,64.0,CMV3AGPF,CMV4AGP,3,52,0,57
-NARMS,extended,NIT,E. hirae,Retail Chickens|2012->2018,64.0,CMV3AGPF,CMV4AGP,1,10,0,7
-NARMS,extended,NIT,E. hirae,Retail Ground Beef|2012->2018,64.0,CMV3AGPF,CMV4AGP,1,57,0,32
-NARMS,extended,NIT,E. hirae,Retail Pork Chops|2012->2018,64.0,CMV3AGPF,CMV4AGP,0,5,0,2
+NARMS,extended,CHL,E. faecalis,Retail Chickens|2017->2018,32.0,CMV3AGPF,CMV4AGP,4,198,2,53
+NARMS,extended,CHL,E. faecalis,Retail Ground Beef|2017->2018,32.0,CMV3AGPF,CMV4AGP,1,369,2,270
+NARMS,extended,CHL,E. faecalis,Retail Ground Turkey|2017->2018,32.0,CMV3AGPF,CMV4AGP,3,403,0,114
+NARMS,extended,CHL,E. faecalis,Retail Pork Chops|2017->2018,32.0,CMV3AGPF,CMV4AGP,20,366,6,261
+NARMS,extended,CHL,E. faecium,Retail Chickens|2017->2018,32.0,CMV3AGPF,CMV4AGP,0,111,0,47
+NARMS,extended,CHL,E. faecium,Retail Ground Beef|2017->2018,32.0,CMV3AGPF,CMV4AGP,0,64,0,65
+NARMS,extended,CHL,E. faecium,Retail Ground Turkey|2017->2018,32.0,CMV3AGPF,CMV4AGP,0,80,0,19
+NARMS,extended,CHL,E. faecium,Retail Pork Chops|2017->2018,32.0,CMV3AGPF,CMV4AGP,0,47,0,57
+NARMS,extended,CHL,E. hirae,Retail Chickens|2017->2018,32.0,CMV3AGPF,CMV4AGP,0,21,0,7
+NARMS,extended,CHL,E. hirae,Retail Ground Beef|2017->2018,32.0,CMV3AGPF,CMV4AGP,0,32,0,32
+NARMS,extended,CHL,E. hirae,Retail Pork Chops|2017->2018,32.0,CMV3AGPF,CMV4AGP,0,4,0,2
+NARMS,extended,CIP,E. faecalis,Retail Chickens|2017->2018,4.0,CMV3AGPF,CMV4AGP,0,198,0,53
+NARMS,extended,CIP,E. faecalis,Retail Ground Beef|2017->2018,4.0,CMV3AGPF,CMV4AGP,1,369,0,270
+NARMS,extended,CIP,E. faecalis,Retail Ground Turkey|2017->2018,4.0,CMV3AGPF,CMV4AGP,0,403,0,114
+NARMS,extended,CIP,E. faecalis,Retail Pork Chops|2017->2018,4.0,CMV3AGPF,CMV4AGP,1,366,0,261
+NARMS,extended,CIP,E. faecium,Retail Chickens|2017->2018,4.0,CMV3AGPF,CMV4AGP,11,111,3,47
+NARMS,extended,CIP,E. faecium,Retail Ground Beef|2017->2018,4.0,CMV3AGPF,CMV4AGP,2,64,2,65
+NARMS,extended,CIP,E. faecium,Retail Ground Turkey|2017->2018,4.0,CMV3AGPF,CMV4AGP,8,80,0,19
+NARMS,extended,CIP,E. faecium,Retail Pork Chops|2017->2018,4.0,CMV3AGPF,CMV4AGP,0,47,0,57
+NARMS,extended,CIP,E. hirae,Retail Chickens|2017->2018,4.0,CMV3AGPF,CMV4AGP,0,21,0,7
+NARMS,extended,CIP,E. hirae,Retail Ground Beef|2017->2018,4.0,CMV3AGPF,CMV4AGP,0,32,0,32
+NARMS,extended,CIP,E. hirae,Retail Pork Chops|2017->2018,4.0,CMV3AGPF,CMV4AGP,0,4,0,2
+NARMS,extended,NIT,E. faecalis,Retail Chickens|2017->2018,64.0,CMV3AGPF,CMV4AGP,3,198,0,53
+NARMS,extended,NIT,E. faecalis,Retail Ground Beef|2017->2018,64.0,CMV3AGPF,CMV4AGP,3,369,0,270
+NARMS,extended,NIT,E. faecalis,Retail Ground Turkey|2017->2018,64.0,CMV3AGPF,CMV4AGP,0,403,0,114
+NARMS,extended,NIT,E. faecalis,Retail Pork Chops|2017->2018,64.0,CMV3AGPF,CMV4AGP,0,366,0,261
+NARMS,extended,NIT,E. faecium,Retail Chickens|2017->2018,64.0,CMV3AGPF,CMV4AGP,40,111,0,47
+NARMS,extended,NIT,E. faecium,Retail Ground Beef|2017->2018,64.0,CMV3AGPF,CMV4AGP,19,64,0,65
+NARMS,extended,NIT,E. faecium,Retail Ground Turkey|2017->2018,64.0,CMV3AGPF,CMV4AGP,31,80,0,19
+NARMS,extended,NIT,E. faecium,Retail Pork Chops|2017->2018,64.0,CMV3AGPF,CMV4AGP,10,47,0,57
+NARMS,extended,NIT,E. hirae,Retail Chickens|2017->2018,64.0,CMV3AGPF,CMV4AGP,0,21,0,7
+NARMS,extended,NIT,E. hirae,Retail Ground Beef|2017->2018,64.0,CMV3AGPF,CMV4AGP,0,32,0,32
+NARMS,extended,NIT,E. hirae,Retail Pork Chops|2017->2018,64.0,CMV3AGPF,CMV4AGP,1,4,0,2
 NARMS,unchanged,AMC,E. coli,Retail Chickens|2014->2016,32.0,CMV3AGNF,CMV4AGNF,15,317,4,211
 NARMS,unchanged,AMP,E. coli,Retail Chickens|2014->2016,32.0,CMV3AGNF,CMV4AGNF,55,317,31,211
 NARMS,unchanged,AXO,E. coli,Retail Chickens|2014->2016,64.0,CMV3AGNF,CMV4AGNF,0,317,0,211
@@ -212,105 +212,105 @@ NARMS,unchanged,GEN,Salmonella,Retail Pork Chops|2014->2016,16.0,CMV3AGNF,CMV4AG
 NARMS,unchanged,NAL,Salmonella,Retail Pork Chops|2014->2016,32.0,CMV3AGNF,CMV4AGNF,1,20,1,18
 NARMS,unchanged,STR,Salmonella,Retail Pork Chops|2014->2016,64.0,CMV3AGNF,CMV4AGNF,7,20,2,18
 NARMS,unchanged,TET,Salmonella,Retail Pork Chops|2014->2016,32.0,CMV3AGNF,CMV4AGNF,11,20,6,18
-NARMS,unchanged,DAP,E. faecalis,Retail Chickens|2012->2018,16.0,CMV3AGPF,CMV4AGP,0,204,0,53
-NARMS,unchanged,ERY,E. faecalis,Retail Chickens|2012->2018,8.0,CMV3AGPF,CMV4AGP,70,204,14,53
-NARMS,unchanged,GEN,E. faecalis,Retail Chickens|2012->2018,1024.0,CMV3AGPF,CMV4AGP,52,204,4,53
-NARMS,unchanged,LZD,E. faecalis,Retail Chickens|2012->2018,8.0,CMV3AGPF,CMV4AGP,0,204,0,53
-NARMS,unchanged,QDA,E. faecalis,Retail Chickens|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,204,0,53
-NARMS,unchanged,STR,E. faecalis,Retail Chickens|2012->2018,2048.0,CMV3AGPF,CMV4AGP,33,204,2,53
-NARMS,unchanged,TET,E. faecalis,Retail Chickens|2012->2018,32.0,CMV3AGPF,CMV4AGP,106,204,27,53
-NARMS,unchanged,TGC,E. faecalis,Retail Chickens|2012->2018,0.5,CMV3AGPF,CMV4AGP,0,204,0,53
-NARMS,unchanged,VAN,E. faecalis,Retail Chickens|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,204,0,53
-NARMS,unchanged,DAP,E. faecalis,Retail Ground Beef|2012->2018,16.0,CMV3AGPF,CMV4AGP,0,277,0,270
-NARMS,unchanged,ERY,E. faecalis,Retail Ground Beef|2012->2018,8.0,CMV3AGPF,CMV4AGP,0,277,2,270
-NARMS,unchanged,GEN,E. faecalis,Retail Ground Beef|2012->2018,1024.0,CMV3AGPF,CMV4AGP,0,277,0,270
-NARMS,unchanged,LZD,E. faecalis,Retail Ground Beef|2012->2018,8.0,CMV3AGPF,CMV4AGP,0,277,0,270
-NARMS,unchanged,QDA,E. faecalis,Retail Ground Beef|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,277,0,270
-NARMS,unchanged,STR,E. faecalis,Retail Ground Beef|2012->2018,2048.0,CMV3AGPF,CMV4AGP,2,277,6,270
-NARMS,unchanged,TET,E. faecalis,Retail Ground Beef|2012->2018,32.0,CMV3AGPF,CMV4AGP,55,277,64,270
-NARMS,unchanged,TGC,E. faecalis,Retail Ground Beef|2012->2018,0.5,CMV3AGPF,CMV4AGP,0,277,0,270
-NARMS,unchanged,VAN,E. faecalis,Retail Ground Beef|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,277,0,270
-NARMS,unchanged,DAP,E. faecalis,Retail Ground Turkey|2012->2018,16.0,CMV3AGPF,CMV4AGP,0,384,0,114
-NARMS,unchanged,ERY,E. faecalis,Retail Ground Turkey|2012->2018,8.0,CMV3AGPF,CMV4AGP,142,384,34,114
-NARMS,unchanged,GEN,E. faecalis,Retail Ground Turkey|2012->2018,1024.0,CMV3AGPF,CMV4AGP,124,384,22,114
-NARMS,unchanged,LZD,E. faecalis,Retail Ground Turkey|2012->2018,8.0,CMV3AGPF,CMV4AGP,0,384,0,114
-NARMS,unchanged,QDA,E. faecalis,Retail Ground Turkey|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,384,0,114
-NARMS,unchanged,STR,E. faecalis,Retail Ground Turkey|2012->2018,2048.0,CMV3AGPF,CMV4AGP,77,384,11,114
-NARMS,unchanged,TET,E. faecalis,Retail Ground Turkey|2012->2018,32.0,CMV3AGPF,CMV4AGP,333,384,85,114
-NARMS,unchanged,TGC,E. faecalis,Retail Ground Turkey|2012->2018,0.5,CMV3AGPF,CMV4AGP,0,384,0,114
-NARMS,unchanged,VAN,E. faecalis,Retail Ground Turkey|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,384,0,114
-NARMS,unchanged,DAP,E. faecalis,Retail Pork Chops|2012->2018,16.0,CMV3AGPF,CMV4AGP,0,350,0,261
-NARMS,unchanged,ERY,E. faecalis,Retail Pork Chops|2012->2018,8.0,CMV3AGPF,CMV4AGP,17,350,17,261
-NARMS,unchanged,GEN,E. faecalis,Retail Pork Chops|2012->2018,1024.0,CMV3AGPF,CMV4AGP,3,350,1,261
-NARMS,unchanged,LZD,E. faecalis,Retail Pork Chops|2012->2018,8.0,CMV3AGPF,CMV4AGP,0,350,0,261
-NARMS,unchanged,QDA,E. faecalis,Retail Pork Chops|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,350,0,261
-NARMS,unchanged,STR,E. faecalis,Retail Pork Chops|2012->2018,2048.0,CMV3AGPF,CMV4AGP,10,350,14,261
-NARMS,unchanged,TET,E. faecalis,Retail Pork Chops|2012->2018,32.0,CMV3AGPF,CMV4AGP,272,350,182,261
-NARMS,unchanged,TGC,E. faecalis,Retail Pork Chops|2012->2018,0.5,CMV3AGPF,CMV4AGP,0,350,0,261
-NARMS,unchanged,VAN,E. faecalis,Retail Pork Chops|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,350,0,261
-NARMS,unchanged,DAP,E. faecium,Retail Chickens|2012->2018,16.0,CMV3AGPF,CMV4AGP,0,235,0,47
-NARMS,unchanged,ERY,E. faecium,Retail Chickens|2012->2018,8.0,CMV3AGPF,CMV4AGP,49,235,9,47
-NARMS,unchanged,GEN,E. faecium,Retail Chickens|2012->2018,1024.0,CMV3AGPF,CMV4AGP,13,235,0,47
-NARMS,unchanged,LZD,E. faecium,Retail Chickens|2012->2018,8.0,CMV3AGPF,CMV4AGP,0,235,0,47
-NARMS,unchanged,QDA,E. faecium,Retail Chickens|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,235,0,47
-NARMS,unchanged,STR,E. faecium,Retail Chickens|2012->2018,2048.0,CMV3AGPF,CMV4AGP,6,235,0,47
-NARMS,unchanged,TET,E. faecium,Retail Chickens|2012->2018,32.0,CMV3AGPF,CMV4AGP,128,235,19,47
-NARMS,unchanged,TGC,E. faecium,Retail Chickens|2012->2018,0.5,CMV3AGPF,CMV4AGP,0,235,0,47
-NARMS,unchanged,VAN,E. faecium,Retail Chickens|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,235,0,47
-NARMS,unchanged,DAP,E. faecium,Retail Ground Beef|2012->2018,16.0,CMV3AGPF,CMV4AGP,0,91,0,65
-NARMS,unchanged,ERY,E. faecium,Retail Ground Beef|2012->2018,8.0,CMV3AGPF,CMV4AGP,2,91,0,65
-NARMS,unchanged,GEN,E. faecium,Retail Ground Beef|2012->2018,1024.0,CMV3AGPF,CMV4AGP,0,91,0,65
-NARMS,unchanged,LZD,E. faecium,Retail Ground Beef|2012->2018,8.0,CMV3AGPF,CMV4AGP,0,91,0,65
-NARMS,unchanged,QDA,E. faecium,Retail Ground Beef|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,91,0,65
-NARMS,unchanged,STR,E. faecium,Retail Ground Beef|2012->2018,2048.0,CMV3AGPF,CMV4AGP,0,91,2,65
-NARMS,unchanged,TET,E. faecium,Retail Ground Beef|2012->2018,32.0,CMV3AGPF,CMV4AGP,21,91,12,65
-NARMS,unchanged,TGC,E. faecium,Retail Ground Beef|2012->2018,0.5,CMV3AGPF,CMV4AGP,0,91,0,65
-NARMS,unchanged,VAN,E. faecium,Retail Ground Beef|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,91,0,65
-NARMS,unchanged,DAP,E. faecium,Retail Ground Turkey|2012->2018,16.0,CMV3AGPF,CMV4AGP,0,73,0,19
-NARMS,unchanged,ERY,E. faecium,Retail Ground Turkey|2012->2018,8.0,CMV3AGPF,CMV4AGP,17,73,4,19
-NARMS,unchanged,GEN,E. faecium,Retail Ground Turkey|2012->2018,1024.0,CMV3AGPF,CMV4AGP,7,73,0,19
-NARMS,unchanged,LZD,E. faecium,Retail Ground Turkey|2012->2018,8.0,CMV3AGPF,CMV4AGP,0,73,0,19
-NARMS,unchanged,QDA,E. faecium,Retail Ground Turkey|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,73,0,19
-NARMS,unchanged,STR,E. faecium,Retail Ground Turkey|2012->2018,2048.0,CMV3AGPF,CMV4AGP,10,73,1,19
-NARMS,unchanged,TET,E. faecium,Retail Ground Turkey|2012->2018,32.0,CMV3AGPF,CMV4AGP,57,73,8,19
-NARMS,unchanged,TGC,E. faecium,Retail Ground Turkey|2012->2018,0.5,CMV3AGPF,CMV4AGP,0,73,0,19
-NARMS,unchanged,VAN,E. faecium,Retail Ground Turkey|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,73,0,19
-NARMS,unchanged,DAP,E. faecium,Retail Pork Chops|2012->2018,16.0,CMV3AGPF,CMV4AGP,0,52,0,57
-NARMS,unchanged,ERY,E. faecium,Retail Pork Chops|2012->2018,8.0,CMV3AGPF,CMV4AGP,1,52,2,57
-NARMS,unchanged,GEN,E. faecium,Retail Pork Chops|2012->2018,1024.0,CMV3AGPF,CMV4AGP,0,52,0,57
-NARMS,unchanged,LZD,E. faecium,Retail Pork Chops|2012->2018,8.0,CMV3AGPF,CMV4AGP,0,52,0,57
-NARMS,unchanged,QDA,E. faecium,Retail Pork Chops|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,52,0,57
-NARMS,unchanged,STR,E. faecium,Retail Pork Chops|2012->2018,2048.0,CMV3AGPF,CMV4AGP,0,52,0,57
-NARMS,unchanged,TET,E. faecium,Retail Pork Chops|2012->2018,32.0,CMV3AGPF,CMV4AGP,16,52,19,57
-NARMS,unchanged,TGC,E. faecium,Retail Pork Chops|2012->2018,0.5,CMV3AGPF,CMV4AGP,0,52,0,57
-NARMS,unchanged,VAN,E. faecium,Retail Pork Chops|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,52,0,57
-NARMS,unchanged,DAP,E. hirae,Retail Chickens|2012->2018,16.0,CMV3AGPF,CMV4AGP,0,10,0,7
-NARMS,unchanged,ERY,E. hirae,Retail Chickens|2012->2018,8.0,CMV3AGPF,CMV4AGP,1,10,0,7
-NARMS,unchanged,GEN,E. hirae,Retail Chickens|2012->2018,1024.0,CMV3AGPF,CMV4AGP,2,10,0,7
-NARMS,unchanged,LZD,E. hirae,Retail Chickens|2012->2018,8.0,CMV3AGPF,CMV4AGP,0,10,0,7
-NARMS,unchanged,QDA,E. hirae,Retail Chickens|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,10,0,7
-NARMS,unchanged,STR,E. hirae,Retail Chickens|2012->2018,2048.0,CMV3AGPF,CMV4AGP,0,10,0,7
-NARMS,unchanged,TET,E. hirae,Retail Chickens|2012->2018,32.0,CMV3AGPF,CMV4AGP,8,10,2,7
-NARMS,unchanged,TGC,E. hirae,Retail Chickens|2012->2018,0.5,CMV3AGPF,CMV4AGP,0,10,0,7
-NARMS,unchanged,VAN,E. hirae,Retail Chickens|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,10,0,7
-NARMS,unchanged,DAP,E. hirae,Retail Ground Beef|2012->2018,16.0,CMV3AGPF,CMV4AGP,0,57,0,32
-NARMS,unchanged,ERY,E. hirae,Retail Ground Beef|2012->2018,8.0,CMV3AGPF,CMV4AGP,8,57,3,32
-NARMS,unchanged,GEN,E. hirae,Retail Ground Beef|2012->2018,1024.0,CMV3AGPF,CMV4AGP,0,57,0,32
-NARMS,unchanged,LZD,E. hirae,Retail Ground Beef|2012->2018,8.0,CMV3AGPF,CMV4AGP,0,57,0,32
-NARMS,unchanged,QDA,E. hirae,Retail Ground Beef|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,57,0,32
-NARMS,unchanged,STR,E. hirae,Retail Ground Beef|2012->2018,2048.0,CMV3AGPF,CMV4AGP,0,57,0,32
-NARMS,unchanged,TET,E. hirae,Retail Ground Beef|2012->2018,32.0,CMV3AGPF,CMV4AGP,23,57,7,32
-NARMS,unchanged,TGC,E. hirae,Retail Ground Beef|2012->2018,0.5,CMV3AGPF,CMV4AGP,0,57,0,32
-NARMS,unchanged,VAN,E. hirae,Retail Ground Beef|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,57,0,32
-NARMS,unchanged,DAP,E. hirae,Retail Pork Chops|2012->2018,16.0,CMV3AGPF,CMV4AGP,0,5,0,2
-NARMS,unchanged,ERY,E. hirae,Retail Pork Chops|2012->2018,8.0,CMV3AGPF,CMV4AGP,1,5,0,2
-NARMS,unchanged,GEN,E. hirae,Retail Pork Chops|2012->2018,1024.0,CMV3AGPF,CMV4AGP,0,5,0,2
-NARMS,unchanged,LZD,E. hirae,Retail Pork Chops|2012->2018,8.0,CMV3AGPF,CMV4AGP,0,5,0,2
-NARMS,unchanged,QDA,E. hirae,Retail Pork Chops|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,5,0,2
-NARMS,unchanged,STR,E. hirae,Retail Pork Chops|2012->2018,2048.0,CMV3AGPF,CMV4AGP,0,5,0,2
-NARMS,unchanged,TET,E. hirae,Retail Pork Chops|2012->2018,32.0,CMV3AGPF,CMV4AGP,3,5,0,2
-NARMS,unchanged,TGC,E. hirae,Retail Pork Chops|2012->2018,0.5,CMV3AGPF,CMV4AGP,0,5,0,2
-NARMS,unchanged,VAN,E. hirae,Retail Pork Chops|2012->2018,32.0,CMV3AGPF,CMV4AGP,0,5,0,2
+NARMS,unchanged,DAP,E. faecalis,Retail Chickens|2017->2018,16.0,CMV3AGPF,CMV4AGP,0,198,0,53
+NARMS,unchanged,ERY,E. faecalis,Retail Chickens|2017->2018,8.0,CMV3AGPF,CMV4AGP,50,198,14,53
+NARMS,unchanged,GEN,E. faecalis,Retail Chickens|2017->2018,1024.0,CMV3AGPF,CMV4AGP,24,198,4,53
+NARMS,unchanged,LZD,E. faecalis,Retail Chickens|2017->2018,8.0,CMV3AGPF,CMV4AGP,0,198,0,53
+NARMS,unchanged,QDA,E. faecalis,Retail Chickens|2017->2018,32.0,CMV3AGPF,CMV4AGP,0,198,0,53
+NARMS,unchanged,STR,E. faecalis,Retail Chickens|2017->2018,2048.0,CMV3AGPF,CMV4AGP,14,198,2,53
+NARMS,unchanged,TET,E. faecalis,Retail Chickens|2017->2018,32.0,CMV3AGPF,CMV4AGP,110,198,27,53
+NARMS,unchanged,TGC,E. faecalis,Retail Chickens|2017->2018,0.5,CMV3AGPF,CMV4AGP,0,198,0,53
+NARMS,unchanged,VAN,E. faecalis,Retail Chickens|2017->2018,32.0,CMV3AGPF,CMV4AGP,0,198,0,53
+NARMS,unchanged,DAP,E. faecalis,Retail Ground Beef|2017->2018,16.0,CMV3AGPF,CMV4AGP,0,369,0,270
+NARMS,unchanged,ERY,E. faecalis,Retail Ground Beef|2017->2018,8.0,CMV3AGPF,CMV4AGP,11,369,2,270
+NARMS,unchanged,GEN,E. faecalis,Retail Ground Beef|2017->2018,1024.0,CMV3AGPF,CMV4AGP,0,369,0,270
+NARMS,unchanged,LZD,E. faecalis,Retail Ground Beef|2017->2018,8.0,CMV3AGPF,CMV4AGP,0,369,0,270
+NARMS,unchanged,QDA,E. faecalis,Retail Ground Beef|2017->2018,32.0,CMV3AGPF,CMV4AGP,0,369,0,270
+NARMS,unchanged,STR,E. faecalis,Retail Ground Beef|2017->2018,2048.0,CMV3AGPF,CMV4AGP,3,369,6,270
+NARMS,unchanged,TET,E. faecalis,Retail Ground Beef|2017->2018,32.0,CMV3AGPF,CMV4AGP,67,369,64,270
+NARMS,unchanged,TGC,E. faecalis,Retail Ground Beef|2017->2018,0.5,CMV3AGPF,CMV4AGP,0,369,0,270
+NARMS,unchanged,VAN,E. faecalis,Retail Ground Beef|2017->2018,32.0,CMV3AGPF,CMV4AGP,0,369,0,270
+NARMS,unchanged,DAP,E. faecalis,Retail Ground Turkey|2017->2018,16.0,CMV3AGPF,CMV4AGP,0,403,0,114
+NARMS,unchanged,ERY,E. faecalis,Retail Ground Turkey|2017->2018,8.0,CMV3AGPF,CMV4AGP,136,403,34,114
+NARMS,unchanged,GEN,E. faecalis,Retail Ground Turkey|2017->2018,1024.0,CMV3AGPF,CMV4AGP,124,403,22,114
+NARMS,unchanged,LZD,E. faecalis,Retail Ground Turkey|2017->2018,8.0,CMV3AGPF,CMV4AGP,0,403,0,114
+NARMS,unchanged,QDA,E. faecalis,Retail Ground Turkey|2017->2018,32.0,CMV3AGPF,CMV4AGP,1,403,0,114
+NARMS,unchanged,STR,E. faecalis,Retail Ground Turkey|2017->2018,2048.0,CMV3AGPF,CMV4AGP,56,403,11,114
+NARMS,unchanged,TET,E. faecalis,Retail Ground Turkey|2017->2018,32.0,CMV3AGPF,CMV4AGP,324,403,85,114
+NARMS,unchanged,TGC,E. faecalis,Retail Ground Turkey|2017->2018,0.5,CMV3AGPF,CMV4AGP,0,403,0,114
+NARMS,unchanged,VAN,E. faecalis,Retail Ground Turkey|2017->2018,32.0,CMV3AGPF,CMV4AGP,0,403,0,114
+NARMS,unchanged,DAP,E. faecalis,Retail Pork Chops|2017->2018,16.0,CMV3AGPF,CMV4AGP,0,366,0,261
+NARMS,unchanged,ERY,E. faecalis,Retail Pork Chops|2017->2018,8.0,CMV3AGPF,CMV4AGP,33,366,17,261
+NARMS,unchanged,GEN,E. faecalis,Retail Pork Chops|2017->2018,1024.0,CMV3AGPF,CMV4AGP,3,366,1,261
+NARMS,unchanged,LZD,E. faecalis,Retail Pork Chops|2017->2018,8.0,CMV3AGPF,CMV4AGP,0,366,0,261
+NARMS,unchanged,QDA,E. faecalis,Retail Pork Chops|2017->2018,32.0,CMV3AGPF,CMV4AGP,0,366,0,261
+NARMS,unchanged,STR,E. faecalis,Retail Pork Chops|2017->2018,2048.0,CMV3AGPF,CMV4AGP,21,366,14,261
+NARMS,unchanged,TET,E. faecalis,Retail Pork Chops|2017->2018,32.0,CMV3AGPF,CMV4AGP,256,366,182,261
+NARMS,unchanged,TGC,E. faecalis,Retail Pork Chops|2017->2018,0.5,CMV3AGPF,CMV4AGP,0,366,0,261
+NARMS,unchanged,VAN,E. faecalis,Retail Pork Chops|2017->2018,32.0,CMV3AGPF,CMV4AGP,0,366,0,261
+NARMS,unchanged,DAP,E. faecium,Retail Chickens|2017->2018,16.0,CMV3AGPF,CMV4AGP,0,111,0,47
+NARMS,unchanged,ERY,E. faecium,Retail Chickens|2017->2018,8.0,CMV3AGPF,CMV4AGP,22,111,9,47
+NARMS,unchanged,GEN,E. faecium,Retail Chickens|2017->2018,1024.0,CMV3AGPF,CMV4AGP,4,111,0,47
+NARMS,unchanged,LZD,E. faecium,Retail Chickens|2017->2018,8.0,CMV3AGPF,CMV4AGP,0,111,0,47
+NARMS,unchanged,QDA,E. faecium,Retail Chickens|2017->2018,32.0,CMV3AGPF,CMV4AGP,1,111,0,47
+NARMS,unchanged,STR,E. faecium,Retail Chickens|2017->2018,2048.0,CMV3AGPF,CMV4AGP,1,111,0,47
+NARMS,unchanged,TET,E. faecium,Retail Chickens|2017->2018,32.0,CMV3AGPF,CMV4AGP,45,111,19,47
+NARMS,unchanged,TGC,E. faecium,Retail Chickens|2017->2018,0.5,CMV3AGPF,CMV4AGP,0,111,0,47
+NARMS,unchanged,VAN,E. faecium,Retail Chickens|2017->2018,32.0,CMV3AGPF,CMV4AGP,0,111,0,47
+NARMS,unchanged,DAP,E. faecium,Retail Ground Beef|2017->2018,16.0,CMV3AGPF,CMV4AGP,0,64,0,65
+NARMS,unchanged,ERY,E. faecium,Retail Ground Beef|2017->2018,8.0,CMV3AGPF,CMV4AGP,1,63,0,65
+NARMS,unchanged,GEN,E. faecium,Retail Ground Beef|2017->2018,1024.0,CMV3AGPF,CMV4AGP,0,64,0,65
+NARMS,unchanged,LZD,E. faecium,Retail Ground Beef|2017->2018,8.0,CMV3AGPF,CMV4AGP,0,64,0,65
+NARMS,unchanged,QDA,E. faecium,Retail Ground Beef|2017->2018,32.0,CMV3AGPF,CMV4AGP,0,64,0,65
+NARMS,unchanged,STR,E. faecium,Retail Ground Beef|2017->2018,2048.0,CMV3AGPF,CMV4AGP,1,64,2,65
+NARMS,unchanged,TET,E. faecium,Retail Ground Beef|2017->2018,32.0,CMV3AGPF,CMV4AGP,14,64,12,65
+NARMS,unchanged,TGC,E. faecium,Retail Ground Beef|2017->2018,0.5,CMV3AGPF,CMV4AGP,0,64,0,65
+NARMS,unchanged,VAN,E. faecium,Retail Ground Beef|2017->2018,32.0,CMV3AGPF,CMV4AGP,0,64,0,65
+NARMS,unchanged,DAP,E. faecium,Retail Ground Turkey|2017->2018,16.0,CMV3AGPF,CMV4AGP,0,80,0,19
+NARMS,unchanged,ERY,E. faecium,Retail Ground Turkey|2017->2018,8.0,CMV3AGPF,CMV4AGP,16,80,4,19
+NARMS,unchanged,GEN,E. faecium,Retail Ground Turkey|2017->2018,1024.0,CMV3AGPF,CMV4AGP,5,80,0,19
+NARMS,unchanged,LZD,E. faecium,Retail Ground Turkey|2017->2018,8.0,CMV3AGPF,CMV4AGP,0,80,0,19
+NARMS,unchanged,QDA,E. faecium,Retail Ground Turkey|2017->2018,32.0,CMV3AGPF,CMV4AGP,0,80,0,19
+NARMS,unchanged,STR,E. faecium,Retail Ground Turkey|2017->2018,2048.0,CMV3AGPF,CMV4AGP,2,80,1,19
+NARMS,unchanged,TET,E. faecium,Retail Ground Turkey|2017->2018,32.0,CMV3AGPF,CMV4AGP,53,80,8,19
+NARMS,unchanged,TGC,E. faecium,Retail Ground Turkey|2017->2018,0.5,CMV3AGPF,CMV4AGP,0,80,0,19
+NARMS,unchanged,VAN,E. faecium,Retail Ground Turkey|2017->2018,32.0,CMV3AGPF,CMV4AGP,0,80,0,19
+NARMS,unchanged,DAP,E. faecium,Retail Pork Chops|2017->2018,16.0,CMV3AGPF,CMV4AGP,0,47,0,57
+NARMS,unchanged,ERY,E. faecium,Retail Pork Chops|2017->2018,8.0,CMV3AGPF,CMV4AGP,3,47,2,57
+NARMS,unchanged,GEN,E. faecium,Retail Pork Chops|2017->2018,1024.0,CMV3AGPF,CMV4AGP,0,47,0,57
+NARMS,unchanged,LZD,E. faecium,Retail Pork Chops|2017->2018,8.0,CMV3AGPF,CMV4AGP,0,47,0,57
+NARMS,unchanged,QDA,E. faecium,Retail Pork Chops|2017->2018,32.0,CMV3AGPF,CMV4AGP,0,47,0,57
+NARMS,unchanged,STR,E. faecium,Retail Pork Chops|2017->2018,2048.0,CMV3AGPF,CMV4AGP,0,47,0,57
+NARMS,unchanged,TET,E. faecium,Retail Pork Chops|2017->2018,32.0,CMV3AGPF,CMV4AGP,13,47,19,57
+NARMS,unchanged,TGC,E. faecium,Retail Pork Chops|2017->2018,0.5,CMV3AGPF,CMV4AGP,0,47,0,57
+NARMS,unchanged,VAN,E. faecium,Retail Pork Chops|2017->2018,32.0,CMV3AGPF,CMV4AGP,0,47,0,57
+NARMS,unchanged,DAP,E. hirae,Retail Chickens|2017->2018,16.0,CMV3AGPF,CMV4AGP,0,21,0,7
+NARMS,unchanged,ERY,E. hirae,Retail Chickens|2017->2018,8.0,CMV3AGPF,CMV4AGP,7,21,0,7
+NARMS,unchanged,GEN,E. hirae,Retail Chickens|2017->2018,1024.0,CMV3AGPF,CMV4AGP,0,21,0,7
+NARMS,unchanged,LZD,E. hirae,Retail Chickens|2017->2018,8.0,CMV3AGPF,CMV4AGP,0,21,0,7
+NARMS,unchanged,QDA,E. hirae,Retail Chickens|2017->2018,32.0,CMV3AGPF,CMV4AGP,0,21,0,7
+NARMS,unchanged,STR,E. hirae,Retail Chickens|2017->2018,2048.0,CMV3AGPF,CMV4AGP,0,21,0,7
+NARMS,unchanged,TET,E. hirae,Retail Chickens|2017->2018,32.0,CMV3AGPF,CMV4AGP,6,21,2,7
+NARMS,unchanged,TGC,E. hirae,Retail Chickens|2017->2018,0.5,CMV3AGPF,CMV4AGP,0,21,0,7
+NARMS,unchanged,VAN,E. hirae,Retail Chickens|2017->2018,32.0,CMV3AGPF,CMV4AGP,0,21,0,7
+NARMS,unchanged,DAP,E. hirae,Retail Ground Beef|2017->2018,16.0,CMV3AGPF,CMV4AGP,0,32,0,32
+NARMS,unchanged,ERY,E. hirae,Retail Ground Beef|2017->2018,8.0,CMV3AGPF,CMV4AGP,10,32,3,32
+NARMS,unchanged,GEN,E. hirae,Retail Ground Beef|2017->2018,1024.0,CMV3AGPF,CMV4AGP,0,32,0,32
+NARMS,unchanged,LZD,E. hirae,Retail Ground Beef|2017->2018,8.0,CMV3AGPF,CMV4AGP,0,32,0,32
+NARMS,unchanged,QDA,E. hirae,Retail Ground Beef|2017->2018,32.0,CMV3AGPF,CMV4AGP,0,32,0,32
+NARMS,unchanged,STR,E. hirae,Retail Ground Beef|2017->2018,2048.0,CMV3AGPF,CMV4AGP,0,32,0,32
+NARMS,unchanged,TET,E. hirae,Retail Ground Beef|2017->2018,32.0,CMV3AGPF,CMV4AGP,15,32,7,32
+NARMS,unchanged,TGC,E. hirae,Retail Ground Beef|2017->2018,0.5,CMV3AGPF,CMV4AGP,0,32,0,32
+NARMS,unchanged,VAN,E. hirae,Retail Ground Beef|2017->2018,32.0,CMV3AGPF,CMV4AGP,0,32,0,32
+NARMS,unchanged,DAP,E. hirae,Retail Pork Chops|2017->2018,16.0,CMV3AGPF,CMV4AGP,0,4,0,2
+NARMS,unchanged,ERY,E. hirae,Retail Pork Chops|2017->2018,8.0,CMV3AGPF,CMV4AGP,0,4,0,2
+NARMS,unchanged,GEN,E. hirae,Retail Pork Chops|2017->2018,1024.0,CMV3AGPF,CMV4AGP,0,4,0,2
+NARMS,unchanged,LZD,E. hirae,Retail Pork Chops|2017->2018,8.0,CMV3AGPF,CMV4AGP,0,4,0,2
+NARMS,unchanged,QDA,E. hirae,Retail Pork Chops|2017->2018,32.0,CMV3AGPF,CMV4AGP,0,4,0,2
+NARMS,unchanged,STR,E. hirae,Retail Pork Chops|2017->2018,2048.0,CMV3AGPF,CMV4AGP,1,4,0,2
+NARMS,unchanged,TET,E. hirae,Retail Pork Chops|2017->2018,32.0,CMV3AGPF,CMV4AGP,4,4,0,2
+NARMS,unchanged,TGC,E. hirae,Retail Pork Chops|2017->2018,0.5,CMV3AGPF,CMV4AGP,0,4,0,2
+NARMS,unchanged,VAN,E. hirae,Retail Pork Chops|2017->2018,32.0,CMV3AGPF,CMV4AGP,0,4,0,2
 NARMS,unchanged,AMC,E. coli,Retail Chickens|2003->2004,32.0,CMV7CNCD,CMV1AGNF,37,396,11,399
 NARMS,unchanged,AMP,E. coli,Retail Chickens|2003->2004,32.0,CMV7CNCD,CMV1AGNF,98,396,66,399
 NARMS,unchanged,AXO,E. coli,Retail Chickens|2003->2004,64.0,CMV7CNCD,CMV1AGNF,0,396,0,399

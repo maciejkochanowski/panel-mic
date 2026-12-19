@@ -2,11 +2,11 @@
 
 Reads work/hp/out/cluster_checks.json, cluster_summary.json, cluster_remedy.json, cluster_remedy2.json,
 cluster_equal.csv, cluster_narms.csv.gz, cluster_mc.csv and, if present, cluster_check_r4b.json (the stored thresholds
-and V10 rechecked with the Panel-MIC wheel of S2 File: cluster_verify.py --stored-only) and cluster_gates.json (the gates
+and V10 rechecked with the Panel-MIC wheel of the reproducibility package: cluster_verify.py --stored-only) and cluster_gates.json (the gates
 asserted on the stored outputs: cluster_gates.py), and writes work/hp/out/cluster_report.md.
-Run from the folder that contains work/ (the Helios jobs, elapsed times and core-hours are passed as text):
+Run from the folder that contains work/ (the computer, elapsed times and core-hours of the run are passed as text):
 
-    python3 work/hp/cluster_report.py --helios "job 12345678, 7 min, 22.7 core-hours"
+    python3 work/hp/cluster_report.py --compute "Helios job 12345678, 7 min, 22.7 core-hours"
 """
 import argparse
 import json
@@ -32,7 +32,7 @@ def f(x, d=3):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--helios', default='n/a', help='job ids, elapsed times and core-hours, as text')
+    ap.add_argument('--compute', default='n/a', help='computer, elapsed times and core-hours of the run, as text')
     a = ap.parse_args()
     C = json.load(open(O + 'cluster_checks.json', encoding='utf-8'))
     S = json.load(open(O + 'cluster_summary.json', encoding='utf-8'))
@@ -41,6 +41,7 @@ def main():
     M = pd.read_csv(O + 'cluster_mc.csv')
     N = pd.read_csv(O + 'cluster_narms.csv.gz')
     pv = C['provenance']
+    ng = int(N.gid.nunique())
     # outputs of the steps that precede the report (cluster_verify.py --stored-only, cluster_gates.py): required
     R4B = json.load(open(O + 'cluster_check_r4b.json', encoding='utf-8'))
     GT = json.load(open(O + 'cluster_gates.json', encoding='utf-8'))
@@ -55,7 +56,7 @@ def main():
       'which was `_B` before the correction). Cluster models: '
       'beta-binomial (model 1) and logit-normal (model 2), both with intracluster correlation rho. Structures: equal '
       f'clusters on a k x m grid ({S["equal_rows"]:,} rows: 152 (k, m) pairs, 9 rho, 3 p, 2 alpha, 4 variants, 2 models) and '
-      f'the real state structure of the 5,347 NARMS MIC90 groups ({S["narms_rows"]:,} rows at rho = 0.031 and 0.033). '
+      f'the real state structure of the {ng:,} NARMS MIC90 groups ({S["narms_rows"]:,} rows at rho = 0.031 and 0.033). '
       'Variants: D = true design effect 1 + (m_tilde - 1) rho (`true`), D = 1 (`one`), D = 1.65 (`fixed165`), '
       'D from rho/2 (`half`) and, for NARMS at rho = 0.033, D from the estimate 0.031 (`est031`). Every pmf is exact '
       '(direct convolution of cluster pmfs, no Monte Carlo); the Monte Carlo runs are only spot checks.')
@@ -248,7 +249,7 @@ def main():
         w('Alpha = 0.05 needs no remedy: with D = true no row of any set exceeds alpha.')
     pe = R2['paper_effects']
     w('')
-    w('MIC90 decisions of the 5,347 NARMS groups (alpha = 0.025) at the exact rho of design_effect.json, as within lost / '
+    w(f'MIC90 decisions of the {ng:,} NARMS groups (alpha = 0.025) at the exact rho of design_effect.json, as within lost / '
       'above lost:')
     w('')
     labs = [k for k in pe['narms_mic90']['estimate'] if k != 'D = true']
@@ -330,14 +331,14 @@ def main():
     w('')
     w(f'Panel-MIC {pv["panel_mic"]} from `{pv["wheel"]}` (SHA-256 `{pv["wheel_sha256"]}`); Python {pv["python"]}, NumPy {pv["numpy"]}, '
       f'SciPy {pv["scipy"]}, pandas {pv["pandas"]}, mpmath {pv["mpmath"]}; {pv["platform"]}.')
-    w(f'Helios: {a.helios}.')
+    w(f'Compute: {a.compute}.')
     w('')
     w('Run order, from the folder that holds `work/` and `data/`:')
     w('')
     w('1. `python3 work/narms_prep.py` (builds `data/narms_clean.parquet`, from which the cluster structures of the NARMS '
       'groups are rebuilt). The study also reads `work/hp/out/design_effect_groups.csv`, `design_effect.json` and '
-      '`critical_deff_groups.csv` (written by step 3 of the full pipeline of S2 File).')
-    w('2. `python3 work/hp/cluster_exact.py --scale full --workers 192 --wheel ./panel_mic-3.1.0-py3-none-any.whl`: the stages '
+      '`critical_deff_groups.csv` (written by step 3 of the full pipeline of the reproducibility package).')
+    w('2. `python3 work/hp/cluster_exact.py --scale full --workers 192 --wheel ./panel_mic-3.1.1-py3-none-any.whl`: the stages '
       'preflight, equal, narms, verify, mc, remedy, offgrid, summary and remedy2, in this order (`--stages` runs a selection). '
       'The preflight compares 20 scenarios with `work/hp/out/cluster_selftest_ref.csv` (written by a run with `--scale pilot`). '
       'Intermediate distributions are written to `./cluster_store/`.')
@@ -345,21 +346,27 @@ def main():
       'each threshold file recomputed with Panel-MIC, and V10).')
     w('4. `python3 work/hp/cluster_figure.py` (S1 Fig: `work/hp/fig/ClusterError.png` and `ClusterError.tif`, and '
       '`work/hp/out/cluster_figure_facts.json`).')
-    w('5. `python3 work/hp/cluster_report.py --helios "<jobs, elapsed times and core-hours>"` (`work/hp/out/cluster_report.md`).')
+    w('5. `python3 work/hp/cluster_gates.py --workers 8` (gates G1 to G9 on the stored outputs, `work/hp/out/cluster_gates.json`).')
+    w('6. `python3 work/hp/cluster_report.py --compute "<computer, elapsed times and core-hours>"` (`work/hp/out/cluster_report.md`).')
     w('')
-    w('Steps 3 to 5 read outputs of step 2, so they run after step 2. Laptop runner for the Helios jobs: '
-      '`helios/cluster/run_cluster_helios.ps1`.' + (
-          f' The gates of the study were also asserted on the stored outputs, row by row (`python3 work/hp/cluster_gates.py`, '
-          f'`work/hp/out/cluster_gates.json`: all passed {GT["all_passed"]}).' if GT else ''))
+    w('Steps 3 to 6 read outputs of step 2, so they run after step 2.' + (
+          f' The gates of step 5 were asserted on the stored outputs, row by row '
+          f'(`work/hp/out/cluster_gates.json`: all passed {GT["all_passed"]}).' if GT else ''))
     if R4B:
         ct, c2 = R4B['cluster_thresholds.csv.gz'], R4B['cluster_remedy2.csv.gz']
-        w(f'These outputs were computed with the Panel-MIC 3.0.0 wheel before the R4b correction (SHA-256 above). With '
-          f'Panel-MIC {R4B["panel_mic"]}, the wheel of S2 File, the scripts give the same thresholds, because they take B '
-          f'from `_B_at` at the D of each rule '
-          f'(`python3 work/hp/cluster_verify.py --stored-only work/hp/out/cluster_check_r4b.json`: {ct["sampled"]:,} stored '
-          f'thresholds of `cluster_thresholds.csv.gz` and {c2["sampled"]:,} rows of `cluster_remedy2.csv.gz`, '
-          f'{ct["W_mismatches"] + ct["B_mismatches"] + c2["W_mismatches"] + c2["B_mismatches"]} mismatches); only the '
-          'recorded Panel-MIC version and wheel SHA-256 differ.')
+        mism = ct["W_mismatches"] + ct["B_mismatches"] + c2["W_mismatches"] + c2["B_mismatches"]
+        rechk = (f'(`python3 work/hp/cluster_verify.py --stored-only work/hp/out/cluster_check_r4b.json`: {ct["sampled"]:,} stored '
+                 f'thresholds of `cluster_thresholds.csv.gz` and {c2["sampled"]:,} rows of `cluster_remedy2.csv.gz`, '
+                 f'{mism} mismatches)')
+        if pv['panel_mic'] == R4B['panel_mic']:
+            w(f'These outputs were computed with Panel-MIC {pv["panel_mic"]}, the wheel of the reproducibility package, which has the R4b '
+              'correction. The scripts take B from `_B_at` at the D of each rule, so they evaluate the rules described '
+              'above, and the stored thresholds agree with this wheel ' + rechk + '.')
+        else:
+            w(f'These outputs were computed with the Panel-MIC 3.0.0 wheel before the R4b correction (SHA-256 above). With '
+              f'Panel-MIC {R4B["panel_mic"]}, the wheel of the reproducibility package, the scripts give the same thresholds, because they take B '
+              'from `_B_at` at the D of each rule ' + rechk + '; only the recorded Panel-MIC version and wheel SHA-256 '
+              'differ.')
     ext = C['V1'].get('recomputed', [])
     nc = C['V6'].get('not_converged', [])
     em = sum(' M1 ' in x for x in ext)

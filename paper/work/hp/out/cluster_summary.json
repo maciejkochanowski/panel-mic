@@ -1,15 +1,15 @@
 {
  "scale": "full",
  "provenance": {
-  "panel_mic": "3.0.0",
-  "wheel": "panel_mic-3.0.0-py3-none-any.whl",
-  "wheel_sha256": "789d00e4d5bb3e2ea72cdbb1f9ce59f129891094ee4b2dc0435dbc4f831914b6",
-  "python": "3.13.15",
+  "panel_mic": "3.1.1",
+  "wheel": "panel_mic-3.1.1-py3-none-any.whl",
+  "wheel_sha256": "4119396bea3d2a38f5904ebd99193bfe6e393bd7323df92cafb2d81ff85c05aa",
+  "python": "3.13.18",
   "numpy": "2.5.5",
   "scipy": "1.18.1",
   "pandas": "3.1.2",
   "mpmath": "1.4.1",
-  "platform": "Linux-5.14.0-687.58.1.cyfp2.el9.x86_64-x86_64-with-glibc2.34",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
   "longdouble_mantissa_bits": 63
  },
  "realistic_region": {
@@ -20,7 +20,7 @@
    "violations": 551,
    "violations_within": 0,
    "violations_above": 551,
-   "max_ratio": 1.2014854996865676,
+   "max_ratio": 1.2014854996865678,
    "worst": {
     "model": 2,
     "k": 50,
@@ -30,19 +30,19 @@
     "p": 0.99,
     "alpha": 0.025,
     "variant": "true",
-    "err_within": 0.0011602890284053884,
-    "err_above": 0.030037137492164193
+    "err_within": 0.0011602890284053888,
+    "err_above": 0.030037137492164197
    },
    "violations_model1": 0,
    "max_ratio_model1": 0.9987504230220707,
    "violations_model2": 551,
-   "max_ratio_model2": 1.2014854996865676
+   "max_ratio_model2": 1.2014854996865678
   },
   "narms": {
-   "scenarios": 192492,
-   "violations": 9051,
+   "scenarios": 206316,
+   "violations": 9563,
    "violations_within": 0,
-   "violations_above": 9051,
+   "violations_above": 9563,
    "max_ratio": 1.1855616618297038,
    "worst": {
     "PLATE": "CMV2AGNF",
@@ -62,24 +62,24 @@
     "err_within": 0.0014898880829243958,
     "err_above": 0.0296390415457426
    },
-   "violations_model1": 1563,
+   "violations_model1": 1691,
    "max_ratio_model1": 1.1019456086018942,
-   "violations_model2": 7488,
+   "violations_model2": 7872,
    "max_ratio_model2": 1.1855616618297038
   },
   "triggered": true
  },
  "equal_rows": 65664,
- "narms_rows": 577476,
+ "narms_rows": 618948,
  "D_outside_1_100_rows": 1080,
  "all_gates_passed": true,
  "equal_model1_true": {
   "scenarios": 8208,
   "exceed_alpha": 1,
-  "max_ratio": 1.0029460932907215
+  "max_ratio": 1.0029460932907213
  },
  "narms_model1_true": {
-  "scenarios": 64164,
+  "scenarios": 68772,
   "exceed_alpha": 14,
   "max_ratio": 1.0182421996355695
  },
@@ -89,8 +89,8 @@
   "max_ratio": 35.40664516076621
  },
  "narms_model1_one": {
-  "scenarios": 64164,
-  "exceed_alpha": 44077,
+  "scenarios": 68772,
+  "exceed_alpha": 47117,
   "max_ratio": 7.637097114145943
  },
  "equal_model1_fixed165": {
@@ -99,33 +99,33 @@
   "max_ratio": 35.29953763849059
  },
  "narms_model1_fixed165": {
-  "scenarios": 64164,
-  "exceed_alpha": 26921,
+  "scenarios": 68772,
+  "exceed_alpha": 28601,
   "max_ratio": 4.395989670746646
  },
  "equal_model1_half": {
   "scenarios": 8208,
   "exceed_alpha": 4608,
-  "max_ratio": 2.9998760387699424
+  "max_ratio": 2.999876038769942
  },
  "narms_model1_half": {
-  "scenarios": 64164,
-  "exceed_alpha": 36498,
+  "scenarios": 68772,
+  "exceed_alpha": 39012,
   "max_ratio": 2.3324865677919617
  },
  "narms_model1_est031": {
-  "scenarios": 32082,
-  "exceed_alpha": 1549,
+  "scenarios": 34386,
+  "exceed_alpha": 1677,
   "max_ratio": 1.1019456086018942
  },
  "equal_model2_true": {
   "scenarios": 8208,
   "exceed_alpha": 762,
-  "max_ratio": 1.2014854996865676
+  "max_ratio": 1.2014854996865678
  },
  "narms_model2_true": {
-  "scenarios": 64164,
-  "exceed_alpha": 3490,
+  "scenarios": 68772,
+  "exceed_alpha": 3666,
   "max_ratio": 1.0967250970548965
  },
  "equal_model2_one": {
@@ -134,8 +134,8 @@
   "max_ratio": 33.719570899629794
  },
  "narms_model2_one": {
-  "scenarios": 64164,
-  "exceed_alpha": 43615,
+  "scenarios": 68772,
+  "exceed_alpha": 46591,
   "max_ratio": 7.193398974730043
  },
  "equal_model2_fixed165": {
@@ -144,23 +144,23 @@
   "max_ratio": 33.42347657633784
  },
  "narms_model2_fixed165": {
-  "scenarios": 64164,
-  "exceed_alpha": 26501,
+  "scenarios": 68772,
+  "exceed_alpha": 28165,
   "max_ratio": 4.200545524830841
  },
  "equal_model2_half": {
   "scenarios": 8208,
   "exceed_alpha": 4497,
-  "max_ratio": 3.0847639961495807
+  "max_ratio": 3.0847639961495847
  },
  "narms_model2_half": {
-  "scenarios": 64164,
-  "exceed_alpha": 34247,
+  "scenarios": 68772,
+  "exceed_alpha": 36697,
   "max_ratio": 2.412946582876667
  },
  "narms_model2_est031": {
-  "scenarios": 32082,
-  "exceed_alpha": 3998,
+  "scenarios": 34386,
+  "exceed_alpha": 4206,
   "max_ratio": 1.1855616618297038
  },
  "boundary_note": "smallest number of clusters k such that, for every cluster size m on the grid, every grid k' >= k keeps both errors at or below alpha with D = true; 1 = no violation at any k; null = for some m even the largest k on the grid (n <= 10,000) violates",
@@ -207,43 +207,43 @@
    "k_grid_max": 2000,
    "largest_violating_k": null,
    "violations": 0,
-   "max_ratio": 0.998127134294578
+   "max_ratio": 0.9981271342945713
   },
   "10": {
    "k_grid_max": 1000,
    "largest_violating_k": null,
    "violations": 0,
-   "max_ratio": 0.9964074419060943
+   "max_ratio": 0.9964074419060976
   },
   "20": {
    "k_grid_max": 500,
    "largest_violating_k": null,
    "violations": 0,
-   "max_ratio": 0.9980743654870936
+   "max_ratio": 0.9980743654870935
   },
   "50": {
    "k_grid_max": 200,
    "largest_violating_k": null,
    "violations": 0,
-   "max_ratio": 0.9936223608855312
+   "max_ratio": 0.9936223608855307
   },
   "100": {
    "k_grid_max": 100,
    "largest_violating_k": null,
    "violations": 0,
-   "max_ratio": 0.997439842293783
+   "max_ratio": 0.9974398422937831
   },
   "200": {
    "k_grid_max": 50,
    "largest_violating_k": null,
    "violations": 0,
-   "max_ratio": 0.9906141191663976
+   "max_ratio": 0.9906141191663971
   },
   "500": {
    "k_grid_max": 20,
    "largest_violating_k": null,
    "violations": 0,
-   "max_ratio": 0.9866310637636956
+   "max_ratio": 0.9866310637636957
   },
   "1000": {
    "k_grid_max": 10,
@@ -293,7 +293,7 @@
    "k_grid_max": 2000,
    "largest_violating_k": null,
    "violations": 0,
-   "max_ratio": 0.9981267390880452
+   "max_ratio": 0.9981267390880574
   },
   "10": {
    "k_grid_max": 1000,
@@ -305,25 +305,25 @@
    "k_grid_max": 500,
    "largest_violating_k": 500,
    "violations": 4,
-   "max_ratio": 1.0673712206445711
+   "max_ratio": 1.0673712206445722
   },
   "50": {
    "k_grid_max": 200,
    "largest_violating_k": 200,
    "violations": 25,
-   "max_ratio": 1.1145433956021726
+   "max_ratio": 1.1145433956021735
   },
   "100": {
    "k_grid_max": 100,
    "largest_violating_k": 100,
    "violations": 76,
-   "max_ratio": 1.154426247793028
+   "max_ratio": 1.1544262477930285
   },
   "200": {
    "k_grid_max": 50,
    "largest_violating_k": 50,
    "violations": 125,
-   "max_ratio": 1.2014854996865676
+   "max_ratio": 1.2014854996865678
   },
   "500": {
    "k_grid_max": 20,
@@ -335,7 +335,7 @@
    "k_grid_max": 10,
    "largest_violating_k": 10,
    "violations": 123,
-   "max_ratio": 1.151449203295291
+   "max_ratio": 1.1514492032952912
   },
   "2000": {
    "k_grid_max": 5,
@@ -361,7 +361,7 @@
   "least_costly": {
    "remedy": "R3",
    "parameter": "c=1.15",
-   "decisions_lost_vs_variant_total": 500
+   "decisions_lost_vs_variant_total": 573
   },
   "r3_smallest_c": 1.15,
   "r3_smallest_c_subsets": {
@@ -372,35 +372,35 @@
   "offgrid_r3_by_c": {
    "1.05": {
     "violations": 169,
-    "max_ratio": 1.0950261911475856
+    "max_ratio": 1.095026191147586
    },
    "1.10": {
     "violations": 5,
-    "max_ratio": 1.022321230603934
+    "max_ratio": 1.0223212306039342
    },
    "1.15": {
     "violations": 0,
-    "max_ratio": 0.955766136354364
+    "max_ratio": 0.9557661363543641
    },
    "1.20": {
     "violations": 0,
-    "max_ratio": 0.8936743831345495
+    "max_ratio": 0.8936743831345497
    },
    "1.25": {
     "violations": 0,
-    "max_ratio": 0.8177384830727975
+    "max_ratio": 0.817738483072798
    },
    "1.30": {
     "violations": 0,
-    "max_ratio": 0.7604854530221289
+    "max_ratio": 0.7604854530221292
    },
    "1.35": {
     "violations": 0,
-    "max_ratio": 0.7073546450967086
+    "max_ratio": 0.707354645096709
    },
    "1.40": {
     "violations": 0,
-    "max_ratio": 0.6627594983511855
+    "max_ratio": 0.6627594983511854
    },
    "1.45": {
     "violations": 0,

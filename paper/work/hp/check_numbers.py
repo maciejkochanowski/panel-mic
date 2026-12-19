@@ -1,5 +1,7 @@
-"""Every number in the manuscript text must come from out/results.json (directly or by a stated derivation)
-or from an explicit list of context numbers (years, concentrations, software versions, definitions).
+"""Every number in the manuscript text must come from out/results.json (directly or by a stated derivation), from
+the other outputs it names (cryptic_unclear_definitions.json, cryptic_one_per_patient.json,
+cluster_figure_facts.json, data/narms_strata_audit.csv) or from an explicit list of context numbers (years,
+concentrations, software versions, definitions).
 Usage: python check_numbers.py Manuscript.docx -> lists numbers that are in neither set; exit code 1 if any."""
 import json
 import os
@@ -74,6 +76,53 @@ add(R['min_n_90']['0.9'] - 1, 'largest n below the 90% minimum (range 10 to 28)'
 add(0.001, 'P-value bound for the Breslow-Day tests (results.ceiling_check.breslow_day_p_max is below it)')
 assert R['ceiling_check']['breslow_day_p_max'] < 0.001
 add(R['narms_small_groups']['n30to35'] - R['narms_small_groups']['n30to35_any_top'], 'NARMS 30-35 isolates without readings at the top well')
+
+# numbers from the other outputs of the reproducibility package that the manuscript quotes
+O = os.path.join(HP, 'out')
+UD = json.load(open(os.path.join(O, 'cryptic_unclear_definitions.json'), encoding='utf-8'))['summaries']['plan']
+add(UD['readings_unclear'], 'CRyPTIC unclear readings, definition of the analysis plan (cryptic_unclear_definitions.json)')
+for p in ('MIC90', 'P99'):
+    add(UD['groups'][p]['within'], f'CRyPTIC {p} within the panel, definition of the analysis plan (cryptic_unclear_definitions.json)')
+cs = R['cryptic_sensitivity']
+for p in ('P90', 'P95', 'P99'):
+    add(cs['plan']['units'] - cs[p]['missing_can_change_plan'], f'CRyPTIC {p} decisions that hold wherever the missing readings lie')
+OPP = json.load(open(os.path.join(O, 'cryptic_one_per_patient.json'), encoding='utf-8'))
+for p in ('P90', 'P95', 'P99'):
+    add(OPP[p]['changed_first_isolate'], f'CRyPTIC {p} decisions changed by one isolate per patient (cryptic_one_per_patient.json)')
+F = json.load(open(os.path.join(O, 'cluster_figure_facts.json'), encoding='utf-8'))
+for v, why in [(F['settings']['rho'], 'S1 Fig: rho of the evaluation grid'),
+               (round(R['design_effect']['rho'], 4), 'S1 Fig: NARMS estimate of rho, four decimals'),
+               (round(F['A']['100']['old_max_pct'], 2), 'S1 Fig A: D on both sides, 100 isolates per cluster'),
+               (round(F['A']['500']['old_max_pct'], 2), 'S1 Fig A: D on both sides, 500 isolates per cluster'),
+               (round(max(a['new_max_pct'] for a in F['A'].values()), 2), 'S1 Fig A: implemented rule'),
+               (round(F['B']['D = 1 | model 2']['above_alpha_pct'], 1), 'S1 Fig B: D = 1, logit-normal'),
+               (round(F['B']['D = 1 | model 1']['above_alpha_pct'], 1), 'S1 Fig B: D = 1, beta-binomial'),
+               (round(F['B']['W and B from D | model 2']['above_alpha_pct'], 1), 'S1 Fig B: D on both sides, logit-normal'),
+               (F['B']['W and B from D | model 2']['above_alpha'], 'S1 Fig B: D on both sides, groups'),
+               (round(F['B']['W and B from D | model 2']['max_ratio'], 3), 'S1 Fig B: D on both sides, largest ratio'),
+               (round(max(v['max_ratio'] for k, v in F['B'].items() if k.startswith('implemented')), 3), 'S1 Fig B: implemented rule'),
+               (round(max(F['C'][k]['max_pct'] for k in ('20', '100', '500')), 2), 'S1 Fig C: largest false within error'),
+               (F['C']['all_rows_D_true']['rows'], 'S1 Fig C: grid scenarios with the true design effect'),
+               (F['implemented_all_rows']['rows'], 'S1 Fig: all scenarios of the implemented rule'),
+               (round(F['implemented_all_rows']['max_ratio'], 3), 'S1 Fig: largest ratio of the implemented rule')]:
+    allowed.setdefault(float(v), why)
+# the NARMS group of the Introduction (data/narms_strata_audit.csv)
+import csv  # noqa: E402
+with open(os.path.join(HP, '..', '..', 'data', 'narms_strata_audit.csv'), encoding='utf-8', newline='') as fh:
+    ex = [r for r in csv.DictReader(fh) if (r['taxon'], r['drug'], r['SOURCE'], r['YEAR'], r['PLATE']) ==
+          ('Salmonella', 'COT', 'Retail Chickens', '2019', 'CMV4AGNF')]
+assert len(ex) == 1
+add(int(ex[0]['n']), 'Introduction: Salmonella, trimethoprim-sulfamethoxazole, retail chicken 2019, isolates')
+add(int(ex[0]['A']), 'Introduction: the same group, readings above U')
+add(pct(int(ex[0]['A']), int(ex[0]['n'])), 'Introduction: the same group, % above U')
+# real extensions named in Results (results.extension_groups)
+eg = R['extension_groups']
+big = [g for g in eg if g['n'] >= 36]
+add(len([g for g in eg if g['prog'] == 'Spain' and g['drug'] == 'CIP' and g['new'] == 'within']), 'Spanish ciprofloxacin groups within the panel after the extension')
+add(len([g for g in big if g['drug'] == 'RIF' and g['old'] == 'above' and g['new'] == 'above']), 'rifampicin groups (36 or more isolates) above the panel at both ceilings')
+add(len([g for g in big if g['drug'] == 'INH' and g['old'] == 'above']), 'isoniazid groups (36 or more isolates) above the old ceiling')
+add(len([g for g in big if g['drug'] == 'INH' and g['old'] == 'above' and g['new'] == 'within']), 'isoniazid groups that entered the panel')
+add(min(g['n'] for g in eg if g['prog'] == 'Spain'), 'smallest Spanish group (isolates per round)')
 
 CONTEXT = {
     'years': [1989, 1934, 1936, 1941, 1983, 1981, 2002, 2010, 2013, 2016, 2018, 2020, 2021, 2022, 2024, 2025, 2026, 2028, 2034, 2017, 2019, 2023, 2014, 2007, 1965],
