@@ -114,6 +114,10 @@ The decisions hold for independent, representative isolates and correct readings
 
 `docs/index.html` is the calculator of the article (S1 File), version 3.1.1; since 3.1.0 it also reads tables of MIC readings. It is served by GitHub Pages from the `docs` folder. `tools/build_page.py` builds it: it computes the thresholds with Panel-MIC, checks each one against `certify` on both sides, for every n from 1 to 5,000, and embeds every word, rule and template the page shares with the package, so that the two cannot drift apart (`python tools/build_page.py docs/index.html`, a few minutes).
 
+## Reproducibility package of the article
+
+The analysis code of the article, the derived input data and the stored outputs of every analysis, with one command that reruns the analysis and compares every output with the stored one, are the folder [`paper/`](https://github.com/maciejkochanowski/panel-mic/tree/paper/paper) of the branch `paper`, which also holds this package. Each version of the folder is archived on Zenodo (doi:10.5281/zenodo.25421184 names all versions); the article cites the version it was checked with.
+
 ## Citation and licence
 
 Cite the release you used and the article (see `CITATION.cff`). MIT licence (`LICENSE`); data notices in `NOTICE.md`; changes in `CHANGELOG.md`.
