@@ -2,7 +2,7 @@
  "schema": 1,
  "written_by": "python3 -m reproduce.manifest",
  "tolerance_relative": 1e-12,
- "s2_tree_sha256": "669a93eea00c8a173b0b661fd404f9d77ef350e5518cbc1a4dd01d0b3793fb88",
+ "s2_tree_sha256": "3aaaeff48c12fd6390f7c02d11939df85859f8c49fdf2f85964921cb165442e0",
  "s2_tree": {
   "LICENSE": {
    "sha256": "ad3ac474c738a7fbbd6dae9bfd003bcbb5675042bb126722799bfcc7a02584f3",
@@ -101,8 +101,8 @@
    "bytes": 919
   },
   "work/hp/check_numbers.py": {
-   "sha256": "35227dfa45339ffb47b0d18e5abb165377bc6a84b74a780251b24ccce0636153",
-   "bytes": 10718
+   "sha256": "31c6f3d13321b6aeafc56fe3c6b8e2384bd67ab83eec4a7c2e7ad22ca1ae088a",
+   "bytes": 11585
   },
   "work/hp/check_page.js": {
    "sha256": "f6631e79d0135c8a60f869b7e65d3315f3653d0ff60a26a0caca06d83f83c8f5",
@@ -397,8 +397,8 @@
    "bytes": 6788
   },
   "work/hp/out/results.json": {
-   "sha256": "1e085f83596d7cf57fe2d6e2a7d9d00184566a57e85d5a21477f65affabd2310",
-   "bytes": 69525
+   "sha256": "71ebc79ee5ab9a3850b61e269bedb465249bc8b71101ed7c71022b63594ba274",
+   "bytes": 69969
   },
   "work/hp/out/robustness_bounds.json": {
    "sha256": "f17f58902bd5f84d2ffabc71dec8538b5bce49c59ee36612bd95c61f31bfa0a3",
@@ -529,8 +529,8 @@
    "bytes": 23627
   },
   "work/hp/results.py": {
-   "sha256": "8beb56f946a4ee4afeca96ed14dd5a1648c8860d9da1c505cdcad1faf009c338",
-   "bytes": 18196
+   "sha256": "32a21f703680d99673527e5146d2f27fbfce31509a90d037ba0f463358e686ea",
+   "bytes": 18407
   },
   "work/hp/robustness_bounds.py": {
    "sha256": "fc34d7534f3edf7f81caad80049b4a13213a75c2442a1cdba5847c5390b106f3",
@@ -1099,8 +1099,8 @@
     "Numbers of the manuscript (results.json)",
     "README step 3"
    ],
-   "sha256": "1e085f83596d7cf57fe2d6e2a7d9d00184566a57e85d5a21477f65affabd2310",
-   "bytes": 69525,
+   "sha256": "71ebc79ee5ab9a3850b61e269bedb465249bc8b71101ed7c71022b63594ba274",
+   "bytes": 69969,
    "reference": "the reproducibility package"
   },
   "work/hp/out/robustness_bounds.json": {

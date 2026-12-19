@@ -206,12 +206,14 @@ def sample_vs_population(df, p, a=0.025):
     k = df.n - np.ceil(df.n * p - 1e-12).astype(int)
     samp = (df.A + df.M) <= k
     d = np.array([decision(int(A_), int(M_), int(n_), p, a) for n_, A_, M_ in zip(df.n, df.A, df.M)])
+    d_definite = np.array([decision(int(A_), 0, int(n_), p, a) for n_, A_ in zip(df.n, df.A)])
     small = (df.n < math.ceil(math.log(a) / math.log(p))).to_numpy()
     s = samp.to_numpy()
     out = dict(sample_within=int(s.sum()), confirmed=int((s & (d == 'within')).sum()),
                not_confirmed=int((s & (d != 'within')).sum()),
                not_confirmed_too_few=int((s & small & (d != 'within')).sum()),
-               not_confirmed_readings=int((s & ~small & (d == 'unresolved')).sum()))
+               not_confirmed_readings=int((s & ~small & (d == 'unresolved')).sum()),
+               not_confirmed_unclear_only=int((s & ~small & (d == 'unresolved') & (d_definite == 'within')).sum()))
     out['not_confirmed_pct'] = 100 * out['not_confirmed'] / out['sample_within']
     return out
 

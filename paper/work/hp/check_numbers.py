@@ -115,6 +115,18 @@ assert len(ex) == 1
 add(int(ex[0]['n']), 'Introduction: Salmonella, trimethoprim-sulfamethoxazole, retail chicken 2019, isolates')
 add(int(ex[0]['A']), 'Introduction: the same group, readings above U')
 add(pct(int(ex[0]['A']), int(ex[0]['n'])), 'Introduction: the same group, % above U')
+# sample MIC90 within the panel, not confirmed although the group was large enough: by the readings above U, or by
+# the unclear readings alone (results.sample_vs_population)
+for prog, P in R['sample_vs_population'].items():
+    for p, s_ in P.items():
+        add(s_['not_confirmed_readings'] - s_['not_confirmed_unclear_only'], f'{prog} {p}: not confirmed because of readings above U')
+        add(s_['not_confirmed_unclear_only'], f'{prog} {p}: not confirmed because of the unclear readings alone')
+# example of clustering in Results and S4 Appendix: 1020 isolates in 2, 6 or 30 clusters at the NARMS estimate of rho
+add(1020, 'clustering example: isolates')
+for k in (2, 6, 30):
+    m = 1020 // k
+    add(m, f'clustering example: {k} clusters of {m} isolates')
+    add(round(1020 / (1 + (m - 1) * R['design_effect']['rho'])), f'clustering example: independent isolates that {k} clusters of {m} are worth')
 # real extensions named in Results (results.extension_groups)
 eg = R['extension_groups']
 big = [g for g in eg if g['n'] >= 36]
@@ -144,8 +156,8 @@ txt = txt.split('\nReferences\n')[0]                      # reference list exclu
 txt = re.sub(r'\[[0-9,–\-]+\]', ' ', txt)                 # citation numbers
 txt = re.sub(r'(?<=\d),(?=\d{3}\b)', '', txt)             # thousands separators
 txt = txt.replace('0002-9982-3028', '').replace('24-100', '')
-# AI model versions named in Methods, "Use of AI tools" (exact names only; any other 5.5 or 6.2 is still checked)
-txt = txt.replace('Claude Opus 5.5', 'Claude Opus').replace('Astra 6.2', 'Astra')
+# the statement "Use of AI tools" (heading and paragraph) names software versions, not results
+txt = re.sub(r'\nUse of AI tools\n\n[^\n]*\n', '\n', txt)
 bad = []
 for m in re.finditer(r'(?<![A-Za-z0-9.])\d+(?:\.\d+)?', txt):
     v = float(m.group(0))
