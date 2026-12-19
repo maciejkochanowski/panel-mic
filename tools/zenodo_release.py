@@ -3,6 +3,8 @@
     python tools/zenodo_release.py check --record ID --citation CITATION.cff
     python tools/zenodo_release.py publish --record ID --citation CITATION.cff --metadata .zenodo.json \
         --version 3.1.1 --date 2026-12-18 --tag-url URL FILE ...
+    python tools/zenodo_release.py create --metadata paper/.zenodo.json --version 1.0.0 --date 2026-12-19 \
+        --tag-url URL FILE ...
 
 The access token is read from the environment variable ZENODO_TOKEN and sent only in the Authorization header,
 over HTTPS (plain HTTP only to this computer, for the tests); requests that are redirected are refused, so the
@@ -14,7 +16,8 @@ token). publish then creates a new version from the latest one, removes any file
 uploads FILE ..., compares the MD5 and size that Zenodo reports for each with the local file, sets the metadata
 (those of the previous version in Zenodo's own terms, with the title, creators, keywords and description of
 .zenodo.json, the version, the date, open access and a link to the tag), checks that the draft holds exactly
-these files, and publishes it. Nothing is published if any step fails; a failed run leaves at most an unpublished
+these files, and publishes it. create makes the first version of a new record from .zenodo.json alone (used for
+the reproducibility package of the article, folder paper/ of the branch paper). Nothing is published if any step fails; a failed run leaves at most an unpublished
 draft, which the next run takes over. Uses the Zenodo deposit API (https://developers.zenodo.org/) and the
 standard library only.
 """
@@ -141,32 +144,70 @@ def metadata(path, version, date, tag_url, files, previous=None):
     keywords and description of .zenodo.json and the version, date, open access and link to the tag."""
     with open(path, encoding='utf-8') as f:
         own = json.load(f)
+    # files_note describes the files (not a Zenodo field); related_identifiers of .zenodo.json are added to the tag
+    files_note = own.pop('files_note', None)
+    extra = own.pop('related_identifiers', [])
     drop = ('doi', 'prereserve_doi', 'access_conditions', 'embargo_date', 'related_identifiers', 'description')
     meta = {k: v for k, v in (previous or {}).items() if k not in drop}
     meta.update({k: own[k] for k in ('title', 'upload_type', 'creators', 'keywords') if k in own})
     meta['license'] = meta.get('license') or own['license']
     names = ''.join(f'<li>{html.escape(os.path.basename(p))}</li>' for p in files)
-    meta['description'] = (
-        f'<p>{html.escape(own["description"])}</p>'
-        f'<p>Version {html.escape(version)}. The source code of the tag, the wheel and the source distribution '
-        '(the same files as on PyPI), and the Docker image for linux/amd64 and linux/arm64, which runs Panel-MIC '
-        'with Python, NumPy, SciPy and openpyxl fixed to the versions it was tested with, so that it gives the same '
-        'results whatever happens to these libraries later (docker load --input FILE; docker/README.md in the '
-        f'source explains it). SHA256SUMS.txt gives the SHA-256 of every file.</p><ul>{names}</ul>')
+    if files_note is None:
+        files_note = ('The source code of the tag, the wheel and the source distribution (the same files as on PyPI), '
+                      'and the Docker image for linux/amd64 and linux/arm64, which runs Panel-MIC with Python, NumPy, '
+                      'SciPy and openpyxl fixed to the versions it was tested with, so that it gives the same results '
+                      'whatever happens to these libraries later (docker load --input FILE; docker/README.md in the '
+                      'source explains it). SHA256SUMS.txt gives the SHA-256 of every file.')
+    meta['description'] = (f'<p>{html.escape(own["description"])}</p>'
+                           f'<p>Version {html.escape(version)}. {html.escape(files_note)}</p><ul>{names}</ul>')
     meta['version'] = version
     meta['publication_date'] = date
     meta['access_right'] = 'open'
-    meta['related_identifiers'] = [{'identifier': tag_url, 'relation': 'isSupplementTo'}]
+    meta['related_identifiers'] = [{'identifier': tag_url, 'relation': 'isSupplementTo'}] + list(extra)
     return meta
 
 
-def publish(client, record, doi, meta_path, version, date, tag_url, files):
+def file_names(files):
     for p in files:
         if not os.path.isfile(p):
             raise ZenodoError(f'no such file: {p}')
     names = [os.path.basename(p) for p in files]
     if len(set(names)) != len(names):
         raise ZenodoError('two files have the same name')
+    return names
+
+
+def fill_and_publish(client, draft_id, bucket, files, names, meta):
+    """Upload the files to the draft, compare the MD5 and size Zenodo reports, set the metadata, check that the
+    draft holds exactly these files, and publish it."""
+    for p, name in zip(files, names):
+        size = os.path.getsize(p)
+        with open(p, 'rb') as body:
+            got = client.request('PUT', f'{bucket}/{urllib.parse.quote(name)}', body=body, size=size,
+                                 expect=(200, 201))
+        want = md5(p)
+        if str(got.get('checksum', '')).split(':')[-1] != want or int(got.get('size', -1)) != size:
+            raise ZenodoError(f'{name}: Zenodo holds {got.get("size")} bytes, {got.get("checksum")}; '
+                              f'the file has {size} bytes, md5:{want}')
+        print(f'uploaded {name} ({size} bytes, md5:{want})')
+    client.request('PUT', f'/deposit/depositions/{draft_id}', json_body={'metadata': meta})
+    held = sorted(f['filename'] for f in client.request('GET', f'/deposit/depositions/{draft_id}/files') or [])
+    if held != sorted(names):
+        raise ZenodoError(f'the draft holds {held}, not {sorted(names)}')
+    return client.request('POST', f'/deposit/depositions/{draft_id}/actions/publish', expect=(202,))
+
+
+def create(client, meta_path, version, date, tag_url, files):
+    names = file_names(files)
+    meta = metadata(meta_path, version, date, tag_url, files)
+    if not meta.get('license'):
+        raise ZenodoError(f'{meta_path} names no license')
+    dep = client.request('POST', '/deposit/depositions', json_body={}, expect=(201,))
+    return fill_and_publish(client, dep['id'], dep['links']['bucket'], files, names, meta)
+
+
+def publish(client, record, doi, meta_path, version, date, tag_url, files):
+    names = file_names(files)
     latest_id = latest_version(client, record, doi)
     latest = client.request('GET', f'/deposit/depositions/{latest_id}')
     if latest.get('metadata', {}).get('version') == version:
@@ -182,30 +223,14 @@ def publish(client, record, doi, meta_path, version, date, tag_url, files):
     draft_id = draft['id']
     for f in client.request('GET', f'/deposit/depositions/{draft_id}/files') or []:
         client.request('DELETE', f'/deposit/depositions/{draft_id}/files/{f["id"]}', expect=(204,))
-    bucket = draft['links']['bucket']
-    for p, name in zip(files, names):
-        size = os.path.getsize(p)
-        with open(p, 'rb') as body:
-            got = client.request('PUT', f'{bucket}/{urllib.parse.quote(name)}', body=body, size=size,
-                                 expect=(200, 201))
-        want = md5(p)
-        if str(got.get('checksum', '')).split(':')[-1] != want or int(got.get('size', -1)) != size:
-            raise ZenodoError(f'{name}: Zenodo holds {got.get("size")} bytes, {got.get("checksum")}; '
-                              f'the file has {size} bytes, md5:{want}')
-        print(f'uploaded {name} ({size} bytes, md5:{want})')
-    client.request('PUT', f'/deposit/depositions/{draft_id}', json_body={'metadata': meta})
-    held = sorted(f['filename'] for f in client.request('GET', f'/deposit/depositions/{draft_id}/files') or [])
-    if held != sorted(names):
-        raise ZenodoError(f'the draft holds {held}, not {sorted(names)}')
-    done = client.request('POST', f'/deposit/depositions/{draft_id}/actions/publish', expect=(202,))
-    return done
+    return fill_and_publish(client, draft_id, draft['links']['bucket'], files, names, meta)
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    ap.add_argument('command', choices=['check', 'publish'])
-    ap.add_argument('--record', required=True, help='deposition ID of any published version of the record')
-    ap.add_argument('--citation', required=True, help='CITATION.cff, whose doi is the concept DOI of the record')
+    ap.add_argument('command', choices=['check', 'publish', 'create'])
+    ap.add_argument('--record', help='deposition ID of any published version of the record (check, publish)')
+    ap.add_argument('--citation', help='CITATION.cff, whose doi is the concept DOI of the record (check, publish)')
     ap.add_argument('--metadata', help='.zenodo.json')
     ap.add_argument('--version')
     ap.add_argument('--date', help='publication date, YYYY-MM-DD')
@@ -220,16 +245,21 @@ def main(argv=None):
         if not token:
             raise ZenodoError('ZENODO_TOKEN is not set')
         client = Client(a.api, token)
-        doi = citation_doi(a.citation)
+        if a.command != 'create' and not (a.record and a.citation):
+            raise ZenodoError(f'{a.command} needs --record and --citation')
+        doi = citation_doi(a.citation) if a.command != 'create' else None
         if a.command == 'check':
             latest_id = latest_version(client, a.record, doi)
             print(f'The token reads deposition {a.record} of {doi}; the latest version is {latest_id}.')
             return 0
         if not (a.metadata and a.version and a.date and a.tag_url and a.files):
-            raise ZenodoError('publish needs --metadata, --version, --date, --tag-url and the files')
+            raise ZenodoError(f'{a.command} needs --metadata, --version, --date, --tag-url and the files')
         if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', a.date):
             raise ZenodoError(f'the date must be YYYY-MM-DD: {a.date}')
-        done = publish(client, a.record, doi, a.metadata, a.version, a.date, a.tag_url, a.files)
+        if a.command == 'create':
+            done = create(client, a.metadata, a.version, a.date, a.tag_url, a.files)
+        else:
+            done = publish(client, a.record, doi, a.metadata, a.version, a.date, a.tag_url, a.files)
         url = done.get('links', {}).get('html') or done.get('links', {}).get('record_html', '')
         line = f'Published version {a.version} on Zenodo: doi:{done.get("doi")} {url}'
         print(line)

@@ -1,0 +1,72 @@
+name: paper-archive
+
+# Archives the reproducibility package of the article, the folder paper/ of the branch paper, on Zenodo: the files
+# of that folder at one commit as a ZIP file, with its SHA-256. Without a record it makes a new record; with the
+# deposition ID of a published version of that record it makes the next version. The version is the one of
+# paper/CITATION.cff and the metadata are those of paper/.zenodo.json at that commit. Run by hand.
+
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: Full SHA of the commit of the branch paper to archive
+        required: true
+        type: string
+      record:
+        description: Deposition ID of a published version of the record (empty for its first version)
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  zenodo:
+    runs-on: ubuntu-24.04
+    env:
+      COMMIT: ${{ inputs.commit }}
+      RECORD: ${{ inputs.record }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: paper
+          path: paper-branch
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: The commit is on the branch paper; its version
+        id: v
+        run: |
+          [[ "$COMMIT" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::commit must be a full SHA"; exit 1; }
+          [[ -z "$RECORD" || "$RECORD" =~ ^[0-9]+$ ]] || { echo "::error::record must be a number"; exit 1; }
+          git -C paper-branch merge-base --is-ancestor "$COMMIT" HEAD
+          VERSION=$(git -C paper-branch show "$COMMIT:paper/CITATION.cff" | sed -n 's/^version: *"\{0,1\}\([^"]*\)"\{0,1\} *$/\1/p')
+          [[ -n "$VERSION" ]]
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+      - name: Pack the folder paper/ of the commit
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          mkdir out
+          git -C paper-branch archive --format=zip --prefix="reproducibility-package-$VERSION/" \
+            --output="$PWD/out/reproducibility-package-$VERSION.zip" "$COMMIT:paper"
+          git -C paper-branch show "$COMMIT:paper/.zenodo.json" > zenodo.json
+          git -C paper-branch show "$COMMIT:paper/CITATION.cff" > citation.cff
+          (cd out && sha256sum "reproducibility-package-$VERSION.zip" > SHA256SUMS.txt && cat SHA256SUMS.txt)
+          ls -l out
+      - name: Archive on Zenodo
+        env:
+          ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
+          VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          URL="${{ github.server_url }}/${{ github.repository }}/tree/$COMMIT/paper"
+          if [ -z "$RECORD" ]; then
+            python tools/zenodo_release.py create --metadata zenodo.json --version "$VERSION" \
+              --date "$(date -u +%F)" --tag-url "$URL" out/*
+          else
+            python tools/zenodo_release.py publish --record "$RECORD" --citation citation.cff --metadata zenodo.json \
+              --version "$VERSION" --date "$(date -u +%F)" --tag-url "$URL" out/*
+          fi

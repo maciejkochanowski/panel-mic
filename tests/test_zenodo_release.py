@@ -24,6 +24,7 @@ class FakeZenodo:
         self.corrupt, self.redirect, self.latest_version, self.no_draft = corrupt, redirect, latest_version, no_draft
         self.requests, self.uploads, self.metadata = [], {}, None
         self.files = [{'id': 'f0', 'filename': 'panel-mic-3.0.0-source.zip'}]
+        self.files3 = []
         fake = self
 
         class Handler(BaseHTTPRequestHandler):
@@ -77,6 +78,20 @@ class FakeZenodo:
             draft = 101 if self.no_draft else 200
             return 201, {'id': 101, 'links': {'self': f'{api}/records/101',
                                               'latest_draft': f'{api}/deposit/depositions/{draft}'}}, []
+        if method == 'POST' and path == dep:
+            return 201, {'id': 300, 'submitted': False, 'links': {'bucket': f'{api}/files/bucket-3'}}, []
+        if method == 'GET' and path == f'{dep}/300/files':
+            return 200, self.files3, []
+        if method == 'PUT' and path.startswith('/api/files/bucket-3/'):
+            name = path.rsplit('/', 1)[1]
+            self.uploads[name] = body
+            self.files3.append({'id': 'n' + name, 'filename': name})
+            return 201, {'key': name, 'size': len(body), 'checksum': f'md5:{hashlib.md5(body).hexdigest()}'}, []
+        if method == 'PUT' and path == f'{dep}/300':
+            self.metadata = json.loads(body)['metadata']
+            return 200, {'id': 300}, []
+        if method == 'POST' and path == f'{dep}/300/actions/publish':
+            return 202, {'doi': '10.5281/zenodo.300', 'links': {'html': 'https://zenodo.org/records/300'}}, []
         if method == 'GET' and path == f'{dep}/200':
             return 200, {'id': 200, 'submitted': False, 'links': {'bucket': f'{api}/files/bucket-1'}}, []
         if method == 'GET' and path == f'{dep}/200/files':
@@ -254,3 +269,42 @@ def test_the_metadata_file_of_the_repository_agrees_with_citation_cff():
     assert f'title: "{meta["title"]}"' in cff
     assert meta['creators'][0]['orcid'] in cff and meta['license'] == 'mit' and 'license: MIT' in cff
     assert meta['upload_type'] == 'software'
+
+
+def test_create_makes_a_new_record_from_its_metadata_file(files, monkeypatch, capsys, tmp_path):
+    tmp, paths = files
+    meta = tmp_path / 'paper.zenodo.json'
+    meta.write_text(json.dumps({
+        'title': 'Reproducibility package', 'upload_type': 'software', 'description': 'Code and outputs.',
+        'creators': [{'name': 'Kochanowski, Maciej'}], 'license': 'mit-license', 'keywords': ['MIC90'],
+        'files_note': 'The folder paper/ of the commit, and SHA256SUMS.txt.',
+        'related_identifiers': [{'identifier': '10.5281/zenodo.25399039', 'relation': 'requires'}]}),
+        encoding='utf-8')
+    fake = FakeZenodo()
+    monkeypatch.setenv('ZENODO_TOKEN', TOKEN)
+    try:
+        assert zr.main(['create', '--metadata', str(meta), '--version', '1.0.0', '--date', '2026-12-19',
+                        '--tag-url', 'https://github.com/maciejkochanowski/panel-mic/tree/abc/paper',
+                        '--api', fake.base + '/api', *paths[:2]]) == 0
+    finally:
+        fake.close()
+    out = capsys.readouterr()
+    dep = '/api/deposit/depositions'
+    calls = [(m, p) for m, p, _ in fake.requests]
+    assert calls[0] == ('POST', dep) and calls[-1] == ('POST', f'{dep}/300/actions/publish')
+    assert [c for c in calls if c[0] == 'PUT' and c[1].startswith('/api/files/')] == [
+        ('PUT', '/api/files/bucket-3/' + Path(p).name) for p in paths[:2]]
+    m = fake.metadata
+    assert m['license'] == 'mit-license' and m['version'] == '1.0.0' and m['access_right'] == 'open'
+    assert 'files_note' not in m and 'The folder paper/ of the commit' in m['description']
+    assert m['related_identifiers'] == [
+        {'identifier': 'https://github.com/maciejkochanowski/panel-mic/tree/abc/paper', 'relation': 'isSupplementTo'},
+        {'identifier': '10.5281/zenodo.25399039', 'relation': 'requires'}]
+    assert all(auth == f'Bearer {TOKEN}' for _, _, auth in fake.requests)
+    assert 'doi:10.5281/zenodo.300' in out.out and TOKEN not in out.out + out.err
+
+
+def test_check_and_publish_need_the_record_and_citation(monkeypatch, capsys):
+    monkeypatch.setenv('ZENODO_TOKEN', TOKEN)
+    assert zr.main(['check', '--api', 'http://127.0.0.1:9/api']) == 1
+    assert 'check needs --record and --citation' in capsys.readouterr().err

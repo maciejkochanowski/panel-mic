@@ -1,5 +1,9 @@
 # Changes
 
+## Unreleased
+
+- `.github/workflows/paper-archive.yml`, run by hand, archives the reproducibility package of the article (the folder `paper/` of the branch `paper` at one commit) on Zenodo, as a new record or as the next version of it; `tools/zenodo_release.py create` makes the first version of a new record.
+
 ## 3.1.1 (2026-12-18)
 
 The decisions, the thresholds, the sample values and the intervals are those of 3.1.0. Two next steps and the reading and writing of workbooks with lxml installed are corrected.
