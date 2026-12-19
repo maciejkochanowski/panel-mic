@@ -2361,6 +2361,55 @@
   "0.95": 59,
   "0.99": 299
  },
+ "expected_resistance": {
+  "all_groups": {
+   "groups": 5731,
+   "not_within_pct": 55.94137148839644,
+   "above_pct": 19.08916419473041
+  },
+  "E. faecalis, lincomycin and quinupristin-dalfopristin": {
+   "excluded": {
+    "E. faecalis": [
+     "LIN",
+     "QDA"
+    ]
+   },
+   "groups_excluded": 125,
+   "groups_left": 5606,
+   "not_within_pct": 56.207634677131644,
+   "above_pct": 18.676418123439174
+  },
+  "EUCAST expected resistant phenotypes v1.2": {
+   "excluded": {
+    "E. faecalis": [
+     "ERY",
+     "TYL",
+     "LIN",
+     "QDA",
+     "GEN",
+     "KAN",
+     "STR"
+    ],
+    "E. faecium": [
+     "ERY",
+     "TYL",
+     "GEN",
+     "KAN",
+     "STR"
+    ],
+    "E. coli": [
+     "AZI"
+    ],
+    "Salmonella": [
+     "AZI"
+    ]
+   },
+   "groups_excluded": 837,
+   "groups_left": 4894,
+   "not_within_pct": 55.905190028606455,
+   "above_pct": 17.756436452799345
+  }
+ },
  "one_reading_min_n": {
   "0.025": 54,
   "0.05": 46

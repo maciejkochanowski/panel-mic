@@ -584,6 +584,22 @@ note = pd.concat([note, pd.DataFrame({'note': [
     'Summary, block "MIC90 at the 95% and the 90% level": the cells decisions_changed_from_95 and decisions_changed_pct are '
     'empty for Spain; results.json records the number of decisions changed by the 90% level for NARMS and CRyPTIC only.']})],
     ignore_index=True)
+ER_ = R['expected_resistance']
+ER_tab = pd.DataFrame([dict(exclusion='none (all NARMS groups)', excluded_taxon_drug='', groups_excluded=0,
+                            groups_left=ER_['all_groups']['groups'], not_within_pct=round(ER_['all_groups']['not_within_pct'], 2),
+                            above_pct=round(ER_['all_groups']['above_pct'], 2))]
+                      + [dict(exclusion=k_, excluded_taxon_drug='; '.join(f"{t_}: {' '.join(v_)}" for t_, v_ in ER_[k_]['excluded'].items()),
+                              groups_excluded=ER_[k_]['groups_excluded'], groups_left=ER_[k_]['groups_left'],
+                              not_within_pct=round(ER_[k_]['not_within_pct'], 2), above_pct=round(ER_[k_]['above_pct'], 2))
+                         for k_ in ER_ if k_ != 'all_groups'])
+note = pd.concat([note, pd.DataFrame({'note': [
+    'expected_resistance: MIC90 decisions of the NARMS groups left after leaving out drugs to which the organism is expected '
+    'to be resistant: lincomycin and quinupristin-dalfopristin in E. faecalis, and every drug of a class that EUCAST Expected '
+    'Resistant Phenotypes v1.2 (January 2023) marks R for E. faecalis (rule 4.7: macrolides, clindamycin, quinupristin-'
+    'dalfopristin, aminoglycosides), E. faecium (rule 4.9: macrolides, aminoglycosides) and Enterobacterales (Table 1: '
+    'macrolides). NARMS codes: ERY erythromycin, TYL tylosin, LIN lincomycin, QDA quinupristin-dalfopristin, GEN gentamicin, '
+    'KAN kanamycin, STR streptomycin, AZI azithromycin. E. hirae has no row in the EUCAST tables. not_within_pct and '
+    'above_pct: percent of the groups left with MIC90 not within the panel and above the panel.']})], ignore_index=True)
 with pd.ExcelWriter(S + 'S3_Table.xlsx') as w:
     note.to_excel(w, sheet_name='README', index=False)
     write_blocks(w, 'Summary', [
@@ -597,6 +613,7 @@ with pd.ExcelWriter(S + 'S3_Table.xlsx') as w:
     S3.to_excel(w, sheet_name='MIC90_by_group', index=False)
     pd.read_csv(O + 'critical_deff_groups.csv').drop(columns=['sample_within', 'not_within', 'not_confirmed', 'combination']).to_excel(w, sheet_name='critical_design_effect', index=False)
     FI.to_excel(w, sheet_name='NARMS_frequency_intervals', index=False)
+    ER_tab.to_excel(w, sheet_name='expected_resistance', index=False)
 
 # ---- S4 Table: comparison with shortcuts; NARMS keys interval_*, CRyPTIC keys rule_* for the same quantities
 cmp_ = []

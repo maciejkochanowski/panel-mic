@@ -2,7 +2,7 @@
  "schema": 1,
  "written_by": "python3 -m reproduce.manifest",
  "tolerance_relative": 1e-12,
- "s2_tree_sha256": "3aaaeff48c12fd6390f7c02d11939df85859f8c49fdf2f85964921cb165442e0",
+ "s2_tree_sha256": "e2872915d66edb20fbe556b4508f635543258d857b8758b53146525cd22d874a",
  "s2_tree": {
   "LICENSE": {
    "sha256": "ad3ac474c738a7fbbd6dae9bfd003bcbb5675042bb126722799bfcc7a02584f3",
@@ -221,8 +221,8 @@
    "bytes": 824
   },
   "work/hp/make_supp.py": {
-   "sha256": "dad5ca92defb7ef64fbf675ed5f22cc2827c7c160af39c49990379fffeead0ab",
-   "bytes": 63417
+   "sha256": "516c62849a1c675343846ee0ce2bf6029804cdd4d6792b688ed4128f4800a6ef",
+   "bytes": 65189
   },
   "work/hp/narms_contractions.py": {
    "sha256": "d4d130d88a0ea4930c09bed2c24ca7c336a577eb84afe087a650f6356c940770",
@@ -397,8 +397,8 @@
    "bytes": 6788
   },
   "work/hp/out/results.json": {
-   "sha256": "71ebc79ee5ab9a3850b61e269bedb465249bc8b71101ed7c71022b63594ba274",
-   "bytes": 69969
+   "sha256": "cf86f11ef4b2b17d3e4aef32764c16a5dae01bb8b47f3d4b8da4602bdeb95ec9",
+   "bytes": 70853
   },
   "work/hp/out/robustness_bounds.json": {
    "sha256": "f17f58902bd5f84d2ffabc71dec8538b5bce49c59ee36612bd95c61f31bfa0a3",
@@ -509,8 +509,8 @@
    "bytes": 1117627
   },
   "work/hp/reference/S3_Table.xlsx": {
-   "sha256": "83ffaf8fe233519f01cac7eeb513f9b9a365c770d0fdb45deed06db0d03b8863",
-   "bytes": 535312
+   "sha256": "055b6e1461788fb146531af26ac59bf575241d91ad83961fe0248173bdd07b1f",
+   "bytes": 536477
   },
   "work/hp/reference/S4_Table.xlsx": {
    "sha256": "6cad2d6fb57d102a729112ff9d136ce86f99acf9bc04ba497ce83cfe7c529341",
@@ -529,8 +529,8 @@
    "bytes": 23627
   },
   "work/hp/results.py": {
-   "sha256": "32a21f703680d99673527e5146d2f27fbfce31509a90d037ba0f463358e686ea",
-   "bytes": 18407
+   "sha256": "8d7aa318a0fd2c971212fa2898828759eecd720dc1cafacd6d907c40a489a5f9",
+   "bytes": 20482
   },
   "work/hp/robustness_bounds.py": {
    "sha256": "fc34d7534f3edf7f81caad80049b4a13213a75c2442a1cdba5847c5390b106f3",
@@ -1099,8 +1099,8 @@
     "Numbers of the manuscript (results.json)",
     "README step 3"
    ],
-   "sha256": "71ebc79ee5ab9a3850b61e269bedb465249bc8b71101ed7c71022b63594ba274",
-   "bytes": 69969,
+   "sha256": "cf86f11ef4b2b17d3e4aef32764c16a5dae01bb8b47f3d4b8da4602bdeb95ec9",
+   "bytes": 70853,
    "reference": "the reproducibility package"
   },
   "work/hp/out/robustness_bounds.json": {
@@ -1386,8 +1386,8 @@
    "source": [
     "Table S3"
    ],
-   "sha256": "83ffaf8fe233519f01cac7eeb513f9b9a365c770d0fdb45deed06db0d03b8863",
-   "bytes": 535312,
+   "sha256": "055b6e1461788fb146531af26ac59bf575241d91ad83961fe0248173bdd07b1f",
+   "bytes": 536477,
    "reference": "submitted file S3_Table.xlsx"
   },
   "work/hp/supp/S4_Table.xlsx": {
@@ -1736,8 +1736,8 @@
   },
   "work/hp/supp/S3_Table.xlsx": {
    "reference_file": "S3_Table.xlsx",
-   "sha256": "83ffaf8fe233519f01cac7eeb513f9b9a365c770d0fdb45deed06db0d03b8863",
-   "bytes": 535312,
+   "sha256": "055b6e1461788fb146531af26ac59bf575241d91ad83961fe0248173bdd07b1f",
+   "bytes": 536477,
    "member_order": [
     "docProps/app.xml",
     "docProps/core.xml",
@@ -1749,6 +1749,7 @@
     "xl/worksheets/sheet5.xml",
     "xl/worksheets/sheet6.xml",
     "xl/worksheets/sheet7.xml",
+    "xl/worksheets/sheet8.xml",
     "xl/styles.xml",
     "_rels/.rels",
     "xl/workbook.xml",
@@ -1769,8 +1770,8 @@
      "bytes": 10140
     },
     "xl/worksheets/sheet1.xml": {
-     "sha256": "3cea76ec98674e87d1b23746de8a4d067422e876a8c8b2b0a9cb9e2c30a0e2b1",
-     "bytes": 4096
+     "sha256": "5ebe9e41a0436b5cca9bcf2ae4df6cdc56d909f2c8578578d02d2782e2661262",
+     "bytes": 4950
     },
     "xl/worksheets/sheet2.xml": {
      "sha256": "583302d243797260053204b5637a6e59e615257daec6531c1ec9d89eb35c9fb4",
@@ -1796,6 +1797,10 @@
      "sha256": "4d515179f2c18a7b29c5f5649979fb3c5c27c68b5cc024b4d8b18ea966a70e63",
      "bytes": 2348
     },
+    "xl/worksheets/sheet8.xml": {
+     "sha256": "652d4f669c7b29870e6d55f8f4a303bec1c3b9b6c8a0d8c6b7fae1f664af15c5",
+     "bytes": 1735
+    },
     "xl/styles.xml": {
      "sha256": "c7b12b9e3bb2ee4e41fde2c6b76e18c100aa411d8d8cdcba5ca7b75735cb3717",
      "bytes": 2631
@@ -1805,16 +1810,16 @@
      "bytes": 534
     },
     "xl/workbook.xml": {
-     "sha256": "5eb2546295f692420ce9dafb59ef7e249ed53f3430e4330e509c3cdb5186fdfe",
-     "bytes": 999
+     "sha256": "a8096437f96f7d65ca95b67d0319e56dd46d4b39123f3831b13b26576b8a7ca2",
+     "bytes": 1075
     },
     "xl/_rels/workbook.xml.rels": {
-     "sha256": "c494574aebe9fae487dca31f3564fec3264db63c4b61eca55fb97a80db3374bb",
-     "bytes": 1383
+     "sha256": "9f654330fb91b90f5c808a23eb98e335ebb367b7f5f15963e12135ae03c2048d",
+     "bytes": 1530
     },
     "[Content_Types].xml": {
-     "sha256": "2e252c86a60feb905fb127724167a45e747dbde5074e673dd5a2beeaea980d1f",
-     "bytes": 1805
+     "sha256": "a03d2a14176f1bcb11c9e74a2fb5bb023e2a5a57b7b39e3a01ba41620917944d",
+     "bytes": 1942
     }
    }
   },

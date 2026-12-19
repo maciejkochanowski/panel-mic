@@ -221,6 +221,34 @@ def sample_vs_population(df, p, a=0.025):
 R['sample_vs_population'] = {prog: {str(p): sample_vs_population(df, p) for p in (0.9, 0.95, 0.99)} for prog, df in GROUPS.items()}
 R['min_n_90'] = {str(p): int(math.ceil(math.log(0.05) / math.log(p))) for p in (0.9, 0.95, 0.99)}
 
+# --- NARMS MIC90 decisions without the drugs to which the organism is expected to be resistant (S3 Table). EUCAST
+# Expected Resistant Phenotypes v1.2 (January 2023): Table 4, rule 4.7 (E. faecalis: macrolides, clindamycin,
+# quinupristin-dalfopristin, aminoglycosides) and rule 4.9 (E. faecium: macrolides, aminoglycosides), and the heading of
+# Table 1 (Enterobacterales: macrolides). NARMS drugs of these classes: erythromycin and tylosin (macrolides), lincomycin
+# (lincosamide), quinupristin-dalfopristin, gentamicin, kanamycin and streptomycin (aminoglycosides), azithromycin
+# (macrolide). E. hirae has no row in the tables. The narrower exclusion is lincomycin and quinupristin-dalfopristin in
+# E. faecalis.
+EXPECTED_R = {
+    'E. faecalis, lincomycin and quinupristin-dalfopristin': {'E. faecalis': ('LIN', 'QDA')},
+    'EUCAST expected resistant phenotypes v1.2': {'E. faecalis': ('ERY', 'TYL', 'LIN', 'QDA', 'GEN', 'KAN', 'STR'),
+                                                  'E. faecium': ('ERY', 'TYL', 'GEN', 'KAN', 'STR'),
+                                                  'E. coli': ('AZI',), 'Salmonella': ('AZI',)}}
+_d90 = np.array([decision(int(A_), int(M_), int(n_), 0.9, 0.025) for n_, A_, M_ in zip(N.n, N.A, N.M)])
+
+
+def without_expected(excluded):
+    """MIC90 decisions of the NARMS groups left after leaving out the (taxon, drug) pairs of `excluded`."""
+    out_ = np.array([d_ in excluded.get(t_, ()) for t_, d_ in zip(N.taxon, N.drug)])
+    left = _d90[~out_]
+    return dict(excluded={t_: list(v) for t_, v in excluded.items()}, groups_excluded=int(out_.sum()),
+                groups_left=int((~out_).sum()), not_within_pct=100 * float((left != 'within').mean()),
+                above_pct=100 * float((left == 'above').mean()))
+
+
+R['expected_resistance'] = dict(all_groups=dict(groups=len(N), not_within_pct=100 * float((_d90 != 'within').mean()),
+                                                above_pct=100 * float((_d90 == 'above').mean())),
+                                **{k: without_expected(v) for k, v in EXPECTED_R.items()})
+
 
 def first_n_one_reading(p, a):
     """Smallest n at which one reading above or unclear at U is still compatible with 'within'."""
