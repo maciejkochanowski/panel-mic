@@ -40,7 +40,7 @@ name: reproduce
 
 on:
   push:
-    branches: [main]
+    branches: [main, paper]
     paths: ['paper/**', '.github/workflows/reproduce.yml']
   pull_request:
     paths: ['paper/**', '.github/workflows/reproduce.yml']
