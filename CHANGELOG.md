@@ -1,6 +1,14 @@
 # Changes
 
-## Unreleased
+## 3.1.2 (2026-12-21)
+
+The decisions, the thresholds, the sample values, the intervals and the words of the report are those of 3.1.1. The reference to the article in the text to paste carries the article's title.
+
+### Changed
+
+- The text to paste (report, page and workbook) names the article as "The top-well rule cuts errors in placing the MIC90 of a bacterial population from 6–48% of samples to under 1%". 3.1.1 gave the earlier title, "Counts at the highest tested concentration show whether MIC90 lies within the dilution panel and whether more isolates or wider panels help".
+
+### Repository
 
 - `.github/workflows/paper-archive.yml`, run by hand, archives the reproducibility package of the article (the folder `paper/` of the branch `paper` at one commit) on Zenodo, as a new record or as the next version of it; `tools/zenodo_release.py create` makes the first version of a new record.
 - `SOURCE_MANIFEST.json` leaves out the reproducibility package (`paper/` and `.github/workflows/reproduce.yml`), so the branch `paper`, which holds the package source and the folder `paper/`, passes the same tests as `main`.

@@ -215,9 +215,8 @@ Methods:
   confidence, for isolates declared representative of the population and
   independent. Software: reference [2].
 References:
-  [1] Kochanowski M, Żmudzki J. Counts at the highest tested concentration
-      show whether MIC90 lies within the dilution panel and whether more
-      isolates or wider panels help.
+  [1] Kochanowski M, Żmudzki J. The top-well rule cuts errors in placing the
+      MIC90 of a bacterial population from 6–48% of samples to under 1%.
   [2] Kochanowski M. Panel-MIC: deciding whether MIC90, P95 and P99 lie within
       the dilution panel [software]. Version {VERSION}. Zenodo; 2026. doi:
       10.5281/zenodo.24989737

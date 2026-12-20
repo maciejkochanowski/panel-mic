@@ -112,7 +112,7 @@ The decisions hold for independent, representative isolates and correct readings
 
 ## The calculator page
 
-`docs/index.html` is the calculator of the article (S1 File), version 3.1.1; since 3.1.0 it also reads tables of MIC readings. It is served by GitHub Pages from the `docs` folder. `tools/build_page.py` builds it: it computes the thresholds with Panel-MIC, checks each one against `certify` on both sides, for every n from 1 to 5,000, and embeds every word, rule and template the page shares with the package, so that the two cannot drift apart (`python tools/build_page.py docs/index.html`, a few minutes).
+`docs/index.html` is the calculator of the article (S1 File), version 3.1.2; since 3.1.0 it also reads tables of MIC readings. It is served by GitHub Pages from the `docs` folder. `tools/build_page.py` builds it: it computes the thresholds with Panel-MIC, checks each one against `certify` on both sides, for every n from 1 to 5,000, and embeds every word, rule and template the page shares with the package, so that the two cannot drift apart (`python tools/build_page.py docs/index.html`, a few minutes).
 
 ## Reproducibility package of the article
 

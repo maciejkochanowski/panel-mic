@@ -121,7 +121,7 @@ def test_the_command_line_module_runs_as_a_script(monkeypatch, capsys):
     sys.modules.pop('panel_mic.cli', None)
     with pytest.raises(SystemExit) as exc:
         runpy.run_module('panel_mic.cli', run_name='__main__')
-    assert exc.value.code == 0 and capsys.readouterr().out == 'panel-mic 3.1.1\n'
+    assert exc.value.code == 0 and capsys.readouterr().out == 'panel-mic 3.1.2\n'
 
 
 def test_the_parser_reports_errors_in_the_words_of_the_command_line():

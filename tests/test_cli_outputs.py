@@ -131,7 +131,7 @@ def test_report_html_tsv_csv_and_xlsx_files(folder, capsys):
     code, out, err = run(capsys, *base, '--report', 'r.html', '--table', 'r.tsv')
     assert code == 0 and err == ('Panel-MIC: wrote r.tsv\nPanel-MIC: wrote r.html\nPanel-MIC: 1 group analysed, none '
                                  'refused. MIC90: 1 above the panel.\n')
-    assert out.startswith('Panel-MIC 3.1.1 report ') and out.split('\n')[0].endswith('9 December 2026')
+    assert out.startswith('Panel-MIC 3.1.2 report ') and out.split('\n')[0].endswith('9 December 2026')
     document = (folder / 'r.html').read_text(encoding='utf-8')
     assert document.startswith('<!DOCTYPE html>') and '<i>Salmonella</i>, TET, panel CMV4AGNF' in document
     tsv = (folder / 'r.tsv').read_bytes()
@@ -500,7 +500,7 @@ def test_help_is_the_fixed_text(capsys):
     assert out.count('--independent-isolates') <= 4 and '[--independent-isolates]' in out
     assert cli._parser().format_usage() == shared.HELP
     code, out, _ = run(capsys, '--version')
-    assert code == 0 and out == 'panel-mic 3.1.1\n'
+    assert code == 0 and out == 'panel-mic 3.1.2\n'
 
 
 def test_open_writes_then_opens_the_report(folder, capsys, monkeypatch):

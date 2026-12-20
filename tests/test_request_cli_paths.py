@@ -59,7 +59,7 @@ def test_requests():
         analyze({'operation': 'certify', 'reference': REF, 'parameters': {'t': 1}})
     for op in ('analyse', 'analyze', 'report'):
         (r,) = analyze({'operation': op, 'reference': REF, 'percentiles': [.9]})
-        assert (r['decision'], r['label'], r['iid'], r['software_version']) == ('within the panel', '', True, '3.1.1')
+        assert (r['decision'], r['label'], r['iid'], r['software_version']) == ('within the panel', '', True, '3.1.2')
     c = analyze({'operation': 'certify', 'reference': REF, 'parameters': {'t': 1, 'p': .9}})
     assert c['minimum_n_zero_exceedances'] == 36 and c['unit'] == 'mg/L'
     assert c['scope'] == 'Fixed threshold and percentile; IID assay units and truthful observations required.'
@@ -67,7 +67,7 @@ def test_requests():
 
 def test_certify_request_record():
     c = certify_request(Reference([1], [36, 0], iid=True, label='x'), 1, .9, .05)
-    assert (c['label'], c['iid'], c['software_version'], c['minimum_n_zero_exceedances'], c['alpha']) == ('x', True, '3.1.1', 29, .05)
+    assert (c['label'], c['iid'], c['software_version'], c['minimum_n_zero_exceedances'], c['alpha']) == ('x', True, '3.1.2', 29, .05)
 
 
 def test_read_json(tmp_path):
@@ -169,7 +169,7 @@ def test_explain_texts():
                         'results': []}]}
     lines = explain(cells, 'report').splitlines()
     assert 'Group 1 of 1: E, CIP, panel P, year 2020' in lines and 'Code: NO_READINGS' in [x.strip() for x in lines]
-    assert lines[0].startswith('Panel-MIC 3.1.1 report') and '6 RECORD OF THE RUN' in lines
+    assert lines[0].startswith('Panel-MIC 3.1.2 report') and '6 RECORD OF THE RUN' in lines
 
 
 def test_cli_outputs(tmp_path, capsys):
@@ -191,7 +191,7 @@ def test_cli_outputs(tmp_path, capsys):
     code, _, err = run(['analyse', str(lab), '--panels', str(panels), '--iid', '--output', str(out), '--table', str(table)], capsys)
     assert code == 2 and err.startswith(f'Panel-MIC: the folder of --table {table} does not exist') and not out.exists()
     code, stdout, _ = run(['analyse', str(lab), '--panels', str(panels), '--iid', '--output', str(out)], capsys)
-    assert code == 0 and stdout == '' and out.read_text(encoding='utf-8').startswith('Panel-MIC 3.1.1 report ')
+    assert code == 0 and stdout == '' and out.read_text(encoding='utf-8').startswith('Panel-MIC 3.1.2 report ')
 
 
 def test_main_module_runs_the_command(tmp_path, capsys, monkeypatch):
@@ -202,7 +202,7 @@ def test_main_module_runs_the_command(tmp_path, capsys, monkeypatch):
         runpy.run_module('panel_mic', run_name='__main__')
     assert exc.value.code == 0
     lines = capsys.readouterr().out.splitlines()
-    assert lines[0].startswith('Panel-MIC 3.1.1 report') and '  MIC90  2 mg/L (95% interval 1 to 2 mg/L)' in lines
+    assert lines[0].startswith('Panel-MIC 3.1.2 report') and '  MIC90  2 mg/L (95% interval 1 to 2 mg/L)' in lines
 
 
 def test_design_effect_help_states_the_corrected_rule(capsys, monkeypatch):

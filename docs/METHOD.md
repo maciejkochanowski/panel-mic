@@ -1,6 +1,6 @@
 # Method
 
-This is the counting rule of the article "Counts at the highest tested concentration show whether MIC90 lies within the dilution panel and whether more isolates or wider panels help" (Kochanowski M, Żmudzki J), as Panel-MIC implements it.
+This is the counting rule of the article "The top-well rule cuts errors in placing the MIC90 of a bacterial population from 6–48% of samples to under 1%" (Kochanowski M, Żmudzki J), as Panel-MIC implements it.
 
 ## The rule
 
