@@ -3,7 +3,7 @@ message: "If you use this code, please cite the article it belongs to (see prefe
 type: software
 title: "Reproducibility package: analysis code for the article 'Counts at the highest tested concentration show whether MIC90 lies within the dilution panel and whether more isolates or wider panels help'"
 abstract: "Code, derived input data and stored outputs of the article, with one command, python3 reproduce.py, that reruns the analysis and compares every regenerated output with the stored one."
-version: 1.0.2
+version: 1.0.3
 doi: 10.5281/zenodo.25421184
 license: MIT
 repository-code: "https://github.com/maciejkochanowski/panel-mic"

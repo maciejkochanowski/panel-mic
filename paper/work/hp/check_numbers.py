@@ -140,7 +140,7 @@ CONTEXT = {
     'years': [1989, 1934, 1936, 1941, 1983, 1981, 2002, 2010, 2013, 2016, 2018, 2020, 2021, 2022, 2024, 2025, 2026, 2028, 2034, 2017, 2019, 2023, 2014, 2007, 1965],
     'percentile orders and definitions': [90, 95, 99, 0.9, 0.90, 0.95, 0.99, 50, 10, 2.5, 5, 0.025, 1, 2, 3, 4, 6, 7, 8, 3, 50],
     'ceilings and concentrations (mg/L, from the plate designs)': [4, 8, 16, 32, 64, 128, 512],
-    'software versions': [3.13, 18, 1.18, 2.5, 3.0, 3.1, 3.11, 2.2, 2.1],
+    'software versions': [3.13, 18, 1.18, 2.5, 3.0, 3.1, 3.11, 2.2, 2.1, 5.5, 6.2],
     'figure, table, rule and appendix numbers': [1, 2, 3, 4],
     'definitions in the text': [2000, 97.5, 1.5, 256, 96, 1000, 170, 30, 36, 72, 368, 0, 12, 13, 1652, 652, 1729, 2028, 2034, 24, 100, 9, 289, 12289],
     'author address and ORCID': [57, 24100, 100, 0, 2, 9982, 3028],
@@ -156,8 +156,6 @@ txt = txt.split('\nReferences\n')[0]                      # reference list exclu
 txt = re.sub(r'\[[0-9,–\-]+\]', ' ', txt)                 # citation numbers
 txt = re.sub(r'(?<=\d),(?=\d{3}\b)', '', txt)             # thousands separators
 txt = txt.replace('0002-9982-3028', '').replace('24-100', '')
-# the statement "Use of AI tools" (heading and paragraph) names software versions, not results
-txt = re.sub(r'\nUse of AI tools\n\n[^\n]*\n', '\n', txt)
 bad = []
 for m in re.finditer(r'(?<![A-Za-z0-9.])\d+(?:\.\d+)?', txt):
     v = float(m.group(0))
