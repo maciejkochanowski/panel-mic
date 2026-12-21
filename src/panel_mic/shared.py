@@ -926,8 +926,8 @@ REPORT_TEMPLATES = {
     'paste.methods.iid': 'for isolates declared representative of the population and independent',
     'paste.methods.design': 'for isolates declared representative of the population, with a design effect of {d:g}',
     'paste.methods.none': 'No methods sentence: no decision was made.',
-    'paste.ref1': ('[1] Kochanowski M, Żmudzki J. Counts at the highest tested concentration show whether MIC90 lies '
-                   'within the dilution panel and whether more isolates or wider panels help.'),
+    'paste.ref1': ('[1] Kochanowski M, Żmudzki J. The top-well rule cuts errors in placing the MIC90 of a bacterial '
+                   'population from 6–48% of samples to under 1%.'),
     'paste.ref2': ('[2] Kochanowski M. Panel-MIC: deciding whether MIC90, P95 and P99 lie within the dilution panel '
                    '[software]. Version {version}. Zenodo; 2026. doi: 10.5281/zenodo.24989737'),
     'paste.line': '{name} (n␣=␣{n:int}, A␣=␣{a:int}, M␣=␣{m:int}): {phrase}.',
