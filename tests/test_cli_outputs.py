@@ -131,7 +131,7 @@ def test_report_html_tsv_csv_and_xlsx_files(folder, capsys):
     code, out, err = run(capsys, *base, '--report', 'r.html', '--table', 'r.tsv')
     assert code == 0 and err == ('Panel-MIC: wrote r.tsv\nPanel-MIC: wrote r.html\nPanel-MIC: 1 group analysed, none '
                                  'refused. MIC90: 1 above the panel.\n')
-    assert out.startswith('Panel-MIC 3.1.2 report ') and out.split('\n')[0].endswith('9 December 2026')
+    assert out.startswith('Panel-MIC 3.1.3 report ') and out.split('\n')[0].endswith('9 December 2026')
     document = (folder / 'r.html').read_text(encoding='utf-8')
     assert document.startswith('<!DOCTYPE html>') and '<i>Salmonella</i>, TET, panel CMV4AGNF' in document
     tsv = (folder / 'r.tsv').read_bytes()
@@ -420,18 +420,18 @@ def test_json_file_that_cannot_be_read(folder, capsys, monkeypatch):
 
 
 def test_columns_by_role_ignored_columns_and_the_panel_of_all_rows(folder, capsys):
-    lab = readings(folder, 'S,TET,P1,8,x\n' * 30, header='Bug,Antibiotikum,Plate,Wynik,Programme\n')
+    lab = readings(folder, 'S,TET,P1,8,x\n' * 30, header='Bug,Antibiotikum,Plate,Ergebnis,Programme\n')
     panels = panels_json(folder, data={'P1': {'TET': [4, 8, 16, 32]}, 'CMV': {'TET': [4, 8, 16, 32]}})
     code, out, err = run(capsys, 'analyse', str(lab), '--panels', str(panels), '--iid', '--column', 'species=Bug',
-                         '--column', 'drug=Antibiotikum', '--mic-column', 'Wynik', '--ignore-column', 'Programme')
-    assert code == 0 and ('--column species=Bug --column drug=Antibiotikum --mic-column Wynik --ignore-column Programme '
+                         '--column', 'drug=Antibiotikum', '--mic-column', 'Ergebnis', '--ignore-column', 'Programme')
+    assert code == 0 and ('--column species=Bug --column drug=Antibiotikum --mic-column Ergebnis --ignore-column Programme '
                           '--independent-isolates') in joined(out)
     code, out, _ = run(capsys, 'analyse', str(lab), '--panels', str(panels), '--iid', '--column', 'species=Bug',
-                       '--column', 'drug=Antibiotikum', '--column', 'mic=Wynik', '--ignore-column', 'Plate',
+                       '--column', 'drug=Antibiotikum', '--column', 'mic=Ergebnis', '--ignore-column', 'Plate',
                        '--panel-name', 'CMV')
     assert 'all rows on panel CMV' in joined(out) and '--panel-name CMV' in joined(out)
     code, _, err = run(capsys, 'analyse', str(lab), '--panels', str(panels), '--column', 'species=Bug',
-                       '--column', 'drug=Antibiotikum', '--mic-column', 'Wynik', '--panel-name', 'CMV')
+                       '--column', 'drug=Antibiotikum', '--mic-column', 'Ergebnis', '--panel-name', 'CMV')
     assert code == 2 and err == ('Panel-MIC: --panel-name CMV: lab.csv has a panel column (Plate); --panel-name is only '
                                  'for a table without one. Remove --panel-name, or set the column aside with '
                                  '--ignore-column.\n')
@@ -439,13 +439,13 @@ def test_columns_by_role_ignored_columns_and_the_panel_of_all_rows(folder, capsy
                                                        'drug, panel or mic, for example --column drug=Antibiotic.'),
                           (['--column', 'species=Bug', '--column', 'Species=X'], '--column gives the role species '
                                                                                   'twice. Give each role once.'),
-                          (['--column', 'mic=Wynik', '--mic-column', 'Wynik'], '--column gives the role mic twice. Give '
+                          (['--column', 'mic=Ergebnis', '--mic-column', 'Ergebnis'], '--column gives the role mic twice. Give '
                                                                                'each role once.'),
                           (['--column', 'species=Nope'], '--column species=Nope: lab.csv has no such column (columns '
-                                                         'found: Bug, Antibiotikum, Plate, Wynik, Programme).'),
+                                                         'found: Bug, Antibiotikum, Plate, Ergebnis, Programme).'),
                           (['--column', 'species=Bug', '--column', 'drug=Antibiotikum', '--ignore-column', 'Nope'],
                            '--ignore-column Nope: lab.csv has no such column (columns found: Bug, Antibiotikum, Plate, '
-                           'Wynik, Programme).')):
+                           'Ergebnis, Programme).')):
         code, _, err = run(capsys, 'analyse', str(lab), '--panels', str(panels), *args)
         assert code == 2 and err == f'Panel-MIC: {message}\n', err
 
@@ -500,7 +500,7 @@ def test_help_is_the_fixed_text(capsys):
     assert out.count('--independent-isolates') <= 4 and '[--independent-isolates]' in out
     assert cli._parser().format_usage() == shared.HELP
     code, out, _ = run(capsys, '--version')
-    assert code == 0 and out == 'panel-mic 3.1.2\n'
+    assert code == 0 and out == 'panel-mic 3.1.3\n'
 
 
 def test_open_writes_then_opens_the_report(folder, capsys, monkeypatch):

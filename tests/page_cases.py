@@ -218,7 +218,7 @@ def make_swin(rng, mess=1.0):
     plates = rng.sample(['TESTPLATE1', 'EUVSEC3', 'GPALL1F'], rng.randint(1, 2))
     species = rng.sample(['ECOLI', 'SALM', 'STAAUR', 'KLEPNE'], rng.randint(1, 2))
     n = rng.choice([5, 12, 30, 40, 61, 100])
-    accession = 'ŁÓDŹ' if encoding == 'cp1250' else rng.choice(['ISO', 'A-', 'pl'])
+    accession = 'ŘČ' if encoding == 'cp1250' else rng.choice(['ISO', 'A-', 'pl'])
     rows, kind = [], 'clean'
     for i in range(n):
         plate, org = rng.choice(plates), rng.choice(species)

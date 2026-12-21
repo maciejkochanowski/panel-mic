@@ -142,7 +142,7 @@ def test_decoding():
 
 
 def test_a_cp1250_export(tmp_path):
-    rows = [record('extended', 'Łódź1', '2026-01-14 09:01', [('AMPICI', ' =       4', 'SUSC')])]
+    rows = [record('extended', 'ŘČ1', '2026-01-14 09:01', [('AMPICI', ' =       4', 'SUSC')])]
     path = tmp_path / 'swin.csv'
     path.write_bytes(export(rows, sep=',', encoding='cp1250'))
     result, details = analyse(path)
@@ -188,7 +188,7 @@ def test_utf16_and_cp1250_tables_keep_their_messages(tmp_path):
     path.write_bytes(b'\xff\xfe' + 'species\tdrug\tmic\nE. coli\tTET\t8\n'.encode('utf-16-le'))
     with pytest.raises(TableValidationError, match='UTF-16'):
         table_input.read_long_table(path)
-    path.write_bytes('species;drug;mic\nŁódź;TET;8\n'.encode('cp1250'))
+    path.write_bytes('species;drug;mic\nŘČ;TET;8\n'.encode('cp1250'))
     with pytest.raises(TableValidationError, match='is not UTF-8'):
         table_input.read_long_table(path)
 
