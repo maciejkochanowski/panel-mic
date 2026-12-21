@@ -8,8 +8,8 @@
 #   analysis  (default)  the environment of the paper (Python 3.13.18, requirements_analysis.lock.txt); at
 #                        /opt/cluster-python, the interpreter and packages of the clustered-sampling study
 #                        (Python 3.13.18, requirements_cluster.lock.txt), which the preflight of the study uses;
-#                        and at /opt/page-python, Python 3.12.13 (requirements_page.lock.txt), which builds S1 File
-#                        only, as the page of the Panel-MIC 3.1.1 release was built.
+#                        and at /opt/page-python, Python 3.13.18 (requirements_page.lock.txt), which builds S1 File
+#                        only, as the page of the Panel-MIC 3.1.2 release was built.
 #                        "docker run IMAGE" with no option gives a complete standard run.
 #   cluster              the environment of the clustered-sampling study alone, for --mode full-cluster.
 #
@@ -28,12 +28,10 @@
 
 # python:3.13.18-slim-trixie as published on Docker Hub (index digest, read on 9 December 2026; its linux/amd64
 # image is sha256:e123d49d13f666b842ae2b925bf30703910481c67c89edc0a6b42e09d2b2168d), the base of the analysis and of
-# the clustered-sampling environment, and python:3.12.13-slim-trixie
-# (index digest read on 11 December 2026; linux/amd64 image
-# sha256:d657ab0ade19f404a6ccc883ab399540de667aff751748ce23c07330c5a89e64).
+# the clustered-sampling environment and of the interpreter that builds S1 File.
 ARG PYTHON_ANALYSIS=python:3.13.18-slim-trixie@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
 ARG PYTHON_CLUSTER=python:3.13.18-slim-trixie@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
-ARG PYTHON_PAGE=python:3.12.13-slim-trixie@sha256:229a2c5bfa27522db7815ea81f9bed70af17ccb9de9fc7ad142b1877b5830d36
+ARG PYTHON_PAGE=python:3.13.18-slim-trixie@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
 
 
 # ---------------------------------------------------------------------------------------------------------
@@ -57,7 +55,7 @@ FROM --platform=linux/amd64 ${PYTHON_CLUSTER} AS tree
 COPY LICENSE README.md reproduce.py \
      requirements_analysis.txt requirements_cluster.txt requirements_page.txt \
      requirements_analysis.lock.txt requirements_cluster.lock.txt requirements_page.lock.txt \
-     panel_mic-3.1.1-py3-none-any.whl panel_mic-3.1.1.tar.gz /s2/
+     panel_mic-3.1.2-py3-none-any.whl panel_mic-3.1.2.tar.gz /s2/
 COPY reproduce /s2/reproduce
 COPY tests /s2/tests
 COPY data /s2/data
@@ -70,32 +68,32 @@ RUN find /s2 -name __pycache__ -prune -exec rm -rf {} + \
 # ---------------------------------------------------------------------------------------------------------
 # The environment of the clustered-sampling study: Python 3.13.18 with the packages of requirements_cluster.txt.
 FROM --platform=linux/amd64 ${PYTHON_CLUSTER} AS cluster-python
-ARG PANEL_MIC_WHEEL_SHA256=15ac2390dc7162f7a5e8c14ba77367b5d9095560c0449c8df31733cd31bb189f
+ARG PANEL_MIC_WHEEL_SHA256=60eb3ae0f47c9c17553cc0480cd1c47b61afb9051ef8f4b1ae5dd247fcef2d58
 ENV PIP_DISABLE_PIP_VERSION_CHECK=1 PIP_NO_CACHE_DIR=1 PIP_ROOT_USER_ACTION=ignore
-COPY requirements_cluster.lock.txt panel_mic-3.1.1-py3-none-any.whl /tmp/build/
-RUN echo "${PANEL_MIC_WHEEL_SHA256}  /tmp/build/panel_mic-3.1.1-py3-none-any.whl" | sha256sum -c - \
+COPY requirements_cluster.lock.txt panel_mic-3.1.2-py3-none-any.whl /tmp/build/
+RUN echo "${PANEL_MIC_WHEEL_SHA256}  /tmp/build/panel_mic-3.1.2-py3-none-any.whl" | sha256sum -c - \
  && export SOURCE_DATE_EPOCH=1767225600 \
  && python3 -m pip install --require-hashes --only-binary=:all: -r /tmp/build/requirements_cluster.lock.txt \
- && python3 -m pip install --no-deps /tmp/build/panel_mic-3.1.1-py3-none-any.whl \
+ && python3 -m pip install --no-deps /tmp/build/panel_mic-3.1.2-py3-none-any.whl \
  && python3 -m pip check \
  && python3 -c "import platform; assert platform.python_version() == '3.13.18', platform.python_version()" \
  && rm -rf /tmp/build /root/.cache
 
 
 # ---------------------------------------------------------------------------------------------------------
-# The interpreter that builds S1 File (work/hp/build_page.py): Python 3.12.13 with the packages of
+# The interpreter that builds S1 File (work/hp/build_page.py): Python 3.13.18 with the packages of
 # requirements_page.txt. The page holds the error messages of the json module of the Python that builds it, and
-# those of Python 3.13 differ from those of 3.12, with which the page of the Panel-MIC 3.1.1 release was built.
+# those of Python 3.12 differ from those of 3.13, with which the page of the Panel-MIC 3.1.2 release was built.
 FROM --platform=linux/amd64 ${PYTHON_PAGE} AS page-python
-ARG PANEL_MIC_WHEEL_SHA256=15ac2390dc7162f7a5e8c14ba77367b5d9095560c0449c8df31733cd31bb189f
+ARG PANEL_MIC_WHEEL_SHA256=60eb3ae0f47c9c17553cc0480cd1c47b61afb9051ef8f4b1ae5dd247fcef2d58
 ENV PIP_DISABLE_PIP_VERSION_CHECK=1 PIP_NO_CACHE_DIR=1 PIP_ROOT_USER_ACTION=ignore
-COPY requirements_page.lock.txt panel_mic-3.1.1-py3-none-any.whl /tmp/build/
-RUN echo "${PANEL_MIC_WHEEL_SHA256}  /tmp/build/panel_mic-3.1.1-py3-none-any.whl" | sha256sum -c - \
+COPY requirements_page.lock.txt panel_mic-3.1.2-py3-none-any.whl /tmp/build/
+RUN echo "${PANEL_MIC_WHEEL_SHA256}  /tmp/build/panel_mic-3.1.2-py3-none-any.whl" | sha256sum -c - \
  && export SOURCE_DATE_EPOCH=1767225600 \
  && python3 -m pip install --require-hashes --only-binary=:all: -r /tmp/build/requirements_page.lock.txt \
- && python3 -m pip install --no-deps /tmp/build/panel_mic-3.1.1-py3-none-any.whl \
+ && python3 -m pip install --no-deps /tmp/build/panel_mic-3.1.2-py3-none-any.whl \
  && python3 -m pip check \
- && python3 -c "import platform; assert platform.python_version() == '3.12.13', platform.python_version()" \
+ && python3 -c "import platform; assert platform.python_version() == '3.13.18', platform.python_version()" \
  && rm -rf /tmp/build /root/.cache
 
 
@@ -131,17 +129,17 @@ CMD ["--help"]
 #   docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/reproduce_report:/report" panel-mic-paper:analysis
 FROM --platform=linux/amd64 ${PYTHON_ANALYSIS} AS analysis
 LABEL org.opencontainers.image.title="panel-mic-paper, analysis" \
-      org.opencontainers.image.description="Environment of the paper (Python 3.13.18), of its clustered-sampling study (Python 3.13.18) and of S1 File (Python 3.12.13) with reproduce.py" \
+      org.opencontainers.image.description="Environment of the paper (Python 3.13.18), of its clustered-sampling study (Python 3.13.18) and of S1 File (Python 3.13.18) with reproduce.py" \
       org.opencontainers.image.source="https://github.com/maciejkochanowski/panel-mic" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.authors="Maciej Kochanowski"
-ARG PANEL_MIC_WHEEL_SHA256=15ac2390dc7162f7a5e8c14ba77367b5d9095560c0449c8df31733cd31bb189f
+ARG PANEL_MIC_WHEEL_SHA256=60eb3ae0f47c9c17553cc0480cd1c47b61afb9051ef8f4b1ae5dd247fcef2d58
 ENV PIP_DISABLE_PIP_VERSION_CHECK=1 PIP_NO_CACHE_DIR=1 PIP_ROOT_USER_ACTION=ignore
-COPY requirements_analysis.lock.txt panel_mic-3.1.1-py3-none-any.whl /tmp/build/
-RUN echo "${PANEL_MIC_WHEEL_SHA256}  /tmp/build/panel_mic-3.1.1-py3-none-any.whl" | sha256sum -c - \
+COPY requirements_analysis.lock.txt panel_mic-3.1.2-py3-none-any.whl /tmp/build/
+RUN echo "${PANEL_MIC_WHEEL_SHA256}  /tmp/build/panel_mic-3.1.2-py3-none-any.whl" | sha256sum -c - \
  && export SOURCE_DATE_EPOCH=1767225600 \
  && python3 -m pip install --require-hashes --only-binary=:all: -r /tmp/build/requirements_analysis.lock.txt \
- && python3 -m pip install --no-deps /tmp/build/panel_mic-3.1.1-py3-none-any.whl \
+ && python3 -m pip install --no-deps /tmp/build/panel_mic-3.1.2-py3-none-any.whl \
  && python3 -m pip check \
  && python3 -c "import platform; assert platform.python_version() == '3.13.18', platform.python_version()" \
  && rm -rf /tmp/build /root/.cache
@@ -154,10 +152,10 @@ assert platform.python_version() == '3.13.18', platform.python_version(); \
 assert sys.prefix == '/opt/cluster-python', sys.prefix; \
 assert all(m.__file__.startswith('/opt/cluster-python/') for m in (numpy, scipy, pandas, pyarrow, mpmath, matplotlib, panel_mic))" \
  && /opt/cluster-python/bin/python3 -m pip check
-# The interpreter that builds S1 File, copied whole in the same way (Python 3.12.13).
+# The interpreter that builds S1 File, copied whole in the same way (Python 3.13.18).
 COPY --from=page-python /usr/local /opt/page-python
 RUN /opt/page-python/bin/python3 -c "import platform, sys, numpy, scipy, panel_mic; \
-assert platform.python_version() == '3.12.13', platform.python_version(); \
+assert platform.python_version() == '3.13.18', platform.python_version(); \
 assert sys.prefix == '/opt/page-python', sys.prefix; \
 assert all(m.__file__.startswith('/opt/page-python/') for m in (numpy, scipy, panel_mic))" \
  && /opt/page-python/bin/python3 -m pip check

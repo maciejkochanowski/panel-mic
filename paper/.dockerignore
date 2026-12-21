@@ -15,8 +15,8 @@
 !requirements_cluster.lock.txt
 !requirements_page.txt
 !requirements_page.lock.txt
-!panel_mic-3.1.1-py3-none-any.whl
-!panel_mic-3.1.1.tar.gz
+!panel_mic-3.1.2-py3-none-any.whl
+!panel_mic-3.1.2.tar.gz
 
 # Files a run or a test leaves behind, and inputs that are not part of the reproducibility package.
 **/__pycache__

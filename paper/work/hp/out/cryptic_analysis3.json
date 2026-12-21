@@ -4,7 +4,7 @@
   "sha256": "b817f648d715bbf73ea6a8f63b6be3c7f1b446be8dfc3cabcb6e09d6eb4239f6",
   "analysis_3": "3. Previous design predicts next design (different isolates): for sites that tested a drug on both plates, the UKMYC5 decision at the UKMYC5 ceiling versus the UKMYC6 decision at the UKMYC6 ceiling. Every disagreement is listed with n on each plate and the share above the old ceiling. Units with n ratio between plates outside 0.5-2 are flagged in advance as not comparable."
  },
- "panel_mic_version": "3.1.1",
+ "panel_mic_version": "3.1.2",
  "alpha_per_tail": 0.025,
  "percentiles": {
   "MIC90": 0.9,

@@ -62,7 +62,7 @@ def parse_args(argv=None):
                     help='interpreter of the environment of requirements_cluster.txt, for the steps of the '
                          'clustered-sampling study (default: this interpreter, if it has mpmath)')
     ap.add_argument('--page-python', metavar='PATH',
-                    help='interpreter of the environment of requirements_page.txt (Python 3.12.13), for '
+                    help='interpreter of the environment of requirements_page.txt (Python 3.13.18), for '
                          'build_page.py, which writes S1 File (default: this interpreter)')
     ap.add_argument('--cluster-assets', metavar='DIR',
                     help='folder that holds the eight outputs of the clustered-sampling study that are not part of '

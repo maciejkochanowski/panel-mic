@@ -6,7 +6,7 @@ is listed with n on each plate and the share above the old ceiling. Units with n
 flagged in advance as not comparable.
 
 Units, counts and decisions are those of cryptic_analysis.py (out/cryptic_prior.csv), whose data loading
-(cryptic_load.load), long table, counting function and ceilings are imported here. Decisions are Panel-MIC 3.1.1
+(cryptic_load.load), long table, counting function and ceilings are imported here. Decisions are Panel-MIC 3.1.2
 (rule.py) at alpha = 0.025 per tail for MIC90, P95 and P99. A unit is a site x drug tested on both plates; all 13 drugs
 (unchanged, extended and contracted ceilings). Agreement compares the decision (within, above, unresolved); the type of
 an unresolved result is given but does not enter agreement, as in results.py (unchanged_ceiling_agreement). The n ratio

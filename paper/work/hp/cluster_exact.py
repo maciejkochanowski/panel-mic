@@ -13,7 +13,7 @@ c' = 1.2) and checked against _B by V10 (cluster_verify.py).
 Run from the folder that contains work/ and data/ (data/narms_clean.parquet is built by narms_prep.py):
 
     python3 work/hp/cluster_exact.py --scale pilot --workers 16                     # local pilot
-    python3 work/hp/cluster_exact.py --scale full --workers 192 --wheel ./panel_mic-3.1.1-py3-none-any.whl
+    python3 work/hp/cluster_exact.py --scale full --workers 192 --wheel ./panel_mic-3.1.2-py3-none-any.whl
 
 Stages (default all, in this order): preflight, equal, narms, verify, mc, remedy, offgrid, summary, remedy2.
 Outputs: work/hp/out/cluster_* (see cluster_report.md); large intermediate pmfs in ./cluster_store/.
@@ -314,7 +314,7 @@ def main():
     ap.add_argument('--scale', choices=['full', 'pilot'], default='pilot')
     ap.add_argument('--workers', type=int, default=max(1, (os.cpu_count() or 2) - 2))
     ap.add_argument('--stages', default=','.join(STAGES))
-    ap.add_argument('--wheel', default='./panel_mic-3.1.1-py3-none-any.whl')
+    ap.add_argument('--wheel', default='./panel_mic-3.1.2-py3-none-any.whl')
     ap.add_argument('--recheck-thresholds', default=None, help=argparse.SUPPRESS)
     args = ap.parse_args()
     if args.recheck_thresholds:

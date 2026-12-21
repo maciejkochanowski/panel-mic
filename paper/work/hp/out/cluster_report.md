@@ -103,7 +103,7 @@ Compute: Google Colab Pro+, one High-RAM CPU runtime with 8 CPUs and 51 GB of me
 Run order, from the folder that holds `work/` and `data/`:
 
 1. `python3 work/narms_prep.py` (builds `data/narms_clean.parquet`, from which the cluster structures of the NARMS groups are rebuilt). The study also reads `work/hp/out/design_effect_groups.csv`, `design_effect.json` and `critical_deff_groups.csv` (written by step 3 of the full pipeline of the reproducibility package).
-2. `python3 work/hp/cluster_exact.py --scale full --workers 192 --wheel ./panel_mic-3.1.1-py3-none-any.whl`: the stages preflight, equal, narms, verify, mc, remedy, offgrid, summary and remedy2, in this order (`--stages` runs a selection). The preflight compares 20 scenarios with `work/hp/out/cluster_selftest_ref.csv` (written by a run with `--scale pilot`). Intermediate distributions are written to `./cluster_store/`.
+2. `python3 work/hp/cluster_exact.py --scale full --workers 192 --wheel ./panel_mic-3.1.2-py3-none-any.whl`: the stages preflight, equal, narms, verify, mc, remedy, offgrid, summary and remedy2, in this order (`--stages` runs a selection). The preflight compares 20 scenarios with `work/hp/out/cluster_selftest_ref.csv` (written by a run with `--scale pilot`). Intermediate distributions are written to `./cluster_store/`.
 3. `python3 work/hp/cluster_verify.py --stored-only work/hp/out/cluster_check_r4b.json` (2,000 stored thresholds of each threshold file recomputed with Panel-MIC, and V10).
 4. `python3 work/hp/cluster_figure.py` (S1 Fig: `work/hp/fig/ClusterError.png` and `ClusterError.tif`, and `work/hp/out/cluster_figure_facts.json`).
 5. `python3 work/hp/cluster_gates.py --workers 8` (gates G1 to G9 on the stored outputs, `work/hp/out/cluster_gates.json`).

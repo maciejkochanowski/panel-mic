@@ -2605,7 +2605,7 @@
   ]
  },
  "panel_mic_check": {
-  "panel_mic_version": "3.1.1",
+  "panel_mic_version": "3.1.2",
   "groups": 5973,
   "group_decisions_compared": 35838,
   "group_differences": 0,
@@ -2620,7 +2620,7 @@
  },
  "calculator": {
   "n_max": 5000,
-  "panel_mic_version": "3.1.1",
+  "panel_mic_version": "3.1.2",
   "groups": 5973,
   "distinct_count_triples": 43383,
   "group_count_triples": 2553,
@@ -2796,7 +2796,7 @@
   }
  },
  "side_of_u": {
-  "panel_mic_version": "3.1.1",
+  "panel_mic_version": "3.1.2",
   "thresholds_mic90": {
    "36": {
     "W": 0,
@@ -3513,7 +3513,7 @@
   }
  ],
  "two_sd_rule": {
-  "panel_mic_version": "3.1.1",
+  "panel_mic_version": "3.1.2",
   "coefficient_2sqrt_q1mq": {
    "0.9": 0.6,
    "0.95": 0.43588989435406755,

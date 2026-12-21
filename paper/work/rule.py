@@ -6,7 +6,7 @@ from functools import lru_cache
 import panel_mic
 from panel_mic import Reference, certify
 
-PANEL_MIC_VERSION = '3.1.1'
+PANEL_MIC_VERSION = '3.1.2'
 assert panel_mic.__version__ == PANEL_MIC_VERSION, f'Panel-MIC {PANEL_MIC_VERSION} required, found {panel_mic.__version__}'
 ALPHA = 0.025  # per tail
 WORDS = {'within the panel': 'within', 'above the panel': 'above', 'unresolved': 'unresolved'}
