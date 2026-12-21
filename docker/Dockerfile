@@ -37,7 +37,7 @@ RUN test -n "${VERSION}" && test -n "${WHEEL_SHA256}" \
 FROM base AS test
 ARG VERSION
 ARG SDIST_SHA256
-ARG TESTS="1223 passed, 19 skipped"
+ARG TESTS="1225 passed, 19 skipped"
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 # Node.js runs the calculator page script in one of the tests.
 RUN apt-get update \
