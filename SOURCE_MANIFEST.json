@@ -3,11 +3,12 @@
   "scope": "local source release, not public repository receipt",
   "sha256": {
     ".gitattributes": "487af0a3be88e9d25cb4d9b009885d38b2242438b972376054790d93323e188c",
-    ".github/workflows/paper-archive.yml": "3166ba3a72027725058242ae76122dfdb23b604eecedea0ab8d3af25839fc26a",
-    ".github/workflows/release.yml": "7b9ebabb3c448c5358c785e73d5c2c027f53a75619e4f3a14844bcbfae143578",
+    ".github/workflows/paper-archive.yml": "bcc2fe1f40668634fa34d0a5cf829d233049cf6965fe9159b0de5399d9341b89",
+    ".github/workflows/release.yml": "47776f317e093410435c956eec4f0d5893a982d10e574d6515d72550e8897e6a",
     ".github/workflows/tests.yml": "420ccf01788d89a228f09108bec7617832d5e56d4030e08be38b521967acd32d",
+    ".github/workflows/zenodo-release.yml": "d6d5f8b78f11cde2c827b06cb97f539fe7d8fb3ab5520fdd4b3cb4c66f12508d",
     ".zenodo.json": "3bf2b01566fd9252dee6306cd9e024fb7415081ee8d6f215994bd49e8b664f25",
-    "CHANGELOG.md": "036394dd2129f31dd2842507f571416b7247181223d056818cfc0dce2eb9d0cb",
+    "CHANGELOG.md": "d8fb552bf43127da5c4d7de84e9a4be6d1db70bcc0da023df1bca13c5ea436f3",
     "CITATION.cff": "742d19267369173b843ad29bdf8bed70d374a0b7836ca9e4fa4605f4b107d42a",
     "LICENSE": "ad3ac474c738a7fbbd6dae9bfd003bcbb5675042bb126722799bfcc7a02584f3",
     "MANIFEST.in": "a208190847ee0560065a0d3d433e51a9001b1042a8a9df8ca7868eb1e7fb4b61",
@@ -183,12 +184,12 @@
     "tests/test_table_input_paths.py": "105dd16a7ad516dea16feaa1345935b18bf6b913182fa2bb94d7310f9d7f6b3f",
     "tests/test_wording.py": "08c36408f1b461b71cd957bf6b3d32ed973557affc8b9bfe341f3f9f1a661bee",
     "tests/test_wording_paths.py": "97d9dee7ef5e57fc5f14161300d9434c6238674a348030061ab35f26763301a8",
-    "tests/test_zenodo_release.py": "8126b6a4483e3915555f94e0d3c9fb235d24e1f96e069ab09970ab932d989208",
+    "tests/test_zenodo_release.py": "5cb7c532ad295b3e0045ae3709fbe423cd7fb846361b9527862671a52fb871df",
     "tools/build_page.py": "211b80932080c3d076c1abe78e06e4fc3b4ec98b5977b8255a2f4adab6d45443",
     "tools/guide_images.py": "edbbe00f33f05db581b291a730863b622f27f637ad27c343483e5cc80b270b7b",
     "tools/make_notation_cases.py": "e6ee10060431ec310f1e618904ebfb25e877da27d2f89cdacf324fd6350714ed",
     "tools/make_source_manifest.py": "82d9d6dc928ac9e2dfb44bb2268f6876eac19e53d859c7582acdcd4662f8faee",
     "tools/make_validation.py": "1c782cf1ce77ce46518a31874cb755e64272e892028734be9642cd5bd1e9ca83",
-    "tools/zenodo_release.py": "8358ed6678236391ac30f111b5a05a0f29b3cc5a27cf2b80655621f402e489e1"
+    "tools/zenodo_release.py": "94e6237dbb36e2b31bc449304bf31f1b298d3442aefc3f73ecf94225626a3d40"
   }
 }

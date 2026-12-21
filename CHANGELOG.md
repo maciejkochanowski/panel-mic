@@ -1,5 +1,13 @@
 # Changes
 
+## Unreleased
+
+### Repository
+
+- `tools/zenodo_release.py` finds the latest version of the record from the concept DOI that `CITATION.cff` cites (the public address of the concept record leads to it) and no longer takes `--record`, the ID of one version: the job zenodo of the release of 3.1.3 failed because that ID named version 3.0.0, which was deleted from Zenodo, and Zenodo timed out on the latest version of a deleted version. A read or a deletion that Zenodo's gateway answers with HTTP 502, 503 or 504 is sent again, up to three times, as an upload already was; a deletion answered 404 after such an answer counts as done.
+- `.github/workflows/zenodo-release.yml`, run by hand, archives a published release on Zenodo from the files attached to it, for a release whose job zenodo failed after the files went to the GitHub release and to PyPI.
+- `.github/workflows/paper-archive.yml` takes the record from the DOI that `paper/CITATION.cff` cites (none: a new record) and no longer has the input `record`.
+
 ## 3.1.3 (2026-12-21)
 
 The decisions, the thresholds, the sample values, the intervals and the words of the report are those of 3.1.2. The README, which PyPI shows as the description of the package, names the article by its title.
