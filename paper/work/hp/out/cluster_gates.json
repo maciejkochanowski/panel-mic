@@ -1,5 +1,5 @@
 {
- "panel_mic": "3.1.2",
+ "panel_mic": "3.1.3",
  "tolerances": {
   "sum": 1e-12,
   "binomial": 1e-12,
@@ -164,8 +164,8 @@
   "ratio_column_mismatches": 0,
   "provenance": [
    [
-    "3.1.2",
-    "60eb3ae0f47c9c17553cc0480cd1c47b61afb9051ef8f4b1ae5dd247fcef2d58"
+    "3.1.3",
+    "e88faed2c0186a79a90e74090a23f2dbf6bdd6e93038337e16d0415ba4ca1b96"
    ]
   ]
  },
@@ -220,7 +220,7 @@
   },
   "V10": {
    "passed": true,
-   "panel_mic": "3.1.2",
+   "panel_mic": "3.1.3",
    "above_slope": 1.2,
    "rows_family_b_slope": 432120,
    "sampled": 5000,

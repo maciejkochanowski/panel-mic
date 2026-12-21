@@ -90,7 +90,7 @@ The exact error of the design-effect correction when isolates come in clusters (
 
 Steps 3 to 6 read outputs of step 2 that are not included (below), so they run after step 2.
 
-Panel-MIC wheel and provenance. The study was computed with the released Panel-MIC 3.1.3, the wheel of this folder (SHA-256 e88faed2c0186a79a90e74090a23f2dbf6bdd6e93038337e16d0415ba4ca1b96). The scripts take the within threshold from `_W` and the above threshold from `_B_at` at the design effect of each evaluated rule; step 3 checks the stored thresholds against the installed wheel. Earlier runs of the study used earlier versions: the released Panel-MIC 3.1.2 (wheel SHA-256 60eb3ae0f47c9c17553cc0480cd1c47b61afb9051ef8f4b1ae5dd247fcef2d58) on Helios, a build of Panel-MIC 3.1.1 (wheel SHA-256 4119396bea3d2a38f5904ebd99193bfe6e393bd7323df92cafb2d81ff85c05aa) on a Google Colab runtime, and, on the 5,347 NARMS groups before the CVM3AGPF readings were read as CMV3AGPF, a build of Panel-MIC 3.0.0 (wheel SHA-256 789d00e4d5bb3e2ea72cdbb1f9ce59f129891094ee4b2dc0435dbc4f831914b6), whose `_B` is the same function as `_B_at`. These stored values depend on the wheel or the computer used:
+Panel-MIC wheel and provenance. The study was computed with the released Panel-MIC 3.1.3, the wheel of this folder (SHA-256 e88faed2c0186a79a90e74090a23f2dbf6bdd6e93038337e16d0415ba4ca1b96). The scripts take the within threshold from `_W` and the above threshold from `_B_at` at the design effect of each evaluated rule; step 3 checks the stored thresholds against the installed wheel. Earlier runs of the study used earlier versions: the released Panel-MIC 3.1.2 (wheel SHA-256 60eb3ae0f47c9c17553cc0480cd1c47b61afb9051ef8f4b1ae5dd247fcef2d58) on Helios, with outputs identical to those of this run apart from the version and SHA-256 of the wheel that they record, a build of Panel-MIC 3.1.1 (wheel SHA-256 4119396bea3d2a38f5904ebd99193bfe6e393bd7323df92cafb2d81ff85c05aa) on a Google Colab runtime, and, on the 5,347 NARMS groups before the CVM3AGPF readings were read as CMV3AGPF, a build of Panel-MIC 3.0.0 (wheel SHA-256 789d00e4d5bb3e2ea72cdbb1f9ce59f129891094ee4b2dc0435dbc4f831914b6), whose `_B` is the same function as `_B_at`. These stored values depend on the wheel or the computer used:
 - the columns `panel_mic_version` and `wheel_sha256` of every cluster CSV file that has them (stored: 3.1.3 and the SHA-256 of the wheel of this folder);
 - `provenance/panel_mic`, `provenance/wheel`, `provenance/wheel_sha256` and `provenance/platform` in `cluster_checks.json` and `cluster_summary.json`;
 - `selftest/max_rel_diff` in `cluster_checks.json`, the largest relative difference between the values of the preflight self-test recomputed on the computer of the run and `cluster_selftest_ref.csv`, which depends on the computer (stored 4.0e-15; 3.0e-15 on the Google Colab runtime of the earlier run); it is not compared with the stored value, and the run fails if it exceeds its tolerance;
@@ -105,16 +105,16 @@ Outputs not included, each larger than 1 MB, all written again by step 2. Every 
 
 | File | Bytes | SHA-256 | Written by |
 |---|---|---|---|
-| `cluster_equal.csv` | 18,677,066 | 24dfb0741cc6f646d6f38d502c87df95eefd7ae88d5e3cda62f69129fa3508ea | stage equal (`cluster_exact.py`) |
-| `cluster_narms.csv.gz` | 15,607,193 | 6fb0fb8105f4e2559e3849731a284c96586cd4e85e59045340754782ce581c8d | stage narms (`cluster_exact.py`) |
-| `cluster_pmfchecks.csv.gz` | 1,756,213 | e66a9017d6f9fae503b3c48ac1be0a8985ceb83328d2f185b0143270c34a279f | stage verify (`cluster_verify.py`) |
-| `cluster_monotonicity.csv` | 12,508,766 | e4e560e3abf36269d1a94797e1f46509b9de7be95c2cafa75e90a9c1f7bcb252 | stage verify (`cluster_verify.py`) |
-| `cluster_remedy.csv.gz` | 27,162,255 | d79c234736723fae794398a2424759ac301a209e7581f0245643f7aaa1f8f391 | stage remedy (`cluster_remedy.py`) |
-| `cluster_offgrid.csv.gz` | 36,188,937 | b2ea86babfc7e3b4ca23b75d9a99b3ea2f0c2b54fcdd5abf583f3593e118ddad | stage offgrid (`cluster_remedy.py`) |
-| `cluster_thresholds.csv.gz` | 3,334,783 | da5bb21fb0461d86d9f9e599d1bd8cb91d1baccb1a87c81b1ff16840e152b13e | stages verify and summary (`cluster_verify.py`, `cluster_remedy.py`) |
-| `cluster_remedy2.csv.gz` | 36,216,887 | d47ee8506b3e9182aa6850c36472da5b996c37a96eb57183f62c4d3c3fe59f40 | stage remedy2 (`cluster_remedy2.py`) |
+| `cluster_equal.csv` | 18,677,066 | 1748cdccaaa50328a76cb333f964aa8c40bb4b45458fcc4c7e1735882d548d8d | stage equal (`cluster_exact.py`) |
+| `cluster_narms.csv.gz` | 15,605,669 | ecb23f55d858dc43944622e7eeeabcf5aac6bd70fbcb1ea875367a3709b9f275 | stage narms (`cluster_exact.py`) |
+| `cluster_pmfchecks.csv.gz` | 1,756,070 | dbb27d5335b706695ccaa710a42605ab28e155f2971995bd180bf54fdac7011e | stage verify (`cluster_verify.py`) |
+| `cluster_monotonicity.csv` | 12,508,766 | c50c8c9592070d25d3816452b44816ba39a7477e30f5985d43e47966e8c3f7c5 | stage verify (`cluster_verify.py`) |
+| `cluster_remedy.csv.gz` | 27,161,279 | 8357bdfb8e899fe3e0e0ceed765aa9a85bdc087d92ecaeb8a89d4f3a72432392 | stage remedy (`cluster_remedy.py`) |
+| `cluster_offgrid.csv.gz` | 36,191,646 | 4102b195747bd02ba22b69cdc252b1be16d756c69c12b823c53b71377a6605f5 | stage offgrid (`cluster_remedy.py`) |
+| `cluster_thresholds.csv.gz` | 3,335,592 | 043c7533b54c0bfa06718d361a75f5fdbf68ef15f3ee1da01b6a14d37ceda3ad | stages verify and summary (`cluster_verify.py`, `cluster_remedy.py`) |
+| `cluster_remedy2.csv.gz` | 36,213,825 | 5934090a4fe7054fef985e3d447bdf7860dd59debf8906836140bbfdf8edae86 | stage remedy2 (`cluster_remedy2.py`) |
 
-Compute: the study ran on Helios (ACK Cyfronet AGH, PLGrid), on one node with 192 CPUs (AMD EPYC 9654) and 755 GB of memory: the stages of step 2 in one run of 9 min 4 s with 192 processes, 29.01 core-hours. Steps 3 to 6 took under 1 minute.
+Compute: the study ran on Helios (ACK Cyfronet AGH, PLGrid), on one node with 192 CPUs (AMD EPYC 9654) and 755 GB of memory: the stages of step 2 in one run of 9 min 3 s with 192 processes, 28.96 core-hours. Steps 3 to 6 took under 1 minute.
 
 ## Licence
 

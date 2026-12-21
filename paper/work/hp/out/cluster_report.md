@@ -18,7 +18,7 @@ Floating-point accuracy: every addend is non-negative, so each convolution outpu
 | V7 | worst case at theta = 1 - p | 6,336 theta curves (8 theta values); violations model 1 0, model 2 0 | True |
 | V8 | Monte Carlo | 600 comparisons in 36 scenarios, 21,600,000,000 replicates; beyond 4 SE: 0; max abs(z) 3.15 | True |
 | V9 | paper counts | estimate: changed 496, within lost 404, above lost 92; upper bound: 527, 430, 97; reversals 0, 0 (rule with the R4b correction, B from 1 + 1.2 (D - 1)) | True |
-| V10 | Panel-MIC R4b = R4 family b, c' = 1.2 | 5,000 random rows of `cluster_remedy2.csv.gz` (family b, c' = 1.2): B from `_B(n, p, alpha, D)` of Panel-MIC 3.1.2 with R4b, mismatches 0; D_above mismatches 0 (checked after the study) | True |
+| V10 | Panel-MIC R4b = R4 family b, c' = 1.2 | 5,000 random rows of `cluster_remedy2.csv.gz` (family b, c' = 1.2): B from `_B(n, p, alpha, D)` of Panel-MIC 3.1.3 with R4b, mismatches 0; D_above mismatches 0 (checked after the study) | True |
 
 ## Where D (variant `true`) controls the error
 
@@ -97,18 +97,18 @@ Recommendation: R4 family b with c' = 1.2, that is W from D and B from 1 + 1.2 (
 
 ## Reproduction
 
-Panel-MIC 3.1.2 from `panel_mic-3.1.2-py3-none-any.whl` (SHA-256 `60eb3ae0f47c9c17553cc0480cd1c47b61afb9051ef8f4b1ae5dd247fcef2d58`); Python 3.13.18, NumPy 2.5.5, SciPy 1.18.1, pandas 3.1.2, mpmath 1.4.1; Linux-5.14.0-741.37.1.el9_9.0.1.x86_64-x86_64-with-glibc2.34.
-Compute: Helios (ACK Cyfronet AGH, PLGrid), one node with 192 CPUs (AMD EPYC 9654) and 755 GB of memory, Slurm job 28438890: the stages preflight, equal, narms, verify, mc, remedy, offgrid, summary and remedy2 in one run of 9 min 4 s with 192 processes, 29.01 core-hours.
+Panel-MIC 3.1.3 from `panel_mic-3.1.3-py3-none-any.whl` (SHA-256 `e88faed2c0186a79a90e74090a23f2dbf6bdd6e93038337e16d0415ba4ca1b96`); Python 3.13.18, NumPy 2.5.5, SciPy 1.18.1, pandas 3.1.2, mpmath 1.4.1; Linux-5.14.0-741.37.1.el9_9.0.1.x86_64-x86_64-with-glibc2.34.
+Compute: Helios (ACK Cyfronet AGH, PLGrid), one node with 192 CPUs (AMD EPYC 9654) and 755 GB of memory, Slurm job 28479000: the stages preflight, equal, narms, verify, mc, remedy, offgrid, summary and remedy2 in one run of 9 min 3 s with 192 processes, 28.96 core-hours.
 
 Run order, from the folder that holds `work/` and `data/`:
 
 1. `python3 work/narms_prep.py` (builds `data/narms_clean.parquet`, from which the cluster structures of the NARMS groups are rebuilt). The study also reads `work/hp/out/design_effect_groups.csv`, `design_effect.json` and `critical_deff_groups.csv` (written by step 3 of the full pipeline of the reproducibility package).
-2. `python3 work/hp/cluster_exact.py --scale full --workers 192 --wheel ./panel_mic-3.1.2-py3-none-any.whl`: the stages preflight, equal, narms, verify, mc, remedy, offgrid, summary and remedy2, in this order (`--stages` runs a selection). The preflight compares 20 scenarios with `work/hp/out/cluster_selftest_ref.csv` (written by a run with `--scale pilot`). Intermediate distributions are written to `./cluster_store/`.
+2. `python3 work/hp/cluster_exact.py --scale full --workers 192 --wheel ./panel_mic-3.1.3-py3-none-any.whl`: the stages preflight, equal, narms, verify, mc, remedy, offgrid, summary and remedy2, in this order (`--stages` runs a selection). The preflight compares 20 scenarios with `work/hp/out/cluster_selftest_ref.csv` (written by a run with `--scale pilot`). Intermediate distributions are written to `./cluster_store/`.
 3. `python3 work/hp/cluster_verify.py --stored-only work/hp/out/cluster_check_r4b.json` (2,000 stored thresholds of each threshold file recomputed with Panel-MIC, and V10).
 4. `python3 work/hp/cluster_figure.py` (S1 Fig: `work/hp/fig/ClusterError.png` and `ClusterError.tif`, and `work/hp/out/cluster_figure_facts.json`).
 5. `python3 work/hp/cluster_gates.py --workers 8` (gates G1 to G9 on the stored outputs, `work/hp/out/cluster_gates.json`).
 6. `python3 work/hp/cluster_report.py --compute "<computer, elapsed times and core-hours>"` (`work/hp/out/cluster_report.md`).
 
 Steps 3 to 6 read outputs of step 2, so they run after step 2. The gates of step 5 were asserted on the stored outputs, row by row (`work/hp/out/cluster_gates.json`: all passed True).
-These outputs were computed with Panel-MIC 3.1.2, the wheel of the reproducibility package, which has the R4b correction. The scripts take B from `_B_at` at the D of each rule, so they evaluate the rules described above, and the stored thresholds agree with this wheel (`python3 work/hp/cluster_verify.py --stored-only work/hp/out/cluster_check_r4b.json`: 2,000 stored thresholds of `cluster_thresholds.csv.gz` and 2,000 rows of `cluster_remedy2.csv.gz`, 0 mismatches).
+These outputs were computed with Panel-MIC 3.1.3, the wheel of the reproducibility package, which has the R4b correction. The scripts take B from `_B_at` at the D of each rule, so they evaluate the rules described above, and the stored thresholds agree with this wheel (`python3 work/hp/cluster_verify.py --stored-only work/hp/out/cluster_check_r4b.json`: 2,000 stored thresholds of `cluster_thresholds.csv.gz` and 2,000 rows of `cluster_remedy2.csv.gz`, 0 mismatches).
 Scenarios recomputed in extended precision (80-bit long double convolution of 30-digit cluster pmfs, trigger abs(sum - 1) > 1e-13): 323 (63 beta-binomial, 260 logit-normal; 323 equal-cluster structures with 1 to 20 isolates per cluster and 500 to 10,000 clusters, 0 NARMS structures; list in `cluster_checks.json`), and 26 off-grid scenarios. Every stored error of these scenarios comes from the extended-precision pmf, in every output (the remedy stages recompute it from the stored double-precision pmf with the same trigger): column `ext_precision` of `cluster_equal.csv` and `cluster_narms.csv.gz` (`ext` of `cluster_offgrid.csv.gz`), whose `pmf_sum_dev` (`sum_dev`) is the deviation from 1 of that pmf. Scenarios without quadrature convergence: 0.

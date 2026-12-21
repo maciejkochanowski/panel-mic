@@ -1,8 +1,8 @@
 {
  "provenance": {
-  "panel_mic": "3.1.2",
-  "wheel": "panel_mic-3.1.2-py3-none-any.whl",
-  "wheel_sha256": "60eb3ae0f47c9c17553cc0480cd1c47b61afb9051ef8f4b1ae5dd247fcef2d58",
+  "panel_mic": "3.1.3",
+  "wheel": "panel_mic-3.1.3-py3-none-any.whl",
+  "wheel_sha256": "e88faed2c0186a79a90e74090a23f2dbf6bdd6e93038337e16d0415ba4ca1b96",
   "python": "3.13.18",
   "numpy": "2.5.5",
   "scipy": "1.18.1",
