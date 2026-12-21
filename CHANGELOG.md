@@ -4,6 +4,7 @@
 
 ### Repository
 
+- `README.md` names the article by its title, "The top-well rule cuts errors in placing the MIC90 of a bacterial population from 6–48% of samples to under 1%"; the README of 3.1.2 still gave the earlier title.
 - `tools/zenodo_release.py` sends an upload again, up to three times, when Zenodo's gateway answers it with HTTP 502, 503 or 504, and `publish` takes over an unpublished draft that an earlier run left: it finds the draft among the versions of the record and removes its files, after which Zenodo gives the same draft as the new version (before, Zenodo refused the new version with "Please remove all files first"). If Zenodo still refuses, the error says to discard the draft on Zenodo.
 - The calculator page of 3.1.2 (`docs/index.html`) was built with Python 3.13.18; the page of 3.1.1 was built with Python 3.12. The page therefore holds the two messages that the JSON reader of Python 3.13 gives for a comma before the end of an array or of an object (`comma_array`: "Illegal trailing comma before end of array", `comma_object`: "Illegal trailing comma before end of object"), where the page of 3.1.1 held `null` for both. Nothing else in the page differs beyond the version and the title of the article.
 
