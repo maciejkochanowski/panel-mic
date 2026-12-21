@@ -7,7 +7,7 @@
     ".github/workflows/release.yml": "7b9ebabb3c448c5358c785e73d5c2c027f53a75619e4f3a14844bcbfae143578",
     ".github/workflows/tests.yml": "420ccf01788d89a228f09108bec7617832d5e56d4030e08be38b521967acd32d",
     ".zenodo.json": "b781fdee44105ba437a7b1ceb737c33f54334d7893c3085bca9232de64542914",
-    "CHANGELOG.md": "5951d60b1f72ea4259cdd2a5d9b242c81ccca64c5741c372876b4d55ccef18d5",
+    "CHANGELOG.md": "6093d0da50354bfa4e80ee9793e801b784ec7c0ff2d97786a0e0561d2dc4d070",
     "CITATION.cff": "72a3b68f419e35b4ecf2e6769abe9a1852e5ff41511aa313c3d0c1524fa157b9",
     "LICENSE": "ad3ac474c738a7fbbd6dae9bfd003bcbb5675042bb126722799bfcc7a02584f3",
     "MANIFEST.in": "a208190847ee0560065a0d3d433e51a9001b1042a8a9df8ca7868eb1e7fb4b61",
@@ -183,12 +183,12 @@
     "tests/test_table_input_paths.py": "105dd16a7ad516dea16feaa1345935b18bf6b913182fa2bb94d7310f9d7f6b3f",
     "tests/test_wording.py": "08c36408f1b461b71cd957bf6b3d32ed973557affc8b9bfe341f3f9f1a661bee",
     "tests/test_wording_paths.py": "97d9dee7ef5e57fc5f14161300d9434c6238674a348030061ab35f26763301a8",
-    "tests/test_zenodo_release.py": "89cdcc8aef36eca111617f112efa90ab21b579e46b1df10fe7e7e95fceb2f127",
+    "tests/test_zenodo_release.py": "8126b6a4483e3915555f94e0d3c9fb235d24e1f96e069ab09970ab932d989208",
     "tools/build_page.py": "211b80932080c3d076c1abe78e06e4fc3b4ec98b5977b8255a2f4adab6d45443",
     "tools/guide_images.py": "edbbe00f33f05db581b291a730863b622f27f637ad27c343483e5cc80b270b7b",
     "tools/make_notation_cases.py": "e6ee10060431ec310f1e618904ebfb25e877da27d2f89cdacf324fd6350714ed",
     "tools/make_source_manifest.py": "82d9d6dc928ac9e2dfb44bb2268f6876eac19e53d859c7582acdcd4662f8faee",
     "tools/make_validation.py": "1c782cf1ce77ce46518a31874cb755e64272e892028734be9642cd5bd1e9ca83",
-    "tools/zenodo_release.py": "53cb99542a25474d62efa8dd47c3f4784ddc3f0d2514bbb9e5898895c247fd51"
+    "tools/zenodo_release.py": "8358ed6678236391ac30f111b5a05a0f29b3cc5a27cf2b80655621f402e489e1"
   }
 }

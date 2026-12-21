@@ -17,8 +17,11 @@ uploads FILE ..., compares the MD5 and size that Zenodo reports for each with th
 (those of the previous version in Zenodo's own terms, with the title, creators, keywords and description of
 .zenodo.json, the version, the date, open access and a link to the tag), checks that the draft holds exactly
 these files, and publishes it. create makes the first version of a new record from .zenodo.json alone (used for
-the reproducibility package of the article, folder paper/ of the branch paper). Nothing is published if any step fails; a failed run leaves at most an unpublished
-draft, which the next run takes over. Uses the Zenodo deposit API (https://developers.zenodo.org/) and the
+the reproducibility package of the article, folder paper/ of the branch paper). An upload that Zenodo's gateway
+answers with HTTP 502, 503 or 504 is sent again, up to three times. Nothing is published if any step fails; a
+failed run leaves at most an unpublished draft, which the next run of publish takes over: it finds the draft among
+the versions of the record and removes its files, after which Zenodo gives the same draft as the new version. If
+Zenodo still refuses a new version, the error says to discard that draft. Uses the Zenodo deposit API (https://developers.zenodo.org/) and the
 standard library only.
 """
 import argparse
@@ -28,12 +31,15 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
 
 API = 'https://zenodo.org/api'
 TIMEOUT = 900
+UPLOAD_ATTEMPTS = 3            # per file, when Zenodo's gateway answers 502, 503 or 504
+UPLOAD_WAIT = 20               # seconds between them
 
 
 class ZenodoError(Exception):
@@ -177,14 +183,44 @@ def file_names(files):
     return names
 
 
+def upload(client, url, path, size):
+    """PUT one file. A gateway error (HTTP 502, 503, 504) says nothing about whether the file arrived, and a PUT
+    to the same name replaces it, so the file is sent again, up to UPLOAD_ATTEMPTS times."""
+    for attempt in range(1, UPLOAD_ATTEMPTS + 1):
+        with open(path, 'rb') as body:
+            try:
+                return client.request('PUT', url, body=body, size=size, expect=(200, 201))
+            except ZenodoError as e:
+                if attempt == UPLOAD_ATTEMPTS or not any(f'gave HTTP {c}:' in str(e) for c in (502, 503, 504)):
+                    raise
+                print(f'{os.path.basename(path)}: {str(e)[:80]}; sending it again', file=sys.stderr)
+        time.sleep(UPLOAD_WAIT)
+
+
+def clear_left_drafts(client, latest):
+    """Delete the files of every unpublished draft of the record (left by a run that stopped before publishing).
+    Zenodo refuses a new version while such a draft holds files, and returns the same draft once it is empty.
+    As zenodo.org answered on 2026-12-21: the list of all versions of a concept includes the draft, with
+    submitted false; the latest version does not name it."""
+    concept = str(latest.get('conceptrecid', ''))
+    if not concept.isdigit():
+        raise ZenodoError('the latest version names no concept record')
+    found = client.request('GET', f'/deposit/depositions?q=conceptrecid:{concept}&all_versions=true&size=100') or []
+    for d in found:
+        if d.get('submitted') or str(d.get('conceptrecid')) != concept:
+            continue
+        held = client.request('GET', f'/deposit/depositions/{d["id"]}/files') or []
+        for f in held:
+            client.request('DELETE', f'/deposit/depositions/{d["id"]}/files/{f["id"]}', expect=(204,))
+        print(f'unpublished draft {d["id"]} of an earlier run: {len(held)} file(s) removed')
+
+
 def fill_and_publish(client, draft_id, bucket, files, names, meta):
     """Upload the files to the draft, compare the MD5 and size Zenodo reports, set the metadata, check that the
     draft holds exactly these files, and publish it."""
     for p, name in zip(files, names):
         size = os.path.getsize(p)
-        with open(p, 'rb') as body:
-            got = client.request('PUT', f'{bucket}/{urllib.parse.quote(name)}', body=body, size=size,
-                                 expect=(200, 201))
+        got = upload(client, f'{bucket}/{urllib.parse.quote(name)}', p, size)
         want = md5(p)
         if str(got.get('checksum', '')).split(':')[-1] != want or int(got.get('size', -1)) != size:
             raise ZenodoError(f'{name}: Zenodo holds {got.get("size")} bytes, {got.get("checksum")}; '
@@ -213,7 +249,15 @@ def publish(client, record, doi, meta_path, version, date, tag_url, files):
     if latest.get('metadata', {}).get('version') == version:
         raise ZenodoError(f'the latest published version {latest_id} is already version {version}')
     meta = metadata(meta_path, version, date, tag_url, files, latest.get('metadata'))
-    made = client.request('POST', f'/deposit/depositions/{latest_id}/actions/newversion', expect=(200, 201))
+    clear_left_drafts(client, latest)
+    try:
+        made = client.request('POST', f'/deposit/depositions/{latest_id}/actions/newversion', expect=(200, 201))
+    except ZenodoError as e:
+        if 'gave HTTP 400:' in str(e) and 'remove all files' in str(e):
+            raise ZenodoError('Zenodo refuses a new version because an unpublished draft of this record still '
+                              'holds files (left by a run that stopped before publishing). Discard that draft '
+                              f'on Zenodo (My dashboard, Uploads, "Discard version") and run this again. {e}')
+        raise
     draft_url = made.get('links', {}).get('latest_draft')
     if not draft_url:
         raise ZenodoError('Zenodo gave no new draft')
