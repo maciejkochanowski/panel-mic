@@ -114,7 +114,7 @@ def sha256(path):
 
 def provenance(wheel=None):
     import panel_mic
-    wheel = wheel or os.environ.get('PM_WHEEL', './panel_mic-3.1.2-py3-none-any.whl')
+    wheel = wheel or os.environ.get('PM_WHEEL', './panel_mic-3.1.3-py3-none-any.whl')
     return dict(panel_mic=panel_mic.__version__, wheel=os.path.basename(wheel),
                 wheel_sha256=sha256(wheel),                      # the wheel given by --wheel is required
                 python=sys.version.split()[0], numpy=np.__version__, scipy=scipy.__version__,

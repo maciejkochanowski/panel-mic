@@ -558,7 +558,7 @@ def test_report_names_the_converted_files(tmp_path):
     assert 'converted line ends' not in report.markdown(report.build(r, [], None, r.exit_code()))
 
 
-# ---------------------------------------------------------------- Panel-MIC 3.1.2: full rerun
+# ---------------------------------------------------------------- Panel-MIC 3.1.3: full rerun
 def test_excluded_output_of_a_full_rerun_has_both_columns_set_back(tmp_path, monkeypatch):
     # the mechanism, for stored outputs computed with another wheel (the earlier 3.0.0 build of the Helios run)
     monkeypatch.setattr(compare, 'STUDY_WHEEL_SHA256', '789d00e4d5bb3e2ea72cdbb1f9ce59f129891094ee4b2dc0435dbc4f831914b6')
@@ -568,7 +568,7 @@ def test_excluded_output_of_a_full_rerun_has_both_columns_set_back(tmp_path, mon
     study = compare.STUDY_WHEEL_SHA256
     original = f'n,W,B,panel_mic_version,wheel_sha256\n1,-1,2,3.0.0,{study}\n2,0,3,3.0.0,{study}\n'.encode()
     rerun = original.replace(study.encode(), s2_wheel.encode()).replace(b'3.0.0', env.PANEL_MIC.encode())
-    assert env.PANEL_MIC == '3.1.2' and rerun != original
+    assert env.PANEL_MIC == '3.1.3' and rerun != original
     name = 'cluster_equal.csv'
     r.manifest = dict(r.manifest, excluded_cluster={name: dict(sha256=compare.sha256_bytes(original),
                                                                bytes=len(original))})
@@ -586,12 +586,12 @@ def test_excluded_output_of_a_full_rerun_has_both_columns_set_back(tmp_path, mon
 def test_full_cluster_report_names_both_wheels_and_the_masked_fields(monkeypatch):
     r = incomplete_run(dict(fma=True, avx2=True, source='/proc/cpuinfo'))
     d = report.build(r, [], None, r.exit_code())
-    assert d['s2_wheel'] == dict(file=steps.WHEEL, panel_mic='3.1.2',
+    assert d['s2_wheel'] == dict(file=steps.WHEEL, panel_mic='3.1.3',
                                  sha256=r.manifest['s2_tree'][steps.WHEEL]['sha256'])
     d['mode'] = 'full-cluster'
     md = report.markdown(d)
     if d['s2_wheel']['sha256'] == compare.STUDY_WHEEL_SHA256:                 # the stored outputs: wheel of the reproducibility package
-        assert ('The stored outputs were computed with the wheel of the reproducibility package, Panel-MIC 3.1.2 (SHA-256 '
+        assert ('The stored outputs were computed with the wheel of the reproducibility package, Panel-MIC 3.1.3 (SHA-256 '
                 f'{compare.STUDY_WHEEL_SHA256}), so of the fields that record the Panel-MIC version, the wheel and '
                 'the computer only those of the computer can differ. Exactly these fields were not compared:') in md
     # stored outputs computed with another wheel (the earlier 3.0.0 build of the Helios run)
@@ -599,7 +599,7 @@ def test_full_cluster_report_names_both_wheels_and_the_masked_fields(monkeypatch
     monkeypatch.setattr(compare, 'STUDY_PANEL_MIC_VERSION', '3.0.0')
     md = report.markdown(d)
     assert ('The stored outputs were computed with an earlier build of the Panel-MIC 3.0.0 wheel (SHA-256 '
-            f'{compare.STUDY_WHEEL_SHA256}); the wheel of the reproducibility package is Panel-MIC 3.1.2 (SHA-256 '
+            f'{compare.STUDY_WHEEL_SHA256}); the wheel of the reproducibility package is Panel-MIC 3.1.3 (SHA-256 '
             f'{d["s2_wheel"]["sha256"]}), which gives the same thresholds, so only the fields that record the '
             'Panel-MIC version, the wheel and the computer cannot be equal. Exactly these fields were not '
             'compared:') in md

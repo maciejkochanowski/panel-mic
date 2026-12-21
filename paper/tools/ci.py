@@ -24,7 +24,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-WHEEL = 'panel_mic-3.1.2-py3-none-any.whl'
+WHEEL = 'panel_mic-3.1.3-py3-none-any.whl'
 
 
 def manifest():

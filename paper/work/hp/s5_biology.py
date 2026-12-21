@@ -9,7 +9,7 @@ c. E. coli, gentamicin, 2002 to 2019: MIC90 by retail source and year, the most 
    in a scan of all taxa, drugs and years (also written here, scan_sources).
 d. Campylobacter, erythromycin: P95 of C. jejuni and C. coli, NARMS retail chicken and the Spanish broiler rounds.
 
-Decisions come from Panel-MIC 3.1.2, and each is recomputed with the separate implementation work/micstats.py: the
+Decisions come from Panel-MIC 3.1.3, and each is recomputed with the separate implementation work/micstats.py: the
 script stops at the first disagreement. The NARMS population is rebuilt as in s5_applications.py and must give the
 isolates and groups of the manuscript. Reads data/narms_fda_long.csv.gz, data/narms_plate_registry.csv and
 data/spain_histograms.csv; writes work/hp/out/s5_bio_results.json and the CSV files s5_bio_a_infantis,

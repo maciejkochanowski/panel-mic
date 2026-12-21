@@ -261,7 +261,7 @@ def test_mask_list_names_only_provenance_fields():
     assert [p for m in compare.CLUSTER_MASKS.values() for p in m.get('json', []) if 'max_rel_diff' in p] == [
         compare.SELFTEST_POINTER + '/' + compare.SELFTEST_RESIDUAL]
     assert compare.EXCLUDED_MASK_COLUMNS == ['wheel_sha256', 'panel_mic_version']
-    assert compare.STUDY_PANEL_MIC_VERSION == '3.1.2'
+    assert compare.STUDY_PANEL_MIC_VERSION == '3.1.3'
 
 
 # ---------------------------------------------------------------- Panel-MIC 3.1.0 against the stored 3.0.0 fields

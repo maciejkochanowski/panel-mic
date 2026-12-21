@@ -68,7 +68,7 @@ IMPORTANT = {'analysis': ['numpy', 'scipy', 'pandas', 'pyarrow', 'statsmodels', 
              'cluster': ['numpy', 'scipy', 'pandas', 'pyarrow', 'mpmath', 'matplotlib', 'scienceplots', 'pillow',
                          'panel-mic'],
              'page': ['numpy', 'scipy', 'panel-mic']}
-PANEL_MIC = '3.1.2'
+PANEL_MIC = '3.1.3'
 
 
 def _norm(name):

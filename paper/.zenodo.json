@@ -1,7 +1,7 @@
 {
   "title": "Reproducibility package: analysis code for the article 'The top-well rule cuts errors in placing the MIC90 of a bacterial population from 6–48% of samples to under 1%'",
   "upload_type": "software",
-  "description": "Code, derived input data and stored outputs of the article, with one command, python3 reproduce.py, that reruns the analysis and compares every regenerated output with the stored one. The decisions are computed with Panel-MIC 3.1.2, whose release wheel and source distribution the package holds. The three EFSA and ECDC workbooks in data/efsa_2018/ (unchanged) and the table derived from them, data/efsa_2018_occres_clean.csv, come from the 2017/2018 annexes of the European Union Summary Report on Antimicrobial Resistance, doi:10.5281/zenodo.3628719, licensed under CC BY 4.0.",
+  "description": "Code, derived input data and stored outputs of the article, with one command, python3 reproduce.py, that reruns the analysis and compares every regenerated output with the stored one. The decisions are computed with Panel-MIC 3.1.3, whose release wheel and source distribution the package holds. The three EFSA and ECDC workbooks in data/efsa_2018/ (unchanged) and the table derived from them, data/efsa_2018_occres_clean.csv, come from the 2017/2018 annexes of the European Union Summary Report on Antimicrobial Resistance, doi:10.5281/zenodo.3628719, licensed under CC BY 4.0.",
   "creators": [
     {
       "name": "Kochanowski, Maciej",
@@ -21,7 +21,7 @@
   "files_note": "The folder paper/ of the branch paper of the Panel-MIC repository at the commit linked below, as a ZIP file; README.md in it explains how to rerun the analysis. SHA256SUMS.txt gives the SHA-256 of the ZIP file.",
   "related_identifiers": [
     {
-      "identifier": "10.5281/zenodo.25475994",
+      "identifier": "10.5281/zenodo.25501144",
       "relation": "requires"
     },
     {

@@ -1,6 +1,6 @@
 """Monte Carlo spot checks (gate V8) of the exact clustered-sampling errors.
 
-Independent of the exact code: the generative model is simulated directly (cluster effects drawn from
+Independent of the exact code: the data-generating model is simulated directly (cluster effects drawn from
 Beta(a, b) for model 1 and from expit(mu + sigma Z) with continuous normal Z for model 2, then binomial
 counts per cluster), and both errors are estimated with the same Panel-MIC thresholds W, B of every
 rule variant and alpha (cluster_grid.thresholds: panel_mic.wording._W and _B_at, the same D on both sides).

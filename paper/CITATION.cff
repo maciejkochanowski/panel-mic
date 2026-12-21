@@ -3,7 +3,7 @@ message: "If you use this code, please cite the article it belongs to (see prefe
 type: software
 title: "Reproducibility package: analysis code for the article 'The top-well rule cuts errors in placing the MIC90 of a bacterial population from 6–48% of samples to under 1%'"
 abstract: "Code, derived input data and stored outputs of the article, with one command, python3 reproduce.py, that reruns the analysis and compares every regenerated output with the stored one."
-version: 1.0.4
+version: 1.0.5
 doi: 10.5281/zenodo.25421184
 license: MIT
 repository-code: "https://github.com/maciejkochanowski/panel-mic"

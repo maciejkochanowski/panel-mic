@@ -17,7 +17,7 @@
 #   release   only when a release with a tag paper-* is published: attaches the reports of the jobs above to it.
 #
 # --fetch-assets (the checks of the clustered-sampling study on its eight stored outputs, which are release assets
-# of the release paper-v1.0.4, fetch.RELEASE_TAG) is added only when a release paper-* is published, or by hand
+# of the release paper-v1.0.5, fetch.RELEASE_TAG) is added only when a release paper-* is published, or by hand
 # with the input fetch_assets. On a push or a pull request it is not added, so these runs do not depend on a
 # release that may not exist yet; the four steps that need the outputs are then reported as not rerun.
 #
@@ -47,7 +47,7 @@ on:
   workflow_dispatch:
     inputs:
       fetch_assets:
-        description: 'Also check the clustered-sampling study on its stored outputs (needs the release paper-v1.0.4)'
+        description: 'Also check the clustered-sampling study on its stored outputs (needs the release paper-v1.0.5)'
         type: boolean
         default: false
   release:
@@ -147,21 +147,21 @@ jobs:
           "$PY_ANALYSIS" tools/ci.py check-wheel
           "$UV" pip install --python "$PY_ANALYSIS" --require-hashes --only-binary :all: \
             -r requirements_analysis.lock.txt
-          "$UV" pip install --python "$PY_ANALYSIS" --no-deps --no-index ./panel_mic-3.1.2-py3-none-any.whl
+          "$UV" pip install --python "$PY_ANALYSIS" --no-deps --no-index ./panel_mic-3.1.3-py3-none-any.whl
           "$UV" pip check --python "$PY_ANALYSIS"
 
       - name: Install the environment of the clustered-sampling study
         run: |
           "$UV" pip install --python "$PY_CLUSTER" --require-hashes --only-binary :all: \
             -r requirements_cluster.lock.txt
-          "$UV" pip install --python "$PY_CLUSTER" --no-deps --no-index ./panel_mic-3.1.2-py3-none-any.whl
+          "$UV" pip install --python "$PY_CLUSTER" --no-deps --no-index ./panel_mic-3.1.3-py3-none-any.whl
           "$UV" pip check --python "$PY_CLUSTER"
 
       - name: Install the environment that builds S1 File
         run: |
           "$UV" pip install --python "$PY_PAGE" --require-hashes --only-binary :all: \
             -r requirements_page.lock.txt
-          "$UV" pip install --python "$PY_PAGE" --no-deps --no-index ./panel_mic-3.1.2-py3-none-any.whl
+          "$UV" pip install --python "$PY_PAGE" --no-deps --no-index ./panel_mic-3.1.3-py3-none-any.whl
           "$UV" pip check --python "$PY_PAGE"
 
       - name: Key of the raw CRyPTIC files

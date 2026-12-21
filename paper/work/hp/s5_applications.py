@@ -8,7 +8,7 @@
 3. EFSA 2018: decisions at the ECOFF for each country, matrix and drug, from the counts tested and resistant.
 4. Planning: the exact probability that n isolates give a decision, for true shares above c of 0.2 to 2 times 1 - p.
 
-Decisions come from Panel-MIC 3.1.2, and every decision is recomputed with the separate implementation
+Decisions come from Panel-MIC 3.1.3, and every decision is recomputed with the separate implementation
 work/micstats.py: the script stops at the first disagreement. Reads data/narms_fda_long.csv.gz,
 data/narms_plate_registry.csv, data/spain_histograms.csv and data/efsa_2018_occres_clean.csv; writes
 work/hp/out/s5_results.json and the CSV files s5_narms_timeline, s5_narms_changes, s5_ecoff_groups, s5_efsa_groups and

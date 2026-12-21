@@ -26,8 +26,8 @@ CRYPTIC_TABLE = 'data/cryptic/CRyPTIC_reuse_table_20240917.csv'
 CRYPTIC_INDEX = 'data/cryptic/cryptic-index_20231027.json'
 RAW_CRYPTIC = [CRYPTIC_TABLE, CRYPTIC_INDEX]
 CRYPTIC_METHODS = 'data/cryptic/UKMYC_PHENOTYPES.csv.gz'     # third raw file: the reads of each reading method
-WHEEL = 'panel_mic-3.1.2-py3-none-any.whl'
-SDIST = 'panel_mic-3.1.2.tar.gz'
+WHEEL = 'panel_mic-3.1.3-py3-none-any.whl'
+SDIST = 'panel_mic-3.1.3.tar.gz'
 S1_FILE = SUPP + 'S1_File.html'
 SPAIN_TEXTS = ['data/spain_pdf/efsa_es2016.txt', 'data/spain_pdf/efsa_es2018.txt', 'data/spain_pdf/efsa_es2020.txt',
                'data/spain_pdf/es2022.txt', 'data/spain_pdf/es2024.txt']
@@ -186,7 +186,7 @@ MAIN = [
          writes=[Output(S1_FILE, ['S1 File'])], needs=['page_env'], seconds=65, readme=R3, env='page',
          note='S1 File is not stored in the reproducibility package; the page is compared with the SHA-256 of the submitted S1 File. '
               'It is built with Python 3.13.18 (requirements_page.txt, --page-python), as the page of the '
-              'Panel-MIC 3.1.2 release was: the page holds the error messages of the json module of the Python '
+              'Panel-MIC 3.1.3 release was: the page holds the error messages of the json module of the Python '
               'that builds it, and those of Python 3.12 differ.'),
     Step('20', 'page_check', 'work/hp/page_check.py', reads=[AUDIT, SPAIN, OUT + 'cryptic_audit.csv', S1_FILE],
          writes=[_o('page_check.json', [R3])], needs=['node'], seconds=66, readme=R3),

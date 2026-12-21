@@ -338,7 +338,7 @@ def main():
     w('1. `python3 work/narms_prep.py` (builds `data/narms_clean.parquet`, from which the cluster structures of the NARMS '
       'groups are rebuilt). The study also reads `work/hp/out/design_effect_groups.csv`, `design_effect.json` and '
       '`critical_deff_groups.csv` (written by step 3 of the full pipeline of the reproducibility package).')
-    w('2. `python3 work/hp/cluster_exact.py --scale full --workers 192 --wheel ./panel_mic-3.1.2-py3-none-any.whl`: the stages '
+    w('2. `python3 work/hp/cluster_exact.py --scale full --workers 192 --wheel ./panel_mic-3.1.3-py3-none-any.whl`: the stages '
       'preflight, equal, narms, verify, mc, remedy, offgrid, summary and remedy2, in this order (`--stages` runs a selection). '
       'The preflight compares 20 scenarios with `work/hp/out/cluster_selftest_ref.csv` (written by a run with `--scale pilot`). '
       'Intermediate distributions are written to `./cluster_store/`.')

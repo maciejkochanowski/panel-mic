@@ -8,7 +8,7 @@ readings that must read at or below the top of a wider panel, isolates needed at
 recomputed here from thresholds found with Panel-MIC's numerical functions, and those of 300 random cases are
 confirmed with certify. The isolates needed at an unchanged share are the fewest isolates from which every larger
 number gives the decision; they are checked up to HORIZON = 20,000 isolates and are given only up to 5,000 (none
-otherwise), as in Panel-MIC 3.1.2. Writes out/page_check.json."""
+otherwise), as in Panel-MIC 3.1.3. Writes out/page_check.json."""
 import json
 import os
 import random

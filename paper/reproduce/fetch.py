@@ -18,7 +18,7 @@ from .compare import sha256_file
 # repository, which holds this reproducibility package in its folder paper/. The tag is the one constant to change when another
 # release holds the assets.
 RELEASE_REPOSITORY = 'https://github.com/maciejkochanowski/panel-mic'
-RELEASE_TAG = 'paper-v1.0.4'
+RELEASE_TAG = 'paper-v1.0.5'
 
 ATTEMPTS = 12                  # per address; a transfer that ends early continues from where it stopped
 TIMEOUT = 60
