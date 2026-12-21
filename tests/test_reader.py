@@ -84,9 +84,9 @@ def test_hint_for_tables_with_one_column_per_drug(tmp_path):
     with pytest.raises(TableValidationError) as exc:
         ti.read_long_table(path)
     assert 'the columns D0, D1, D2, D3, D4, D5, D6, D7 and 2 more each look like the readings of one drug' in str(exc.value)
-    one = write(tmp_path, 'o.csv', 'species,drug,Wynik\nE,CIP,>8\nE,CIP,NA\n')
-    with pytest.raises(TableValidationError, match=r'The column Wynik looks like the readings: name it with '
-                                                   r'--mic-column Wynik\.$'):
+    one = write(tmp_path, 'o.csv', 'species,drug,Ergebnis\nE,CIP,>8\nE,CIP,NA\n')
+    with pytest.raises(TableValidationError, match=r'The column Ergebnis looks like the readings: name it with '
+                                                   r'--mic-column Ergebnis\.$'):
         ti.read_long_table(one)
     none = write(tmp_path, 'n.csv', 'species,drug,note\nE,CIP,red\n')
     with pytest.raises(TableValidationError, match=r'has no column of MIC readings \(columns found: species, drug, '
@@ -121,7 +121,7 @@ def test_the_command_line_module_runs_as_a_script(monkeypatch, capsys):
     sys.modules.pop('panel_mic.cli', None)
     with pytest.raises(SystemExit) as exc:
         runpy.run_module('panel_mic.cli', run_name='__main__')
-    assert exc.value.code == 0 and capsys.readouterr().out == 'panel-mic 3.1.2\n'
+    assert exc.value.code == 0 and capsys.readouterr().out == 'panel-mic 3.1.3\n'
 
 
 def test_the_parser_reports_errors_in_the_words_of_the_command_line():

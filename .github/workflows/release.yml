@@ -6,8 +6,9 @@ name: release
 # inside each image, and the Table 4 examples give the same output in both images and with the wheel without Docker).
 # Only then are the files attached to the GitHub release, the wheel and the source distribution uploaded to PyPI
 # (trusted publishing, environment pypi), and all the files archived as the next version of the Zenodo record of
-# Panel-MIC (tools/zenodo_release.py, repository secret ZENODO_TOKEN). The calculator page is docs/index.html of
-# the same code, served by GitHub Pages from main.
+# Panel-MIC (tools/zenodo_release.py, repository secret ZENODO_TOKEN; the record is the one whose concept DOI
+# CITATION.cff cites). If only that last step fails, zenodo-release.yml archives the published release by hand.
+# The calculator page is docs/index.html of the same code, served by GitHub Pages from main.
 
 on:
   release:
@@ -15,10 +16,6 @@ on:
 
 permissions:
   contents: read
-
-env:
-  # Any published version of the Zenodo record; the script finds the latest version from it.
-  ZENODO_RECORD: "24989738"
 
 jobs:
   check:
@@ -45,7 +42,7 @@ jobs:
             echo "::error::The repository secret ZENODO_TOKEN is not set. Nothing was published."
             exit 1
           fi
-          python tools/zenodo_release.py check --record "$ZENODO_RECORD" --citation CITATION.cff
+          python tools/zenodo_release.py check --citation CITATION.cff
 
   build:
     needs: check
@@ -162,7 +159,7 @@ jobs:
         env:
           ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
         run: |
-          python tools/zenodo_release.py publish --record "$ZENODO_RECORD" --citation CITATION.cff \
+          python tools/zenodo_release.py publish --citation CITATION.cff \
             --metadata .zenodo.json --version "$VERSION" \
             --date "$(echo '${{ github.event.release.published_at }}' | cut -c1-10)" \
             --tag-url "${{ github.server_url }}/${{ github.repository }}/tree/v$VERSION" \

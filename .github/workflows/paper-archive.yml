@@ -1,9 +1,10 @@
 name: paper-archive
 
 # Archives the reproducibility package of the article, the folder paper/ of the branch paper, on Zenodo: the files
-# of that folder at one commit as a ZIP file, with its SHA-256. Without a record it makes a new record; with the
-# deposition ID of a published version of that record it makes the next version. The version is the one of
-# paper/CITATION.cff and the metadata are those of paper/.zenodo.json at that commit. Run by hand.
+# of that folder at one commit as a ZIP file, with its SHA-256. If paper/CITATION.cff of that commit cites a DOI, it
+# is the concept DOI of the record and the files become its next version; if it cites none, they become the first
+# version of a new record. The version is the one of paper/CITATION.cff and the metadata are those of
+# paper/.zenodo.json at that commit. Run by hand.
 
 on:
   workflow_dispatch:
@@ -11,11 +12,6 @@ on:
       commit:
         description: Full SHA of the commit of the branch paper to archive
         required: true
-        type: string
-      record:
-        description: Deposition ID of a published version of the record (empty for its first version)
-        required: false
-        default: ''
         type: string
 
 permissions:
@@ -26,7 +22,6 @@ jobs:
     runs-on: ubuntu-24.04
     env:
       COMMIT: ${{ inputs.commit }}
-      RECORD: ${{ inputs.record }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -41,7 +36,6 @@ jobs:
         id: v
         run: |
           [[ "$COMMIT" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::commit must be a full SHA"; exit 1; }
-          [[ -z "$RECORD" || "$RECORD" =~ ^[0-9]+$ ]] || { echo "::error::record must be a number"; exit 1; }
           git -C paper-branch merge-base --is-ancestor "$COMMIT" HEAD
           VERSION=$(git -C paper-branch show "$COMMIT:paper/CITATION.cff" | sed -n 's/^version: *"\{0,1\}\([^"]*\)"\{0,1\} *$/\1/p')
           [[ -n "$VERSION" ]]
@@ -63,10 +57,10 @@ jobs:
           VERSION: ${{ steps.v.outputs.version }}
         run: |
           URL="${{ github.server_url }}/${{ github.repository }}/tree/$COMMIT/paper"
-          if [ -z "$RECORD" ]; then
+          if ! grep -q '^doi:' citation.cff; then
             python tools/zenodo_release.py create --metadata zenodo.json --version "$VERSION" \
               --date "$(date -u +%F)" --tag-url "$URL" out/*
           else
-            python tools/zenodo_release.py publish --record "$RECORD" --citation citation.cff --metadata zenodo.json \
+            python tools/zenodo_release.py publish --citation citation.cff --metadata zenodo.json \
               --version "$VERSION" --date "$(date -u +%F)" --tag-url "$URL" out/*
           fi

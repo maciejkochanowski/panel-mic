@@ -7,7 +7,7 @@ There are two ways to use it, and both give the same report, word for word:
 - The calculator page, <https://maciejkochanowski.github.io/panel-mic/>, reads your table of MIC readings in the browser, or takes the counts of a group if that is all you have. Nothing is sent anywhere.
 - The `panel-mic` command reads the same tables on your computer, for any number of groups and isolates, and writes the report as text, as a printable HTML file and as an Excel workbook.
 
-This guide describes Panel-MIC 3.1.2. [What changed in 3.1.2](#what-changed-in-312) names the one change since 3.1.1, [What changed in 3.1.1](#what-changed-in-311) lists the corrections since 3.1.0, and [What changed in 3.1.0](#what-changed-in-310) the differences from 3.0.0.
+This guide describes Panel-MIC 3.1.3. [What changed in 3.1.3](#what-changed-in-313) names the changes since 3.1.2, [What changed in 3.1.2](#what-changed-in-312) the one change since 3.1.1, [What changed in 3.1.1](#what-changed-in-311) lists the corrections since 3.1.0, and [What changed in 3.1.0](#what-changed-in-310) the differences from 3.0.0.
 
 - [Counting n, A and M](#counting-n-a-and-m)
 - [From readings to a report on the page](#from-readings-to-a-report-on-the-page)
@@ -18,6 +18,7 @@ This guide describes Panel-MIC 3.1.2. [What changed in 3.1.2](#what-changed-in-3
 - [Counts without readings](#counts-without-readings)
 - [When a group is refused](#when-a-group-is-refused)
 - [Reference](#reference)
+- [What changed in 3.1.3](#what-changed-in-313)
 - [What changed in 3.1.2](#what-changed-in-312)
 - [What changed in 3.1.1](#what-changed-in-311)
 - [What changed in 3.1.0](#what-changed-in-310)
@@ -99,7 +100,7 @@ Every report, on the page, in the HTML file or as text, has the same parts in th
 | Settings | confidence, design effect, the percentiles |
 | Isolates | whether independence was declared |
 | To reproduce | the command that gives this report again |
-| Software | the version of Panel-MIC (the article uses 3.1.2); the rule and its thresholds are unchanged since version 3.0.0, and the lines marked "Table 4 wording" give the words of Table 4 of the article |
+| Software | the version of Panel-MIC (the article uses 3.1.3); the rule and its thresholds are unchanged since version 3.0.0, and the lines marked "Table 4 wording" give the words of Table 4 of the article |
 
 ### 1 Summary
 
@@ -194,7 +195,7 @@ The command line reads the same tables as the page and writes the same report. U
 
 ### Install
 
-You need Python 3.11, 3.12 or 3.13. On Linux or macOS:
+You need Python 3.11, 3.12, 3.13 or 3.14. On Linux or macOS:
 
 ```
 python3 -m pip install "panel-mic[excel]"
@@ -208,7 +209,7 @@ py -m pip install "panel-mic[excel]"
 py -m panel_mic --version
 ```
 
-The `[excel]` part adds support for `.xlsx` files. Without an internet connection, install the wheel `panel_mic-3.1.2-py3-none-any.whl` from the release page or from Zenodo: `py -m pip install "panel_mic-3.1.2-py3-none-any.whl[excel]"` (SciPy, and openpyxl for `[excel]`, must then be installed already). The Docker image of the release runs Panel-MIC without installing Python; `docker/README.md` of the source explains it. If the shell cannot find `panel-mic`, type `python -m panel_mic` instead (`py -m panel_mic` on Windows).
+The `[excel]` part adds support for `.xlsx` files. Without an internet connection, install the wheel `panel_mic-3.1.3-py3-none-any.whl` from the release page or from Zenodo: `py -m pip install "panel_mic-3.1.2-py3-none-any.whl[excel]"` (SciPy, and openpyxl for `[excel]`, must then be installed already). The Docker image of the release runs Panel-MIC without installing Python; `docker/README.md` of the source explains it. If the shell cannot find `panel-mic`, type `python -m panel_mic` instead (`py -m panel_mic` on Windows).
 
 ### Try the examples
 
@@ -327,7 +328,7 @@ panel-mic analyse examples/lab/narms_excel_export.csv --panels examples/lab/narm
 ```
 
 ```text
-Panel-MIC 3.1.2 report                                         9 December 2026
+Panel-MIC 3.1.3 report                                         9 December 2026
 Readings: narms_excel_export.csv, 90 rows in 3 groups
   SHA-256 8e7cfaac54dc53669d4f2910d2c71ef31aacc512599009fbd8af161b6440a996
 Panels: narms_batch_demo_panels.csv
@@ -342,7 +343,7 @@ Settings: two-sided 95% confidence; design effect 1 (no clustering assumed);
 Isolates: declared independent and representative; Panel-MIC cannot check this
 To reproduce: panel-mic analyse examples/lab/narms_excel_export.csv --panels
   examples/lab/narms_batch_demo_panels.csv --independent-isolates
-Software: Panel-MIC 3.1.2; the rule and its thresholds are those of version
+Software: Panel-MIC 3.1.3; the rule and its thresholds are those of version
   3.0.0, and the lines marked Table 4 wording give the words of Table 4 of the
   article.
 
@@ -772,6 +773,11 @@ Each panel and drug may appear once. Other columns, such as the readings and not
 | Results | the columns of the results table above, numbers as numbers |
 | Problems | every problem row and every note, one per row, with what to do |
 | About | the run (files, SHA-256, settings), the decisions, the work list, the methods sentence, the references and the terms |
+
+## What changed in 3.1.3
+
+- The README, which PyPI shows as the description of the package, names the article by its title, "The top-well rule cuts errors in placing the MIC90 of a bacterial population from 6–48% of samples to under 1%". The decisions, the thresholds, the sample values, the intervals and every word of the report are those of 3.1.2.
+- Python 3.14 is named among the supported versions.
 
 ## What changed in 3.1.2
 

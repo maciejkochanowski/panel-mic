@@ -246,7 +246,7 @@ def swin_files():
 def test_swin_decoding_is_that_of_the_package(tmp_path):
     """The bytes of every encoding SWIN writes, with and without a byte-order mark, NUL padding, and bytes that cannot
     be one (a mark followed by bytes that are not that encoding)."""
-    text = '1\t9001\t\t2026-01-12\t\t\tŁÓDŹ-1\tTESTPLATE1\t\tECOLI\tC\tANIMAL\t2026-01-14 09:01:00\tAMPICI\t<=       1\tSUSC\r\n'
+    text = '1\t9001\t\t2026-01-12\t\t\tŘČ-1\tTESTPLATE1\t\tECOLI\tC\tANIMAL\t2026-01-14 09:01:00\tAMPICI\t<=       1\tSUSC\r\n'
     samples = {
         'utf8.txt': text.encode('utf-8'), 'utf8bom.txt': b'\xef\xbb\xbf' + text.encode('utf-8'),
         'utf16le.txt': b'\xff\xfe' + text.encode('utf-16-le'), 'utf16be.txt': b'\xfe\xff' + text.encode('utf-16-be'),

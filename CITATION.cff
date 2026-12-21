@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Cite the exact software release and the article named in README.md when its final citation is available."
 type: software
 title: "Panel-MIC: deciding whether MIC90, P95 and P99 lie within the dilution panel"
-version: "3.1.2"
+version: "3.1.3"
 date-released: "2026-12-21"
 doi: "10.5281/zenodo.24989737"
 repository-code: "https://github.com/maciejkochanowski/panel-mic"
@@ -11,7 +11,7 @@ authors:
   - family-names: "Kochanowski"
     given-names: "Maciej"
     orcid: "https://orcid.org/0000-0002-9982-3028"
-    affiliation: "Department of Bacteriology and Bacterial Animal Diseases, National Veterinary Research Institute, Puławy, Poland"
+    affiliation: "Department of Bacteriology and Bacterial Animal Diseases, National Veterinary Research Institute, 57 Partyzantów Avenue, 24-100 Puławy, Poland"
 license: MIT
 abstract: "Python implementation of the counting rule that decides from the counts at the highest tested concentration whether MIC90, P95 and P99 lie within the dilution panel, above it or cannot be placed, with the reporting phrase and next step of the article and the calculator page."
 keywords:

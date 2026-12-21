@@ -20,8 +20,19 @@ DOI = '10.5281/zenodo.99'
 
 
 class FakeZenodo:
-    def __init__(self, corrupt=False, redirect=False, latest_version='3.0.0', no_draft=False):
+    def __init__(self, corrupt=False, redirect=False, latest_version='3.0.0', no_draft=False, left_draft=False,
+                 gateway_errors=0, gateway_deletes=0, gateway_gets=0, gateway_public=0):
         self.corrupt, self.redirect, self.latest_version, self.no_draft = corrupt, redirect, latest_version, no_draft
+        # left_draft: a run stopped before publishing and left the draft 200, which holds a file: the versions of
+        # the concept list it with submitted false, the latest version does not name it, Zenodo refuses another
+        # new version while it holds files and gives the same draft once it is empty; gateway_errors: that many
+        # uploads are answered with 504 although the file arrived (all as zenodo.org answered on 2026-12-21)
+        self.left_draft, self.gateway_errors = left_draft, gateway_errors
+        # gateway_deletes: that many deletions of a file are answered with 504 although the file was removed, and a
+        # deletion of a file that is not there gives 404; gateway_gets: that many reads of the draft's file list are
+        # answered with 504 (as zenodo.org answered on 2026-12-21)
+        self.gateway_deletes, self.gateway_gets = gateway_deletes, gateway_gets
+        self.gateway_public = gateway_public   # that many reads of the concept record are answered with 504
         self.requests, self.uploads, self.metadata = [], {}, None
         self.files = [{'id': 'f0', 'filename': 'panel-mic-3.0.0-source.zip'}]
         self.files3 = []
@@ -54,11 +65,16 @@ class FakeZenodo:
         threading.Thread(target=self.server.serve_forever, daemon=True).start()
 
     def answer(self, method, path, body):
-        # The shapes of the answers are those of zenodo.org on 2026-12-18: a published deposition links to
-        # /api/records/ID/versions/latest, which redirects to the record of the latest version.
+        # The shapes of the answers are those of zenodo.org on 2026-12-18 and 2026-12-21: the concept record
+        # /api/records/CONCEPT redirects to the record of the latest version.
         api = self.base + '/api'
         dep = '/api/deposit/depositions'
-        if self.redirect and method == 'GET' and path == f'{dep}/100':
+        if method == 'GET' and path == '/api/records/99':
+            if self.gateway_public:
+                self.gateway_public -= 1
+                return 504, {'message': 'Gateway Time-out'}, []
+            return 302, None, [('Location', f'{api}/records/101')]
+        if self.redirect and method == 'GET' and path == f'{dep}/101':
             return 302, None, [('Location', 'https://elsewhere.example/steal')]
         if method == 'GET' and path in (f'{dep}/100', f'{dep}/101'):
             rid = path.rsplit('/', 1)[1]
@@ -70,10 +86,15 @@ class FakeZenodo:
                                       'description': 'old words'},
                          'links': {'self': f'{api}/records/{rid}', 'latest': f'{api}/records/{rid}/versions/latest',
                                    'latest_draft': f'{api}/deposit/depositions/{rid}'}}, []
-        if method == 'GET' and path in ('/api/records/100/versions/latest', '/api/records/101/versions/latest'):
-            return 302, None, [('Location', f'{api}/records/101')]
+        if method == 'GET' and path == f'{dep}?q=conceptrecid:99&all_versions=true&size=100':
+            return 200, ([{'id': 100, 'conceptrecid': '99', 'submitted': True},
+                          {'id': 101, 'conceptrecid': '99', 'submitted': True}]
+                         + ([{'id': 200, 'conceptrecid': '99', 'submitted': False}] if self.left_draft else [])), []
         if method == 'GET' and path == '/api/records/101':
-            return 200, {'id': 101, 'recid': '101', 'conceptrecid': '99'}, []
+            return 200, {'id': 101, 'recid': '101', 'conceptrecid': '99', 'conceptdoi': DOI}, []
+        if method == 'POST' and path == f'{dep}/101/actions/newversion' and self.left_draft and self.files:
+            return 400, {'status': 400, 'message': 'A validation error occurred.',
+                         'errors': [{'field': 'files.enabled', 'messages': ['Please remove all files first.']}]}, []
         if method == 'POST' and path == f'{dep}/101/actions/newversion':
             draft = 101 if self.no_draft else 200
             return 201, {'id': 101, 'links': {'self': f'{api}/records/101',
@@ -95,15 +116,26 @@ class FakeZenodo:
         if method == 'GET' and path == f'{dep}/200':
             return 200, {'id': 200, 'submitted': False, 'links': {'bucket': f'{api}/files/bucket-1'}}, []
         if method == 'GET' and path == f'{dep}/200/files':
+            if self.gateway_gets:
+                self.gateway_gets -= 1
+                return 504, {'message': 'Gateway Time-out'}, []
             return 200, self.files, []
         if method == 'DELETE' and path.startswith(f'{dep}/200/files/'):
             fid = path.rsplit('/', 1)[1]
+            if not any(f['id'] == fid for f in self.files):
+                return 404, {'status': 404, 'message': 'File does not exist.'}, []
             self.files = [f for f in self.files if f['id'] != fid]
+            if self.gateway_deletes:
+                self.gateway_deletes -= 1
+                return 504, {'message': 'Gateway Time-out'}, []
             return 204, None, []
         if method == 'PUT' and path.startswith('/api/files/bucket-1/'):
             name = path.rsplit('/', 1)[1]
             self.uploads[name] = body
-            self.files.append({'id': 'n' + name, 'filename': name})
+            self.files = [f for f in self.files if f['filename'] != name] + [{'id': 'n' + name, 'filename': name}]
+            if self.gateway_errors:
+                self.gateway_errors -= 1
+                return 504, {'message': 'Gateway Time-out'}, []
             digest = hashlib.md5(body + (b'x' if self.corrupt else b'')).hexdigest()
             return 201, {'key': name, 'size': len(body), 'checksum': f'md5:{digest}'}, []
         if method == 'PUT' and path == f'{dep}/200':
@@ -137,7 +169,7 @@ def files(tmp_path):
 
 def run(fake, tmp, command, extra=(), monkeypatch=None):
     monkeypatch.setenv('ZENODO_TOKEN', TOKEN)
-    args = [command, '--record', '100', '--citation', str(tmp / 'CITATION.cff'), '--api', fake.base + '/api']
+    args = [command, '--citation', str(tmp / 'CITATION.cff'), '--api', fake.base + '/api']
     return zr.main(args + list(extra))
 
 
@@ -153,10 +185,10 @@ def test_check_names_the_latest_version(files, monkeypatch, capsys):
         assert run(fake, tmp, 'check', monkeypatch=monkeypatch) == 0
     finally:
         fake.close()
-    assert 'the latest version is 101' in capsys.readouterr().out
-    assert [(m, p) for m, p, _ in fake.requests] == [('GET', '/api/deposit/depositions/100'),
-                                                     ('GET', '/api/records/100/versions/latest'),
-                                                     ('GET', '/api/records/101')]
+    assert 'The token reads deposition 101, the latest version of 10.5281/zenodo.99.' in capsys.readouterr().out
+    # the concept record leads to the latest version; no other version (one may be deleted) is read
+    assert [(m, p) for m, p, _ in fake.requests] == [('GET', '/api/records/99'), ('GET', '/api/records/101'),
+                                                     ('GET', '/api/deposit/depositions/101')]
 
 
 def test_publish_makes_the_next_version_with_exactly_these_files(files, monkeypatch, capsys):
@@ -169,9 +201,9 @@ def test_publish_makes_the_next_version_with_exactly_these_files(files, monkeypa
     out = capsys.readouterr()
     calls = [(m, p) for m, p, _ in fake.requests]
     dep = '/api/deposit/depositions'
-    assert calls[:7] == [('GET', f'{dep}/100'), ('GET', '/api/records/100/versions/latest'), ('GET', '/api/records/101'),
-                         ('GET', f'{dep}/101'), ('POST', f'{dep}/101/actions/newversion'), ('GET', f'{dep}/200'),
-                         ('GET', f'{dep}/200/files')]
+    assert calls[:7] == [('GET', '/api/records/99'), ('GET', '/api/records/101'),
+                         ('GET', f'{dep}/101'), ('GET', f'{dep}?q=conceptrecid:99&all_versions=true&size=100'),
+                         ('POST', f'{dep}/101/actions/newversion'), ('GET', f'{dep}/200'), ('GET', f'{dep}/200/files')]
     assert calls[7] == ('DELETE', f'{dep}/200/files/f0')
     assert calls[-1] == ('POST', f'{dep}/200/actions/publish')
     assert {Path(p).name: Path(p).read_bytes() for p in paths} == fake.uploads
@@ -206,14 +238,21 @@ def test_a_file_that_arrives_changed_stops_before_publishing(files, monkeypatch,
 
 def test_another_record_or_an_existing_version_is_refused(files, monkeypatch, capsys):
     tmp, paths = files
-    (tmp / 'CITATION.cff').write_text('doi: "10.5281/zenodo.1"\n', encoding='utf-8')
+    (tmp / 'CITATION.cff').write_text('doi: "10.5281/zenodo.101"\n', encoding='utf-8')   # a version's DOI
     fake = FakeZenodo()
     try:
         assert run(fake, tmp, 'publish', publish_args(tmp, paths), monkeypatch) == 1
     finally:
         fake.close()
-    assert 'not to 10.5281/zenodo.1 of CITATION.cff' in capsys.readouterr().err
-    assert len(fake.requests) == 1
+    assert '10.5281/zenodo.101 of CITATION.cff is not the concept DOI of a record' in capsys.readouterr().err
+    assert [(m, p) for m, p, _ in fake.requests] == [('GET', '/api/records/101')]
+    (tmp / 'CITATION.cff').write_text('doi: "10.1000/other.99"\n', encoding='utf-8')
+    fake = FakeZenodo()
+    try:
+        assert run(fake, tmp, 'publish', publish_args(tmp, paths), monkeypatch) == 1
+    finally:
+        fake.close()
+    assert 'is not a Zenodo DOI' in capsys.readouterr().err and not fake.requests
     (tmp / 'CITATION.cff').write_text(f'doi: "{DOI}"\n', encoding='utf-8')
     fake = FakeZenodo(latest_version='3.1.1')
     try:
@@ -222,6 +261,81 @@ def test_another_record_or_an_existing_version_is_refused(files, monkeypatch, ca
         fake.close()
     assert 'already version 3.1.1' in capsys.readouterr().err
     assert not any(m == 'POST' for m, _, _ in fake.requests)
+
+
+def test_a_draft_left_by_a_stopped_run_is_taken_over(files, monkeypatch, capsys):
+    tmp, paths = files
+    fake = FakeZenodo(left_draft=True)
+    try:
+        assert run(fake, tmp, 'publish', publish_args(tmp, paths), monkeypatch) == 0
+    finally:
+        fake.close()
+    out = capsys.readouterr()
+    calls = [(m, p) for m, p, _ in fake.requests]
+    dep = '/api/deposit/depositions'
+    assert calls[2:9] == [('GET', f'{dep}/101'), ('GET', f'{dep}?q=conceptrecid:99&all_versions=true&size=100'),
+                          ('GET', f'{dep}/200/files'), ('DELETE', f'{dep}/200/files/f0'),
+                          ('POST', f'{dep}/101/actions/newversion'), ('GET', f'{dep}/200'), ('GET', f'{dep}/200/files')]
+    assert calls[-1] == ('POST', f'{dep}/200/actions/publish')
+    assert sorted(f['filename'] for f in fake.files) == sorted(Path(p).name for p in paths)
+    assert 'unpublished draft 200 of an earlier run: 1 file(s) removed' in out.out and 'doi:10.5281/zenodo.200' in out.out
+
+
+def test_a_refused_new_version_names_the_draft_to_discard(files, monkeypatch, capsys):
+    tmp, paths = files
+    fake = FakeZenodo(left_draft=True)
+    monkeypatch.setattr(zr, 'clear_left_drafts', lambda *a: None)   # the draft was not found, so it keeps its file
+    try:
+        assert run(fake, tmp, 'publish', publish_args(tmp, paths), monkeypatch) == 1
+    finally:
+        fake.close()
+    err = capsys.readouterr().err
+    assert 'Discard that draft on Zenodo' in err and 'Please remove all files first.' in err
+    assert not fake.uploads
+
+
+def test_an_upload_answered_with_a_gateway_error_is_sent_again(files, monkeypatch, capsys):
+    tmp, paths = files
+    monkeypatch.setattr(zr, 'WAIT', 0)
+    fake = FakeZenodo(gateway_errors=2)
+    try:
+        assert run(fake, tmp, 'publish', publish_args(tmp, paths), monkeypatch) == 0
+    finally:
+        fake.close()
+    puts = [p for m, p, _ in fake.requests if m == 'PUT' and p.startswith('/api/files/')]
+    assert len(puts) == len(paths) + 2 and puts[0] == puts[1] == puts[2]
+    assert sorted(f['filename'] for f in fake.files) == sorted(Path(p).name for p in paths)
+    assert 'sending it again' in capsys.readouterr().err
+    fake = FakeZenodo(gateway_errors=3)                              # three in a row: the run stops, nothing published
+    try:
+        assert run(fake, tmp, 'publish', publish_args(tmp, paths), monkeypatch) == 1
+    finally:
+        fake.close()
+    assert not any(p.endswith('/actions/publish') for _, p, _ in fake.requests)
+
+
+def test_a_deletion_or_a_read_answered_with_a_gateway_error_is_sent_again(files, monkeypatch, capsys):
+    tmp, paths = files
+    monkeypatch.setattr(zr, 'WAIT', 0)
+    fake = FakeZenodo(gateway_deletes=1, gateway_gets=1, gateway_public=1)
+    try:
+        assert run(fake, tmp, 'publish', publish_args(tmp, paths), monkeypatch) == 0
+    finally:
+        fake.close()
+    calls = [(m, p) for m, p, _ in fake.requests]
+    dep = '/api/deposit/depositions'
+    assert calls.count(('GET', f'{dep}/200/files')) == 3          # 504, then the list, then the check of the uploads
+    assert calls.count(('DELETE', f'{dep}/200/files/f0')) == 2     # 504 although removed, then 404: done
+    assert calls.count(('GET', '/api/records/99')) == 2           # the public read of the concept record too
+    assert calls[-1] == ('POST', f'{dep}/200/actions/publish')
+    assert sorted(f['filename'] for f in fake.files) == sorted(Path(p).name for p in paths)
+    assert capsys.readouterr().err.count('sending it again') == 3
+    fake = FakeZenodo(gateway_gets=3)                                # three in a row: the run stops, nothing published
+    try:
+        assert run(fake, tmp, 'publish', publish_args(tmp, paths), monkeypatch) == 1
+    finally:
+        fake.close()
+    assert not any(p.endswith('/actions/publish') for _, p, _ in fake.requests)
 
 
 def test_no_new_draft_stops_before_any_upload(files, monkeypatch, capsys):
@@ -258,7 +372,7 @@ def test_the_token_is_sent_only_over_https_or_to_this_computer():
 def test_without_a_token_nothing_is_requested(files, monkeypatch, capsys):
     tmp, _ = files
     monkeypatch.delenv('ZENODO_TOKEN', raising=False)
-    assert zr.main(['check', '--record', '100', '--citation', str(tmp / 'CITATION.cff'),
+    assert zr.main(['check', '--citation', str(tmp / 'CITATION.cff'),
                     '--api', 'http://127.0.0.1:9/api']) == 1
     assert 'ZENODO_TOKEN is not set' in capsys.readouterr().err
 
@@ -304,7 +418,7 @@ def test_create_makes_a_new_record_from_its_metadata_file(files, monkeypatch, ca
     assert 'doi:10.5281/zenodo.300' in out.out and TOKEN not in out.out + out.err
 
 
-def test_check_and_publish_need_the_record_and_citation(monkeypatch, capsys):
+def test_check_and_publish_need_the_citation(monkeypatch, capsys):
     monkeypatch.setenv('ZENODO_TOKEN', TOKEN)
     assert zr.main(['check', '--api', 'http://127.0.0.1:9/api']) == 1
-    assert 'check needs --record and --citation' in capsys.readouterr().err
+    assert 'check needs --citation' in capsys.readouterr().err
