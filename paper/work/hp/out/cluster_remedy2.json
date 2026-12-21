@@ -23,7 +23,7 @@
    "parameter": 1.0,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9964756846572004,
+   "max_ratio": 0.9964756846572005,
    "worst": {
     "structure": "k300_m4",
     "rho": 0.025,
@@ -40,7 +40,7 @@
    "parameter": 1.0,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -57,7 +57,7 @@
    "parameter": 1.0,
    "scenarios": 768,
    "violations": 195,
-   "max_ratio": 1.2025304356450408,
+   "max_ratio": 1.2025304356450401,
    "worst": {
     "structure": "k40_m150",
     "rho": 0.045,
@@ -108,7 +108,7 @@
    "parameter": 1.0,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9815796564420648,
+   "max_ratio": 0.9815796564420649,
    "worst": {
     "structure": "g4597",
     "rho": 0.04,
@@ -159,7 +159,7 @@
    "parameter": 1.0,
    "scenarios": 1122,
    "violations": 1,
-   "max_ratio": 1.0029460932907213,
+   "max_ratio": 1.0029460932907215,
    "worst": {
     "structure": "k6_m3",
     "rho": 0.1,
@@ -176,7 +176,7 @@
    "parameter": 1.0,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9911077830925531,
+   "max_ratio": 0.991107783092547,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.2,
@@ -193,7 +193,7 @@
    "parameter": 1.0,
    "scenarios": 1122,
    "violations": 211,
-   "max_ratio": 1.1884637578896495,
+   "max_ratio": 1.1884637578896498,
    "worst": {
     "structure": "k30_m200",
     "rho": 0.1,
@@ -261,7 +261,7 @@
    "parameter": 1.0,
    "scenarios": 2982,
    "violations": 551,
-   "max_ratio": 1.2014854996865678,
+   "max_ratio": 1.2014854996865676,
    "worst": {
     "structure": "k50_m200",
     "rho": 0.05,
@@ -312,7 +312,7 @@
    "parameter": 1.0,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9964706458088712,
+   "max_ratio": 0.996470645808871,
    "worst": {
     "structure": "g4138",
     "rho": 0.033,
@@ -363,7 +363,7 @@
    "parameter": 1.01,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -380,7 +380,7 @@
    "parameter": 1.01,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -397,7 +397,7 @@
    "parameter": 1.01,
    "scenarios": 768,
    "violations": 161,
-   "max_ratio": 1.1784413972109966,
+   "max_ratio": 1.178441397210996,
    "worst": {
     "structure": "k25_m300",
     "rho": 0.04,
@@ -431,7 +431,7 @@
    "parameter": 1.01,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9924584863817912,
+   "max_ratio": 0.9924584863817915,
    "worst": {
     "structure": "g4130",
     "rho": 0.04,
@@ -465,7 +465,7 @@
    "parameter": 1.01,
    "scenarios": 51579,
    "violations": 3921,
-   "max_ratio": 1.0859990897589715,
+   "max_ratio": 1.085999089758971,
    "worst": {
     "structure": "g4131",
     "rho": 0.05,
@@ -482,7 +482,7 @@
    "parameter": 1.01,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9610621228875789,
+   "max_ratio": 0.9610621228875788,
    "worst": {
     "structure": "g532",
     "rho": 0.02,
@@ -533,7 +533,7 @@
    "parameter": 1.01,
    "scenarios": 1122,
    "violations": 170,
-   "max_ratio": 1.1785743020936787,
+   "max_ratio": 1.1785743020936794,
    "worst": {
     "structure": "k50_m200",
     "rho": 0.1,
@@ -550,7 +550,7 @@
    "parameter": 1.01,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -584,7 +584,7 @@
    "parameter": 1.01,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -601,7 +601,7 @@
    "parameter": 1.01,
    "scenarios": 2982,
    "violations": 448,
-   "max_ratio": 1.1778226655395532,
+   "max_ratio": 1.1778226655395525,
    "worst": {
     "structure": "k50_m200",
     "rho": 0.033,
@@ -618,7 +618,7 @@
    "parameter": 1.01,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -703,7 +703,7 @@
    "parameter": 1.02,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -720,7 +720,7 @@
    "parameter": 1.02,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -737,7 +737,7 @@
    "parameter": 1.02,
    "scenarios": 768,
    "violations": 136,
-   "max_ratio": 1.1411315124930537,
+   "max_ratio": 1.141131512493054,
    "worst": {
     "structure": "k40_m150",
     "rho": 0.04,
@@ -788,7 +788,7 @@
    "parameter": 1.02,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9420504052343751,
+   "max_ratio": 0.942050405234375,
    "worst": {
     "structure": "g40",
     "rho": 0.05,
@@ -873,7 +873,7 @@
    "parameter": 1.02,
    "scenarios": 1122,
    "violations": 122,
-   "max_ratio": 1.1542444811197603,
+   "max_ratio": 1.1542444811197605,
    "worst": {
     "structure": "k30_m200",
     "rho": 0.1,
@@ -890,7 +890,7 @@
    "parameter": 1.02,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -924,7 +924,7 @@
    "parameter": 1.02,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -941,7 +941,7 @@
    "parameter": 1.02,
    "scenarios": 2982,
    "violations": 346,
-   "max_ratio": 1.1552785593877242,
+   "max_ratio": 1.155278559387724,
    "worst": {
     "structure": "k50_m200",
     "rho": 0.05,
@@ -958,7 +958,7 @@
    "parameter": 1.02,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -975,7 +975,7 @@
    "parameter": 1.02,
    "scenarios": 51579,
    "violations": 344,
-   "max_ratio": 1.040509794095674,
+   "max_ratio": 1.0405097940956738,
    "worst": {
     "structure": "g4263",
     "rho": 0.033,
@@ -1043,7 +1043,7 @@
    "parameter": 1.03,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -1060,7 +1060,7 @@
    "parameter": 1.03,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -1077,7 +1077,7 @@
    "parameter": 1.03,
    "scenarios": 768,
    "violations": 114,
-   "max_ratio": 1.1359447428861946,
+   "max_ratio": 1.135944742886194,
    "worst": {
     "structure": "k25_m300",
     "rho": 0.04,
@@ -1213,7 +1213,7 @@
    "parameter": 1.03,
    "scenarios": 1122,
    "violations": 94,
-   "max_ratio": 1.1475784092687757,
+   "max_ratio": 1.1475784092687764,
    "worst": {
     "structure": "k50_m200",
     "rho": 0.1,
@@ -1230,7 +1230,7 @@
    "parameter": 1.03,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -1264,7 +1264,7 @@
    "parameter": 1.03,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -1281,7 +1281,7 @@
    "parameter": 1.03,
    "scenarios": 2982,
    "violations": 269,
-   "max_ratio": 1.1552785593877242,
+   "max_ratio": 1.155278559387724,
    "worst": {
     "structure": "k50_m200",
     "rho": 0.05,
@@ -1298,7 +1298,7 @@
    "parameter": 1.03,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -1383,7 +1383,7 @@
    "parameter": 1.04,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -1400,7 +1400,7 @@
    "parameter": 1.04,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -1417,7 +1417,7 @@
    "parameter": 1.04,
    "scenarios": 768,
    "violations": 91,
-   "max_ratio": 1.095026191147586,
+   "max_ratio": 1.0950261911475856,
    "worst": {
     "structure": "k25_m300",
     "rho": 0.04,
@@ -1451,7 +1451,7 @@
    "parameter": 1.04,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9323340353178423,
+   "max_ratio": 0.9323340353178425,
    "worst": {
     "structure": "g4130",
     "rho": 0.05,
@@ -1553,7 +1553,7 @@
    "parameter": 1.04,
    "scenarios": 1122,
    "violations": 66,
-   "max_ratio": 1.1209713911858041,
+   "max_ratio": 1.1209713911858044,
    "worst": {
     "structure": "k30_m200",
     "rho": 0.1,
@@ -1570,7 +1570,7 @@
    "parameter": 1.04,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -1604,7 +1604,7 @@
    "parameter": 1.04,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -1621,7 +1621,7 @@
    "parameter": 1.04,
    "scenarios": 2982,
    "violations": 194,
-   "max_ratio": 1.1191602355627932,
+   "max_ratio": 1.1191602355627925,
    "worst": {
     "structure": "k50_m200",
     "rho": 0.033,
@@ -1638,7 +1638,7 @@
    "parameter": 1.04,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -1723,7 +1723,7 @@
    "parameter": 1.05,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -1740,7 +1740,7 @@
    "parameter": 1.05,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -1757,7 +1757,7 @@
    "parameter": 1.05,
    "scenarios": 768,
    "violations": 59,
-   "max_ratio": 1.095026191147586,
+   "max_ratio": 1.0950261911475856,
    "worst": {
     "structure": "k25_m300",
     "rho": 0.04,
@@ -1808,7 +1808,7 @@
    "parameter": 1.05,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8890325311447106,
+   "max_ratio": 0.8890325311447104,
    "worst": {
     "structure": "g4589",
     "rho": 0.02,
@@ -1825,7 +1825,7 @@
    "parameter": 1.05,
    "scenarios": 51579,
    "violations": 110,
-   "max_ratio": 1.0309978987506812,
+   "max_ratio": 1.030997898750681,
    "worst": {
     "structure": "g5091",
     "rho": 0.04,
@@ -1893,7 +1893,7 @@
    "parameter": 1.05,
    "scenarios": 1122,
    "violations": 43,
-   "max_ratio": 1.0945987895776106,
+   "max_ratio": 1.0945987895776121,
    "worst": {
     "structure": "k50_m100",
     "rho": 0.1,
@@ -1910,7 +1910,7 @@
    "parameter": 1.05,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -1944,7 +1944,7 @@
    "parameter": 1.05,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -1978,7 +1978,7 @@
    "parameter": 1.05,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -1995,7 +1995,7 @@
    "parameter": 1.05,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9751364593110935,
+   "max_ratio": 0.9751364593110934,
    "worst": {
     "structure": "g5101",
     "rho": 0.033,
@@ -2046,7 +2046,7 @@
    "parameter": 1.05,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9700733507776752,
+   "max_ratio": 0.9700733507776754,
    "worst": {
     "structure": "g4263",
     "rho": 0.033,
@@ -2063,7 +2063,7 @@
    "parameter": 1.06,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -2080,7 +2080,7 @@
    "parameter": 1.06,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -2097,7 +2097,7 @@
    "parameter": 1.06,
    "scenarios": 768,
    "violations": 34,
-   "max_ratio": 1.0936737837961086,
+   "max_ratio": 1.0936737837961084,
    "worst": {
     "structure": "k25_m300",
     "rho": 0.045,
@@ -2148,7 +2148,7 @@
    "parameter": 1.06,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8890325311447106,
+   "max_ratio": 0.8890325311447104,
    "worst": {
     "structure": "g4589",
     "rho": 0.02,
@@ -2182,7 +2182,7 @@
    "parameter": 1.06,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8858552707823315,
+   "max_ratio": 0.8858552707823316,
    "worst": {
     "structure": "g4131",
     "rho": 0.02,
@@ -2233,7 +2233,7 @@
    "parameter": 1.06,
    "scenarios": 1122,
    "violations": 18,
-   "max_ratio": 1.0886175545393433,
+   "max_ratio": 1.0886175545393435,
    "worst": {
     "structure": "k30_m200",
     "rho": 0.1,
@@ -2250,7 +2250,7 @@
    "parameter": 1.06,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -2284,7 +2284,7 @@
    "parameter": 1.06,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -2301,7 +2301,7 @@
    "parameter": 1.06,
    "scenarios": 2982,
    "violations": 90,
-   "max_ratio": 1.096626078420074,
+   "max_ratio": 1.0966260784200739,
    "worst": {
     "structure": "k30_m200",
     "rho": 0.05,
@@ -2318,7 +2318,7 @@
    "parameter": 1.06,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -2352,7 +2352,7 @@
    "parameter": 1.06,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8907649298808381,
+   "max_ratio": 0.8907649298808382,
    "worst": {
     "structure": "g36",
     "rho": 0.033,
@@ -2403,7 +2403,7 @@
    "parameter": 1.07,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -2420,7 +2420,7 @@
    "parameter": 1.07,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -2437,7 +2437,7 @@
    "parameter": 1.07,
    "scenarios": 768,
    "violations": 17,
-   "max_ratio": 1.0685724155912435,
+   "max_ratio": 1.0685724155912428,
    "worst": {
     "structure": "k40_m150",
     "rho": 0.045,
@@ -2471,7 +2471,7 @@
    "parameter": 1.07,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8887158301697059,
+   "max_ratio": 0.888715830169706,
    "worst": {
     "structure": "g4579",
     "rho": 0.05,
@@ -2488,7 +2488,7 @@
    "parameter": 1.07,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8890325311447106,
+   "max_ratio": 0.8890325311447104,
    "worst": {
     "structure": "g4589",
     "rho": 0.02,
@@ -2573,7 +2573,7 @@
    "parameter": 1.07,
    "scenarios": 1122,
    "violations": 9,
-   "max_ratio": 1.059041728313939,
+   "max_ratio": 1.0590417283139397,
    "worst": {
     "structure": "k50_m200",
     "rho": 0.1,
@@ -2590,7 +2590,7 @@
    "parameter": 1.07,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -2624,7 +2624,7 @@
    "parameter": 1.07,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -2641,7 +2641,7 @@
    "parameter": 1.07,
    "scenarios": 2982,
    "violations": 48,
-   "max_ratio": 1.0679869774520885,
+   "max_ratio": 1.0679869774520883,
    "worst": {
     "structure": "k50_m200",
     "rho": 0.05,
@@ -2658,7 +2658,7 @@
    "parameter": 1.07,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -2692,7 +2692,7 @@
    "parameter": 1.07,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8771068623478852,
+   "max_ratio": 0.8771068623478853,
    "worst": {
     "structure": "g35",
     "rho": 0.033,
@@ -2709,7 +2709,7 @@
    "parameter": 1.07,
    "scenarios": 51579,
    "violations": 794,
-   "max_ratio": 1.0549052669821233,
+   "max_ratio": 1.054905266982123,
    "worst": {
     "structure": "g5480",
     "rho": 0.033,
@@ -2743,7 +2743,7 @@
    "parameter": 1.08,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -2760,7 +2760,7 @@
    "parameter": 1.08,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -2777,7 +2777,7 @@
    "parameter": 1.08,
    "scenarios": 768,
    "violations": 8,
-   "max_ratio": 1.0573759654833148,
+   "max_ratio": 1.0573759654833144,
    "worst": {
     "structure": "k25_m300",
     "rho": 0.045,
@@ -2811,7 +2811,7 @@
    "parameter": 1.08,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8457453226998832,
+   "max_ratio": 0.8457453226998831,
    "worst": {
     "structure": "g5092",
     "rho": 0.02,
@@ -2828,7 +2828,7 @@
    "parameter": 1.08,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8890325311447106,
+   "max_ratio": 0.8890325311447104,
    "worst": {
     "structure": "g4589",
     "rho": 0.02,
@@ -2845,7 +2845,7 @@
    "parameter": 1.08,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9641035579583027,
+   "max_ratio": 0.964103557958302,
    "worst": {
     "structure": "g5091",
     "rho": 0.05,
@@ -2913,7 +2913,7 @@
    "parameter": 1.08,
    "scenarios": 1122,
    "violations": 5,
-   "max_ratio": 1.059041728313939,
+   "max_ratio": 1.0590417283139397,
    "worst": {
     "structure": "k50_m200",
     "rho": 0.1,
@@ -2930,7 +2930,7 @@
    "parameter": 1.08,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -2964,7 +2964,7 @@
    "parameter": 1.08,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -2981,7 +2981,7 @@
    "parameter": 1.08,
    "scenarios": 2982,
    "violations": 22,
-   "max_ratio": 1.0679869774520885,
+   "max_ratio": 1.0679869774520883,
    "worst": {
     "structure": "k50_m200",
     "rho": 0.05,
@@ -2998,7 +2998,7 @@
    "parameter": 1.08,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -3083,7 +3083,7 @@
    "parameter": 1.09,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -3100,7 +3100,7 @@
    "parameter": 1.09,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -3117,7 +3117,7 @@
    "parameter": 1.09,
    "scenarios": 768,
    "violations": 6,
-   "max_ratio": 1.0223212306039342,
+   "max_ratio": 1.022321230603934,
    "worst": {
     "structure": "k25_m300",
     "rho": 0.045,
@@ -3151,7 +3151,7 @@
    "parameter": 1.09,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.843007486225453,
+   "max_ratio": 0.8430074862254529,
    "worst": {
     "structure": "g4136",
     "rho": 0.02,
@@ -3168,7 +3168,7 @@
    "parameter": 1.09,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8890325311447106,
+   "max_ratio": 0.8890325311447104,
    "worst": {
     "structure": "g4589",
     "rho": 0.02,
@@ -3185,7 +3185,7 @@
    "parameter": 1.09,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9641035579583027,
+   "max_ratio": 0.964103557958302,
    "worst": {
     "structure": "g5091",
     "rho": 0.05,
@@ -3253,7 +3253,7 @@
    "parameter": 1.09,
    "scenarios": 1122,
    "violations": 4,
-   "max_ratio": 1.0309579798192399,
+   "max_ratio": 1.0309579798192405,
    "worst": {
     "structure": "k50_m200",
     "rho": 0.1,
@@ -3270,7 +3270,7 @@
    "parameter": 1.09,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -3304,7 +3304,7 @@
    "parameter": 1.09,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -3338,7 +3338,7 @@
    "parameter": 1.09,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -3423,7 +3423,7 @@
    "parameter": 1.1,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -3440,7 +3440,7 @@
    "parameter": 1.1,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -3457,7 +3457,7 @@
    "parameter": 1.1,
    "scenarios": 768,
    "violations": 5,
-   "max_ratio": 1.0223212306039342,
+   "max_ratio": 1.022321230603934,
    "worst": {
     "structure": "k25_m300",
     "rho": 0.045,
@@ -3491,7 +3491,7 @@
    "parameter": 1.1,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.843007486225453,
+   "max_ratio": 0.8430074862254529,
    "worst": {
     "structure": "g4136",
     "rho": 0.02,
@@ -3508,7 +3508,7 @@
    "parameter": 1.1,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8890325311447106,
+   "max_ratio": 0.8890325311447104,
    "worst": {
     "structure": "g4589",
     "rho": 0.02,
@@ -3593,7 +3593,7 @@
    "parameter": 1.1,
    "scenarios": 1122,
    "violations": 3,
-   "max_ratio": 1.0265641037431235,
+   "max_ratio": 1.026564103743124,
    "worst": {
     "structure": "k30_m200",
     "rho": 0.1,
@@ -3610,7 +3610,7 @@
    "parameter": 1.1,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -3644,7 +3644,7 @@
    "parameter": 1.1,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -3678,7 +3678,7 @@
    "parameter": 1.1,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -3695,7 +3695,7 @@
    "parameter": 1.1,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8844257905082621,
+   "max_ratio": 0.8844257905082622,
    "worst": {
     "structure": "g1531",
     "rho": 0.033,
@@ -3763,7 +3763,7 @@
    "parameter": 1.11,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -3780,7 +3780,7 @@
    "parameter": 1.11,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -3797,7 +3797,7 @@
    "parameter": 1.11,
    "scenarios": 768,
    "violations": 1,
-   "max_ratio": 1.0072363344780617,
+   "max_ratio": 1.007236334478061,
    "worst": {
     "structure": "k40_m150",
     "rho": 0.045,
@@ -3831,7 +3831,7 @@
    "parameter": 1.11,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.843007486225453,
+   "max_ratio": 0.8430074862254529,
    "worst": {
     "structure": "g4136",
     "rho": 0.02,
@@ -3848,7 +3848,7 @@
    "parameter": 1.11,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8890325311447106,
+   "max_ratio": 0.8890325311447104,
    "worst": {
     "structure": "g4589",
     "rho": 0.02,
@@ -3933,7 +3933,7 @@
    "parameter": 1.11,
    "scenarios": 1122,
    "violations": 1,
-   "max_ratio": 1.003561809661412,
+   "max_ratio": 1.0035618096614125,
    "worst": {
     "structure": "k50_m200",
     "rho": 0.1,
@@ -3950,7 +3950,7 @@
    "parameter": 1.11,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -3984,7 +3984,7 @@
    "parameter": 1.11,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -4001,7 +4001,7 @@
    "parameter": 1.11,
    "scenarios": 2982,
    "violations": 2,
-   "max_ratio": 1.0068253477428954,
+   "max_ratio": 1.0068253477428952,
    "worst": {
     "structure": "k20_m500",
     "rho": 0.031,
@@ -4018,7 +4018,7 @@
    "parameter": 1.11,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -4052,7 +4052,7 @@
    "parameter": 1.11,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8492997680502674,
+   "max_ratio": 0.8492997680502673,
    "worst": {
     "structure": "g38",
     "rho": 0.033,
@@ -4069,7 +4069,7 @@
    "parameter": 1.11,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.983549845768345,
+   "max_ratio": 0.9835498457683451,
    "worst": {
     "structure": "g5476",
     "rho": 0.033,
@@ -4086,7 +4086,7 @@
    "parameter": 1.11,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8811074134121274,
+   "max_ratio": 0.8811074134121275,
    "worst": {
     "structure": "g4131",
     "rho": 0.033,
@@ -4103,7 +4103,7 @@
    "parameter": 1.12,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -4120,7 +4120,7 @@
    "parameter": 1.12,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -4137,7 +4137,7 @@
    "parameter": 1.12,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9884654612563766,
+   "max_ratio": 0.9884654612563762,
    "worst": {
     "structure": "k25_m300",
     "rho": 0.045,
@@ -4171,7 +4171,7 @@
    "parameter": 1.12,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.843007486225453,
+   "max_ratio": 0.8430074862254529,
    "worst": {
     "structure": "g4136",
     "rho": 0.02,
@@ -4188,7 +4188,7 @@
    "parameter": 1.12,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8890325311447106,
+   "max_ratio": 0.8890325311447104,
    "worst": {
     "structure": "g4589",
     "rho": 0.02,
@@ -4273,7 +4273,7 @@
    "parameter": 1.12,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.996814734015078,
+   "max_ratio": 0.9968147340150781,
    "worst": {
     "structure": "k30_m200",
     "rho": 0.1,
@@ -4290,7 +4290,7 @@
    "parameter": 1.12,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -4324,7 +4324,7 @@
    "parameter": 1.12,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -4358,7 +4358,7 @@
    "parameter": 1.12,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -4375,7 +4375,7 @@
    "parameter": 1.12,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.851746101153163,
+   "max_ratio": 0.8517461011531631,
    "worst": {
     "structure": "g5097",
     "rho": 0.033,
@@ -4392,7 +4392,7 @@
    "parameter": 1.12,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8492997680502674,
+   "max_ratio": 0.8492997680502673,
    "worst": {
     "structure": "g38",
     "rho": 0.033,
@@ -4443,7 +4443,7 @@
    "parameter": 1.13,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -4460,7 +4460,7 @@
    "parameter": 1.13,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -4477,7 +4477,7 @@
    "parameter": 1.13,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9884654612563766,
+   "max_ratio": 0.9884654612563762,
    "worst": {
     "structure": "k25_m300",
     "rho": 0.045,
@@ -4511,7 +4511,7 @@
    "parameter": 1.13,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.843007486225453,
+   "max_ratio": 0.8430074862254529,
    "worst": {
     "structure": "g4136",
     "rho": 0.02,
@@ -4528,7 +4528,7 @@
    "parameter": 1.13,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8890325311447106,
+   "max_ratio": 0.8890325311447104,
    "worst": {
     "structure": "g4589",
     "rho": 0.02,
@@ -4630,7 +4630,7 @@
    "parameter": 1.13,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -4664,7 +4664,7 @@
    "parameter": 1.13,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -4698,7 +4698,7 @@
    "parameter": 1.13,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -4715,7 +4715,7 @@
    "parameter": 1.13,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8461168897577285,
+   "max_ratio": 0.8461168897577284,
    "worst": {
     "structure": "g4139",
     "rho": 0.033,
@@ -4732,7 +4732,7 @@
    "parameter": 1.13,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8492997680502674,
+   "max_ratio": 0.8492997680502673,
    "worst": {
     "structure": "g38",
     "rho": 0.033,
@@ -4749,7 +4749,7 @@
    "parameter": 1.13,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.943643475444348,
+   "max_ratio": 0.9436434754443481,
    "worst": {
     "structure": "g495",
     "rho": 0.033,
@@ -4783,7 +4783,7 @@
    "parameter": 1.14,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -4800,7 +4800,7 @@
    "parameter": 1.14,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -4851,7 +4851,7 @@
    "parameter": 1.14,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.843007486225453,
+   "max_ratio": 0.8430074862254529,
    "worst": {
     "structure": "g4136",
     "rho": 0.02,
@@ -4868,7 +4868,7 @@
    "parameter": 1.14,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8890325311447106,
+   "max_ratio": 0.8890325311447104,
    "worst": {
     "structure": "g4589",
     "rho": 0.02,
@@ -4970,7 +4970,7 @@
    "parameter": 1.14,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -5004,7 +5004,7 @@
    "parameter": 1.14,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -5038,7 +5038,7 @@
    "parameter": 1.14,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -5055,7 +5055,7 @@
    "parameter": 1.14,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8461168897577285,
+   "max_ratio": 0.8461168897577284,
    "worst": {
     "structure": "g4139",
     "rho": 0.033,
@@ -5072,7 +5072,7 @@
    "parameter": 1.14,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8492997680502674,
+   "max_ratio": 0.8492997680502673,
    "worst": {
     "structure": "g38",
     "rho": 0.033,
@@ -5123,7 +5123,7 @@
    "parameter": 1.15,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -5140,7 +5140,7 @@
    "parameter": 1.15,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -5191,7 +5191,7 @@
    "parameter": 1.15,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.843007486225453,
+   "max_ratio": 0.8430074862254529,
    "worst": {
     "structure": "g4136",
     "rho": 0.02,
@@ -5208,7 +5208,7 @@
    "parameter": 1.15,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8890325311447106,
+   "max_ratio": 0.8890325311447104,
    "worst": {
     "structure": "g4589",
     "rho": 0.02,
@@ -5310,7 +5310,7 @@
    "parameter": 1.15,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -5344,7 +5344,7 @@
    "parameter": 1.15,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -5378,7 +5378,7 @@
    "parameter": 1.15,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -5395,7 +5395,7 @@
    "parameter": 1.15,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8461168897577285,
+   "max_ratio": 0.8461168897577284,
    "worst": {
     "structure": "g4139",
     "rho": 0.033,
@@ -5412,7 +5412,7 @@
    "parameter": 1.15,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8492997680502674,
+   "max_ratio": 0.8492997680502673,
    "worst": {
     "structure": "g38",
     "rho": 0.033,
@@ -5429,7 +5429,7 @@
    "parameter": 1.15,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9233263856313245,
+   "max_ratio": 0.9233263856313243,
    "worst": {
     "structure": "g5099",
     "rho": 0.033,
@@ -5446,7 +5446,7 @@
    "parameter": 1.15,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.832033988407827,
+   "max_ratio": 0.8320339884078273,
    "worst": {
     "structure": "g38",
     "rho": 0.033,
@@ -5463,7 +5463,7 @@
    "parameter": 1.16,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -5480,7 +5480,7 @@
    "parameter": 1.16,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -5531,7 +5531,7 @@
    "parameter": 1.16,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.843007486225453,
+   "max_ratio": 0.8430074862254529,
    "worst": {
     "structure": "g4136",
     "rho": 0.02,
@@ -5548,7 +5548,7 @@
    "parameter": 1.16,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8890325311447106,
+   "max_ratio": 0.8890325311447104,
    "worst": {
     "structure": "g4589",
     "rho": 0.02,
@@ -5565,7 +5565,7 @@
    "parameter": 1.16,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.854688920600529,
+   "max_ratio": 0.8546889206005289,
    "worst": {
     "structure": "g4131",
     "rho": 0.05,
@@ -5650,7 +5650,7 @@
    "parameter": 1.16,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -5684,7 +5684,7 @@
    "parameter": 1.16,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -5718,7 +5718,7 @@
    "parameter": 1.16,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -5735,7 +5735,7 @@
    "parameter": 1.16,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8461168897577285,
+   "max_ratio": 0.8461168897577284,
    "worst": {
     "structure": "g4139",
     "rho": 0.033,
@@ -5752,7 +5752,7 @@
    "parameter": 1.16,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8492997680502674,
+   "max_ratio": 0.8492997680502673,
    "worst": {
     "structure": "g38",
     "rho": 0.033,
@@ -5786,7 +5786,7 @@
    "parameter": 1.16,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.832033988407827,
+   "max_ratio": 0.8320339884078273,
    "worst": {
     "structure": "g38",
     "rho": 0.033,
@@ -5803,7 +5803,7 @@
    "parameter": 1.17,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -5820,7 +5820,7 @@
    "parameter": 1.17,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -5871,7 +5871,7 @@
    "parameter": 1.17,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.843007486225453,
+   "max_ratio": 0.8430074862254529,
    "worst": {
     "structure": "g4136",
     "rho": 0.02,
@@ -5888,7 +5888,7 @@
    "parameter": 1.17,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8890325311447106,
+   "max_ratio": 0.8890325311447104,
    "worst": {
     "structure": "g4589",
     "rho": 0.02,
@@ -5905,7 +5905,7 @@
    "parameter": 1.17,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.854688920600529,
+   "max_ratio": 0.8546889206005289,
    "worst": {
     "structure": "g4131",
     "rho": 0.05,
@@ -5990,7 +5990,7 @@
    "parameter": 1.17,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -6024,7 +6024,7 @@
    "parameter": 1.17,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -6058,7 +6058,7 @@
    "parameter": 1.17,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -6075,7 +6075,7 @@
    "parameter": 1.17,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8461168897577285,
+   "max_ratio": 0.8461168897577284,
    "worst": {
     "structure": "g4139",
     "rho": 0.033,
@@ -6092,7 +6092,7 @@
    "parameter": 1.17,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8492997680502674,
+   "max_ratio": 0.8492997680502673,
    "worst": {
     "structure": "g38",
     "rho": 0.033,
@@ -6126,7 +6126,7 @@
    "parameter": 1.17,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.832033988407827,
+   "max_ratio": 0.8320339884078273,
    "worst": {
     "structure": "g38",
     "rho": 0.033,
@@ -6143,7 +6143,7 @@
    "parameter": 1.18,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -6160,7 +6160,7 @@
    "parameter": 1.18,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -6211,7 +6211,7 @@
    "parameter": 1.18,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.843007486225453,
+   "max_ratio": 0.8430074862254529,
    "worst": {
     "structure": "g4136",
     "rho": 0.02,
@@ -6228,7 +6228,7 @@
    "parameter": 1.18,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8890325311447106,
+   "max_ratio": 0.8890325311447104,
    "worst": {
     "structure": "g4589",
     "rho": 0.02,
@@ -6330,7 +6330,7 @@
    "parameter": 1.18,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -6364,7 +6364,7 @@
    "parameter": 1.18,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -6398,7 +6398,7 @@
    "parameter": 1.18,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -6415,7 +6415,7 @@
    "parameter": 1.18,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8461168897577285,
+   "max_ratio": 0.8461168897577284,
    "worst": {
     "structure": "g4139",
     "rho": 0.033,
@@ -6432,7 +6432,7 @@
    "parameter": 1.18,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8492997680502674,
+   "max_ratio": 0.8492997680502673,
    "worst": {
     "structure": "g38",
     "rho": 0.033,
@@ -6466,7 +6466,7 @@
    "parameter": 1.18,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.832033988407827,
+   "max_ratio": 0.8320339884078273,
    "worst": {
     "structure": "g38",
     "rho": 0.033,
@@ -6483,7 +6483,7 @@
    "parameter": 1.19,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -6500,7 +6500,7 @@
    "parameter": 1.19,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -6551,7 +6551,7 @@
    "parameter": 1.19,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.843007486225453,
+   "max_ratio": 0.8430074862254529,
    "worst": {
     "structure": "g4136",
     "rho": 0.02,
@@ -6568,7 +6568,7 @@
    "parameter": 1.19,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8890325311447106,
+   "max_ratio": 0.8890325311447104,
    "worst": {
     "structure": "g4589",
     "rho": 0.02,
@@ -6670,7 +6670,7 @@
    "parameter": 1.19,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -6704,7 +6704,7 @@
    "parameter": 1.19,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -6738,7 +6738,7 @@
    "parameter": 1.19,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -6755,7 +6755,7 @@
    "parameter": 1.19,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8461168897577285,
+   "max_ratio": 0.8461168897577284,
    "worst": {
     "structure": "g4139",
     "rho": 0.033,
@@ -6772,7 +6772,7 @@
    "parameter": 1.19,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8492997680502674,
+   "max_ratio": 0.8492997680502673,
    "worst": {
     "structure": "g38",
     "rho": 0.033,
@@ -6806,7 +6806,7 @@
    "parameter": 1.19,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.832033988407827,
+   "max_ratio": 0.8320339884078273,
    "worst": {
     "structure": "g38",
     "rho": 0.033,
@@ -6823,7 +6823,7 @@
    "parameter": 1.2,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -6840,7 +6840,7 @@
    "parameter": 1.2,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -6891,7 +6891,7 @@
    "parameter": 1.2,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.843007486225453,
+   "max_ratio": 0.8430074862254529,
    "worst": {
     "structure": "g4136",
     "rho": 0.02,
@@ -6908,7 +6908,7 @@
    "parameter": 1.2,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8890325311447106,
+   "max_ratio": 0.8890325311447104,
    "worst": {
     "structure": "g4589",
     "rho": 0.02,
@@ -7010,7 +7010,7 @@
    "parameter": 1.2,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -7044,7 +7044,7 @@
    "parameter": 1.2,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -7078,7 +7078,7 @@
    "parameter": 1.2,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -7095,7 +7095,7 @@
    "parameter": 1.2,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8461168897577285,
+   "max_ratio": 0.8461168897577284,
    "worst": {
     "structure": "g4139",
     "rho": 0.033,
@@ -7112,7 +7112,7 @@
    "parameter": 1.2,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8492997680502674,
+   "max_ratio": 0.8492997680502673,
    "worst": {
     "structure": "g38",
     "rho": 0.033,
@@ -7146,7 +7146,7 @@
    "parameter": 1.2,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.832033988407827,
+   "max_ratio": 0.8320339884078273,
    "worst": {
     "structure": "g38",
     "rho": 0.033,
@@ -7163,7 +7163,7 @@
    "parameter": 1.21,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -7180,7 +7180,7 @@
    "parameter": 1.21,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -7231,7 +7231,7 @@
    "parameter": 1.21,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.843007486225453,
+   "max_ratio": 0.8430074862254529,
    "worst": {
     "structure": "g4136",
     "rho": 0.02,
@@ -7248,7 +7248,7 @@
    "parameter": 1.21,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8890325311447106,
+   "max_ratio": 0.8890325311447104,
    "worst": {
     "structure": "g4589",
     "rho": 0.02,
@@ -7350,7 +7350,7 @@
    "parameter": 1.21,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -7384,7 +7384,7 @@
    "parameter": 1.21,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -7418,7 +7418,7 @@
    "parameter": 1.21,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -7435,7 +7435,7 @@
    "parameter": 1.21,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8461168897577285,
+   "max_ratio": 0.8461168897577284,
    "worst": {
     "structure": "g4139",
     "rho": 0.033,
@@ -7452,7 +7452,7 @@
    "parameter": 1.21,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8492997680502674,
+   "max_ratio": 0.8492997680502673,
    "worst": {
     "structure": "g38",
     "rho": 0.033,
@@ -7486,7 +7486,7 @@
    "parameter": 1.21,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.832033988407827,
+   "max_ratio": 0.8320339884078273,
    "worst": {
     "structure": "g38",
     "rho": 0.033,
@@ -7503,7 +7503,7 @@
    "parameter": 1.22,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -7520,7 +7520,7 @@
    "parameter": 1.22,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -7571,7 +7571,7 @@
    "parameter": 1.22,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.843007486225453,
+   "max_ratio": 0.8430074862254529,
    "worst": {
     "structure": "g4136",
     "rho": 0.02,
@@ -7588,7 +7588,7 @@
    "parameter": 1.22,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8890325311447106,
+   "max_ratio": 0.8890325311447104,
    "worst": {
     "structure": "g4589",
     "rho": 0.02,
@@ -7690,7 +7690,7 @@
    "parameter": 1.22,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -7724,7 +7724,7 @@
    "parameter": 1.22,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -7758,7 +7758,7 @@
    "parameter": 1.22,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -7775,7 +7775,7 @@
    "parameter": 1.22,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8461168897577285,
+   "max_ratio": 0.8461168897577284,
    "worst": {
     "structure": "g4139",
     "rho": 0.033,
@@ -7792,7 +7792,7 @@
    "parameter": 1.22,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8492997680502674,
+   "max_ratio": 0.8492997680502673,
    "worst": {
     "structure": "g38",
     "rho": 0.033,
@@ -7826,7 +7826,7 @@
    "parameter": 1.22,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.832033988407827,
+   "max_ratio": 0.8320339884078273,
    "worst": {
     "structure": "g38",
     "rho": 0.033,
@@ -7843,7 +7843,7 @@
    "parameter": 1.23,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -7860,7 +7860,7 @@
    "parameter": 1.23,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -7911,7 +7911,7 @@
    "parameter": 1.23,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.843007486225453,
+   "max_ratio": 0.8430074862254529,
    "worst": {
     "structure": "g4136",
     "rho": 0.02,
@@ -7928,7 +7928,7 @@
    "parameter": 1.23,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8890325311447106,
+   "max_ratio": 0.8890325311447104,
    "worst": {
     "structure": "g4589",
     "rho": 0.02,
@@ -8030,7 +8030,7 @@
    "parameter": 1.23,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -8064,7 +8064,7 @@
    "parameter": 1.23,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -8098,7 +8098,7 @@
    "parameter": 1.23,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -8115,7 +8115,7 @@
    "parameter": 1.23,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8461168897577285,
+   "max_ratio": 0.8461168897577284,
    "worst": {
     "structure": "g4139",
     "rho": 0.033,
@@ -8132,7 +8132,7 @@
    "parameter": 1.23,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8492997680502674,
+   "max_ratio": 0.8492997680502673,
    "worst": {
     "structure": "g38",
     "rho": 0.033,
@@ -8166,7 +8166,7 @@
    "parameter": 1.23,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.832033988407827,
+   "max_ratio": 0.8320339884078273,
    "worst": {
     "structure": "g38",
     "rho": 0.033,
@@ -8183,7 +8183,7 @@
    "parameter": 1.24,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -8200,7 +8200,7 @@
    "parameter": 1.24,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -8251,7 +8251,7 @@
    "parameter": 1.24,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.843007486225453,
+   "max_ratio": 0.8430074862254529,
    "worst": {
     "structure": "g4136",
     "rho": 0.02,
@@ -8268,7 +8268,7 @@
    "parameter": 1.24,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8890325311447106,
+   "max_ratio": 0.8890325311447104,
    "worst": {
     "structure": "g4589",
     "rho": 0.02,
@@ -8370,7 +8370,7 @@
    "parameter": 1.24,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -8404,7 +8404,7 @@
    "parameter": 1.24,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -8438,7 +8438,7 @@
    "parameter": 1.24,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -8455,7 +8455,7 @@
    "parameter": 1.24,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8461168897577285,
+   "max_ratio": 0.8461168897577284,
    "worst": {
     "structure": "g4139",
     "rho": 0.033,
@@ -8472,7 +8472,7 @@
    "parameter": 1.24,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8492997680502674,
+   "max_ratio": 0.8492997680502673,
    "worst": {
     "structure": "g38",
     "rho": 0.033,
@@ -8489,7 +8489,7 @@
    "parameter": 1.24,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.802341039116486,
+   "max_ratio": 0.8023410391164861,
    "worst": {
     "structure": "g4139",
     "rho": 0.033,
@@ -8506,7 +8506,7 @@
    "parameter": 1.24,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.832033988407827,
+   "max_ratio": 0.8320339884078273,
    "worst": {
     "structure": "g38",
     "rho": 0.033,
@@ -8523,7 +8523,7 @@
    "parameter": 1.25,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -8540,7 +8540,7 @@
    "parameter": 1.25,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -8591,7 +8591,7 @@
    "parameter": 1.25,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.843007486225453,
+   "max_ratio": 0.8430074862254529,
    "worst": {
     "structure": "g4136",
     "rho": 0.02,
@@ -8608,7 +8608,7 @@
    "parameter": 1.25,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8890325311447106,
+   "max_ratio": 0.8890325311447104,
    "worst": {
     "structure": "g4589",
     "rho": 0.02,
@@ -8710,7 +8710,7 @@
    "parameter": 1.25,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -8744,7 +8744,7 @@
    "parameter": 1.25,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -8778,7 +8778,7 @@
    "parameter": 1.25,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -8795,7 +8795,7 @@
    "parameter": 1.25,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8461168897577285,
+   "max_ratio": 0.8461168897577284,
    "worst": {
     "structure": "g4139",
     "rho": 0.033,
@@ -8812,7 +8812,7 @@
    "parameter": 1.25,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8492997680502674,
+   "max_ratio": 0.8492997680502673,
    "worst": {
     "structure": "g38",
     "rho": 0.033,
@@ -8829,7 +8829,7 @@
    "parameter": 1.25,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.802341039116486,
+   "max_ratio": 0.8023410391164861,
    "worst": {
     "structure": "g4139",
     "rho": 0.033,
@@ -8846,7 +8846,7 @@
    "parameter": 1.25,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.832033988407827,
+   "max_ratio": 0.8320339884078273,
    "worst": {
     "structure": "g38",
     "rho": 0.033,
@@ -8863,7 +8863,7 @@
    "parameter": 1.26,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -8880,7 +8880,7 @@
    "parameter": 1.26,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -8931,7 +8931,7 @@
    "parameter": 1.26,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.843007486225453,
+   "max_ratio": 0.8430074862254529,
    "worst": {
     "structure": "g4136",
     "rho": 0.02,
@@ -8948,7 +8948,7 @@
    "parameter": 1.26,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8890325311447106,
+   "max_ratio": 0.8890325311447104,
    "worst": {
     "structure": "g4589",
     "rho": 0.02,
@@ -9050,7 +9050,7 @@
    "parameter": 1.26,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -9084,7 +9084,7 @@
    "parameter": 1.26,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -9118,7 +9118,7 @@
    "parameter": 1.26,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -9135,7 +9135,7 @@
    "parameter": 1.26,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8461168897577285,
+   "max_ratio": 0.8461168897577284,
    "worst": {
     "structure": "g4139",
     "rho": 0.033,
@@ -9152,7 +9152,7 @@
    "parameter": 1.26,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8492997680502674,
+   "max_ratio": 0.8492997680502673,
    "worst": {
     "structure": "g38",
     "rho": 0.033,
@@ -9169,7 +9169,7 @@
    "parameter": 1.26,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.802341039116486,
+   "max_ratio": 0.8023410391164861,
    "worst": {
     "structure": "g4139",
     "rho": 0.033,
@@ -9186,7 +9186,7 @@
    "parameter": 1.26,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.832033988407827,
+   "max_ratio": 0.8320339884078273,
    "worst": {
     "structure": "g38",
     "rho": 0.033,
@@ -9203,7 +9203,7 @@
    "parameter": 1.27,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -9220,7 +9220,7 @@
    "parameter": 1.27,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -9271,7 +9271,7 @@
    "parameter": 1.27,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.843007486225453,
+   "max_ratio": 0.8430074862254529,
    "worst": {
     "structure": "g4136",
     "rho": 0.02,
@@ -9288,7 +9288,7 @@
    "parameter": 1.27,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8890325311447106,
+   "max_ratio": 0.8890325311447104,
    "worst": {
     "structure": "g4589",
     "rho": 0.02,
@@ -9390,7 +9390,7 @@
    "parameter": 1.27,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -9424,7 +9424,7 @@
    "parameter": 1.27,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -9458,7 +9458,7 @@
    "parameter": 1.27,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -9475,7 +9475,7 @@
    "parameter": 1.27,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8461168897577285,
+   "max_ratio": 0.8461168897577284,
    "worst": {
     "structure": "g4139",
     "rho": 0.033,
@@ -9492,7 +9492,7 @@
    "parameter": 1.27,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8492997680502674,
+   "max_ratio": 0.8492997680502673,
    "worst": {
     "structure": "g38",
     "rho": 0.033,
@@ -9509,7 +9509,7 @@
    "parameter": 1.27,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.802341039116486,
+   "max_ratio": 0.8023410391164861,
    "worst": {
     "structure": "g4139",
     "rho": 0.033,
@@ -9526,7 +9526,7 @@
    "parameter": 1.27,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.832033988407827,
+   "max_ratio": 0.8320339884078273,
    "worst": {
     "structure": "g38",
     "rho": 0.033,
@@ -9543,7 +9543,7 @@
    "parameter": 1.28,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -9560,7 +9560,7 @@
    "parameter": 1.28,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -9611,7 +9611,7 @@
    "parameter": 1.28,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.843007486225453,
+   "max_ratio": 0.8430074862254529,
    "worst": {
     "structure": "g4136",
     "rho": 0.02,
@@ -9628,7 +9628,7 @@
    "parameter": 1.28,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8890325311447106,
+   "max_ratio": 0.8890325311447104,
    "worst": {
     "structure": "g4589",
     "rho": 0.02,
@@ -9730,7 +9730,7 @@
    "parameter": 1.28,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -9764,7 +9764,7 @@
    "parameter": 1.28,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -9798,7 +9798,7 @@
    "parameter": 1.28,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -9815,7 +9815,7 @@
    "parameter": 1.28,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8461168897577285,
+   "max_ratio": 0.8461168897577284,
    "worst": {
     "structure": "g4139",
     "rho": 0.033,
@@ -9832,7 +9832,7 @@
    "parameter": 1.28,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8492997680502674,
+   "max_ratio": 0.8492997680502673,
    "worst": {
     "structure": "g38",
     "rho": 0.033,
@@ -9849,7 +9849,7 @@
    "parameter": 1.28,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.802341039116486,
+   "max_ratio": 0.8023410391164861,
    "worst": {
     "structure": "g4139",
     "rho": 0.033,
@@ -9866,7 +9866,7 @@
    "parameter": 1.28,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.832033988407827,
+   "max_ratio": 0.8320339884078273,
    "worst": {
     "structure": "g38",
     "rho": 0.033,
@@ -9883,7 +9883,7 @@
    "parameter": 1.29,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -9900,7 +9900,7 @@
    "parameter": 1.29,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -9951,7 +9951,7 @@
    "parameter": 1.29,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.843007486225453,
+   "max_ratio": 0.8430074862254529,
    "worst": {
     "structure": "g4136",
     "rho": 0.02,
@@ -9968,7 +9968,7 @@
    "parameter": 1.29,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8890325311447106,
+   "max_ratio": 0.8890325311447104,
    "worst": {
     "structure": "g4589",
     "rho": 0.02,
@@ -10070,7 +10070,7 @@
    "parameter": 1.29,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -10104,7 +10104,7 @@
    "parameter": 1.29,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -10138,7 +10138,7 @@
    "parameter": 1.29,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -10155,7 +10155,7 @@
    "parameter": 1.29,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8461168897577285,
+   "max_ratio": 0.8461168897577284,
    "worst": {
     "structure": "g4139",
     "rho": 0.033,
@@ -10172,7 +10172,7 @@
    "parameter": 1.29,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8492997680502674,
+   "max_ratio": 0.8492997680502673,
    "worst": {
     "structure": "g38",
     "rho": 0.033,
@@ -10189,7 +10189,7 @@
    "parameter": 1.29,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.802341039116486,
+   "max_ratio": 0.8023410391164861,
    "worst": {
     "structure": "g4139",
     "rho": 0.033,
@@ -10206,7 +10206,7 @@
    "parameter": 1.29,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.832033988407827,
+   "max_ratio": 0.8320339884078273,
    "worst": {
     "structure": "g38",
     "rho": 0.033,
@@ -10223,7 +10223,7 @@
    "parameter": 1.3,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -10240,7 +10240,7 @@
    "parameter": 1.3,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -10291,7 +10291,7 @@
    "parameter": 1.3,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.843007486225453,
+   "max_ratio": 0.8430074862254529,
    "worst": {
     "structure": "g4136",
     "rho": 0.02,
@@ -10308,7 +10308,7 @@
    "parameter": 1.3,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8890325311447106,
+   "max_ratio": 0.8890325311447104,
    "worst": {
     "structure": "g4589",
     "rho": 0.02,
@@ -10410,7 +10410,7 @@
    "parameter": 1.3,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -10444,7 +10444,7 @@
    "parameter": 1.3,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -10478,7 +10478,7 @@
    "parameter": 1.3,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -10495,7 +10495,7 @@
    "parameter": 1.3,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8461168897577285,
+   "max_ratio": 0.8461168897577284,
    "worst": {
     "structure": "g4139",
     "rho": 0.033,
@@ -10512,7 +10512,7 @@
    "parameter": 1.3,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.8492997680502674,
+   "max_ratio": 0.8492997680502673,
    "worst": {
     "structure": "g38",
     "rho": 0.033,
@@ -10529,7 +10529,7 @@
    "parameter": 1.3,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.802341039116486,
+   "max_ratio": 0.8023410391164861,
    "worst": {
     "structure": "g4139",
     "rho": 0.033,
@@ -10546,7 +10546,7 @@
    "parameter": 1.3,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.832033988407827,
+   "max_ratio": 0.8320339884078273,
    "worst": {
     "structure": "g38",
     "rho": 0.033,
@@ -10563,7 +10563,7 @@
    "parameter": 1.0,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9964756846572004,
+   "max_ratio": 0.9964756846572005,
    "worst": {
     "structure": "k300_m4",
     "rho": 0.025,
@@ -10580,7 +10580,7 @@
    "parameter": 1.0,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -10597,7 +10597,7 @@
    "parameter": 1.0,
    "scenarios": 768,
    "violations": 195,
-   "max_ratio": 1.2025304356450408,
+   "max_ratio": 1.2025304356450401,
    "worst": {
     "structure": "k40_m150",
     "rho": 0.045,
@@ -10648,7 +10648,7 @@
    "parameter": 1.0,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9815796564420648,
+   "max_ratio": 0.9815796564420649,
    "worst": {
     "structure": "g4597",
     "rho": 0.04,
@@ -10699,7 +10699,7 @@
    "parameter": 1.0,
    "scenarios": 1122,
    "violations": 1,
-   "max_ratio": 1.0029460932907213,
+   "max_ratio": 1.0029460932907215,
    "worst": {
     "structure": "k6_m3",
     "rho": 0.1,
@@ -10716,7 +10716,7 @@
    "parameter": 1.0,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9911077830925531,
+   "max_ratio": 0.991107783092547,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.2,
@@ -10733,7 +10733,7 @@
    "parameter": 1.0,
    "scenarios": 1122,
    "violations": 211,
-   "max_ratio": 1.1884637578896495,
+   "max_ratio": 1.1884637578896498,
    "worst": {
     "structure": "k30_m200",
     "rho": 0.1,
@@ -10801,7 +10801,7 @@
    "parameter": 1.0,
    "scenarios": 2982,
    "violations": 551,
-   "max_ratio": 1.2014854996865678,
+   "max_ratio": 1.2014854996865676,
    "worst": {
     "structure": "k50_m200",
     "rho": 0.05,
@@ -10852,7 +10852,7 @@
    "parameter": 1.0,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9964706458088712,
+   "max_ratio": 0.996470645808871,
    "worst": {
     "structure": "g4138",
     "rho": 0.033,
@@ -10920,7 +10920,7 @@
    "parameter": 1.1,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -10937,7 +10937,7 @@
    "parameter": 1.1,
    "scenarios": 768,
    "violations": 7,
-   "max_ratio": 1.0223212306039342,
+   "max_ratio": 1.022321230603934,
    "worst": {
     "structure": "k25_m300",
     "rho": 0.045,
@@ -11022,7 +11022,7 @@
    "parameter": 1.1,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -11073,7 +11073,7 @@
    "parameter": 1.1,
    "scenarios": 1122,
    "violations": 4,
-   "max_ratio": 1.0309579798192399,
+   "max_ratio": 1.0309579798192405,
    "worst": {
     "structure": "k50_m200",
     "rho": 0.1,
@@ -11090,7 +11090,7 @@
    "parameter": 1.1,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -11141,7 +11141,7 @@
    "parameter": 1.1,
    "scenarios": 2982,
    "violations": 15,
-   "max_ratio": 1.0309346010628688,
+   "max_ratio": 1.0309346010628684,
    "worst": {
     "structure": "k50_m100",
     "rho": 0.05,
@@ -11175,7 +11175,7 @@
    "parameter": 1.1,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.960665085660123,
+   "max_ratio": 0.9606650856601231,
    "worst": {
     "structure": "g2891",
     "rho": 0.033,
@@ -11243,7 +11243,7 @@
    "parameter": 1.2,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -11260,7 +11260,7 @@
    "parameter": 1.2,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -11362,7 +11362,7 @@
    "parameter": 1.2,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -11430,7 +11430,7 @@
    "parameter": 1.2,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -11515,7 +11515,7 @@
    "parameter": 1.2,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9548529764192321,
+   "max_ratio": 0.9548529764192318,
    "worst": {
     "structure": "g526",
     "rho": 0.033,
@@ -11549,7 +11549,7 @@
    "parameter": 1.2,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.957547112608917,
+   "max_ratio": 0.9575471126089171,
    "worst": {
     "structure": "g526",
     "rho": 0.033,
@@ -11583,7 +11583,7 @@
    "parameter": 1.3,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -11600,7 +11600,7 @@
    "parameter": 1.3,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -11702,7 +11702,7 @@
    "parameter": 1.3,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -11770,7 +11770,7 @@
    "parameter": 1.3,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -11855,7 +11855,7 @@
    "parameter": 1.3,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9548529764192321,
+   "max_ratio": 0.9548529764192318,
    "worst": {
     "structure": "g526",
     "rho": 0.033,
@@ -11889,7 +11889,7 @@
    "parameter": 1.3,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.957547112608917,
+   "max_ratio": 0.9575471126089171,
    "worst": {
     "structure": "g526",
     "rho": 0.033,
@@ -11923,7 +11923,7 @@
    "parameter": 1.4,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -11940,7 +11940,7 @@
    "parameter": 1.4,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -12042,7 +12042,7 @@
    "parameter": 1.4,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -12110,7 +12110,7 @@
    "parameter": 1.4,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -12144,7 +12144,7 @@
    "parameter": 1.4,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -12178,7 +12178,7 @@
    "parameter": 1.4,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -12263,7 +12263,7 @@
    "parameter": 1.5,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -12280,7 +12280,7 @@
    "parameter": 1.5,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -12382,7 +12382,7 @@
    "parameter": 1.5,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -12450,7 +12450,7 @@
    "parameter": 1.5,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -12484,7 +12484,7 @@
    "parameter": 1.5,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -12518,7 +12518,7 @@
    "parameter": 1.5,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -12603,7 +12603,7 @@
    "parameter": 1.6,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -12620,7 +12620,7 @@
    "parameter": 1.6,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -12722,7 +12722,7 @@
    "parameter": 1.6,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -12790,7 +12790,7 @@
    "parameter": 1.6,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -12824,7 +12824,7 @@
    "parameter": 1.6,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -12858,7 +12858,7 @@
    "parameter": 1.6,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -12943,7 +12943,7 @@
    "parameter": 1.7,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -12960,7 +12960,7 @@
    "parameter": 1.7,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -13062,7 +13062,7 @@
    "parameter": 1.7,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -13130,7 +13130,7 @@
    "parameter": 1.7,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -13164,7 +13164,7 @@
    "parameter": 1.7,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -13198,7 +13198,7 @@
    "parameter": 1.7,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -13283,7 +13283,7 @@
    "parameter": 1.8,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -13300,7 +13300,7 @@
    "parameter": 1.8,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -13402,7 +13402,7 @@
    "parameter": 1.8,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -13470,7 +13470,7 @@
    "parameter": 1.8,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -13504,7 +13504,7 @@
    "parameter": 1.8,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -13538,7 +13538,7 @@
    "parameter": 1.8,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -13623,7 +13623,7 @@
    "parameter": 1.9,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -13640,7 +13640,7 @@
    "parameter": 1.9,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -13742,7 +13742,7 @@
    "parameter": 1.9,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -13810,7 +13810,7 @@
    "parameter": 1.9,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -13844,7 +13844,7 @@
    "parameter": 1.9,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -13878,7 +13878,7 @@
    "parameter": 1.9,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -13963,7 +13963,7 @@
    "parameter": 2.0,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -13980,7 +13980,7 @@
    "parameter": 2.0,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -14082,7 +14082,7 @@
    "parameter": 2.0,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -14150,7 +14150,7 @@
    "parameter": 2.0,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -14184,7 +14184,7 @@
    "parameter": 2.0,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -14218,7 +14218,7 @@
    "parameter": 2.0,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -14303,7 +14303,7 @@
    "parameter": 2.1,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -14320,7 +14320,7 @@
    "parameter": 2.1,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -14422,7 +14422,7 @@
    "parameter": 2.1,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -14490,7 +14490,7 @@
    "parameter": 2.1,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -14524,7 +14524,7 @@
    "parameter": 2.1,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -14558,7 +14558,7 @@
    "parameter": 2.1,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -14643,7 +14643,7 @@
    "parameter": 2.2,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -14660,7 +14660,7 @@
    "parameter": 2.2,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -14762,7 +14762,7 @@
    "parameter": 2.2,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -14830,7 +14830,7 @@
    "parameter": 2.2,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -14864,7 +14864,7 @@
    "parameter": 2.2,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -14898,7 +14898,7 @@
    "parameter": 2.2,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -14983,7 +14983,7 @@
    "parameter": 2.3,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -15000,7 +15000,7 @@
    "parameter": 2.3,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -15102,7 +15102,7 @@
    "parameter": 2.3,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -15170,7 +15170,7 @@
    "parameter": 2.3,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -15204,7 +15204,7 @@
    "parameter": 2.3,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -15238,7 +15238,7 @@
    "parameter": 2.3,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -15323,7 +15323,7 @@
    "parameter": 2.4,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -15340,7 +15340,7 @@
    "parameter": 2.4,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -15442,7 +15442,7 @@
    "parameter": 2.4,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -15510,7 +15510,7 @@
    "parameter": 2.4,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -15544,7 +15544,7 @@
    "parameter": 2.4,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -15578,7 +15578,7 @@
    "parameter": 2.4,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -15663,7 +15663,7 @@
    "parameter": 2.5,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -15680,7 +15680,7 @@
    "parameter": 2.5,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -15782,7 +15782,7 @@
    "parameter": 2.5,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -15850,7 +15850,7 @@
    "parameter": 2.5,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -15884,7 +15884,7 @@
    "parameter": 2.5,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -15918,7 +15918,7 @@
    "parameter": 2.5,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -16003,7 +16003,7 @@
    "parameter": 2.6,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -16020,7 +16020,7 @@
    "parameter": 2.6,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -16122,7 +16122,7 @@
    "parameter": 2.6,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -16190,7 +16190,7 @@
    "parameter": 2.6,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -16224,7 +16224,7 @@
    "parameter": 2.6,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -16258,7 +16258,7 @@
    "parameter": 2.6,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -16343,7 +16343,7 @@
    "parameter": 2.7,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -16360,7 +16360,7 @@
    "parameter": 2.7,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -16462,7 +16462,7 @@
    "parameter": 2.7,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -16530,7 +16530,7 @@
    "parameter": 2.7,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -16564,7 +16564,7 @@
    "parameter": 2.7,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -16598,7 +16598,7 @@
    "parameter": 2.7,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -16683,7 +16683,7 @@
    "parameter": 2.8,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -16700,7 +16700,7 @@
    "parameter": 2.8,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -16802,7 +16802,7 @@
    "parameter": 2.8,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -16870,7 +16870,7 @@
    "parameter": 2.8,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -16904,7 +16904,7 @@
    "parameter": 2.8,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -16938,7 +16938,7 @@
    "parameter": 2.8,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -17023,7 +17023,7 @@
    "parameter": 2.9,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -17040,7 +17040,7 @@
    "parameter": 2.9,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -17142,7 +17142,7 @@
    "parameter": 2.9,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -17210,7 +17210,7 @@
    "parameter": 2.9,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -17244,7 +17244,7 @@
    "parameter": 2.9,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -17278,7 +17278,7 @@
    "parameter": 2.9,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -17363,7 +17363,7 @@
    "parameter": 3.0,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -17380,7 +17380,7 @@
    "parameter": 3.0,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -17482,7 +17482,7 @@
    "parameter": 3.0,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -17550,7 +17550,7 @@
    "parameter": 3.0,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -17584,7 +17584,7 @@
    "parameter": 3.0,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -17618,7 +17618,7 @@
    "parameter": 3.0,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -17703,7 +17703,7 @@
    "parameter": 3.1,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -17720,7 +17720,7 @@
    "parameter": 3.1,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -17822,7 +17822,7 @@
    "parameter": 3.1,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -17890,7 +17890,7 @@
    "parameter": 3.1,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -17924,7 +17924,7 @@
    "parameter": 3.1,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -17958,7 +17958,7 @@
    "parameter": 3.1,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -18043,7 +18043,7 @@
    "parameter": 3.2,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -18060,7 +18060,7 @@
    "parameter": 3.2,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -18162,7 +18162,7 @@
    "parameter": 3.2,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -18230,7 +18230,7 @@
    "parameter": 3.2,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -18264,7 +18264,7 @@
    "parameter": 3.2,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -18298,7 +18298,7 @@
    "parameter": 3.2,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -18383,7 +18383,7 @@
    "parameter": 3.3,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -18400,7 +18400,7 @@
    "parameter": 3.3,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -18502,7 +18502,7 @@
    "parameter": 3.3,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -18570,7 +18570,7 @@
    "parameter": 3.3,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -18604,7 +18604,7 @@
    "parameter": 3.3,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -18638,7 +18638,7 @@
    "parameter": 3.3,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -18723,7 +18723,7 @@
    "parameter": 3.4,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -18740,7 +18740,7 @@
    "parameter": 3.4,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -18842,7 +18842,7 @@
    "parameter": 3.4,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -18910,7 +18910,7 @@
    "parameter": 3.4,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -18944,7 +18944,7 @@
    "parameter": 3.4,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -18978,7 +18978,7 @@
    "parameter": 3.4,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -19063,7 +19063,7 @@
    "parameter": 3.5,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -19080,7 +19080,7 @@
    "parameter": 3.5,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -19182,7 +19182,7 @@
    "parameter": 3.5,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -19250,7 +19250,7 @@
    "parameter": 3.5,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -19284,7 +19284,7 @@
    "parameter": 3.5,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -19318,7 +19318,7 @@
    "parameter": 3.5,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -19403,7 +19403,7 @@
    "parameter": 3.6,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -19420,7 +19420,7 @@
    "parameter": 3.6,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -19522,7 +19522,7 @@
    "parameter": 3.6,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -19590,7 +19590,7 @@
    "parameter": 3.6,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -19624,7 +19624,7 @@
    "parameter": 3.6,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -19658,7 +19658,7 @@
    "parameter": 3.6,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -19743,7 +19743,7 @@
    "parameter": 3.7,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -19760,7 +19760,7 @@
    "parameter": 3.7,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -19862,7 +19862,7 @@
    "parameter": 3.7,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -19930,7 +19930,7 @@
    "parameter": 3.7,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -19964,7 +19964,7 @@
    "parameter": 3.7,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -19998,7 +19998,7 @@
    "parameter": 3.7,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -20083,7 +20083,7 @@
    "parameter": 3.8,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -20100,7 +20100,7 @@
    "parameter": 3.8,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -20202,7 +20202,7 @@
    "parameter": 3.8,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -20270,7 +20270,7 @@
    "parameter": 3.8,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -20304,7 +20304,7 @@
    "parameter": 3.8,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -20338,7 +20338,7 @@
    "parameter": 3.8,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -20423,7 +20423,7 @@
    "parameter": 3.9,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -20440,7 +20440,7 @@
    "parameter": 3.9,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -20542,7 +20542,7 @@
    "parameter": 3.9,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -20610,7 +20610,7 @@
    "parameter": 3.9,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -20644,7 +20644,7 @@
    "parameter": 3.9,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -20678,7 +20678,7 @@
    "parameter": 3.9,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -20763,7 +20763,7 @@
    "parameter": 4.0,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -20780,7 +20780,7 @@
    "parameter": 4.0,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -20882,7 +20882,7 @@
    "parameter": 4.0,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -20950,7 +20950,7 @@
    "parameter": 4.0,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -20984,7 +20984,7 @@
    "parameter": 4.0,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -21018,7 +21018,7 @@
    "parameter": 4.0,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -21103,7 +21103,7 @@
    "parameter": 4.1,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -21120,7 +21120,7 @@
    "parameter": 4.1,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -21222,7 +21222,7 @@
    "parameter": 4.1,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -21290,7 +21290,7 @@
    "parameter": 4.1,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -21324,7 +21324,7 @@
    "parameter": 4.1,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -21358,7 +21358,7 @@
    "parameter": 4.1,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -21443,7 +21443,7 @@
    "parameter": 4.2,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -21460,7 +21460,7 @@
    "parameter": 4.2,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -21562,7 +21562,7 @@
    "parameter": 4.2,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -21630,7 +21630,7 @@
    "parameter": 4.2,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -21664,7 +21664,7 @@
    "parameter": 4.2,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -21698,7 +21698,7 @@
    "parameter": 4.2,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -21783,7 +21783,7 @@
    "parameter": 4.3,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -21800,7 +21800,7 @@
    "parameter": 4.3,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -21902,7 +21902,7 @@
    "parameter": 4.3,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -21970,7 +21970,7 @@
    "parameter": 4.3,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -22004,7 +22004,7 @@
    "parameter": 4.3,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -22038,7 +22038,7 @@
    "parameter": 4.3,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -22123,7 +22123,7 @@
    "parameter": 4.4,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -22140,7 +22140,7 @@
    "parameter": 4.4,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -22242,7 +22242,7 @@
    "parameter": 4.4,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -22310,7 +22310,7 @@
    "parameter": 4.4,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -22344,7 +22344,7 @@
    "parameter": 4.4,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -22378,7 +22378,7 @@
    "parameter": 4.4,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -22463,7 +22463,7 @@
    "parameter": 4.5,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -22480,7 +22480,7 @@
    "parameter": 4.5,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -22582,7 +22582,7 @@
    "parameter": 4.5,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -22650,7 +22650,7 @@
    "parameter": 4.5,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -22684,7 +22684,7 @@
    "parameter": 4.5,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -22718,7 +22718,7 @@
    "parameter": 4.5,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -22803,7 +22803,7 @@
    "parameter": 4.6,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -22820,7 +22820,7 @@
    "parameter": 4.6,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -22922,7 +22922,7 @@
    "parameter": 4.6,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -22990,7 +22990,7 @@
    "parameter": 4.6,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -23024,7 +23024,7 @@
    "parameter": 4.6,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -23058,7 +23058,7 @@
    "parameter": 4.6,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -23143,7 +23143,7 @@
    "parameter": 4.7,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -23160,7 +23160,7 @@
    "parameter": 4.7,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -23262,7 +23262,7 @@
    "parameter": 4.7,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -23330,7 +23330,7 @@
    "parameter": 4.7,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -23364,7 +23364,7 @@
    "parameter": 4.7,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -23398,7 +23398,7 @@
    "parameter": 4.7,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -23483,7 +23483,7 @@
    "parameter": 4.8,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -23500,7 +23500,7 @@
    "parameter": 4.8,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -23602,7 +23602,7 @@
    "parameter": 4.8,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -23670,7 +23670,7 @@
    "parameter": 4.8,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -23704,7 +23704,7 @@
    "parameter": 4.8,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -23738,7 +23738,7 @@
    "parameter": 4.8,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -23823,7 +23823,7 @@
    "parameter": 4.9,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -23840,7 +23840,7 @@
    "parameter": 4.9,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -23942,7 +23942,7 @@
    "parameter": 4.9,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -24010,7 +24010,7 @@
    "parameter": 4.9,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -24044,7 +24044,7 @@
    "parameter": 4.9,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -24078,7 +24078,7 @@
    "parameter": 4.9,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -24163,7 +24163,7 @@
    "parameter": 5.0,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -24180,7 +24180,7 @@
    "parameter": 5.0,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -24282,7 +24282,7 @@
    "parameter": 5.0,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -24350,7 +24350,7 @@
    "parameter": 5.0,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -24384,7 +24384,7 @@
    "parameter": 5.0,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -24418,7 +24418,7 @@
    "parameter": 5.0,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -24503,7 +24503,7 @@
    "parameter": 5.1,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -24520,7 +24520,7 @@
    "parameter": 5.1,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -24622,7 +24622,7 @@
    "parameter": 5.1,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -24690,7 +24690,7 @@
    "parameter": 5.1,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -24724,7 +24724,7 @@
    "parameter": 5.1,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -24758,7 +24758,7 @@
    "parameter": 5.1,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -24843,7 +24843,7 @@
    "parameter": 5.2,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -24860,7 +24860,7 @@
    "parameter": 5.2,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -24962,7 +24962,7 @@
    "parameter": 5.2,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -25030,7 +25030,7 @@
    "parameter": 5.2,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -25064,7 +25064,7 @@
    "parameter": 5.2,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -25098,7 +25098,7 @@
    "parameter": 5.2,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -25183,7 +25183,7 @@
    "parameter": 5.3,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -25200,7 +25200,7 @@
    "parameter": 5.3,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -25302,7 +25302,7 @@
    "parameter": 5.3,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -25370,7 +25370,7 @@
    "parameter": 5.3,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -25404,7 +25404,7 @@
    "parameter": 5.3,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -25438,7 +25438,7 @@
    "parameter": 5.3,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -25523,7 +25523,7 @@
    "parameter": 5.4,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -25540,7 +25540,7 @@
    "parameter": 5.4,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -25642,7 +25642,7 @@
    "parameter": 5.4,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -25710,7 +25710,7 @@
    "parameter": 5.4,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -25744,7 +25744,7 @@
    "parameter": 5.4,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -25778,7 +25778,7 @@
    "parameter": 5.4,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -25863,7 +25863,7 @@
    "parameter": 5.5,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -25880,7 +25880,7 @@
    "parameter": 5.5,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -25982,7 +25982,7 @@
    "parameter": 5.5,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -26050,7 +26050,7 @@
    "parameter": 5.5,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -26084,7 +26084,7 @@
    "parameter": 5.5,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -26118,7 +26118,7 @@
    "parameter": 5.5,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -26203,7 +26203,7 @@
    "parameter": 5.6,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -26220,7 +26220,7 @@
    "parameter": 5.6,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -26322,7 +26322,7 @@
    "parameter": 5.6,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -26390,7 +26390,7 @@
    "parameter": 5.6,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -26424,7 +26424,7 @@
    "parameter": 5.6,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -26458,7 +26458,7 @@
    "parameter": 5.6,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -26543,7 +26543,7 @@
    "parameter": 5.7,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -26560,7 +26560,7 @@
    "parameter": 5.7,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -26662,7 +26662,7 @@
    "parameter": 5.7,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -26730,7 +26730,7 @@
    "parameter": 5.7,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -26764,7 +26764,7 @@
    "parameter": 5.7,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -26798,7 +26798,7 @@
    "parameter": 5.7,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -26883,7 +26883,7 @@
    "parameter": 5.8,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -26900,7 +26900,7 @@
    "parameter": 5.8,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -27002,7 +27002,7 @@
    "parameter": 5.8,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -27070,7 +27070,7 @@
    "parameter": 5.8,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -27104,7 +27104,7 @@
    "parameter": 5.8,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -27138,7 +27138,7 @@
    "parameter": 5.8,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -27223,7 +27223,7 @@
    "parameter": 5.9,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -27240,7 +27240,7 @@
    "parameter": 5.9,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -27342,7 +27342,7 @@
    "parameter": 5.9,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -27410,7 +27410,7 @@
    "parameter": 5.9,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -27444,7 +27444,7 @@
    "parameter": 5.9,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -27478,7 +27478,7 @@
    "parameter": 5.9,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -27563,7 +27563,7 @@
    "parameter": 6.0,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -27580,7 +27580,7 @@
    "parameter": 6.0,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -27682,7 +27682,7 @@
    "parameter": 6.0,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -27750,7 +27750,7 @@
    "parameter": 6.0,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -27784,7 +27784,7 @@
    "parameter": 6.0,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -27818,7 +27818,7 @@
    "parameter": 6.0,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -27903,7 +27903,7 @@
    "parameter": 6.1,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -27920,7 +27920,7 @@
    "parameter": 6.1,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -28022,7 +28022,7 @@
    "parameter": 6.1,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -28090,7 +28090,7 @@
    "parameter": 6.1,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -28124,7 +28124,7 @@
    "parameter": 6.1,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -28158,7 +28158,7 @@
    "parameter": 6.1,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -28243,7 +28243,7 @@
    "parameter": 6.2,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -28260,7 +28260,7 @@
    "parameter": 6.2,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -28362,7 +28362,7 @@
    "parameter": 6.2,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -28430,7 +28430,7 @@
    "parameter": 6.2,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -28464,7 +28464,7 @@
    "parameter": 6.2,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -28498,7 +28498,7 @@
    "parameter": 6.2,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -28583,7 +28583,7 @@
    "parameter": 6.3,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -28600,7 +28600,7 @@
    "parameter": 6.3,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -28702,7 +28702,7 @@
    "parameter": 6.3,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -28770,7 +28770,7 @@
    "parameter": 6.3,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -28804,7 +28804,7 @@
    "parameter": 6.3,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -28838,7 +28838,7 @@
    "parameter": 6.3,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -28923,7 +28923,7 @@
    "parameter": 6.4,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -28940,7 +28940,7 @@
    "parameter": 6.4,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -29042,7 +29042,7 @@
    "parameter": 6.4,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -29110,7 +29110,7 @@
    "parameter": 6.4,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -29144,7 +29144,7 @@
    "parameter": 6.4,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -29178,7 +29178,7 @@
    "parameter": 6.4,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -29263,7 +29263,7 @@
    "parameter": 6.5,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -29280,7 +29280,7 @@
    "parameter": 6.5,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -29382,7 +29382,7 @@
    "parameter": 6.5,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -29450,7 +29450,7 @@
    "parameter": 6.5,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -29484,7 +29484,7 @@
    "parameter": 6.5,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -29518,7 +29518,7 @@
    "parameter": 6.5,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -29603,7 +29603,7 @@
    "parameter": 6.6,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -29620,7 +29620,7 @@
    "parameter": 6.6,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -29722,7 +29722,7 @@
    "parameter": 6.6,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -29790,7 +29790,7 @@
    "parameter": 6.6,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -29824,7 +29824,7 @@
    "parameter": 6.6,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -29858,7 +29858,7 @@
    "parameter": 6.6,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -29943,7 +29943,7 @@
    "parameter": 6.7,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -29960,7 +29960,7 @@
    "parameter": 6.7,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -30062,7 +30062,7 @@
    "parameter": 6.7,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -30130,7 +30130,7 @@
    "parameter": 6.7,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -30164,7 +30164,7 @@
    "parameter": 6.7,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -30198,7 +30198,7 @@
    "parameter": 6.7,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -30283,7 +30283,7 @@
    "parameter": 6.8,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -30300,7 +30300,7 @@
    "parameter": 6.8,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -30402,7 +30402,7 @@
    "parameter": 6.8,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -30470,7 +30470,7 @@
    "parameter": 6.8,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -30504,7 +30504,7 @@
    "parameter": 6.8,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -30538,7 +30538,7 @@
    "parameter": 6.8,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -30623,7 +30623,7 @@
    "parameter": 6.9,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -30640,7 +30640,7 @@
    "parameter": 6.9,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -30742,7 +30742,7 @@
    "parameter": 6.9,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -30810,7 +30810,7 @@
    "parameter": 6.9,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -30844,7 +30844,7 @@
    "parameter": 6.9,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -30878,7 +30878,7 @@
    "parameter": 6.9,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -30963,7 +30963,7 @@
    "parameter": 7.0,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -30980,7 +30980,7 @@
    "parameter": 7.0,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -31082,7 +31082,7 @@
    "parameter": 7.0,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -31150,7 +31150,7 @@
    "parameter": 7.0,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -31184,7 +31184,7 @@
    "parameter": 7.0,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -31218,7 +31218,7 @@
    "parameter": 7.0,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -31303,7 +31303,7 @@
    "parameter": 7.1,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -31320,7 +31320,7 @@
    "parameter": 7.1,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -31422,7 +31422,7 @@
    "parameter": 7.1,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -31490,7 +31490,7 @@
    "parameter": 7.1,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -31524,7 +31524,7 @@
    "parameter": 7.1,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -31558,7 +31558,7 @@
    "parameter": 7.1,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -31643,7 +31643,7 @@
    "parameter": 7.2,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -31660,7 +31660,7 @@
    "parameter": 7.2,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -31762,7 +31762,7 @@
    "parameter": 7.2,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -31830,7 +31830,7 @@
    "parameter": 7.2,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -31864,7 +31864,7 @@
    "parameter": 7.2,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -31898,7 +31898,7 @@
    "parameter": 7.2,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -31983,7 +31983,7 @@
    "parameter": 7.3,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -32000,7 +32000,7 @@
    "parameter": 7.3,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -32102,7 +32102,7 @@
    "parameter": 7.3,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -32170,7 +32170,7 @@
    "parameter": 7.3,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -32204,7 +32204,7 @@
    "parameter": 7.3,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -32238,7 +32238,7 @@
    "parameter": 7.3,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -32323,7 +32323,7 @@
    "parameter": 7.4,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -32340,7 +32340,7 @@
    "parameter": 7.4,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -32442,7 +32442,7 @@
    "parameter": 7.4,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -32510,7 +32510,7 @@
    "parameter": 7.4,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -32544,7 +32544,7 @@
    "parameter": 7.4,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -32578,7 +32578,7 @@
    "parameter": 7.4,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -32663,7 +32663,7 @@
    "parameter": 7.5,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -32680,7 +32680,7 @@
    "parameter": 7.5,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -32782,7 +32782,7 @@
    "parameter": 7.5,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -32850,7 +32850,7 @@
    "parameter": 7.5,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -32884,7 +32884,7 @@
    "parameter": 7.5,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -32918,7 +32918,7 @@
    "parameter": 7.5,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -33003,7 +33003,7 @@
    "parameter": 7.6,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -33020,7 +33020,7 @@
    "parameter": 7.6,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -33122,7 +33122,7 @@
    "parameter": 7.6,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -33190,7 +33190,7 @@
    "parameter": 7.6,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -33224,7 +33224,7 @@
    "parameter": 7.6,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -33258,7 +33258,7 @@
    "parameter": 7.6,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -33343,7 +33343,7 @@
    "parameter": 7.7,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -33360,7 +33360,7 @@
    "parameter": 7.7,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -33462,7 +33462,7 @@
    "parameter": 7.7,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -33530,7 +33530,7 @@
    "parameter": 7.7,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -33564,7 +33564,7 @@
    "parameter": 7.7,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -33598,7 +33598,7 @@
    "parameter": 7.7,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -33683,7 +33683,7 @@
    "parameter": 7.8,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -33700,7 +33700,7 @@
    "parameter": 7.8,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -33802,7 +33802,7 @@
    "parameter": 7.8,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -33870,7 +33870,7 @@
    "parameter": 7.8,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -33904,7 +33904,7 @@
    "parameter": 7.8,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -33938,7 +33938,7 @@
    "parameter": 7.8,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -34023,7 +34023,7 @@
    "parameter": 7.9,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -34040,7 +34040,7 @@
    "parameter": 7.9,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -34142,7 +34142,7 @@
    "parameter": 7.9,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -34210,7 +34210,7 @@
    "parameter": 7.9,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -34244,7 +34244,7 @@
    "parameter": 7.9,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -34278,7 +34278,7 @@
    "parameter": 7.9,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -34363,7 +34363,7 @@
    "parameter": 8.0,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9827661970888641,
+   "max_ratio": 0.9827661970888477,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -34380,7 +34380,7 @@
    "parameter": 8.0,
    "scenarios": 768,
    "violations": 0,
-   "max_ratio": 0.9919969601942353,
+   "max_ratio": 0.9919969601942186,
    "worst": {
     "structure": "k700_m4",
     "rho": 0.015,
@@ -34482,7 +34482,7 @@
    "parameter": 8.0,
    "scenarios": 51579,
    "violations": 0,
-   "max_ratio": 0.9801990020000008,
+   "max_ratio": 0.9801990020000007,
    "worst": {
     "structure": "g23",
     "rho": 0.04,
@@ -34550,7 +34550,7 @@
    "parameter": 8.0,
    "scenarios": 1122,
    "violations": 0,
-   "max_ratio": 0.9808009129602999,
+   "max_ratio": 0.980800912960283,
    "worst": {
     "structure": "k5000_m2",
     "rho": 0.1,
@@ -34584,7 +34584,7 @@
    "parameter": 8.0,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981271342945713,
+   "max_ratio": 0.998127134294578,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -34618,7 +34618,7 @@
    "parameter": 8.0,
    "scenarios": 2982,
    "violations": 0,
-   "max_ratio": 0.9981267390880574,
+   "max_ratio": 0.9981267390880452,
    "worst": {
     "structure": "k500_m5",
     "rho": 0.001,
@@ -34736,18 +34736,18 @@
      "1.3": 0
     },
     "max_ratio_by_parameter": {
-     "1.0": 1.2014854996865678,
-     "1.01": 1.1778226655395532,
-     "1.02": 1.1552785593877242,
-     "1.03": 1.1552785593877242,
-     "1.04": 1.1191602355627932,
+     "1.0": 1.2014854996865676,
+     "1.01": 1.1778226655395525,
+     "1.02": 1.155278559387724,
+     "1.03": 1.155278559387724,
+     "1.04": 1.1191602355627925,
      "1.05": 1.1107998730623851,
-     "1.06": 1.096626078420074,
-     "1.07": 1.0679869774520885,
-     "1.08": 1.0679869774520885,
+     "1.06": 1.0966260784200739,
+     "1.07": 1.0679869774520883,
+     "1.08": 1.0679869774520883,
      "1.09": 1.0485958932352182,
      "1.1": 1.0267795203245806,
-     "1.11": 1.0068253477428954,
+     "1.11": 1.0068253477428952,
      "1.12": 1.0026974655505168,
      "1.13": 0.9986525173839637,
      "1.14": 0.9986525173839637,
@@ -34807,18 +34807,18 @@
      "1.3": 0
     },
     "max_ratio_by_parameter": {
-     "1.0": 1.2025304356450408,
-     "1.01": 1.1784413972109966,
-     "1.02": 1.1552785593877242,
-     "1.03": 1.1552785593877242,
-     "1.04": 1.1191602355627932,
+     "1.0": 1.2025304356450401,
+     "1.01": 1.178441397210996,
+     "1.02": 1.155278559387724,
+     "1.03": 1.155278559387724,
+     "1.04": 1.1191602355627925,
      "1.05": 1.1107998730623851,
-     "1.06": 1.096626078420074,
-     "1.07": 1.0685724155912435,
-     "1.08": 1.0679869774520885,
+     "1.06": 1.0966260784200739,
+     "1.07": 1.0685724155912428,
+     "1.08": 1.0679869774520883,
      "1.09": 1.0485958932352182,
      "1.1": 1.0267795203245806,
-     "1.11": 1.0072363344780617,
+     "1.11": 1.007236334478061,
      "1.12": 1.0026974655505168,
      "1.13": 0.9986525173839637,
      "1.14": 0.9986525173839637,
@@ -34878,18 +34878,18 @@
      "1.3": 0
     },
     "max_ratio_by_parameter": {
-     "1.0": 1.2025304356450408,
-     "1.01": 1.1785743020936787,
-     "1.02": 1.1552785593877242,
-     "1.03": 1.1552785593877242,
-     "1.04": 1.1209713911858041,
+     "1.0": 1.2025304356450401,
+     "1.01": 1.1785743020936794,
+     "1.02": 1.155278559387724,
+     "1.03": 1.155278559387724,
+     "1.04": 1.1209713911858044,
      "1.05": 1.1107998730623851,
-     "1.06": 1.096626078420074,
-     "1.07": 1.0685724155912435,
-     "1.08": 1.0679869774520885,
+     "1.06": 1.0966260784200739,
+     "1.07": 1.0685724155912428,
+     "1.08": 1.0679869774520883,
      "1.09": 1.0485958932352182,
      "1.1": 1.0267795203245806,
-     "1.11": 1.0072363344780617,
+     "1.11": 1.007236334478061,
      "1.12": 1.0026974655505168,
      "1.13": 0.9986525173839637,
      "1.14": 0.9986525173839637,
@@ -34949,18 +34949,18 @@
      "1.3": 0
     },
     "max_ratio_by_parameter": {
-     "1.0": 1.2025304356450408,
-     "1.01": 1.1785743020936787,
-     "1.02": 1.1552785593877242,
-     "1.03": 1.1552785593877242,
-     "1.04": 1.1209713911858041,
+     "1.0": 1.2025304356450401,
+     "1.01": 1.1785743020936794,
+     "1.02": 1.155278559387724,
+     "1.03": 1.155278559387724,
+     "1.04": 1.1209713911858044,
      "1.05": 1.1107998730623851,
-     "1.06": 1.096626078420074,
-     "1.07": 1.0685724155912435,
-     "1.08": 1.0679869774520885,
+     "1.06": 1.0966260784200739,
+     "1.07": 1.0685724155912428,
+     "1.08": 1.0679869774520883,
      "1.09": 1.0485958932352182,
      "1.1": 1.0267795203245806,
-     "1.11": 1.0072363344780617,
+     "1.11": 1.007236334478061,
      "1.12": 1.0026974655505168,
      "1.13": 0.9986525173839637,
      "1.14": 0.9986525173839637,
@@ -34984,7 +34984,7 @@
    },
    "everywhere_alpha_005": {
     "parameter": 1.01,
-    "max_ratio": 0.9981271342945713,
+    "max_ratio": 0.998127134294578,
     "smaller_parameters_without_violation": [],
     "violations_by_parameter": {
      "1.0": 77,
@@ -35021,36 +35021,36 @@
     },
     "max_ratio_by_parameter": {
      "1.0": 1.0153889954295097,
-     "1.01": 0.9981271342945713,
-     "1.02": 0.9981271342945713,
-     "1.03": 0.9981271342945713,
-     "1.04": 0.9981271342945713,
-     "1.05": 0.9981271342945713,
-     "1.06": 0.9981271342945713,
-     "1.07": 0.9981271342945713,
-     "1.08": 0.9981271342945713,
-     "1.09": 0.9981271342945713,
-     "1.1": 0.9981271342945713,
-     "1.11": 0.9981271342945713,
-     "1.12": 0.9981271342945713,
-     "1.13": 0.9981271342945713,
-     "1.14": 0.9981271342945713,
-     "1.15": 0.9981271342945713,
-     "1.16": 0.9981271342945713,
-     "1.17": 0.9981271342945713,
-     "1.18": 0.9981271342945713,
-     "1.19": 0.9981271342945713,
-     "1.2": 0.9981271342945713,
-     "1.21": 0.9981271342945713,
-     "1.22": 0.9981271342945713,
-     "1.23": 0.9981271342945713,
-     "1.24": 0.9981271342945713,
-     "1.25": 0.9981271342945713,
-     "1.26": 0.9981271342945713,
-     "1.27": 0.9981271342945713,
-     "1.28": 0.9981271342945713,
-     "1.29": 0.9981271342945713,
-     "1.3": 0.9981271342945713
+     "1.01": 0.998127134294578,
+     "1.02": 0.998127134294578,
+     "1.03": 0.998127134294578,
+     "1.04": 0.998127134294578,
+     "1.05": 0.998127134294578,
+     "1.06": 0.998127134294578,
+     "1.07": 0.998127134294578,
+     "1.08": 0.998127134294578,
+     "1.09": 0.998127134294578,
+     "1.1": 0.998127134294578,
+     "1.11": 0.998127134294578,
+     "1.12": 0.998127134294578,
+     "1.13": 0.998127134294578,
+     "1.14": 0.998127134294578,
+     "1.15": 0.998127134294578,
+     "1.16": 0.998127134294578,
+     "1.17": 0.998127134294578,
+     "1.18": 0.998127134294578,
+     "1.19": 0.998127134294578,
+     "1.2": 0.998127134294578,
+     "1.21": 0.998127134294578,
+     "1.22": 0.998127134294578,
+     "1.23": 0.998127134294578,
+     "1.24": 0.998127134294578,
+     "1.25": 0.998127134294578,
+     "1.26": 0.998127134294578,
+     "1.27": 0.998127134294578,
+     "1.28": 0.998127134294578,
+     "1.29": 0.998127134294578,
+     "1.3": 0.998127134294578
     }
    },
    "everywhere_model1": {
@@ -35093,7 +35093,7 @@
     "max_ratio_by_parameter": {
      "1.0": 1.1019456086018942,
      "1.01": 1.059270794426384,
-     "1.02": 1.040509794095674,
+     "1.02": 1.0405097940956738,
      "1.03": 1.0096275289207017,
      "1.04": 0.9986525173839512,
      "1.05": 0.9986525173839512,
@@ -35162,18 +35162,18 @@
      "1.3": 0
     },
     "max_ratio_by_parameter": {
-     "1.0": 1.2025304356450408,
-     "1.01": 1.1785743020936787,
-     "1.02": 1.1552785593877242,
-     "1.03": 1.1552785593877242,
-     "1.04": 1.1209713911858041,
+     "1.0": 1.2025304356450401,
+     "1.01": 1.1785743020936794,
+     "1.02": 1.155278559387724,
+     "1.03": 1.155278559387724,
+     "1.04": 1.1209713911858044,
      "1.05": 1.1107998730623851,
-     "1.06": 1.096626078420074,
-     "1.07": 1.0685724155912435,
-     "1.08": 1.0679869774520885,
+     "1.06": 1.0966260784200739,
+     "1.07": 1.0685724155912428,
+     "1.08": 1.0679869774520883,
      "1.09": 1.0485958932352182,
      "1.1": 1.0267795203245806,
-     "1.11": 1.0072363344780617,
+     "1.11": 1.007236334478061,
      "1.12": 1.0026974655505168,
      "1.13": 0.9986525173839637,
      "1.14": 0.9986525173839637,
@@ -35275,7 +35275,7 @@
      "8.0": 0
     },
     "max_ratio_by_parameter": {
-     "1.0": 1.2014854996865678,
+     "1.0": 1.2014854996865676,
      "1.1": 1.0509143693858025,
      "1.2": 0.9987504617477155,
      "1.3": 0.9987504617477155,
@@ -35426,7 +35426,7 @@
      "8.0": 0
     },
     "max_ratio_by_parameter": {
-     "1.0": 1.2025304356450408,
+     "1.0": 1.2025304356450401,
      "1.1": 1.0509143693858025,
      "1.2": 0.9987504617477155,
      "1.3": 0.9987504617477155,
@@ -35577,7 +35577,7 @@
      "8.0": 0
     },
     "max_ratio_by_parameter": {
-     "1.0": 1.2025304356450408,
+     "1.0": 1.2025304356450401,
      "1.1": 1.0509143693858025,
      "1.2": 0.9987504617477155,
      "1.3": 0.9987504617477155,
@@ -35728,7 +35728,7 @@
      "8.0": 0
     },
     "max_ratio_by_parameter": {
-     "1.0": 1.2025304356450408,
+     "1.0": 1.2025304356450401,
      "1.1": 1.0509143693858025,
      "1.2": 0.9986525173839637,
      "1.3": 0.9986525173839637,
@@ -35883,73 +35883,73 @@
      "1.1": 0.9987504617477155,
      "1.2": 0.9987504617477155,
      "1.3": 0.9987504617477155,
-     "1.4": 0.9981271342945713,
-     "1.5": 0.9981271342945713,
-     "1.6": 0.9981271342945713,
-     "1.7": 0.9981271342945713,
-     "1.8": 0.9981271342945713,
-     "1.9": 0.9981271342945713,
-     "2.0": 0.9981271342945713,
-     "2.1": 0.9981271342945713,
-     "2.2": 0.9981271342945713,
-     "2.3": 0.9981271342945713,
-     "2.4": 0.9981271342945713,
-     "2.5": 0.9981271342945713,
-     "2.6": 0.9981271342945713,
-     "2.7": 0.9981271342945713,
-     "2.8": 0.9981271342945713,
-     "2.9": 0.9981271342945713,
-     "3.0": 0.9981271342945713,
-     "3.1": 0.9981271342945713,
-     "3.2": 0.9981271342945713,
-     "3.3": 0.9981271342945713,
-     "3.4": 0.9981271342945713,
-     "3.5": 0.9981271342945713,
-     "3.6": 0.9981271342945713,
-     "3.7": 0.9981271342945713,
-     "3.8": 0.9981271342945713,
-     "3.9": 0.9981271342945713,
-     "4.0": 0.9981271342945713,
-     "4.1": 0.9981271342945713,
-     "4.2": 0.9981271342945713,
-     "4.3": 0.9981271342945713,
-     "4.4": 0.9981271342945713,
-     "4.5": 0.9981271342945713,
-     "4.6": 0.9981271342945713,
-     "4.7": 0.9981271342945713,
-     "4.8": 0.9981271342945713,
-     "4.9": 0.9981271342945713,
-     "5.0": 0.9981271342945713,
-     "5.1": 0.9981271342945713,
-     "5.2": 0.9981271342945713,
-     "5.3": 0.9981271342945713,
-     "5.4": 0.9981271342945713,
-     "5.5": 0.9981271342945713,
-     "5.6": 0.9981271342945713,
-     "5.7": 0.9981271342945713,
-     "5.8": 0.9981271342945713,
-     "5.9": 0.9981271342945713,
-     "6.0": 0.9981271342945713,
-     "6.1": 0.9981271342945713,
-     "6.2": 0.9981271342945713,
-     "6.3": 0.9981271342945713,
-     "6.4": 0.9981271342945713,
-     "6.5": 0.9981271342945713,
-     "6.6": 0.9981271342945713,
-     "6.7": 0.9981271342945713,
-     "6.8": 0.9981271342945713,
-     "6.9": 0.9981271342945713,
-     "7.0": 0.9981271342945713,
-     "7.1": 0.9981271342945713,
-     "7.2": 0.9981271342945713,
-     "7.3": 0.9981271342945713,
-     "7.4": 0.9981271342945713,
-     "7.5": 0.9981271342945713,
-     "7.6": 0.9981271342945713,
-     "7.7": 0.9981271342945713,
-     "7.8": 0.9981271342945713,
-     "7.9": 0.9981271342945713,
-     "8.0": 0.9981271342945713
+     "1.4": 0.998127134294578,
+     "1.5": 0.998127134294578,
+     "1.6": 0.998127134294578,
+     "1.7": 0.998127134294578,
+     "1.8": 0.998127134294578,
+     "1.9": 0.998127134294578,
+     "2.0": 0.998127134294578,
+     "2.1": 0.998127134294578,
+     "2.2": 0.998127134294578,
+     "2.3": 0.998127134294578,
+     "2.4": 0.998127134294578,
+     "2.5": 0.998127134294578,
+     "2.6": 0.998127134294578,
+     "2.7": 0.998127134294578,
+     "2.8": 0.998127134294578,
+     "2.9": 0.998127134294578,
+     "3.0": 0.998127134294578,
+     "3.1": 0.998127134294578,
+     "3.2": 0.998127134294578,
+     "3.3": 0.998127134294578,
+     "3.4": 0.998127134294578,
+     "3.5": 0.998127134294578,
+     "3.6": 0.998127134294578,
+     "3.7": 0.998127134294578,
+     "3.8": 0.998127134294578,
+     "3.9": 0.998127134294578,
+     "4.0": 0.998127134294578,
+     "4.1": 0.998127134294578,
+     "4.2": 0.998127134294578,
+     "4.3": 0.998127134294578,
+     "4.4": 0.998127134294578,
+     "4.5": 0.998127134294578,
+     "4.6": 0.998127134294578,
+     "4.7": 0.998127134294578,
+     "4.8": 0.998127134294578,
+     "4.9": 0.998127134294578,
+     "5.0": 0.998127134294578,
+     "5.1": 0.998127134294578,
+     "5.2": 0.998127134294578,
+     "5.3": 0.998127134294578,
+     "5.4": 0.998127134294578,
+     "5.5": 0.998127134294578,
+     "5.6": 0.998127134294578,
+     "5.7": 0.998127134294578,
+     "5.8": 0.998127134294578,
+     "5.9": 0.998127134294578,
+     "6.0": 0.998127134294578,
+     "6.1": 0.998127134294578,
+     "6.2": 0.998127134294578,
+     "6.3": 0.998127134294578,
+     "6.4": 0.998127134294578,
+     "6.5": 0.998127134294578,
+     "6.6": 0.998127134294578,
+     "6.7": 0.998127134294578,
+     "6.8": 0.998127134294578,
+     "6.9": 0.998127134294578,
+     "7.0": 0.998127134294578,
+     "7.1": 0.998127134294578,
+     "7.2": 0.998127134294578,
+     "7.3": 0.998127134294578,
+     "7.4": 0.998127134294578,
+     "7.5": 0.998127134294578,
+     "7.6": 0.998127134294578,
+     "7.7": 0.998127134294578,
+     "7.8": 0.998127134294578,
+     "7.9": 0.998127134294578,
+     "8.0": 0.998127134294578
     }
    },
    "everywhere_model1": {
@@ -36181,7 +36181,7 @@
      "8.0": 0
     },
     "max_ratio_by_parameter": {
-     "1.0": 1.2025304356450408,
+     "1.0": 1.2025304356450401,
      "1.1": 1.0509143693858025,
      "1.2": 0.9987504617477155,
      "1.3": 0.9987504617477155,

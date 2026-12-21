@@ -365,7 +365,7 @@ FULL_EXACT = Step(
     writes=[_o(n, [S_CLUSTER]) for n in _FULL_INCLUDED] + [_o(n, [S_CLUSTER]) for n in EXCLUDED_CLUSTER],
     needs=['cluster_env'], env='cluster', readme=RC + ', step 2', modes=('full-cluster',),
     note='The whole study from zero: stages preflight, equal, narms, verify, mc, remedy, offgrid, summary and '
-         'remedy2. About 36 core-hours on the computer used for the paper. It reads design_effect_groups.csv, '
+         'remedy2. About 29 core-hours on the computer used for the paper. It reads design_effect_groups.csv, '
          'design_effect.json and critical_deff_groups.csv as stored in the reproducibility package.')
 
 CLUSTER_STAGES = ['preflight', 'equal', 'narms', 'verify', 'mc', 'remedy', 'offgrid', 'summary', 'remedy2']

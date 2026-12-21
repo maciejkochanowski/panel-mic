@@ -17,7 +17,7 @@
 #   release   only when a release with a tag paper-* is published: attaches the reports of the jobs above to it.
 #
 # --fetch-assets (the checks of the clustered-sampling study on its eight stored outputs, which are release assets
-# of the release paper-v1.0.0, fetch.RELEASE_TAG) is added only when a release paper-* is published, or by hand
+# of the release paper-v1.0.4, fetch.RELEASE_TAG) is added only when a release paper-* is published, or by hand
 # with the input fetch_assets. On a push or a pull request it is not added, so these runs do not depend on a
 # release that may not exist yet; the four steps that need the outputs are then reported as not rerun.
 #
@@ -47,7 +47,7 @@ on:
   workflow_dispatch:
     inputs:
       fetch_assets:
-        description: 'Also check the clustered-sampling study on its stored outputs (needs the release paper-v1.0.0)'
+        description: 'Also check the clustered-sampling study on its stored outputs (needs the release paper-v1.0.4)'
         type: boolean
         default: false
   release:

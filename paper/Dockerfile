@@ -100,7 +100,7 @@ RUN echo "${PANEL_MIC_WHEEL_SHA256}  /tmp/build/panel_mic-3.1.2-py3-none-any.whl
 # ---------------------------------------------------------------------------------------------------------
 # Target cluster: the clustered-sampling study from zero.
 #   docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/reproduce_report:/report" panel-mic-paper:cluster --workers 16
-# With no option the image prints the options and runs nothing (the study takes about 36 core-hours).
+# With no option the image prints the options and runs nothing (the study takes about 29 core-hours).
 FROM cluster-python AS cluster
 LABEL org.opencontainers.image.title="panel-mic-paper, clustered-sampling study" \
       org.opencontainers.image.description="Environment of the clustered-sampling study of the reproducibility package (Python 3.13.18) with reproduce.py" \

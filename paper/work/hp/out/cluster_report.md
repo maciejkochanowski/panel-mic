@@ -9,16 +9,16 @@ Floating-point accuracy: every addend is non-negative, so each convolution outpu
 | gate | what | measured | passed |
 |---|---|---|---|
 | V0 | NARMS structure vs design_effect_groups.csv | 5,731 groups, n mismatches 0, max rel. m_tilde diff 0 | True |
-| V1 | pmf sums | 76,980 pmfs, max abs(sum - 1) 2.22e-12 in float64; 318 recomputed in extended precision (max 3.78e-16); pmfs of the stored errors: max 9.97e-14 (tol. 1e-12) | True |
-| V2 | closed-form mean, variance | max rel. error model 1 3.70e-13, model 2 2.22e-12 (tol. 1e-10, 1e-9; float64 pmfs) | True |
-| V3 | binomial limit | (a) m = 1: 5,184 rows, max rel. 1.08e-13 vs SciPy, 1.04e-13 vs mpmath; (b) rho = 1e-9/m, 30 structures: 3.89e-09; (c) D = 1, m = 1: 0 errors above alpha (max ratio 0.993) | True |
+| V1 | pmf sums | 76,980 pmfs, max abs(sum - 1) 2.20e-12 in float64; 323 recomputed in extended precision (max 2.76e-16); pmfs of the stored errors: max 9.99e-14 (tol. 1e-12) | True |
+| V2 | closed-form mean, variance | max rel. error model 1 4.02e-13, model 2 2.20e-12 (tol. 1e-10, 1e-9; float64 pmfs) | True |
+| V3 | binomial limit | (a) m = 1: 5,184 rows, max rel. 1.08e-13 vs SciPy, 1.05e-13 vs mpmath; (b) rho = 1e-9/m, 30 structures: 3.89e-09; (c) D = 1, m = 1: 0 errors above alpha (max ratio 0.993) | True |
 | V4 | thresholds from Panel-MIC | 596,028 (n, p, alpha, D); W >= B: 0; fresh-process recheck 2,000 rows, 0 mismatches | True |
-| V5 | independent convolution | 40 scenarios in mpmath (closed-form and quadrature cluster pmfs, sequential chain): max rel. 2.65e-14; squaring vs sequential chain, 20 scenarios to n = 10,000: 1.69e-13 (tol. 1e-9) | True |
-| V6 | quadrature convergence | 38,490 model-2 pmfs, nodes 1024 to 16,384, max change at last doubling 8.73e-13; not converged: 0 | True |
+| V5 | independent convolution | 40 scenarios in mpmath (closed-form and quadrature cluster pmfs, sequential chain): max rel. 3.35e-14; squaring vs sequential chain, 20 scenarios to n = 10,000: 1.61e-13 (tol. 1e-9) | True |
+| V6 | quadrature convergence | 38,490 model-2 pmfs, nodes 1024 to 16,384, max change at last doubling 9.98e-13; not converged: 0 | True |
 | V7 | worst case at theta = 1 - p | 6,336 theta curves (8 theta values); violations model 1 0, model 2 0 | True |
 | V8 | Monte Carlo | 600 comparisons in 36 scenarios, 21,600,000,000 replicates; beyond 4 SE: 0; max abs(z) 3.15 | True |
 | V9 | paper counts | estimate: changed 496, within lost 404, above lost 92; upper bound: 527, 430, 97; reversals 0, 0 (rule with the R4b correction, B from 1 + 1.2 (D - 1)) | True |
-| V10 | Panel-MIC R4b = R4 family b, c' = 1.2 | 5,000 random rows of `cluster_remedy2.csv.gz` (family b, c' = 1.2): B from `_B(n, p, alpha, D)` of Panel-MIC 3.1.1 with R4b, mismatches 0; D_above mismatches 0 (checked after the study) | True |
+| V10 | Panel-MIC R4b = R4 family b, c' = 1.2 | 5,000 random rows of `cluster_remedy2.csv.gz` (family b, c' = 1.2): B from `_B(n, p, alpha, D)` of Panel-MIC 3.1.2 with R4b, mismatches 0; D_above mismatches 0 (checked after the study) | True |
 
 ## Where D (variant `true`) controls the error
 
@@ -97,8 +97,8 @@ Recommendation: R4 family b with c' = 1.2, that is W from D and B from 1 + 1.2 (
 
 ## Reproduction
 
-Panel-MIC 3.1.1 from `panel_mic-3.1.1-py3-none-any.whl` (SHA-256 `4119396bea3d2a38f5904ebd99193bfe6e393bd7323df92cafb2d81ff85c05aa`); Python 3.13.18, NumPy 2.5.5, SciPy 1.18.1, pandas 3.1.2, mpmath 1.4.1; Linux-6.6.159+-x86_64-with-glibc2.39.
-Compute: Google Colab Pro+, one High-RAM CPU runtime with 8 CPUs and 51 GB of memory: stages preflight, equal, narms, verify, remedy, offgrid, summary and remedy2 in 36 min 39 s, then stages mc and summary in 3 h 56 min 0 s; 4 h 32 min 39 s in all, 36.35 core-hours (the Monte Carlo draws: 31.41 core-hours of CPU time).
+Panel-MIC 3.1.2 from `panel_mic-3.1.2-py3-none-any.whl` (SHA-256 `60eb3ae0f47c9c17553cc0480cd1c47b61afb9051ef8f4b1ae5dd247fcef2d58`); Python 3.13.18, NumPy 2.5.5, SciPy 1.18.1, pandas 3.1.2, mpmath 1.4.1; Linux-5.14.0-741.37.1.el9_9.0.1.x86_64-x86_64-with-glibc2.34.
+Compute: Helios (ACK Cyfronet AGH, PLGrid), one node with 192 CPUs (AMD EPYC 9654) and 755 GB of memory, Slurm job 28438890: the stages preflight, equal, narms, verify, mc, remedy, offgrid, summary and remedy2 in one run of 9 min 4 s with 192 processes, 29.01 core-hours.
 
 Run order, from the folder that holds `work/` and `data/`:
 
@@ -110,5 +110,5 @@ Run order, from the folder that holds `work/` and `data/`:
 6. `python3 work/hp/cluster_report.py --compute "<computer, elapsed times and core-hours>"` (`work/hp/out/cluster_report.md`).
 
 Steps 3 to 6 read outputs of step 2, so they run after step 2. The gates of step 5 were asserted on the stored outputs, row by row (`work/hp/out/cluster_gates.json`: all passed True).
-These outputs were computed with Panel-MIC 3.1.1, the wheel of the reproducibility package, which has the R4b correction. The scripts take B from `_B_at` at the D of each rule, so they evaluate the rules described above, and the stored thresholds agree with this wheel (`python3 work/hp/cluster_verify.py --stored-only work/hp/out/cluster_check_r4b.json`: 2,000 stored thresholds of `cluster_thresholds.csv.gz` and 2,000 rows of `cluster_remedy2.csv.gz`, 0 mismatches).
-Scenarios recomputed in extended precision (80-bit long double convolution of 30-digit cluster pmfs, trigger abs(sum - 1) > 1e-13): 318 (63 beta-binomial, 255 logit-normal; 318 equal-cluster structures with 1 to 20 isolates per cluster and 500 to 10,000 clusters, 0 NARMS structures; list in `cluster_checks.json`), and 29 off-grid scenarios. Every stored error of these scenarios comes from the extended-precision pmf, in every output (the remedy stages recompute it from the stored double-precision pmf with the same trigger): column `ext_precision` of `cluster_equal.csv` and `cluster_narms.csv.gz` (`ext` of `cluster_offgrid.csv.gz`), whose `pmf_sum_dev` (`sum_dev`) is the deviation from 1 of that pmf. Scenarios without quadrature convergence: 0.
+These outputs were computed with Panel-MIC 3.1.2, the wheel of the reproducibility package, which has the R4b correction. The scripts take B from `_B_at` at the D of each rule, so they evaluate the rules described above, and the stored thresholds agree with this wheel (`python3 work/hp/cluster_verify.py --stored-only work/hp/out/cluster_check_r4b.json`: 2,000 stored thresholds of `cluster_thresholds.csv.gz` and 2,000 rows of `cluster_remedy2.csv.gz`, 0 mismatches).
+Scenarios recomputed in extended precision (80-bit long double convolution of 30-digit cluster pmfs, trigger abs(sum - 1) > 1e-13): 323 (63 beta-binomial, 260 logit-normal; 323 equal-cluster structures with 1 to 20 isolates per cluster and 500 to 10,000 clusters, 0 NARMS structures; list in `cluster_checks.json`), and 26 off-grid scenarios. Every stored error of these scenarios comes from the extended-precision pmf, in every output (the remedy stages recompute it from the stored double-precision pmf with the same trigger): column `ext_precision` of `cluster_equal.csv` and `cluster_narms.csv.gz` (`ext` of `cluster_offgrid.csv.gz`), whose `pmf_sum_dev` (`sum_dev`) is the deviation from 1 of that pmf. Scenarios without quadrature convergence: 0.

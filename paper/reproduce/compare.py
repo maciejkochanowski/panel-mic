@@ -26,10 +26,10 @@ WITHIN = 'agrees within tolerance'
 DIFFERS = 'differs'
 
 # SHA-256 of the Panel-MIC wheel with which the stored clustered-sampling outputs were computed (S2 README,
-# "Panel-MIC wheel and provenance"): the wheel of the reproducibility package, Panel-MIC 3.1.1.
-STUDY_WHEEL_SHA256 = '4119396bea3d2a38f5904ebd99193bfe6e393bd7323df92cafb2d81ff85c05aa'
+# "Panel-MIC wheel and provenance"): the wheel of the reproducibility package, Panel-MIC 3.1.2.
+STUDY_WHEEL_SHA256 = '60eb3ae0f47c9c17553cc0480cd1c47b61afb9051ef8f4b1ae5dd247fcef2d58'
 # Panel-MIC version that the stored outputs record with that wheel.
-STUDY_PANEL_MIC_VERSION = '3.1.1'
+STUDY_PANEL_MIC_VERSION = '3.1.2'
 
 # Fields of the clustered-sampling outputs that record the Panel-MIC version, the wheel and the computer used. They
 # are the fields the S2 README lists as the only ones that differ in a run from zero, and they are ignored only in

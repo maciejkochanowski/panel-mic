@@ -585,7 +585,7 @@ def markdown(d):
             w('This run did the preflight of the study only: the NARMS cluster structure was rebuilt from the data '
               'and compared with the stored one (gate V0), and 20 scenarios were recomputed and compared with the '
               'stored self-test reference at the study\'s tolerance of 1e-10. The exact computation of the study '
-              '(about 36 core-hours on the computer used for the paper) was not rerun; it runs with `--mode full-cluster`.')
+              '(about 29 core-hours on the computer used for the paper) was not rerun; it runs with `--mode full-cluster`.')
         elif pre:
             w(f'The preflight of the study was not run: {pre.get("reason")}. The exact computation of the study was '
               'not rerun; it runs with `--mode full-cluster`.')

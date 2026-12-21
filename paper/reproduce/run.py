@@ -49,7 +49,7 @@ def parse_args(argv=None):
                     help='standard: the full pipeline of the README and the preflight of the clustered-sampling '
                          'study (default). cluster-stored: steps 3 to 6 of the clustered-sampling study on its '
                          'eight stored outputs that are not part of the reproducibility package. full-cluster: the clustered-sampling '
-                         'study from zero (about 36 core-hours).')
+                         'study from zero (about 29 core-hours).')
     ap.add_argument('--offline', action='store_true', help='use no network; steps that need an absent file are not rerun')
     ap.add_argument('--cryptic-dir', metavar='DIR',
                     help='folder that holds the raw CRyPTIC files, or receives them when they are downloaded '
@@ -69,7 +69,7 @@ def parse_args(argv=None):
                          'the reproducibility package, or receives them with --fetch-assets')
     ap.add_argument('--fetch-assets', action='store_true',
                     help=f'download the eight outputs from the release assets of {fetch.RELEASE_REPOSITORY} (release '
-                         f'{fetch.RELEASE_TAG}) and verify size and SHA-256 (151,440,167 bytes in total)')
+                         f'{fetch.RELEASE_TAG}) and verify size and SHA-256 (151,452,100 bytes in total)')
     ap.add_argument('--workers', type=int, default=os.cpu_count() or 1,
                     help='processes for the clustered-sampling study (default: all CPUs); the results do not depend on it')
     ap.add_argument('--cluster-scale', choices=['full', 'pilot'], default='full',
@@ -473,7 +473,7 @@ class Runner:
             if need == 'assets' and self.mode != 'full-cluster' and self.assets_reason:
                 return self.assets_reason
             if need == 'full':
-                return 'the clustered-sampling study itself is rerun only with --mode full-cluster (about 36 core-hours)'
+                return 'the clustered-sampling study itself is rerun only with --mode full-cluster (about 29 core-hours)'
         return None
 
     def plan(self):

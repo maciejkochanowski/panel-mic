@@ -591,7 +591,7 @@ def test_full_cluster_report_names_both_wheels_and_the_masked_fields(monkeypatch
     d['mode'] = 'full-cluster'
     md = report.markdown(d)
     if d['s2_wheel']['sha256'] == compare.STUDY_WHEEL_SHA256:                 # the stored outputs: wheel of the reproducibility package
-        assert ('The stored outputs were computed with the wheel of the reproducibility package, Panel-MIC 3.1.1 (SHA-256 '
+        assert ('The stored outputs were computed with the wheel of the reproducibility package, Panel-MIC 3.1.2 (SHA-256 '
                 f'{compare.STUDY_WHEEL_SHA256}), so of the fields that record the Panel-MIC version, the wheel and '
                 'the computer only those of the computer can differ. Exactly these fields were not compared:') in md
     # stored outputs computed with another wheel (the earlier 3.0.0 build of the Helios run)
@@ -608,8 +608,8 @@ def test_full_cluster_report_names_both_wheels_and_the_masked_fields(monkeypatch
 
 
 # ---------------------------------------------------------------- max_rel_diff of the preflight self-test
-# stored: the computer of the run of the study (Colab); other: the Helios node of the earlier run
-STORED_RESIDUAL, OTHER_RESIDUAL = 2.9884143064568506e-15, 4.0296964629513265e-15
+# stored: the computer of the run of the study (Helios); other: the Colab runtime of the earlier run
+STORED_RESIDUAL, OTHER_RESIDUAL = 4.0296964629513265e-15, 2.9884143064568506e-15
 
 
 def selftest_run(tmp_path, mode='standard', **changes):

@@ -1,5 +1,5 @@
 {
- "panel_mic": "3.1.1",
+ "panel_mic": "3.1.2",
  "tolerances": {
   "sum": 1e-12,
   "binomial": 1e-12,
@@ -11,18 +11,18 @@
   "passed": true,
   "tolerance": 1e-12,
   "equal_rows": 65664,
-  "equal_max_abs_pmf_sum_dev": 9.969802761133906e-14,
-  "equal_rows_ext_precision": 2544,
+  "equal_max_abs_pmf_sum_dev": 9.992007221626409e-14,
+  "equal_rows_ext_precision": 2584,
   "narms_rows": 618948,
   "narms_max_abs_pmf_sum_dev": 4.218847493575595e-15,
   "narms_rows_ext_precision": 0,
   "offgrid_rows": 2502432,
-  "offgrid_max_abs_sum_dev": 9.880984919163893e-14,
-  "offgrid_rows_ext": 696,
+  "offgrid_max_abs_sum_dev": 9.892087149410145e-14,
+  "offgrid_rows_ext": 624,
   "pmfchecks": 76980,
-  "pmfchecks_max_abs_stored_dev": 9.969802761133906e-14,
-  "pmfchecks_ext": 318,
-  "pmfchecks_max_abs_float64_dev": 2.2153390233370374e-12,
+  "pmfchecks_max_abs_stored_dev": 9.992007221626409e-14,
+  "pmfchecks_ext": 323,
+  "pmfchecks_max_abs_float64_dev": 2.197575454943035e-12,
   "ext_flag_mismatches_equal_vs_pmfchecks": 0,
   "ext_flag_vs_trigger_mismatches": 0,
   "files_without_ext_precision_column": []
@@ -32,8 +32,8 @@
   "tolerance_model1": 1e-10,
   "tolerance_model2": 1e-09,
   "cases": 76980,
-  "max_rel_model1": 3.6998749742957037e-13,
-  "max_rel_model2": 2.2154154066811314e-12
+  "max_rel_model1": 4.0156717457446375e-13,
+  "max_rel_model2": 2.1976802599965594e-12
  },
  "G3_binomial_limit": {
   "passed": true,
@@ -41,22 +41,22 @@
   "distinct_thresholds": 196,
   "cluster_equal.csv": {
    "rows": 5184,
-   "max_rel_vs_mpmath": 1.0390016030778275e-13,
+   "max_rel_vs_mpmath": 1.0451133772135795e-13,
    "max_rel_vs_scipy": 1.0828134546030078e-13,
    "rows_above_tolerance": 0,
    "worst": "n=2000 p=0.95 alpha=0.025 W=75 B=127"
   },
   "cluster_remedy.csv.gz": {
    "rows": 28296,
-   "max_rel_vs_mpmath": 1.0296133783720217e-13,
-   "max_rel_vs_scipy": 1.0815483778320535e-13,
+   "max_rel_vs_mpmath": 1.0362417906791377e-13,
+   "max_rel_vs_scipy": 1.0824484850334113e-13,
    "rows_above_tolerance": 0,
    "worst": "n=2000 p=0.95 alpha=0.025 W=79 B=122"
   },
   "cluster_remedy2.csv.gz": {
    "rows": 9072,
-   "max_rel_vs_mpmath": 1.0296133783720217e-13,
-   "max_rel_vs_scipy": 1.0815483778320535e-13,
+   "max_rel_vs_mpmath": 1.0362417906791377e-13,
+   "max_rel_vs_scipy": 1.0824484850334113e-13,
    "rows_above_tolerance": 0,
    "worst": "n=2000 p=0.95 alpha=0.025 W=80 B=122"
   },
@@ -164,8 +164,8 @@
   "ratio_column_mismatches": 0,
   "provenance": [
    [
-    "3.1.1",
-    "4119396bea3d2a38f5904ebd99193bfe6e393bd7323df92cafb2d81ff85c05aa"
+    "3.1.2",
+    "60eb3ae0f47c9c17553cc0480cd1c47b61afb9051ef8f4b1ae5dd247fcef2d58"
    ]
   ]
  },
@@ -183,7 +183,7 @@
    "V8": true,
    "V9": true
   },
-  "V1_max_abs_sum_dev_stored": 9.969802761133906e-14,
+  "V1_max_abs_sum_dev_stored": 9.992007221626409e-14,
   "V9": {
    "estimate": {
     "rho": 0.029587608706135183,
@@ -220,7 +220,7 @@
   },
   "V10": {
    "passed": true,
-   "panel_mic": "3.1.1",
+   "panel_mic": "3.1.2",
    "above_slope": 1.2,
    "rows_family_b_slope": 432120,
    "sampled": 5000,

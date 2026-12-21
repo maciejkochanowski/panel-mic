@@ -1,15 +1,15 @@
 {
  "scale": "full",
  "provenance": {
-  "panel_mic": "3.1.1",
-  "wheel": "panel_mic-3.1.1-py3-none-any.whl",
-  "wheel_sha256": "4119396bea3d2a38f5904ebd99193bfe6e393bd7323df92cafb2d81ff85c05aa",
+  "panel_mic": "3.1.2",
+  "wheel": "panel_mic-3.1.2-py3-none-any.whl",
+  "wheel_sha256": "60eb3ae0f47c9c17553cc0480cd1c47b61afb9051ef8f4b1ae5dd247fcef2d58",
   "python": "3.13.18",
   "numpy": "2.5.5",
   "scipy": "1.18.1",
   "pandas": "3.1.2",
   "mpmath": "1.4.1",
-  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "platform": "Linux-5.14.0-741.37.1.el9_9.0.1.x86_64-x86_64-with-glibc2.34",
   "longdouble_mantissa_bits": 63
  },
  "realistic_region": {
@@ -20,7 +20,7 @@
    "violations": 551,
    "violations_within": 0,
    "violations_above": 551,
-   "max_ratio": 1.2014854996865678,
+   "max_ratio": 1.2014854996865676,
    "worst": {
     "model": 2,
     "k": 50,
@@ -30,13 +30,13 @@
     "p": 0.99,
     "alpha": 0.025,
     "variant": "true",
-    "err_within": 0.0011602890284053888,
-    "err_above": 0.030037137492164197
+    "err_within": 0.0011602890284053884,
+    "err_above": 0.030037137492164193
    },
    "violations_model1": 0,
    "max_ratio_model1": 0.9987504230220707,
    "violations_model2": 551,
-   "max_ratio_model2": 1.2014854996865678
+   "max_ratio_model2": 1.2014854996865676
   },
   "narms": {
    "scenarios": 206316,
@@ -76,7 +76,7 @@
  "equal_model1_true": {
   "scenarios": 8208,
   "exceed_alpha": 1,
-  "max_ratio": 1.0029460932907213
+  "max_ratio": 1.0029460932907215
  },
  "narms_model1_true": {
   "scenarios": 68772,
@@ -106,7 +106,7 @@
  "equal_model1_half": {
   "scenarios": 8208,
   "exceed_alpha": 4608,
-  "max_ratio": 2.999876038769942
+  "max_ratio": 2.9998760387699424
  },
  "narms_model1_half": {
   "scenarios": 68772,
@@ -121,7 +121,7 @@
  "equal_model2_true": {
   "scenarios": 8208,
   "exceed_alpha": 762,
-  "max_ratio": 1.2014854996865678
+  "max_ratio": 1.2014854996865676
  },
  "narms_model2_true": {
   "scenarios": 68772,
@@ -151,7 +151,7 @@
  "equal_model2_half": {
   "scenarios": 8208,
   "exceed_alpha": 4497,
-  "max_ratio": 3.0847639961495847
+  "max_ratio": 3.0847639961495807
  },
  "narms_model2_half": {
   "scenarios": 68772,
@@ -207,43 +207,43 @@
    "k_grid_max": 2000,
    "largest_violating_k": null,
    "violations": 0,
-   "max_ratio": 0.9981271342945713
+   "max_ratio": 0.998127134294578
   },
   "10": {
    "k_grid_max": 1000,
    "largest_violating_k": null,
    "violations": 0,
-   "max_ratio": 0.9964074419060976
+   "max_ratio": 0.9964074419060943
   },
   "20": {
    "k_grid_max": 500,
    "largest_violating_k": null,
    "violations": 0,
-   "max_ratio": 0.9980743654870935
+   "max_ratio": 0.9980743654870936
   },
   "50": {
    "k_grid_max": 200,
    "largest_violating_k": null,
    "violations": 0,
-   "max_ratio": 0.9936223608855307
+   "max_ratio": 0.9936223608855312
   },
   "100": {
    "k_grid_max": 100,
    "largest_violating_k": null,
    "violations": 0,
-   "max_ratio": 0.9974398422937831
+   "max_ratio": 0.997439842293783
   },
   "200": {
    "k_grid_max": 50,
    "largest_violating_k": null,
    "violations": 0,
-   "max_ratio": 0.9906141191663971
+   "max_ratio": 0.9906141191663976
   },
   "500": {
    "k_grid_max": 20,
    "largest_violating_k": null,
    "violations": 0,
-   "max_ratio": 0.9866310637636957
+   "max_ratio": 0.9866310637636956
   },
   "1000": {
    "k_grid_max": 10,
@@ -293,7 +293,7 @@
    "k_grid_max": 2000,
    "largest_violating_k": null,
    "violations": 0,
-   "max_ratio": 0.9981267390880574
+   "max_ratio": 0.9981267390880452
   },
   "10": {
    "k_grid_max": 1000,
@@ -305,25 +305,25 @@
    "k_grid_max": 500,
    "largest_violating_k": 500,
    "violations": 4,
-   "max_ratio": 1.0673712206445722
+   "max_ratio": 1.0673712206445711
   },
   "50": {
    "k_grid_max": 200,
    "largest_violating_k": 200,
    "violations": 25,
-   "max_ratio": 1.1145433956021735
+   "max_ratio": 1.1145433956021726
   },
   "100": {
    "k_grid_max": 100,
    "largest_violating_k": 100,
    "violations": 76,
-   "max_ratio": 1.1544262477930285
+   "max_ratio": 1.154426247793028
   },
   "200": {
    "k_grid_max": 50,
    "largest_violating_k": 50,
    "violations": 125,
-   "max_ratio": 1.2014854996865678
+   "max_ratio": 1.2014854996865676
   },
   "500": {
    "k_grid_max": 20,
@@ -335,7 +335,7 @@
    "k_grid_max": 10,
    "largest_violating_k": 10,
    "violations": 123,
-   "max_ratio": 1.1514492032952912
+   "max_ratio": 1.151449203295291
   },
   "2000": {
    "k_grid_max": 5,
@@ -372,35 +372,35 @@
   "offgrid_r3_by_c": {
    "1.05": {
     "violations": 169,
-    "max_ratio": 1.095026191147586
+    "max_ratio": 1.0950261911475856
    },
    "1.10": {
     "violations": 5,
-    "max_ratio": 1.0223212306039342
+    "max_ratio": 1.022321230603934
    },
    "1.15": {
     "violations": 0,
-    "max_ratio": 0.9557661363543641
+    "max_ratio": 0.955766136354364
    },
    "1.20": {
     "violations": 0,
-    "max_ratio": 0.8936743831345497
+    "max_ratio": 0.8936743831345495
    },
    "1.25": {
     "violations": 0,
-    "max_ratio": 0.817738483072798
+    "max_ratio": 0.8177384830727975
    },
    "1.30": {
     "violations": 0,
-    "max_ratio": 0.7604854530221292
+    "max_ratio": 0.7604854530221289
    },
    "1.35": {
     "violations": 0,
-    "max_ratio": 0.707354645096709
+    "max_ratio": 0.7073546450967086
    },
    "1.40": {
     "violations": 0,
-    "max_ratio": 0.6627594983511854
+    "max_ratio": 0.6627594983511855
    },
    "1.45": {
     "violations": 0,
