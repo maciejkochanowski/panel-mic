@@ -1,6 +1,6 @@
 # Changes
 
-## 3.1.4 (2026-12-22)
+## 3.1.4 (2026-12-23)
 
 The decisions, the thresholds, the sample values, the intervals and the next steps are those of 3.1.3. The texts follow the present version of the article, and the calculator page has the two planning functions of the article.
 
