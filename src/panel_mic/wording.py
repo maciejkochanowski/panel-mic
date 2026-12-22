@@ -1,5 +1,5 @@
-"""The report and the next step for one percentile of one group, worded as in Table 4 of the
-article and on the calculator page (docs/index.html), whose rule script this module follows.
+"""The report and the next step for one percentile of one group, worded as on the
+calculator page (docs/index.html), whose rule script this module follows.
 
 With the readings at hand, the reporting phrase also gives the sample percentile and its
 distribution-free interval, from the order statistics X(L) and X(H) of the article.

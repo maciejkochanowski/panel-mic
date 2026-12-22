@@ -1,4 +1,4 @@
-"""Laboratory tables: one reference per species, drug, panel and stratum, analysed with the counting rule.
+"""Laboratory tables: one reference per species, drug, panel and stratum, analysed with the top-well rule.
 
 An empty or missing reading is not a reading: it is left out of n and counted separately.
 Invalid cohorts remain visible in the output with named reasons, and each refused group carries ``problems``: one

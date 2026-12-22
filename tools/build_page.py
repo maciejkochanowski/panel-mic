@@ -1,9 +1,9 @@
-"""Build the counting-rule calculator page (one self-contained HTML file) from Panel-MIC.
+"""Build the top-well rule calculator page (one self-contained HTML file) from Panel-MIC.
 
 The page does no statistics of its own. For n = 1 to N_MAX, both confidence levels and the three
 percentiles it stores two thresholds computed here with Panel-MIC: the largest A + M that places the
 percentile within the panel and the smallest A that places it above. Each threshold is checked against
-panel_mic.certify on both sides, for every n. The values of Table 2 of the article are found separately,
+panel_mic.certify on both sides, for every n. The thresholds listed in the article are found separately,
 by stepping through the counts with certify, and the page checks its stored thresholds against them
 whenever it opens. Usage: python build_page.py OUTPUT.html
 """
@@ -71,7 +71,7 @@ def series(key):
 
 
 def table2():
-    """Table 2 of the article (two-sided 95%), found by stepping through the counts with certify."""
+    """The threshold table of the article (two-sided 95%), found by stepping through the counts with certify."""
     out = {}
     for p in PERCENTILES:
         rows = []
@@ -202,7 +202,7 @@ TEMPLATE = r'''<!DOCTYPE html>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Counting rule calculator: can MIC90, P95 and P99 be placed within the dilution panel?</title>
+<title>Top-well rule calculator: can MIC90, P95 and P99 be placed within the dilution panel?</title>
 <style>
 :root { --ink:#000; --muted:#000; --line:#000; --soft:#fff; --within:#d2d8e3; --above:#e2e2e2; }
 * { box-sizing: border-box; }
@@ -318,8 +318,8 @@ __REPORT_CSS__</style>
 <main>
 <h1>Can MIC90, P95 and P99 be placed within the dilution panel?</h1>
 <p class="lead">__PAGE[page.lead]__ If you already have the counts n, A and M of a group, use the counts sections below. The <a href="https://github.com/maciejkochanowski/panel-mic/blob/main/docs/GUIDE.md">user guide</a> explains each step.</p>
-<nav class="top noprint"><a href="#from-readings">__PAGE[readings.title]__</a><a href="#counts-one">Counts of one group</a><a href="#counts-many">Counts of many groups</a><a href="#thresholds-section">Thresholds</a><a href="#method">Method</a></nav>
-<div id="selfcheck-warning" class="warn" role="alert">The stored thresholds of this copy do not reproduce Table 2 of the article. Do not use this copy.</div>
+<nav class="top noprint"><a href="#from-readings">__PAGE[readings.title]__</a><a href="#counts-one">Counts of one group</a><a href="#counts-many">Counts of many groups</a><a href="#planning">Number of isolates</a><a href="#thresholds-section">Thresholds</a><a href="#method">Method</a></nav>
+<div id="selfcheck-warning" class="warn" role="alert">The stored thresholds of this copy do not reproduce the threshold table of the article. Do not use this copy.</div>
 <noscript><p class="error">This page needs JavaScript to be enabled.</p></noscript>
 
 <section id="from-readings">
@@ -389,7 +389,7 @@ __REPORT_CSS__</style>
 
 <section id="counts-one">
 <h2>Counts of one group</h2>
-<p>If you already have the counts of a group, enter them. <b>n</b>: isolates tested, each isolate once, without missing readings. <b>A</b>: readings above U, growth in every well (written &gt;U). <b>M</b>: readings unclear at U, which may lie on either side of it (a skipped or trailing top well, &ge;U, or &gt;x with x below U). <b>U</b>: the highest concentration tested, from the plate layout. Count isolates from the same animal, flock or batch once. If isolates still cluster by farm, flock or region, enter the design effect D (1 for independent isolates): n and A + M are then divided by D for &ldquo;within&rdquo;, and n and A by the larger D<sub>above</sub> = 1 + 1.2 (D &minus; 1) for &ldquo;above&rdquo;. Each group is drawn on the decision map of Fig 2 of the article.</p>
+<p>If you already have the counts of a group, enter them. <b>n</b>: isolates tested, each isolate once, without missing readings. <b>A</b>: readings above U, growth in every well (written &gt;U). <b>M</b>: readings unclear at U, which may lie on either side of it (a skipped or trailing top well, &ge;U, or &gt;x with x below U). If an instrument reports the top of its range as &ge;X, U is the dilution just below X and such a reading counts in A. <b>U</b>: the highest concentration tested, from the plate layout. Count isolates from the same animal, flock or batch once. If isolates still cluster by farm, flock or region, enter the design effect D (1 for independent isolates): n and A + M are then divided by D for &ldquo;within&rdquo;, and n and A by the larger D<sub>above</sub> = 1 + 1.2 (D &minus; 1) for &ldquo;above&rdquo;. Each group is drawn on the decision map of the article.</p>
 <div class="grid">
   <div><label for="g">Group (optional)</label><input id="g" value="C. jejuni ciprofloxacin, Spain 2016"></div>
   <div><label for="n">Isolates tested, n</label><input id="n" inputmode="numeric" value="161"></div>
@@ -400,9 +400,9 @@ __REPORT_CSS__</style>
   <div><label for="d">Design effect, D</label><input id="d" inputmode="decimal" value="1"></div>
 </div>
 <div id="single" class="scroll" aria-live="polite"></div>
-<div class="maphead"><h3>Decision map</h3><span class="noprint"><label for="zoom1">y-axis</label><select id="zoom1"><option value="50">0 to 50% (as in Fig 2)</option><option value="15">0 to 15%</option></select></span></div>
+<div class="maphead"><h3>Decision map</h3><span class="noprint"><label for="zoom1">y-axis</label><select id="zoom1"><option value="50">0 to 50% (as in the article)</option><option value="15">0 to 15%</option></select></span></div>
 <div id="map1" class="maps"></div>
-<p class="muted">Axes and boundaries as in Fig 2 of the article: isolates in the group (log scale) against readings above U or unclear. The zone marked within (filled as in Fig 2): the percentile lies within the panel; the zone marked above (grey): above it; white: unresolved. The dotted line marks the fewest isolates that can place the percentile within the panel. The black dot is this group. With unclear readings, a line runs down to an open circle at the share definitely above U, and the percentile is within the panel only if the black dot lies in the within zone and above it only if the open circle lies in the above zone. A dashed line shows where the same share would lead with more isolates. With a design effect D above 1, the boundary of the within zone is that for n/D effective isolates and the boundary of the above zone that for n/D<sub>above</sub> effective isolates, D<sub>above</sub> = 1 + 1.2 (D &minus; 1), both drawn against the isolates tested.</p>
+<p class="muted">Axes and boundaries as in the decision map of the article: isolates in the group (log scale) against readings above U or unclear. The zone marked within (light blue-grey): the percentile lies within the panel; the zone marked above (grey): above it; white: unresolved. The dotted line marks the fewest isolates that can place the percentile within the panel. The black dot is this group. With unclear readings, a line runs down to an open circle at the share definitely above U, and the percentile is within the panel only if the black dot lies in the within zone and above it only if the open circle lies in the above zone. A dashed line shows where the same share would lead with more isolates. With a design effect D above 1, the boundary of the within zone is that for n/D effective isolates and the boundary of the above zone that for n/D<sub>above</sub> effective isolates, D<sub>above</sub> = 1 + 1.2 (D &minus; 1), both drawn against the isolates tested.</p>
 <div class="noprint"><button id="copylink">Copy link to this result</button><button id="print">Print</button><span id="copied1" class="note"></span></div>
 </section>
 
@@ -411,28 +411,41 @@ __REPORT_CSS__</style>
 <p>Paste one group per line: <code>group, n, A, M</code>, optionally followed by <code>U</code> in mg/L. Commas, semicolons or tabs separate the columns; with semicolons or tabs, U may have a decimal comma. A header line is optional; with a header naming the columns (group, n, A, M, U), they may come in any order, so a block copied from a spreadsheet works as it is.</p>
 <textarea id="batch" spellcheck="false"></textarea>
 <div class="grid" style="grid-template-columns: repeat(2, minmax(150px, 220px));"><div><label for="level2">Confidence, two-sided</label><select id="level2"><option value="0.025">95% (default)</option><option value="0.05">90%</option></select></div><div><label for="d2">Design effect, D (all groups)</label><input id="d2" inputmode="decimal" value="1"></div></div>
-<div class="noprint"><button id="run">Decide</button><button id="example">Load the five groups of Table 4</button><button id="copytsv" disabled>Copy table for Excel</button><button id="download" disabled>Download CSV</button><span id="copied2" class="note"></span></div>
+<div class="noprint"><button id="run">Decide</button><button id="example">Load the five example groups</button><button id="copytsv" disabled>Copy table for Excel</button><button id="download" disabled>Download CSV</button><span id="copied2" class="note"></span></div>
 <div id="manysum" class="scroll"></div>
 <div id="many" class="scroll"></div>
 <div id="map2wrap" style="display:none">
-<div class="maphead"><h3>Decision map of these groups</h3><span class="noprint"><label for="zoom2">y-axis</label><select id="zoom2"><option value="50">0 to 50% (as in Fig 2)</option><option value="15">0 to 15%</option></select></span></div>
+<div class="maphead"><h3>Decision map of these groups</h3><span class="noprint"><label for="zoom2">y-axis</label><select id="zoom2"><option value="50">0 to 50% (as in the article)</option><option value="15">0 to 15%</option></select></span></div>
 <div id="map2" class="maps"></div>
-<p class="muted">Each dot is one group, placed as in Fig 2. Hover over a dot for its name and decision.</p>
+<p class="muted">Each dot is one group, placed as on the decision map above. Hover over a dot for its name and decision.</p>
 </div>
+</section>
+
+<section id="planning">
+<h2>Number of isolates for a new study</h2>
+<p>Enter the share of the population that you expect to read above U, for example from earlier years or from a similar population. The table gives the fewest isolates from which every larger number, up to __NMAX__, places the percentile on its side of U with at least the chosen probability. The article lists selected shares. Fix the number before testing and apply the rule once, when all isolates have been tested.</p>
+<div class="grid">
+  <div><label for="ps">Expected share above U, %</label><input id="ps" inputmode="decimal" value="3"></div>
+  <div><label for="pt">Probability of the decision</label><select id="pt"><option value="0.8">80%</option><option value="0.9" selected>90%</option><option value="0.95">95%</option></select></div>
+  <div><label for="pl">Confidence, two-sided</label><select id="pl"><option value="0.025">95% (default)</option><option value="0.05">90%</option></select></div>
+</div>
+<div id="plan" class="scroll" aria-live="polite"></div>
 </section>
 
 <section id="thresholds-section">
 <h2>Thresholds</h2>
-<p>For every n from 1 to __NMAX__, the largest A + M that places each percentile within the panel and the smallest A that places it above, at both confidence levels. Table 2 of the article lists selected rows.</p>
+<p>For every n from 1 to __NMAX__, the largest A + M that places each percentile within the panel and the smallest A that places it above, at both confidence levels. The article lists selected rows.</p>
 <button id="thresholds" class="noprint">Download thresholds (CSV)</button>
 
 </section>
 
 <section id="method">
 <h2>Method</h2>
-<p>The share of the population with an MIC above U has exact Clopper-Pearson limits. The percentile lies within the panel when the upper limit computed from A + M is at most 1 &minus; p, and above the panel when the lower limit computed from A exceeds 1 &minus; p; otherwise it is unresolved. Unclear readings therefore count against whichever conclusion is tested. An unresolved result has one of two types: <i>too few isolates</i>, when n is below the smallest number at which any count can place the percentile within the panel (36 for MIC90, 72 for P95 and 368 for P99 at two-sided 95%; 29, 59 and 299 at 90%), and <i>readings above U</i> otherwise. The rule assumes independent isolates sampled from the population described. With a design effect D, n and A + M are divided by D for the upper limit, and n and A by the larger D<sub>above</sub> = 1 + 1.2 (D &minus; 1) for the lower limit (under clustered sampling every excess error of dividing by D alone was a false &ldquo;above&rdquo;), and the same limits are computed from the regularized incomplete beta function, which gives the Clopper-Pearson limits at whole counts; the numbers of isolates in the next steps remain isolates to test. The thresholds below are for D = 1.</p>
-<p>The reporting phrases and next steps follow Table 4 of the article. The numbers they add come from the same thresholds: the fewest extra isolates for a group with too few (if all of them read at or below U), how many unclear readings may turn out above U while the percentile stays within the panel, how many readings above or unclear at U must read at or below the highest concentration of a panel reaching higher, and the number of isolates from which a share of readings like the present one would place the percentile within or above the panel. The last is a planning figure: a new sample varies around the present share.</p>
-<p class="muted">Thresholds computed with Panel-MIC __VERSION__ and checked against its decision on both sides of every threshold, for every n from 1 to __NMAX__. <span id="selfcheck"></span> For tables of raw MIC readings, Panel-MIC counts A and M itself and words the report and the next step in the same way, with the sample value and its interval (source code and this page: <a href="https://github.com/maciejkochanowski/panel-mic">github.com/maciejkochanowski/panel-mic</a>). Reference: Kochanowski M, Żmudzki J. The top-well rule cuts errors in placing the MIC90 of a bacterial population from 6–48% of samples to under 1%.</p>
+<p>The share of the population with an MIC above U has exact Clopper-Pearson limits. The percentile lies within the panel when the upper limit computed from A + M is at most 1 &minus; p, and above the panel when the lower limit computed from A exceeds 1 &minus; p; otherwise it is unresolved. Unclear readings therefore count against whichever conclusion is tested. An unresolved result has one of two types: <i>too few isolates</i>, when n is below the smallest number at which any count can place the percentile within the panel (36 for MIC90, 72 for P95 and 368 for P99 at two-sided 95%; 29, 59 and 299 at 90%), and <i>readings above U</i> otherwise. The rule assumes independent isolates sampled from the population described. With a design effect D, n and A + M are divided by D for the upper limit, and n and A by the larger D<sub>above</sub> = 1 + 1.2 (D &minus; 1) for the lower limit (under clustered sampling every excess error of dividing by D alone was a false &ldquo;above&rdquo;), and the same limits are computed from the regularized incomplete beta function, which gives the Clopper-Pearson limits at whole counts; the numbers of isolates in the next steps remain isolates to test. The downloadable thresholds are for D = 1.</p>
+<p>The reporting phrases and next steps follow the six steps of the article. The numbers they add come from the same thresholds: the fewest extra isolates for a group with too few (if all of them read at or below U), how many unclear readings may turn out above U while the percentile stays within the panel, how many readings above or unclear at U must read at or below the highest concentration of a panel reaching higher, and the number of isolates from which a share of readings like the present one would place the percentile within or above the panel. The last assumes that the share stays as it is.</p>
+<p>The table of probabilities under an unresolved group takes the variation of new isolates into account. The number of added isolates that read above U has a beta-binomial distribution with parameters A + 0.5 and n &minus; A + 0.5 (Jeffreys prior), and added readings are taken as never unclear. The prior enters these probabilities only, not the decisions. The numbers of isolates for a new study come from binomial probabilities at the share entered. All of these figures are for independent isolates (D = 1).</p>
+<p>The error of 2.5% in each direction holds for one decision on a group. If an unresolved group is tested again together with added isolates, the error of the final decision on MIC90 is at most 5.1%, for totals of up to five times the first number of isolates, or up to 180 where that is more.</p>
+<p class="muted">Thresholds computed with Panel-MIC __VERSION__ and checked against its decision on both sides of every threshold, for every n from 1 to __NMAX__. <span id="selfcheck"></span> For tables of raw MIC readings, Panel-MIC counts A and M itself and words the report and the next step in the same way, with the sample value and its interval (source code and this page: <a href="https://github.com/maciejkochanowski/panel-mic">github.com/maciejkochanowski/panel-mic</a>). Reference: Kochanowski M, Żmudzki J. A rule for deciding whether the MIC90 of a bacterial population lies within the dilution panel.</p>
 </section>
 </main>
 <div class="pm-print-root" id="printroot"></div>
@@ -602,6 +615,37 @@ function selfCheck() {
     if ((t.within === null ? -1 : t.within) !== w || (t.above === null ? n + 1 : t.above) !== b) return false;
   }
   return true;
+}
+</script>
+<script id="planning">
+// ---- planning, for independent isolates ----
+// P(X <= k) for X ~ Bin(n, t)
+function binomCdf(k, n, t) { return k < 0 ? 0 : k >= n || t <= 0 ? 1 : t >= 1 ? 0 : 1 - ibeta(t, k + 1, n - k); }
+// probability that n isolates place the percentile on its side of U when the share t of the population lies above U
+function chanceAtShare(n, t, p, alpha) {
+  const T = TABLES[p + '|' + alpha];
+  return t <= 1 - p + 1e-12 ? binomCdf(T.within[n], n, t) : 1 - binomCdf(T.above[n] - 1, n, t);
+}
+// fewest isolates from which every larger number up to NMAX gives the decision with at least the probability target
+function isolatesPlanned(t, p, alpha, target) {
+  let need = null;
+  for (let n = NMAX; n >= 1 && chanceAtShare(n, t, p, alpha) >= target - 1e-12; n--) need = n;
+  return need;
+}
+// P(X <= k) for X ~ beta-binomial(m, a, b)
+function betaBinomCdf(k, m, a, b) {
+  if (k < 0) return 0;
+  if (k >= m) return 1;
+  const c = lgamma(m + 1) + lgamma(a + b) - lgamma(a) - lgamma(b) - lgamma(m + a + b);
+  let s = 0;
+  for (let j = 0; j <= k; j++) s += Math.exp(c - lgamma(j + 1) - lgamma(m - j + 1) + lgamma(j + a) + lgamma(m - j + b));
+  return Math.min(1, s);
+}
+// probabilities of the decisions within and above with N isolates in total, for a group of n with A above and M unclear
+function chancesWithMore(n, a, m, N, p, alpha) {
+  const T = TABLES[p + '|' + alpha], k = N - n;
+  return { within: betaBinomCdf(T.within[N] - a - m, k, a + m + 0.5, n - a - m + 0.5),
+           above: 1 - betaBinomCdf(T.above[N] - 1 - a, k, a + 0.5, n - a + 0.5) };
 }
 </script>
 <script id="shared" type="application/json">__SHARED__</script>
@@ -3646,7 +3690,7 @@ const concText = (u) => (u === '' || u === null || u === undefined) ? 'U' : u + 
 const label = (r) => r.decision + (r.type ? ' (' + r.type + ')' : '');
 const badge = (r) => '<span class="nw">' + swatch(r) + esc(r.decision) + (r.type ? ':</span><br><span class="nw">' + esc(r.type) : '') + '</span>';
 
-// Reporting phrase and next step, worded as in Table 4 of the article.
+// Reporting phrase and next step, worded as in Panel-MIC.
 function words(n, a, m, p, name, alpha, u, d = 1, values = null) {
   const r = advice(n, a, m, p, alpha, d), U = concText(u);
   // values (from the readings): the sample percentile and the ends of its interval as labels, with the unit
@@ -3692,7 +3736,7 @@ function words(n, a, m, p, name, alpha, u, d = 1, values = null) {
   return r;
 }
 
-// ---------- decision map (as Fig 2) ----------
+// ---------- decision map ----------
 const GRID = (() => { const s = new Set(); const l0 = Math.log10(2), l1 = Math.log10(NMAX);
   for (let i = 0; i <= 480; i++) s.add(Math.round(10 ** (l0 + (l1 - l0) * i / 480)));
   return [...s].sort((x, y) => x - y); })();
@@ -4335,7 +4379,7 @@ showReport();
 // ---------- end of the readings user interface ----------
 
 // ---------- counts sections: decision, the value to report and the next step in the words of the report ----------
-// the swatch of a decision: a bar in the Fig 2 fill (unresolved: white with a border), always beside the words
+// the swatch of a decision: a bar in the fill of the decision map (unresolved: white with a border), always beside the words
 const swatch = (r) => '<span class="sw ' + (r.decision === 'within the panel' ? 'within' : r.decision === 'above the panel' ? 'above' : 'unres') + '"></span>';
 function countsDecision(r, name, u) {
   const top = u === '' || u === null || u === undefined ? 'U' : fill(SHARED.REPORT_TEMPLATES.u, { u: Number(u), unit: 'mg/L' });
@@ -4385,8 +4429,36 @@ function single() {
           '; unclear readings per 100 isolates: ' + (100 * s.m / s.n).toFixed(1) + '. Confidence ' + levelText(s.alpha) + '.' +
           (s.d === 1 ? '' : ' Design effect ' + s.d + ': the rule uses n/D = ' + big(Math.round(10 * s.n / s.d) / 10) + ' effective isolates for within and n/D<sub>above</sub> = ' + big(Math.round(10 * s.n / (1 + 1.2 * (s.d - 1))) / 10) + ' for above (D<sub>above</sub> = ' + Math.round(1000 * (1 + 1.2 * (s.d - 1))) / 1000 + '); the thresholds and numbers of isolates shown are isolates tested.') +
           ' &ldquo;none&rdquo;: no count gives this decision at this n.</p>';
-  $('single').innerHTML = html;
+  $('single').innerHTML = html + moreIsolates(s, results);
   drawMaps($('map1'), [{ group: s.g, n: s.n, a: s.a, m: s.m, results }], s.alpha, Number($('zoom1').value), true, 's', s.d);
+}
+// probabilities of a decision when isolates are added to an unresolved group (independent isolates)
+function moreIsolates(s, results) {
+  const totals = [2, 3, 5].map((f) => f * s.n).filter((N) => N <= NMAX);
+  const open = PERCENTILES.map(([p, name], i) => [p, name, results[i]]).filter(([, , r]) => r.decision === 'unresolved');
+  if (s.d !== 1 || !totals.length || !open.length) return '';
+  let html = '<h3>Probability of a decision with more isolates</h3><table class="cards"><thead><tr><th>Percentile</th>' +
+    totals.map((N) => '<th>' + big(N) + ' isolates in total</th>').join('') + '</tr></thead><tbody>';
+  for (const [p, name] of open) {
+    html += '<tr><td data-label="Percentile"><b>' + name + '</b></td>' + totals.map((N) => {
+      const c = chancesWithMore(s.n, s.a, s.m, N, p, s.alpha);
+      return '<td data-label="' + big(N) + ' isolates in total">within ' + Math.round(100 * c.within) + '%, above ' + Math.round(100 * c.above) + '%</td>';
+    }).join('') + '</tr>';
+  }
+  return html + '</tbody></table><p class="muted">Calculated from the share of the present readings and the variation of new ones (see Method). ' +
+    'The rest up to 100% is the probability that the percentile stays unresolved. Fix the total before testing the added isolates.</p>';
+}
+function planning() {
+  const t = String($('ps').value).trim().replace('%', '').replace(',', '.'), share = /^\d*\.?\d+$/.test(t) ? Number(t) : NaN;
+  if (!(share >= 0 && share <= 100)) { $('plan').innerHTML = '<p class="error">The expected share must be a number from 0 to 100</p>'; return; }
+  const alpha = $('pl').value, target = Number($('pt').value);
+  let html = '<table class="cards"><thead><tr><th>Percentile</th><th>Lies</th><th class="num">Isolates needed</th></tr></thead><tbody>';
+  for (const [p, name] of PERCENTILES) {
+    const need = isolatesPlanned(share / 100, p, alpha, target), within = share / 100 <= 1 - p + 1e-12;
+    html += '<tr><td data-label="Percentile"><b>' + name + '</b></td><td data-label="Lies">' + (within ? 'at or below U' : 'above U') +
+      '</td><td class="num" data-label="Isolates needed">' + (need === null ? 'more than ' + big(NMAX) : big(need)) + '</td></tr>';
+  }
+  $('plan').innerHTML = html + '</tbody></table><p class="muted">Share above U ' + esc(String(share)) + '%, probability ' + Math.round(100 * target) + '%, confidence ' + levelText(alpha) + ', independent isolates.</p>';
 }
 function saveHash(s) {
   const q = new URLSearchParams();
@@ -4437,7 +4509,7 @@ function many() {
   if (stop) { $('many').innerHTML = '<p class="error">' + esc(stop) + '</p>'; $('manysum').innerHTML = ''; $('map2wrap').style.display = 'none'; $('download').disabled = $('copytsv').disabled = true; lastRows = null; return; }
   for (const r of rows) if (!r.error) r.results = PERCENTILES.map(([p, name]) => words(r.n, r.a, r.m, p, name, alpha, r.u, d));
   const ok = rows.filter((r) => !r.error);
-  // summary as in Fig 3a
+  // summary of the groups
   const cats = [['within the panel', null], ['above the panel', null], ['unresolved', 'too few isolates'], ['unresolved', 'readings above U']];
   let sum = '<table class="summary"><thead><tr><th>' + ok.length + ' group' + (ok.length === 1 ? '' : 's') + '</th><th>within the panel</th><th>above the panel</th><th>unresolved: too few isolates</th><th>unresolved: readings above U</th></tr></thead><tbody>';
   PERCENTILES.forEach(([, name], i) => {
@@ -4511,11 +4583,12 @@ const EXAMPLE = 'group,n,A,M,U\nC. jejuni streptomycin Spain 2016,161,6,0,16\nC.
 
 const passed = selfCheck();
 $('selfcheck').textContent = passed
-  ? 'On opening, the page checked its stored thresholds against all ' + TABLE2['0.9'].length + ' rows of Table 2 of the article: they agree.'
-  : 'On opening, the stored thresholds did not reproduce Table 2 of the article.';
+  ? 'On opening, the page checked its stored thresholds against all ' + TABLE2['0.9'].length + ' rows of the threshold table of the article: they agree.'
+  : 'On opening, the stored thresholds did not reproduce the threshold table of the article.';
 if (!passed) $('selfcheck-warning').style.display = 'block';
 loadHash();
 for (const id of ['g', 'n', 'a', 'm', 'u', 'level', 'd', 'zoom1']) $(id).addEventListener('input', single);
+for (const id of ['ps', 'pt', 'pl']) $(id).addEventListener('input', planning);
 $('d2').addEventListener('change', () => { if (lastRows) many(); });
 $('run').addEventListener('click', many);
 $('example').addEventListener('click', () => { $('batch').value = EXAMPLE; many(); });
@@ -4527,6 +4600,7 @@ $('thresholds').addEventListener('click', downloadThresholds);
 $('copylink').addEventListener('click', () => copyText(location.href, 'copied1'));
 $('print').addEventListener('click', () => window.print());
 single();
+planning();
 </script>
 </body>
 </html>

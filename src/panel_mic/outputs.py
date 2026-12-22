@@ -23,7 +23,7 @@ COLUMNS = [name for name, _ in shared.RESULT_COLUMNS]
 _TYPES = dict(shared.RESULT_COLUMNS)
 _RESULT_KEYS = COLUMNS[11:-1]
 _CELL_KEYS = COLUMNS[:10]
-#: The fill of a decision cell (the Fig 2 fill of the article).
+#: The fill of a decision cell (the fill of the article's decision map).
 _FILLS = {'within': shared.FIGURE['fill']['within'], 'above': shared.FIGURE['fill']['above']}
 #: The font of every cell of a workbook written here: Arial, 11 points (bold for headers), as the page writes them.
 FONT = {'name': 'Arial', 'sz': 11}

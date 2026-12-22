@@ -93,8 +93,8 @@ def overlapping_words(folder):
     (['lab/narms_batch_demo.csv', *PANELS, '--independent-isolates', '--percentile', '0.9'], 3),
     (['lab/ambiguous_readings.csv', '--panels', 'lab/ambiguous_panels.csv', '--isolate-column', 'isolate',
       '--by', 'source', '--independent-isolates'], 3),
-    (['json/table4_too_few_narms_2007_CHL.json'], 2),
-    (['json/table4_unclear_cryptic_ETH.json'], 2),
+    (['json/outcome_too_few_narms_2007_CHL.json'], 2),
+    (['json/outcome_unclear_cryptic_ETH.json'], 2),
 ])
 def test_examples_print_on_few_pages_with_page_one_complete(folder, args, most):
     pages, first = printed(folder, args)
@@ -103,9 +103,9 @@ def test_examples_print_on_few_pages_with_page_one_complete(folder, args, most):
     assert not overlapping_words(folder)
 
 
-def table4_groups(folder, labels=False):
-    """The five groups of Table 4 of the article (the examples json/table4_*.json) as one table of readings, with their
-    panels: 1,283 readings. With ``labels`` each group is named as its request is (species "Table 4", the drug the
+def outcome_groups(folder, labels=False):
+    """The five example groups of the article (the examples json/outcome_*.json) as one table of readings, with their
+    panels: 1,283 readings. With ``labels`` each group is named as its request is (species "Example", the drug the
     label of the request, for example "M. tuberculosis, ethionamide, UKMYC6, laboratory 10 (low-quality readings at
     or above U counted as unclear)", panel T4), so the names are long and wrap in the tables."""
     rows, panels = ['species,drug,panel,mic'], {}
@@ -117,10 +117,10 @@ def table4_groups(folder, labels=False):
     if labels:
         groups = groups[1:4] + groups[4:] + groups[:1]
     for name, species, drug in groups:
-        request = json.loads((folder / 'json' / f'table4_{name}.json').read_text(encoding='utf-8'))
+        request = json.loads((folder / 'json' / f'outcome_{name}.json').read_text(encoding='utf-8'))
         reference = request['reference']
         if labels:
-            species, drug = 'Table 4', '"' + reference['label'] + '"'
+            species, drug = 'Example', '"' + reference['label'] + '"'
         if 'thresholds' in reference:
             grid, counts = reference['thresholds'], reference['counts']
             readings = ([f'<={grid[0]:g}'] * counts[0] + [f'{grid[j]:g}' for j in range(1, len(grid)) for _ in
@@ -142,9 +142,9 @@ def table4_groups(folder, labels=False):
 
 
 def test_the_five_groups_of_table_4_print_on_four_pages(folder):
-    """The five Table 4 groups, MIC90 only, on at most 4 pages; with three percentiles page 1 still ends with
+    """The five example groups, MIC90 only, on at most 4 pages; with three percentiles page 1 still ends with
     the work list."""
-    args = table4_groups(folder)
+    args = outcome_groups(folder)
     pages, first = printed(folder, [*args, '--percentile', '0.9'])
     assert 0 < pages <= 4, pages
     page_one_is_complete(first)
@@ -157,7 +157,7 @@ def test_the_five_groups_of_table_4_print_on_four_pages(folder):
 def test_the_five_groups_of_table_4_with_long_names_keep_page_one_complete(folder):
     """The same five groups named by their request labels (up to 117 characters, so a name wraps over several lines of
     the MIC90 table): MIC90 only, at most 4 pages and page 1 ends with the work list."""
-    args = table4_groups(folder, labels=True)
+    args = outcome_groups(folder, labels=True)
     pages, first = printed(folder, [*args, '--percentile', '0.9'])
     assert 0 < pages <= 4, pages
     page_one_is_complete(first)
@@ -167,13 +167,13 @@ def test_a_group_whose_table_breaks_across_pages_is_not_printed_over(folder):
     """When a group's percentile table goes on to the next page, the group grows by the space left on the first page.
     Chrome does not lengthen a stretched grid item for a table row or block that may not be split and moves to the
     next page, so the next group or section 3 was printed over the last lines of the table (the ambiguous example of
-    the guide, the wide example and the five Table 4 groups with their long names); every item of a group is now aligned
+    the guide, the wide example and the five example groups with their long names); every item of a group is now aligned
     at the start of its grid area."""
     cases = [['lab/ambiguous_readings.csv', '--panels', 'lab/ambiguous_panels.csv', '--isolate-column', 'isolate',
               '--by', 'source', '--independent-isolates'],
              ['lab/wide_readings.csv', *PANELS, '--wide', '--drug-column', 'TET', '--drug-column', 'CIP',
               '--isolate-column', 'isolate', '--independent-isolates'],
-             table4_groups(folder, labels=True)]
+             outcome_groups(folder, labels=True)]
     for args in cases:
         pages, _ = printed(folder, args)
         assert pages > 1
@@ -185,7 +185,7 @@ def test_on_a_narrow_screen_only_the_tables_scroll_sideways(folder):
     sync_api = pytest.importorskip('playwright.sync_api')
     report = folder / 'narrow.html'
     for args in (['lab/narms_batch_demo.csv', *PANELS, '--independent-isolates'],
-                 ['json/table4_unclear_cryptic_ETH.json'], ['json/table4_within_spain_2016_STR.json']):
+                 ['json/outcome_unclear_cryptic_ETH.json'], ['json/outcome_within_spain_2016_STR.json']):
         if report.exists():
             report.unlink()
         assert main(['analyse', *args, '--report', str(report)]) == 0

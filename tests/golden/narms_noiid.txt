@@ -13,8 +13,8 @@ Isolates: not declared independent; the report gives counts and sample values,
 To reproduce: panel-mic analyse examples/lab/narms_batch_demo.csv --panels
   examples/lab/narms_batch_demo_panels.json
 Software: Panel-MIC {VERSION}; the rule and its thresholds are those of version
-  3.0.0, and the lines marked Table 4 wording give the words of Table 4 of the
-  article.
+  3.0.0, and the lines marked Full wording give the report and the next step
+  in full.
 
 ==============================================================================
 1 SUMMARY
@@ -174,12 +174,12 @@ sample value
      the panel, and crosses U when it is unresolved. An open end means the
      readings set no limit on that side.
 check
-     The counts of the counting rule for this number of isolates, at the
+     The counts of the top-well rule for this number of isolates, at the
      confidence level and design effect in Settings: the percentile is within
      the panel if A + M is at most the first count, and above the panel if A
-     reaches the second. Table 2 of the article lists them for its confidence
-     level and a design effect of 1; with a design effect above 1 they are the
-     counts for clustered isolates.
+     reaches the second. The article lists them for its confidence level and a
+     design effect of 1; with a design effect above 1 they are the counts for
+     clustered isolates.
 independence
      The decisions assume independent isolates that represent the population
      described: one isolate per animal, flock or batch, sampled as planned.

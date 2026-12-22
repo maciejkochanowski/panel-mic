@@ -564,7 +564,7 @@ REPORT_TEMPLATES = {
                                  'cannot check this'),
     'isolates.not_declared': 'not declared independent; the report gives counts and sample values, no decisions',
     'software': ('Panel-MIC {version}; the rule and its thresholds are those of version 3.0.0, and the lines marked '
-                 'Table 4 wording give the words of Table 4 of the article.'),
+                 'Full wording give the report and the next step in full.'),
     # the reproduce line: each option with a value is written by shell_option (its name, then the value as
     # shell_quote writes it); a readings file whose name starts with - is written as ./name
     'reproduce.line': 'panel-mic analyse {readings}{options}',
@@ -754,7 +754,7 @@ REPORT_TEMPLATES = {
     'pct.label.check': 'Check',
     'pct.label.projection': 'Projection',
     'pct.label.next': 'Next step',
-    'pct.label.full': 'Table 4 wording',
+    'pct.label.full': 'Full wording',
     'pct.col.percentile': 'Percentile',
     'pct.col.report': 'Report',
     'pct.col.decision': 'Decision and check',
@@ -921,13 +921,13 @@ REPORT_TEMPLATES = {
     'paste.results.label': 'Results',
     'paste.methods': ('From the number of isolates (n), the number of readings above the highest tested concentration '
                       'U (A) and the number of unclear readings at U (M), {qs} {was_were} classified as within the '
-                      'dilution panel, above it or unresolved by the exact counting rule of reference [1], at two-sided '
+                      'dilution panel, above it or unresolved by the top-well rule of reference [1], at two-sided '
                       '{level} confidence, {who}. Software: reference [2].'),
     'paste.methods.iid': 'for isolates declared representative of the population and independent',
     'paste.methods.design': 'for isolates declared representative of the population, with a design effect of {d:g}',
     'paste.methods.none': 'No methods sentence: no decision was made.',
-    'paste.ref1': ('[1] Kochanowski M, Żmudzki J. The top-well rule cuts errors in placing the MIC90 of a bacterial '
-                   'population from 6–48% of samples to under 1%.'),
+    'paste.ref1': ('[1] Kochanowski M, Żmudzki J. A rule for deciding whether the MIC90 of a bacterial population lies '
+                   'within the dilution panel.'),
     'paste.ref2': ('[2] Kochanowski M. Panel-MIC: deciding whether MIC90, P95 and P99 lie within the dilution panel '
                    '[software]. Version {version}. Zenodo; 2026. doi: 10.5281/zenodo.24989737'),
     'paste.line': '{name} (n␣=␣{n:int}, A␣=␣{a:int}, M␣=␣{m:int}): {phrase}.',
@@ -1029,9 +1029,9 @@ TERMS = [
                           '(distribution-free, two-sided). It ends at or below U exactly when the decision is within '
                           'the panel, starts above U when it is above the panel, and crosses U when it is unresolved. '
                           'An open end means the readings set no limit on that side.')],
-    ['check', ('The counts of the counting rule for this number of isolates, at the confidence level and design '
+    ['check', ('The counts of the top-well rule for this number of isolates, at the confidence level and design '
                'effect in Settings: the percentile is within the panel if A + M is at most the first count, and '
-               'above the panel if A reaches the second. Table 2 of the article lists them for its confidence level '
+               'above the panel if A reaches the second. The article lists them for its confidence level '
                'and a design effect of 1; with a design effect above 1 they are the counts for clustered isolates.')],
     ['design effect', ('D greater than 1 for isolates clustered by farm, flock or region: n and A + M are divided by D '
                        'for within the panel, and n and A by 1 + 1.2 (D - 1) for above it, so clustering can only make '
@@ -1056,12 +1056,12 @@ FIGURE_KEY = [
     ['dark', 'A: readings above U (growth in every well), on the >U column.'],
     ['hatch', 'M: unclear readings at U, which may lie on either side of U.'],
     ['pooled', 'Readings given only as a range: one dashed box over the concentrations they may lie at.'],
-    ['sample', 'Sample value of the isolates tested (triangle, as in Fig 1 of reference [1]).'],
+    ['sample', 'Sample value of the isolates tested (triangle).'],
     ['arrow', 'The interval reaches the end of the panel, or has no limit on that side.'],
 ]
 
 #: Geometry of the figures (integer CSS pixels), their text sizes, line widths and fills. The fill of a decision is the
-#: Fig 2 fill of the article; text is always black.
+#: fill of the article's decision map; text is always black.
 FIGURE = {
     'S': 36, 'S2': 22, 'AVAIL': 458, 'LEFT': 60, 'TOP': 40, 'H': 88, 'GUTTER': 12, 'BAR_INSET': 7, 'PITCH': 22,
     'BOX_H': 10, 'ARROW': 8, 'TRI_W': 5, 'TRI_H': 8, 'STRIP_GAP': 26, 'EMPTY_BOTTOM': 24, 'LABEL_GAP': 6,
@@ -1303,7 +1303,7 @@ SHEET_NAMES = ['Report', 'Distributions', 'Results', 'Problems', 'About']
 XLSX_COLUMNS = {
     'report': ['#', 'Species', 'Drug', 'Panel', '{by}', 'n', 'A', 'M', 'Tested (mg/L)', 'U (mg/L)', 'Percentile',
                'Value to report (mg/L)', '{level} interval (mg/L)', 'Decision', 'Next step',
-               'Report as (wording of Table 4)', 'Next step (wording of Table 4)', 'Line for a report', 'Missing readings'],
+               'Report as (full wording)', 'Next step (full wording)', 'Line for a report', 'Missing readings'],
     'report_widths': [5, 18, 12, 12, '{by}', 7, 7, 7, 22, 9, 11, 16, 16, 30, 60, 50, 80, 60, 60],
     'distributions': ['#', 'Species', 'Drug', 'Panel', '{by}', 'n', 'U (mg/L)', '{tested}', 'Above U (A)',
                       'Unclear at U (M)', 'Given only as a range'],
@@ -1322,9 +1322,9 @@ XLSX_COLUMNS = {
 EXAMPLE_FILES = ['README.md', 'lab/narms_batch_demo.csv', 'lab/narms_batch_demo_panels.json',
                  'lab/narms_batch_demo_panels.csv', 'lab/narms_excel_export.csv', 'lab/ambiguous_readings.csv',
                  'lab/ambiguous_panels.json', 'lab/ambiguous_panels.csv', 'lab/wide_readings.csv',
-                 'json/table4_within_spain_2016_STR.json', 'json/table4_above_spain_2016_NAL.json',
-                 'json/table4_readings_above_U_spain_2016_CIP.json', 'json/table4_too_few_narms_2007_CHL.json',
-                 'json/table4_unclear_cryptic_ETH.json', 'json/certify_bdq.json', 'json/campylobacter_tet_narms.json']
+                 'json/outcome_within_spain_2016_STR.json', 'json/outcome_above_spain_2016_NAL.json',
+                 'json/outcome_readings_above_U_spain_2016_CIP.json', 'json/outcome_too_few_narms_2007_CHL.json',
+                 'json/outcome_unclear_cryptic_ETH.json', 'json/certify_bdq.json', 'json/campylobacter_tet_narms.json']
 #: The example of the page ("Try the example") and its panel declaration.
 PAGE_EXAMPLE = {'readings': 'lab/narms_excel_export.csv', 'panels': 'lab/narms_batch_demo_panels.json'}
 
@@ -1421,8 +1421,8 @@ examples:
   panel-mic analyse readings.csv --panels panels.xlsx --percentile MIC90
             --by year --output report.txt
       MIC90 only, each year separately, the report saved as report.txt
-  panel-mic analyse table4_within_spain_2016_STR.json
-      the counts of a JSON request (Table 4 of the article)
+  panel-mic analyse outcome_within_spain_2016_STR.json
+      the counts of a JSON request
 
 U, the highest tested concentration, comes only from --panels, never from the
 readings. Guide: https://github.com/maciejkochanowski/panel-mic, docs/GUIDE.md

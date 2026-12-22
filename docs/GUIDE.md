@@ -7,7 +7,7 @@ There are two ways to use it, and both give the same report, word for word:
 - The calculator page, <https://maciejkochanowski.github.io/panel-mic/>, reads your table of MIC readings in the browser, or takes the counts of a group if that is all you have. Nothing is sent anywhere.
 - The `panel-mic` command reads the same tables on your computer, for any number of groups and isolates, and writes the report as text, as a printable HTML file and as an Excel workbook.
 
-This guide describes Panel-MIC 3.1.3. [What changed in 3.1.3](#what-changed-in-313) names the changes since 3.1.2, [What changed in 3.1.2](#what-changed-in-312) the one change since 3.1.1, [What changed in 3.1.1](#what-changed-in-311) lists the corrections since 3.1.0, and [What changed in 3.1.0](#what-changed-in-310) the differences from 3.0.0.
+This guide describes Panel-MIC 3.1.4. [What changed in 3.1.4](#what-changed-in-314) names the changes since 3.1.3, [What changed in 3.1.3](#what-changed-in-313) names the changes since 3.1.2, [What changed in 3.1.2](#what-changed-in-312) the one change since 3.1.1, [What changed in 3.1.1](#what-changed-in-311) lists the corrections since 3.1.0, and [What changed in 3.1.0](#what-changed-in-310) the differences from 3.0.0.
 
 - [Counting n, A and M](#counting-n-a-and-m)
 - [From readings to a report on the page](#from-readings-to-a-report-on-the-page)
@@ -18,6 +18,7 @@ This guide describes Panel-MIC 3.1.3. [What changed in 3.1.3](#what-changed-in-3
 - [Counts without readings](#counts-without-readings)
 - [When a group is refused](#when-a-group-is-refused)
 - [Reference](#reference)
+- [What changed in 3.1.4](#what-changed-in-314)
 - [What changed in 3.1.3](#what-changed-in-313)
 - [What changed in 3.1.2](#what-changed-in-312)
 - [What changed in 3.1.1](#what-changed-in-311)
@@ -100,7 +101,7 @@ Every report, on the page, in the HTML file or as text, has the same parts in th
 | Settings | confidence, design effect, the percentiles |
 | Isolates | whether independence was declared |
 | To reproduce | the command that gives this report again |
-| Software | the version of Panel-MIC (the article uses 3.1.3); the rule and its thresholds are unchanged since version 3.0.0, and the lines marked "Table 4 wording" give the words of Table 4 of the article |
+| Software | the version of Panel-MIC (the article was computed with 3.1.3, which gives the same decisions); the rule and its thresholds are unchanged since version 3.0.0, and the lines marked "Full wording" give the report and the next step in full |
 
 ### 1 Summary
 
@@ -114,21 +115,21 @@ The **Work list** groups what would resolve the unresolved results by what you w
 
 ### 2 Groups
 
-![One group of a report: the streptomycin group of Table 4 with MIC90 within the panel, P95 unresolved and P99 above the panel](img/report_group.png)
+![One group of a report: the streptomycin group with MIC90 within the panel, P95 unresolved and P99 above the panel](img/report_group.png)
 
 Each group starts with its counts in words, for example "161 isolates tested; 6 read above 16 mg/L, 0 unclear at 16 mg/L (n = 161, A = 6, M = 0)", the concentrations its panel tested, and what happened to its rows.
 
-The figure is the MIC distribution of the group, as in Fig 1 of the article:
+The figure is the MIC distribution of the group:
 
 - an open bar for each tested concentration; the lowest one holds the readings at or below it, labelled `≤`;
 - a dark bar for the readings above U (A), and a hatched part on top of it for the unclear readings (M);
 - the dashed line at U, and the number of isolates above each bar;
 - readings given only as a range, which cannot be put under one concentration, as one dashed box over the concentrations where they may lie, with their number;
-- under the axis, the 95% interval of each percentile as a box with a triangle at the sample value. The box is filled as in Fig 2 of the article: light blue-grey for within the panel, light grey for above it, white for unresolved, and the decision is always written next to it.
+- under the axis, the 95% interval of each percentile as a box with a triangle at the sample value. The box is filled as in the decision map: light blue-grey for within the panel, light grey for above it, white for unresolved, and the decision is always written next to it.
 
 In the streptomycin group above, the MIC90 box ends left of U, so MIC90 is within the panel; the P95 box starts at 2 mg/L and runs past U, so P95 is unresolved; the P99 box lies right of U, so P99 is above the panel.
 
-The table under the figure has one row per percentile, and percentiles with the same result share a row ("MIC90, P95 and P99"). **Report** is what to write in your report. **Decision and check** gives the decision, what it means, and the check: the counts at which the percentile is within or above the panel for this number of isolates, and the count your group has. **Next step** is a short instruction. Lines marked "Table 4 wording" give the words of Table 4 of the article: for an unresolved result its phrase under the sample value, and its next step under the short one when the two differ. For a group with too few isolates and readings above U, a **Projection** says what an unchanged share of readings above U would show in a larger group. Each group ends with **What not to conclude**, at most three points such as "Write >32 mg/L, not 32 or a higher number."
+The table under the figure has one row per percentile, and percentiles with the same result share a row ("MIC90, P95 and P99"). **Report** is what to write in your report. **Decision and check** gives the decision, what it means, and the check: the counts at which the percentile is within or above the panel for this number of isolates, and the count your group has. **Next step** is a short instruction. Lines marked "Full wording" give the report and the next step in full: for an unresolved result its phrase under the sample value, and its next step under the short one when the two differ. For a group with too few isolates and readings above U, a **Projection** says what an unchanged share of readings above U would show in a larger group. Each group ends with **What not to conclude**, at most three points such as "Write >32 mg/L, not 32 or a higher number."
 
 The text report shows the same group with the distribution as two rows of numbers:
 
@@ -151,7 +152,7 @@ isolate column chosen).
   MIC90  not determined
     Sample value of the 30 isolates tested: >32 mg/L (n = 30, A = 7, M = 0);
       not the population MIC90.
-    Table 4 wording: >32 mg/L for the 30 isolates tested; population MIC90 not
+    Full wording: >32 mg/L for the 30 isolates tested; population MIC90 not
       determined (141 isolates needed)
     Decision: unresolved (too few isolates). 7 of 30 readings are above
       32 mg/L, and at least 8 are needed to place MIC90 above the panel; 30
@@ -168,8 +169,8 @@ isolate column chosen).
       with 141 isolates in all, all of the 111 new ones at or below 32 mg/L.
       Or report MIC90 for a larger group, for example several years together.
       A wider panel cannot help.
-    Table 4 wording: test at least 111 more isolates (enough only if all of
-      them read at or below U); a wider panel cannot help
+    Full wording: test at least 111 more isolates (enough only if all of them
+      read at or below U); a wider panel cannot help
   What not to conclude
     >32 mg/L describes the 30 isolates tested, not the population.
 ...
@@ -209,7 +210,7 @@ py -m pip install "panel-mic[excel]"
 py -m panel_mic --version
 ```
 
-The `[excel]` part adds support for `.xlsx` files. Without an internet connection, install the wheel `panel_mic-3.1.3-py3-none-any.whl` from the release page or from Zenodo: `py -m pip install "panel_mic-3.1.2-py3-none-any.whl[excel]"` (SciPy, and openpyxl for `[excel]`, must then be installed already). The Docker image of the release runs Panel-MIC without installing Python; `docker/README.md` of the source explains it. If the shell cannot find `panel-mic`, type `python -m panel_mic` instead (`py -m panel_mic` on Windows).
+The `[excel]` part adds support for `.xlsx` files. Without an internet connection, install the wheel `panel_mic-3.1.4-py3-none-any.whl` from the release page or from Zenodo: `py -m pip install "panel_mic-3.1.4-py3-none-any.whl[excel]"` (SciPy, and openpyxl for `[excel]`, must then be installed already). The Docker image of the release runs Panel-MIC without installing Python; `docker/README.md` of the source explains it. If the shell cannot find `panel-mic`, type `python -m panel_mic` instead (`py -m panel_mic` on Windows).
 
 ### Try the examples
 
@@ -229,11 +230,11 @@ try/lab/ambiguous_readings.csv
 try/lab/ambiguous_panels.json
 try/lab/ambiguous_panels.csv
 try/lab/wide_readings.csv
-try/json/table4_within_spain_2016_STR.json
-try/json/table4_above_spain_2016_NAL.json
-try/json/table4_readings_above_U_spain_2016_CIP.json
-try/json/table4_too_few_narms_2007_CHL.json
-try/json/table4_unclear_cryptic_ETH.json
+try/json/outcome_within_spain_2016_STR.json
+try/json/outcome_above_spain_2016_NAL.json
+try/json/outcome_readings_above_U_spain_2016_CIP.json
+try/json/outcome_too_few_narms_2007_CHL.json
+try/json/outcome_unclear_cryptic_ETH.json
 try/json/certify_bdq.json
 try/json/campylobacter_tet_narms.json
 ```
@@ -328,7 +329,7 @@ panel-mic analyse examples/lab/narms_excel_export.csv --panels examples/lab/narm
 ```
 
 ```text
-Panel-MIC 3.1.3 report                                         9 December 2026
+Panel-MIC 3.1.4 report                                         9 December 2026
 Readings: narms_excel_export.csv, 90 rows in 3 groups
   SHA-256 8e7cfaac54dc53669d4f2910d2c71ef31aacc512599009fbd8af161b6440a996
 Panels: narms_batch_demo_panels.csv
@@ -343,9 +344,9 @@ Settings: two-sided 95% confidence; design effect 1 (no clustering assumed);
 Isolates: declared independent and representative; Panel-MIC cannot check this
 To reproduce: panel-mic analyse examples/lab/narms_excel_export.csv --panels
   examples/lab/narms_batch_demo_panels.csv --independent-isolates
-Software: Panel-MIC 3.1.3; the rule and its thresholds are those of version
-  3.0.0, and the lines marked Table 4 wording give the words of Table 4 of the
-  article.
+Software: Panel-MIC 3.1.4; the rule and its thresholds are those of version
+  3.0.0, and the lines marked Full wording give the report and the next step
+  in full.
 
 ==============================================================================
 1 SUMMARY
@@ -508,10 +509,10 @@ The decision rests on independent isolates that represent the population, which 
 
 The error of each decision, at most 2.5% at 95% confidence, holds for a number of isolates fixed before the results are seen. If you test more isolates because a result was unresolved and run the rule again on the enlarged group, the same isolates are looked at twice, and the error of the final decision can exceed 2.5%. Fix the number of isolates in advance, or say in your report that the group was enlarged after an unresolved result.
 
-The five worked examples of Table 4 of the article cover every outcome, and each is in `examples/json/`. They are given as counts, so they need no panel file. Run one with, for example:
+Five groups of the article cover every outcome, and each is in `examples/json/`. They are given as counts, so they need no panel file. Run one with, for example:
 
 ```sh
-panel-mic analyse examples/json/table4_readings_above_U_spain_2016_CIP.json --percentile 0.9
+panel-mic analyse examples/json/outcome_readings_above_U_spain_2016_CIP.json --percentile 0.9
 ```
 
 ```text
@@ -530,23 +531,23 @@ MIC90 FOR THE REPORT
 
 ### Within the panel
 
-Streptomycin (`table4_within_spain_2016_STR.json`; n = 161, A = 6). The population MIC90 lies at or below U, and Panel-MIC gives `2 mg/L (95% interval 1 to 2 mg/L)`. In a report: MIC90 2 mg/L (95% interval 1 to 2 mg/L; n = 161). Keep the interval, because the decision rests on it: its upper end lies at or below U. Do not report 16 mg/L, the top of the panel, or ≤16 mg/L.
+Streptomycin (`outcome_within_spain_2016_STR.json`; n = 161, A = 6). The population MIC90 lies at or below U, and Panel-MIC gives `2 mg/L (95% interval 1 to 2 mg/L)`. In a report: MIC90 2 mg/L (95% interval 1 to 2 mg/L; n = 161). Keep the interval, because the decision rests on it: its upper end lies at or below U. Do not report 16 mg/L, the top of the panel, or ≤16 mg/L.
 
 ### Above the panel
 
-Nalidixic acid (`table4_above_spain_2016_NAL.json`; n = 161, A = 119). The MIC90 lies above the highest concentration tested. Report `>64 mg/L` with n, not 64 mg/L or a higher number. A panel reaching higher places MIC90 within it only if at least 111 of the 119 readings above 64 mg/L read at or below its highest concentration.
+Nalidixic acid (`outcome_above_spain_2016_NAL.json`; n = 161, A = 119). The MIC90 lies above the highest concentration tested. Report `>64 mg/L` with n, not 64 mg/L or a higher number. A panel reaching higher places MIC90 within it only if at least 111 of the 119 readings above 64 mg/L read at or below its highest concentration.
 
 ### Unresolved: too few isolates
 
-Chloramphenicol in pork chops, NARMS 2007 (`table4_too_few_narms_2007_CHL.json`; n = 33, no reading above 32 mg/L). Below 36 isolates no count on any panel can place MIC90 within the panel (72 for P95 and 368 for P99), so a wider panel will not help. Panel-MIC reports MIC90 as not determined, gives the sample value of the 33 isolates (8 mg/L) and asks for at least 3 more isolates, which are enough only if all of them read at or below U. Another way is to report MIC90 for a larger group, for example several years together; the result then describes that larger population. If you give the sample value in a report, say that it describes the isolates tested and not the population.
+Chloramphenicol in pork chops, NARMS 2007 (`outcome_too_few_narms_2007_CHL.json`; n = 33, no reading above 32 mg/L). Below 36 isolates no count on any panel can place MIC90 within the panel (72 for P95 and 368 for P99), so a wider panel will not help. Panel-MIC reports MIC90 as not determined, gives the sample value of the 33 isolates (8 mg/L) and asks for at least 3 more isolates, which are enough only if all of them read at or below U. Another way is to report MIC90 for a larger group, for example several years together; the result then describes that larger population. If you give the sample value in a report, say that it describes the isolates tested and not the population.
 
 ### Unresolved: readings above U
 
-Ciprofloxacin (`table4_readings_above_U_spain_2016_CIP.json`; n = 161, A = 19), the run shown above. Here 161 isolates are plenty, but too many grew at 16 mg/L. Report MIC90 as not determined. Retesting the 19 isolates on a panel that reaches higher places MIC90 within the panel if at least 11 of them read at or below its top. More isolates at the same share (11.8%, above the 10% limit for MIC90) would not place it within the panel; 1,255 isolates or more would show that it lies above.
+Ciprofloxacin (`outcome_readings_above_U_spain_2016_CIP.json`; n = 161, A = 19), the run shown above. Here 161 isolates are plenty, but too many grew at 16 mg/L. Report MIC90 as not determined. Retesting the 19 isolates on a panel that reaches higher places MIC90 within the panel if at least 11 of them read at or below its top. More isolates at the same share (11.8%, above the 10% limit for MIC90) would not place it within the panel; 1,255 isolates or more would show that it lies above.
 
 ### Unresolved because of unclear readings
 
-Ethionamide, CRyPTIC laboratory 10 (`table4_unclear_cryptic_ETH.json`; n = 767, A = 48, M = 50). The 48 definite readings above 8 mg/L are few enough on their own; the 50 unclear ones decide. Panel-MIC labels the result unresolved (readings above U), because unclear readings count against a decision until they are resolved. Report MIC90 as not determined, then re-read or retest those 50 isolates: MIC90 is within the panel if at most 12 of them read above 8 mg/L.
+Ethionamide, CRyPTIC laboratory 10 (`outcome_unclear_cryptic_ETH.json`; n = 767, A = 48, M = 50). The 48 definite readings above 8 mg/L are few enough on their own; the 50 unclear ones decide. Panel-MIC labels the result unresolved (readings above U), because unclear readings count against a decision until they are resolved. Report MIC90 as not determined, then re-read or retest those 50 isolates: MIC90 is within the panel if at most 12 of them read above 8 mg/L.
 
 Whatever the outcome, give n and U with the result, and state the confidence level and any design effect in your methods. The text to paste at the end of each report does this for you.
 
@@ -555,7 +556,7 @@ Whatever the outcome, give n and U with the result, and state the confidence lev
 Isolates from the same farm, flock or region tend to resemble each other, so 100 isolates from five farms carry less information than 100 isolates from a hundred farms. Treated as independent, they make a decision look more certain than it is. The design effect D corrects the decision for this: n and the counts are divided by D when deciding whether the percentile is within the panel, and n and the readings above U by 1 + 1.2 (D − 1) when deciding whether it is above. In every clustered scenario checked for the article, this kept the chance of a wrong decision within what the confidence level allows. Type D in **Design effect, D** on the page, or add `--design-effect D` on the command line:
 
 ```sh
-panel-mic analyse examples/json/table4_within_spain_2016_STR.json --percentile 0.9 --design-effect 1.65
+panel-mic analyse examples/json/outcome_within_spain_2016_STR.json --percentile 0.9 --design-effect 1.65
 ```
 
 ```text
@@ -590,11 +591,13 @@ Each row is one percentile. For streptomycin, MIC90 lies within the panel. The p
 
 The last two columns are the thresholds for this n. With 161 isolates, MIC90 stays within the panel while A + M is 8 or less, and it is above the panel once A reaches 25. "none" means that no count gives that decision at this n.
 
-Below the table, the decision map puts the group on the map of Fig 2 of the article:
+Below the table, the decision map puts the group on the map of the article:
 
 ![Decision maps for MIC90, P95 and P99 of the streptomycin group](img/page_map.png)
 
 The horizontal axis is the number of isolates on a log scale, and the vertical axis is the readings above U or unclear per 100 isolates. The zone filled light blue-grey is within the panel, the light grey zone above it, and the white zone unresolved; the black dot is your group. The dotted line marks the fewest isolates that can ever place the percentile within the panel: 36 for MIC90, 72 for P95 and 368 for P99. In the P95 map the dashed line runs to where the same share of readings would end up with more isolates, at 1,265. If a group has unclear readings, a line runs down from the dot to an open circle at the share definitely above U. The percentile is then within the panel only if the dot is in the within zone, and above it only if the circle is in the above zone. The **y-axis** menu zooms in to 0 to 15%.
+
+If a percentile is unresolved, a table under the result gives the probability that two, three or five times as many isolates in total would place it within the panel or above it. It is calculated from the share of the present readings and the variation of new ones, for independent isolates (D = 1). Fix the total before you test the added isolates.
 
 **Copy link to this result** gives an address that reopens the page with the same numbers, handy for a lab notebook or an email to a colleague. **Print** prints the page.
 
@@ -609,13 +612,17 @@ CIP Spain 2016,161,19,0,16
 CHL pork 2007,33,0,0,32
 ```
 
-Commas, semicolons and tabs all work as separators. With a header, the columns can come in any order; without one, they must come in the order above. Press **Decide**. To try it first, **Load the five groups of Table 4** fills in the worked examples of the article.
+Commas, semicolons and tabs all work as separators. With a header, the columns can come in any order; without one, they must come in the order above. Press **Decide**. To try it first, **Load the five example groups** fills in five groups of the article, one for each outcome.
 
-![The five groups of Table 4 pasted and decided](img/page_many_groups.png)
+![The five example groups pasted and decided](img/page_many_groups.png)
 
 The summary at the top counts the groups with each outcome for each percentile. The table below it shows every group's decisions and the next step for MIC90. A line the page cannot read is listed with its line number and the reason, and the other lines are still decided.
 
-**Copy table for Excel** and **Download CSV** give everything for all three percentiles, including the reporting phrases and next steps for P95 and P99. Further down the page, **Download thresholds (CSV)** gives the thresholds for every n from 1 to 5,000 at both confidence levels; Table 2 of the article lists selected rows. These sections take up to 5,000 isolates per group and one design effect per batch; run groups with different design effects as separate batches.
+**Copy table for Excel** and **Download CSV** give everything for all three percentiles, including the reporting phrases and next steps for P95 and P99. Further down the page, **Download thresholds (CSV)** gives the thresholds for every n from 1 to 5,000 at both confidence levels; the article lists selected rows. These sections take up to 5,000 isolates per group and one design effect per batch; run groups with different design effects as separate batches.
+
+### Number of isolates for a new study
+
+Enter the share of the population you expect to read above U, for example from earlier years, and choose the probability of the decision and the confidence. The table gives, for each percentile, the fewest isolates from which every larger number, up to 5,000, places it on its side of U with at least that probability. At a share of 3%, for example, 141 isolates place MIC90 within the panel with a probability of 90%. The numbers are for independent isolates. Fix the number before testing and apply the rule once, when all isolates have been tested.
 
 ## When a group is refused
 
@@ -754,8 +761,8 @@ Each panel and drug may appear once. Other columns, such as the readings and not
 | `decision` | within the panel, above the panel or unresolved |
 | `unresolved_type` | too few isolates or readings above U |
 | `verdict` | the decision as a code: INSIDE, ABOVE or UNDECIDED |
-| `report_as` | the phrase for the report, in the words of Table 4 of the article |
-| `next_step` | what would resolve the result, or none, in the words of Table 4 of the article |
+| `report_as` | the phrase for the report, as on the calculator page |
+| `next_step` | what would resolve the result, or none, as on the calculator page |
 | `sample` | the sample percentile X(⌈np⌉), empty if an unclear reading could change it |
 | `interval_lower`, `interval_upper` | the ends of its interval as panel labels (`>32` beyond a panel ending at 32), empty when an end is open |
 | `p_above` | P(X ≥ A) for X ~ Binomial(n, 1 − p), computed exactly; the percentile is above the panel when this is below α (0.025 at two-sided 95%); empty when D > 1 |
@@ -768,20 +775,26 @@ Each panel and drug may appear once. Other columns, such as the readings and not
 
 | Sheet | Content |
 |---|---|
-| Report | one row per group and percentile: the value to report, the interval, the decision (filled as in Fig 2), the next step, the "Report as" phrase and next step of version 3.0.0, and a line for a report |
+| Report | one row per group and percentile: the value to report, the interval, the decision (filled as in the decision map), the next step, the "Report as" phrase and next step in full wording, and a line for a report |
 | Distributions | the readings of each group at each tested concentration, with A and M; the first count of a row holds the readings at or below the lowest tested concentration |
 | Results | the columns of the results table above, numbers as numbers |
 | Problems | every problem row and every note, one per row, with what to do |
 | About | the run (files, SHA-256, settings), the decisions, the work list, the methods sentence, the references and the terms |
 
+## What changed in 3.1.4
+
+- The reports, the page, the README and this guide name the article by its present title and no longer refer to its tables and figures by number. The lines marked "Table 4 wording" are now marked "Full wording", the two columns of the workbook end in "(full wording)", and the rule is called the top-well rule, as in the article. The five example files `table4_*.json` are now `outcome_*.json`.
+- The page gives the number of isolates for a new study, and under an unresolved group the probability that more isolates decide it.
+- The decisions, the thresholds, the sample values, the intervals and the next steps are those of 3.1.3.
+
 ## What changed in 3.1.3
 
-- The README, which PyPI shows as the description of the package, names the article by its title, "The top-well rule cuts errors in placing the MIC90 of a bacterial population from 6–48% of samples to under 1%". The decisions, the thresholds, the sample values, the intervals and every word of the report are those of 3.1.2.
+- The README, which PyPI shows as the description of the package, names the article by its title. The decisions, the thresholds, the sample values, the intervals and every word of the report are those of 3.1.2.
 - Python 3.14 is named among the supported versions.
 
 ## What changed in 3.1.2
 
-- The text to paste names the article by its title, "The top-well rule cuts errors in placing the MIC90 of a bacterial population from 6–48% of samples to under 1%". The decisions, the thresholds, the sample values, the intervals and every other word of the report are those of 3.1.1.
+- The text to paste names the article by its title. The decisions, the thresholds, the sample values, the intervals and every other word of the report are those of 3.1.1.
 
 ## What changed in 3.1.1
 

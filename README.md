@@ -1,8 +1,8 @@
 # Panel-MIC
 
-**Can MIC90, P95 and P99 be placed within the dilution panel?** Panel-MIC answers from three counts at the highest tested concentration U of a broth microdilution panel: the isolates tested (n), the readings definitely above U (A) and the unclear readings (M). For each percentile it says whether the population percentile lies within the panel, above it, or cannot be placed and why, what to report, and whether more isolates, a wider panel or re-reading would help. It is the software of the article **The top-well rule cuts errors in placing the MIC90 of a bacterial population from 6–48% of samples to under 1%** (Kochanowski M, Żmudzki J).
+**Can MIC90, P95 and P99 be placed within the dilution panel?** Panel-MIC answers from three counts at the highest tested concentration U of a broth microdilution panel: the isolates tested (n), the readings definitely above U (A) and the unclear readings (M). For each percentile it says whether the population percentile lies within the panel, above it, or cannot be placed and why, what to report, and whether more isolates, a wider panel or re-reading would help. It is the software of the article **A rule for deciding whether the MIC90 of a bacterial population lies within the dilution panel** (Kochanowski M, Żmudzki J).
 
-- **Calculator, no installation:** <https://maciejkochanowski.github.io/panel-mic/>. Open or paste a table of MIC readings (CSV, text or Excel), check the columns, type the tested concentrations of each panel, and get the full report, printable and as an Excel workbook. It also decides from the counts of one group or of many groups. It works offline: save `docs/index.html` and open it in any browser. Nothing you enter leaves your computer.
+- **Calculator, no installation:** <https://maciejkochanowski.github.io/panel-mic/>. Open or paste a table of MIC readings (CSV, text or Excel), check the columns, type the tested concentrations of each panel, and get the full report, printable and as an Excel workbook. It also decides from the counts of one group or of many groups and gives the number of isolates for a new study. It works offline: save `docs/index.html` and open it in any browser. Nothing you enter leaves your computer.
 - **Python package and command line:** the same report, word for word, for tables of any size: as text, as a printable HTML file (`--report`) and as an Excel workbook or CSV file (`--table`).
 - **User guide:** [docs/GUIDE.md](docs/GUIDE.md) takes you from the readings to the report, on the page and on the command line, and explains every part of the report, the figures, the problem messages and the design effect.
 
@@ -76,7 +76,7 @@ MIC90 FOR THE REPORT
 | unresolved: too few isolates | n is below 36 (MIC90), 72 (P95) or 368 (P99); no panel can help | not determined; the sample value describes only the isolates tested |
 | unresolved: readings above U | n is large enough, but too many readings are above or unclear at U | not determined; more isolates, a wider panel or re-reading may help |
 
-A work list says what would resolve each unresolved result, each group has a figure of its MIC distribution with the interval of each percentile, refused groups and problem rows are listed with the row, the column and what to do, and the report ends with a methods sentence and one line per result to paste into your own report. The five requests `examples/json/table4_*.json` are the five worked examples of Table 4 of the article, one for each outcome: `panel-mic analyse examples/json/table4_within_spain_2016_STR.json`.
+A work list says what would resolve each unresolved result, each group has a figure of its MIC distribution with the interval of each percentile, refused groups and problem rows are listed with the row, the column and what to do, and the report ends with a methods sentence and one line per result to paste into your own report. The five requests `examples/json/outcome_*.json` are five groups of the article, one for each outcome: `panel-mic analyse examples/json/outcome_within_spain_2016_STR.json`.
 
 ## Counting rules for tables
 
@@ -112,7 +112,7 @@ The decisions hold for independent, representative isolates and correct readings
 
 ## The calculator page
 
-`docs/index.html` is the calculator of the article (S1 File), version 3.1.3; since 3.1.0 it also reads tables of MIC readings. It is served by GitHub Pages from the `docs` folder. `tools/build_page.py` builds it: it computes the thresholds with Panel-MIC, checks each one against `certify` on both sides, for every n from 1 to 5,000, and embeds every word, rule and template the page shares with the package, so that the two cannot drift apart (`python tools/build_page.py docs/index.html`, a few minutes).
+`docs/index.html` is the calculator of the article, version 3.1.4. It reads tables of MIC readings, decides from the counts of one or many groups, and gives the number of isolates for a new study and the probability that more isolates decide an unresolved group. The article's S1 File is the copy made with version 3.1.3, with which the article was computed; the decisions and numbers are the same. It is served by GitHub Pages from the `docs` folder. `tools/build_page.py` builds it: it computes the thresholds with Panel-MIC, checks each one against `certify` on both sides, for every n from 1 to 5,000, and embeds every word, rule and template the page shares with the package, so that the two cannot drift apart (`python tools/build_page.py docs/index.html`, a few minutes).
 
 ## Reproducibility package of the article
 

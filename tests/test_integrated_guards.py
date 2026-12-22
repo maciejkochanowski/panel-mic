@@ -1,4 +1,4 @@
-"""integrated.py: the counting rule's guards, its result record and its unresolved types, against exact oracles."""
+"""integrated.py: the top-well rule's guards, its result record and its unresolved types, against exact oracles."""
 import math
 import re
 from decimal import Decimal

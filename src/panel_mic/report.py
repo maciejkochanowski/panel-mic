@@ -36,7 +36,7 @@ KINDS = ('within', 'above', 'too_few', 'above_u', 'unclear', 'no_decision')
 #: Priority of the points of a group's "What not to conclude" (at most DONT_POINTS of them).
 DONT_ORDER = ('above', 'too_few', 'unclear', 'above_u', 'within', 'no_decision')
 DONT_POINTS = 3
-#: Swatch class of each kind (the Fig 2 fill of the decision).
+#: Swatch class of each kind (the fill of the decision).
 SWATCH = {'within': 'within', 'above': 'above', 'too_few': 'unresolved', 'above_u': 'unresolved',
           'unclear': 'unresolved'}
 #: The width of the text report, and the rules of its sections.
@@ -320,7 +320,7 @@ def _same_words(a, b):
 
 def _check(rs, kind, n, u, d):
     """The check sentence of a block: the two counts of the rule for its percentiles at the settings of the run (at 95%
-    and D = 1 those of Table 2 of the article), and what the readings did."""
+    and D = 1 those the article lists), and what the readings did."""
     a, m = rs[0]['A'], rs[0]['M']
     design = _t('check.design', d=d) if d != 1 else ''
     lead = _t('check.with', n=n, isolate_w=_plural('isolate', n), design=design)
@@ -1068,7 +1068,7 @@ def _strip(out, strip, left, slot, y, k, right):
 
 
 def figure_svg(group, kmax, level):
-    """The MIC distribution of a group (Fig 1 of the article): the count row, open bars per tested concentration, A
+    """The MIC distribution of a group: the count row, open bars per tested concentration, A
     dark and M hatched on the >U column, readings given only as a range as dashed boxes, the dashed line at U (at the
     same x in every figure of a report) and under the axis one interval per percentile with the sample value."""
     dist = group['dist']
@@ -1598,7 +1598,7 @@ def render_html_document(model):
 
 
 class _CallableModule(types.ModuleType):
-    """``panel_mic.report`` has been the function of the counting rule since 3.0.0 and is now also this module:
+    """``panel_mic.report`` has been the function of the top-well rule since 3.0.0 and is now also this module:
     calling the module calls that function, so ``from panel_mic import report; report(ref, p)`` keeps working."""
 
     def __call__(self, *args, **kwargs):

@@ -1,4 +1,4 @@
-"""The counting rule: decisions, the types of an unresolved result and the minimum numbers of isolates."""
+"""The top-well rule: decisions, the types of an unresolved result and the minimum numbers of isolates."""
 import pytest
 from panel_mic import Reference, certify, n_zero
 

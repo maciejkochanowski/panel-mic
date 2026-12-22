@@ -416,7 +416,7 @@ def test_a_workbook_with_a_panels_sheet_fills_the_concentrations(page, tmp_path,
 def test_the_counts_sections_give_the_value_the_rank_recipe_and_the_short_action(page):
     """Counts of one group (n = 161, A = 6, M = 0, U = 16): the within cell names the top of the panel, the report cell
     the ranks of the sample MIC90 and its interval (145th, 137th, 153rd), the next step the short action of the report
-    with the Table 4 sentence under it; counts of many groups: the Table 4 groups with their short actions."""
+    with the full sentence under it; counts of many groups: the example groups with their short actions."""
     shared = json.loads(page.inner_text('#shared'))
     page.fill('#n', '161')
     page.fill('#a', '6')
@@ -447,7 +447,7 @@ def catch_clipboard(page):
 
 def copied(page, button):
     page.click('#' + button)
-    page.wait_for_function('window.__copied.length > 0')
+    page.wait_for_function('() => window.__copied.length > 0')
     return page.evaluate('window.__copied.pop()')
 
 
@@ -511,7 +511,7 @@ def test_a_json_panel_file_is_read_as_on_the_command_line(page, tmp_path, monkey
         assert err.getvalue() == fill(CLI_MESSAGES['prefix'], {'message': said[name]}) + '\n', name
     assert said['twice.json'].endswith('duplicate JSON key: CMV4AGNF') and said['nan.json'].endswith('nonfinite JSON constant: NaN')
     page.set_input_files('#panelinput', str(tmp_path / 'good.json'))
-    page.wait_for_function('document.querySelector("#concentrations input").value !== ""')
+    page.wait_for_function('() => document.querySelector("#concentrations input").value !== ""')
     assert page.input_value('#concentrations input') == '4 8 16 32'
     assert not page.problems, page.problems
 

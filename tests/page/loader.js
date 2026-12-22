@@ -7,6 +7,7 @@ function blocks(htmlPath) {
   const out = {
     html,
     rule: pick(/<script id="rule">([\s\S]*?)<\/script>/, 'rule block'),
+    planning: pick(/<script id="planning">([\s\S]*?)<\/script>/, 'planning block'),
     helpers: pick(/<script>\n(const \$ = \(id\)[\s\S]*?)\/\/ ---------- decision map/, 'helper slice'),
     shared: pick(/<script id="shared" type="application\/json">([\s\S]*?)<\/script>/, 'shared data'),
     readings: pick(/<script id="readings">([\s\S]*?)<\/script>/, 'readings block'),
@@ -21,6 +22,7 @@ function load(htmlPath) {
   const ctx = { TextDecoder, TextEncoder, DecompressionStream, console };
   vm.createContext(ctx);
   vm.runInContext(b.rule, ctx, { filename: 'page-rule.js' });
+  vm.runInContext(b.planning, ctx, { filename: 'page-planning.js' });
   vm.runInContext(b.helpers, ctx, { filename: 'page-helpers.js' });
   vm.runInContext('const SHARED = JSON.parse(' + JSON.stringify(b.shared) + ');', ctx);
   vm.runInContext(b.readings, ctx, { filename: 'page-readings.js' });

@@ -65,24 +65,24 @@ def test_report_is_a_module_that_can_still_be_called():
     assert r['decision'] == 'within the panel' and callable(report.build_report)
 
 
-TABLE4 = [('table4_within_spain_2016_STR.json', 'within', '2 mg/L (95% interval 1 to 2 mg/L)', 'none'),
-          ('table4_above_spain_2016_NAL.json', 'above', '>64 mg/L', 'None needed: report >64 mg/L.'),
-          ('table4_readings_above_U_spain_2016_CIP.json', 'above_u', 'not determined',
+OUTCOMES = [('outcome_within_spain_2016_STR.json', 'within', '2 mg/L (95% interval 1 to 2 mg/L)', 'none'),
+          ('outcome_above_spain_2016_NAL.json', 'above', '>64 mg/L', 'None needed: report >64 mg/L.'),
+          ('outcome_readings_above_U_spain_2016_CIP.json', 'above_u', 'not determined',
            'Retest the 19 isolates above 16 mg/L on a panel that reaches higher: MIC90 is within the panel if at '
            'least 11 of them read at or below its top. At the same share (11.8%), 1,255 isolates would show that MIC90 '
            'lies above the panel.'),
-          ('table4_too_few_narms_2007_CHL.json', 'too_few', 'not determined',
+          ('outcome_too_few_narms_2007_CHL.json', 'too_few', 'not determined',
            'Test at least 3 more isolates (enough only if all of them read at or below 32 mg/L), or report MIC90 for a '
            'larger group, for example several years together, which then describes that larger population. A wider '
            'panel cannot help.'),
-          ('table4_unclear_cryptic_ETH.json', 'unclear', 'not determined',
+          ('outcome_unclear_cryptic_ETH.json', 'unclear', 'not determined',
            'Re-read or retest the 50 isolates with unclear readings; MIC90 is within the panel if at most 12 of them '
            'read above 8 mg/L. Replace the old reading in its row; do not add a row.')]
 
 
-@pytest.mark.parametrize('name,kind,head,short', TABLE4)
-def test_table4_requests(name, kind, head, short):
-    """Each Table 4 group: its kind, the value first, the short action, the 3.0.0 words verbatim in every output."""
+@pytest.mark.parametrize('name,kind,head,short', OUTCOMES)
+def test_outcome_requests(name, kind, head, short):
+    """Each example group: its kind, the value first, the short action, the 3.0.0 words verbatim in every output."""
     doc = json.loads((EXAMPLES / 'json' / name).read_text())
     result, model = request_report(doc)
     (block,) = model['groups'][0]['blocks']
@@ -288,7 +288,7 @@ def test_ambiguous_example_notes_and_unclear(tmp_path):
 
 
 def test_design_effect_and_other_settings(tmp_path):
-    doc = json.loads((EXAMPLES / 'json' / 'table4_within_spain_2016_STR.json').read_text())
+    doc = json.loads((EXAMPLES / 'json' / 'outcome_within_spain_2016_STR.json').read_text())
     doc['parameters'] = {'design_effect': 1.65}
     _, model = request_report(doc)
     flat = joined(render_text(model))
@@ -298,7 +298,7 @@ def test_design_effect_and_other_settings(tmp_path):
     assert 'design effect D greater than 1' in flat.lower() or 'design effect D greater than 1'.lower() in flat.lower()
     assert 'with 161 isolates and design effect 1.65, MIC90 is within the panel if at most 6' in flat
     assert '--design-effect 1.65' in model['header']['rows'][-2]['lines'][0]
-    doc = json.loads((EXAMPLES / 'json' / 'table4_within_spain_2016_STR.json').read_text())
+    doc = json.loads((EXAMPLES / 'json' / 'outcome_within_spain_2016_STR.json').read_text())
     doc['parameters'], doc['percentiles'] = {'alpha': .05}, [.8, .999]
     _, model = request_report(doc)
     flat = joined(render_text(model))
@@ -494,7 +494,7 @@ def test_count_rows_continue_when_the_panel_is_wide():
 
 
 def test_figures_pooled_box_overview_and_arrows():
-    doc = json.loads((EXAMPLES / 'json' / 'table4_unclear_cryptic_ETH.json').read_text())
+    doc = json.loads((EXAMPLES / 'json' / 'outcome_unclear_cryptic_ETH.json').read_text())
     _, model = request_report(doc)
     g = model['groups'][0]
     svg = figure_svg(g, model['kmax'], model['level'])
@@ -561,7 +561,7 @@ def test_html_of_runs_without_decisions_or_without_analysed_groups(tmp_path):
     assert 'The other 2 rows of this group have no problem.' in html and 'How to read the figures' not in html
     assert '<p>None: no group was analysed.</p>' in html and 'pm-paste' not in html
     assert [r['label'] for r in model['header']['rows']][:2] == ['Readings', 'Columns']
-    doc = json.loads((EXAMPLES / 'json' / 'table4_within_spain_2016_STR.json').read_text())
+    doc = json.loads((EXAMPLES / 'json' / 'outcome_within_spain_2016_STR.json').read_text())
     result = analyze(dict(doc, operation='report'))
     model = build_report(result, {'version': '3.1.0', 'date': '2026-12-09', 'readings': {'name': 'r.json'},
                                   'request': dict(doc, operation='report'), 'iid': True})
@@ -671,15 +671,14 @@ def test_readings_above_u_in_the_work_list_and_what_not_to_conclude():
     assert any('if the share above or unclear at 1 mg/L stays at 9.1%' in item for item in items), items
 
 
-def test_the_lines_that_give_the_words_of_table_4_are_marked_so():
-    """The software line says which words are those of Table 4 of the article; the label of those lines is "Table 4
-    wording"."""
+def test_the_lines_in_full_wording_are_marked_so():
+    """The software line says what the lines marked "Full wording" give."""
     _, model = table_report(EXAMPLES / 'lab' / 'narms_batch_demo.csv', NARMS_PANELS)
     flat = joined(render_text(model))
     assert ('Software: Panel-MIC 3.1.0; the rule and its thresholds are those of version 3.0.0, and the lines marked '
-            'Table 4 wording give the words of Table 4 of the article.') in flat
-    assert 'Table 4 wording: >32 mg/L for the 30 isolates tested; population MIC90 not determined' in flat
-    assert ('Table 4 wording: no panel can place P95 within it with fewer than 72 isolates; no panel can place P99 within '
+            'Full wording give the report and the next step in full.') in flat
+    assert 'Full wording: >32 mg/L for the 30 isolates tested; population MIC90 not determined' in flat
+    assert ('Full wording: no panel can place P95 within it with fewer than 72 isolates; no panel can place P99 within '
             'it with fewer than 368 isolates') in flat
     assert 'In full' not in flat and 'In full' not in render_html_fragment(model)
     assert 'repeated isolates not checked (no isolate column chosen)' in flat

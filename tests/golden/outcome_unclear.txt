@@ -1,24 +1,29 @@
 Panel-MIC {VERSION} report                                         9 December 2026
-Request: table4_above_spain_2016_NAL.json, counts of 1 group
-  SHA-256 {SHA-256 of table4_above_spain_2016_NAL.json}
-Tested, mg/L: 1 2 4 8 16 32 64 (U 64)
+Request: outcome_unclear_cryptic_ETH.json, counts of 1 group
+  SHA-256 {SHA-256 of outcome_unclear_cryptic_ETH.json}
+Tested, mg/L: 0.25 0.5 1 2 4 8 (U 8)
 Settings: two-sided 95% confidence; design effect 1 (no clustering assumed);
   MIC90
 Isolates: declared independent and representative; Panel-MIC cannot check this
-To reproduce: panel-mic analyse examples/json/table4_above_spain_2016_NAL.json
+To reproduce: panel-mic analyse examples/json/outcome_unclear_cryptic_ETH.json
   --percentile 0.9 --independent-isolates
 Software: Panel-MIC {VERSION}; the rule and its thresholds are those of version
-  3.0.0, and the lines marked Table 4 wording give the words of Table 4 of the
-  article.
+  3.0.0, and the lines marked Full wording give the report and the next step
+  in full.
 
 ==============================================================================
 1 SUMMARY
 1 group, given as counts in the request.
 
 MIC90 FOR THE REPORT
-  1  C. jejuni, nalidixic acid, Spain 2016 (n = 161, A = 119, M = 0; tested 1
-     to 64 mg/L)
-     >64 mg/L                              above the panel
+  1  M. tuberculosis, ethionamide, UKMYC6, laboratory 10 (low-quality readings
+     at or above U counted as unclear) (n = 767, A = 48, M = 50; tested 0.25
+     to 8 mg/L)
+     not determined                        unresolved: readings above U
+     no sample value (n = 767)
+     next step: Re-read or retest the 50 isolates with unclear readings; MIC90
+     is within the panel if at most 12 of them read above 8 mg/L. Replace the
+     old reading in its row; do not add a row.
 n: isolates tested; A: readings above the highest tested concentration U (>U);
 M: readings unclear at U. MIC90 is the value to report, with its 95% interval
 when it lies within the panel. Range tested gives the concentrations of each
@@ -26,32 +31,43 @@ panel; the highest, U, is where the panel stops, not a MIC90 value. A sample
 value describes only the isolates tested.
 
 WORK LIST
-Nothing to do: every result is within or above the panel.
+Re-read or retest unclear readings
+  1 M. tuberculosis, ethionamide, UKMYC6, laboratory 10 (low-quality readings
+    at or above U counted as unclear), MIC90: re-read or retest the 50 unclear
+    readings
 
 ==============================================================================
 2 GROUPS
 ------------------------------------------------------------------------------
-Group 1 of 1: C. jejuni, nalidixic acid, Spain 2016
-161 isolates tested; 119 read above 64 mg/L, 0 unclear at 64 mg/L (n = 161,
-A = 119, M = 0).
-Tested at 1, 2, 4, 8, 16, 32 and 64 mg/L; U = 64 mg/L.
-Counts as given in the request table4_above_spain_2016_NAL.json.
+Group 1 of 1: M. tuberculosis, ethionamide, UKMYC6, laboratory 10 (low-quality
+  readings at or above U counted as unclear)
+767 isolates tested; 48 read above 8 mg/L, 50 unclear at 8 mg/L (n = 767,
+A = 48, M = 50).
+Tested at 0.25, 0.5, 1, 2, 4 and 8 mg/L; U = 8 mg/L.
+Counts as given in the request outcome_unclear_cryptic_ETH.json.
 
-  MIC, mg/L  ≤1  2   4  8  16  32  64 |  >64
-  Isolates    0  6  10  2   1   5  18 |  119
+  MIC, mg/L  ≤0.25  0.5  1  2  4  8 |  >8  unclear
+  Isolates                          |  48       50
+  The 50 unclear readings may lie at 8 or >8 mg/L.
+  669 readings at or below 8 mg/L are given together, not per concentration.
 
-  MIC90  >64 mg/L
-    Decision: above the panel. With 95% confidence the population MIC90 lies
-      above 64 mg/L, the highest concentration tested, so the panel cannot
-      give its value.
-    Check: with 161 isolates, MIC90 is above the panel if at least 25 read
-      above 64 mg/L; 119 did.
-    Next step: None needed: report >64 mg/L.
-    Table 4 wording: a panel reaching higher places MIC90 within it if at
-      least 111 of the 119 readings above 64 mg/L read at or below its highest
-      concentration
+  MIC90  not determined
+    Sample value: none; it depends on the 50 unclear readings (n = 767,
+      A = 48, M = 50).
+    Full wording: within only after the unclear readings are resolved
+    Decision: unresolved (readings above U). Whether MIC90 lies within the
+      panel depends on the 50 unclear readings at 8 mg/L.
+    Check: with 767 isolates, MIC90 is within the panel if at most 60 read
+      above or unclear at 8 mg/L, and above it if at least 94 read above
+      8 mg/L; 48 read above and 50 were unclear.
+    Next step: Re-read or retest the 50 isolates with unclear readings; MIC90
+      is within the panel if at most 12 of them read above 8 mg/L. Replace the
+      old reading in its row; do not add a row.
+    Full wording: re-read or retest the 50 isolates with unclear readings;
+      MIC90 is within the panel if at most 12 of them read above 8 mg/L
   What not to conclude
-    Write >64 mg/L, not 64 or a higher number.
+    Do not count the 50 unclear readings as above or at or below 8 mg/L until
+      they are re-read or retested.
 
 ==============================================================================
 3 PROBLEMS AND NOTES
@@ -108,12 +124,12 @@ sample value
      the panel, and crosses U when it is unresolved. An open end means the
      readings set no limit on that side.
 check
-     The counts of the counting rule for this number of isolates, at the
+     The counts of the top-well rule for this number of isolates, at the
      confidence level and design effect in Settings: the percentile is within
      the panel if A + M is at most the first count, and above the panel if A
-     reaches the second. Table 2 of the article lists them for its confidence
-     level and a design effect of 1; with a design effect above 1 they are the
-     counts for clustered isolates.
+     reaches the second. The article lists them for its confidence level and a
+     design effect of 1; with a design effect above 1 they are the counts for
+     clustered isolates.
 independence
      The decisions assume independent isolates that represent the population
      described: one isolate per animal, flock or batch, sampled as planned.
@@ -125,18 +141,19 @@ Methods:
   From the number of isolates (n), the number of readings above the highest
   tested concentration U (A) and the number of unclear readings at U (M),
   MIC90 was classified as within the dilution panel, above it or unresolved by
-  the exact counting rule of reference [1], at two-sided 95% confidence, for
+  the top-well rule of reference [1], at two-sided 95% confidence, for
   isolates declared representative of the population and independent.
   Software: reference [2].
 References:
-  [1] Kochanowski M, Żmudzki J. The top-well rule cuts errors in placing the
-      MIC90 of a bacterial population from 6–48% of samples to under 1%.
+  [1] Kochanowski M, Żmudzki J. A rule for deciding whether the MIC90 of a
+      bacterial population lies within the dilution panel.
   [2] Kochanowski M. Panel-MIC: deciding whether MIC90, P95 and P99 lie within
       the dilution panel [software]. Version {VERSION}. Zenodo; 2026. doi:
       10.5281/zenodo.24989737
 Results:
-  C. jejuni, nalidixic acid, Spain 2016 (n = 161, A = 119, M = 0): MIC90 >64
-    mg/L.
+  M. tuberculosis, ethionamide, UKMYC6, laboratory 10 (low-quality readings at
+    or above U counted as unclear) (n = 767, A = 48, M = 50): MIC90 not
+    determined until the 50 unclear readings are resolved.
 
 ==============================================================================
 6 RECORD OF THE RUN

@@ -1,4 +1,4 @@
-"""The counting rule of the article: is a MIC percentile at or below a tested concentration, above it,
+"""The top-well rule of the article: is a MIC percentile at or below a tested concentration, above it,
 or unresolved? Exact two-sided limits for the proportion above the concentration (2.5% in each tail by default).
 
 Guarantees hold for a fixed number of independent, representative isolates (IID).

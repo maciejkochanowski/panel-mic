@@ -3,7 +3,7 @@
 Three checks, each written into a dated record:
 1. Decision thresholds: for n = 1 to 5,000, MIC90, P95 and P99 and two-sided 95% and 90% confidence, the largest
    A + M within the panel and the smallest A above it, as computed in R with base qbeta (reference/r_thresholds.csv,
-   made by reference/cp_thresholds.R), against the exact computation of this installation: the counting rule's own
+   made by reference/cp_thresholds.R), against the exact computation of this installation: the top-well rule's own
    functions (numerics.binomial_cutoff and numerics.excess_tail_significant, on both sides of each threshold) and the
    thresholds of the words of the report (wording._W and wording._B).
 2. Reading notation: written readings (reference/reading_notation.csv, made by tools/make_notation_cases.py, which has

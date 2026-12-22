@@ -1,4 +1,4 @@
-"""Exact rational checks of the numerical routines behind the counting rule."""
+"""Exact rational checks of the numerical routines behind the top-well rule."""
 import math
 from fractions import Fraction
 from math import comb

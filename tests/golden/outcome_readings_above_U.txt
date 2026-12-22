@@ -1,16 +1,16 @@
 Panel-MIC {VERSION} report                                         9 December 2026
-Request: table4_readings_above_U_spain_2016_CIP.json, counts of 1 group
-  SHA-256 {SHA-256 of table4_readings_above_U_spain_2016_CIP.json}
+Request: outcome_readings_above_U_spain_2016_CIP.json, counts of 1 group
+  SHA-256 {SHA-256 of outcome_readings_above_U_spain_2016_CIP.json}
 Tested, mg/L: 0.125 0.25 0.5 1 2 4 8 16 (U 16)
 Settings: two-sided 95% confidence; design effect 1 (no clustering assumed);
   MIC90
 Isolates: declared independent and representative; Panel-MIC cannot check this
 To reproduce: panel-mic analyse
-  examples/json/table4_readings_above_U_spain_2016_CIP.json --percentile 0.9
+  examples/json/outcome_readings_above_U_spain_2016_CIP.json --percentile 0.9
   --independent-isolates
 Software: Panel-MIC {VERSION}; the rule and its thresholds are those of version
-  3.0.0, and the lines marked Table 4 wording give the words of Table 4 of the
-  article.
+  3.0.0, and the lines marked Full wording give the report and the next step
+  in full.
 
 ==============================================================================
 1 SUMMARY
@@ -46,7 +46,7 @@ Group 1 of 1: C. jejuni, ciprofloxacin, Spain 2016
 161 isolates tested; 19 read above 16 mg/L, 0 unclear at 16 mg/L (n = 161,
 A = 19, M = 0).
 Tested at 0.125, 0.25, 0.5, 1, 2, 4, 8 and 16 mg/L; U = 16 mg/L.
-Counts as given in the request table4_readings_above_U_spain_2016_CIP.json.
+Counts as given in the request outcome_readings_above_U_spain_2016_CIP.json.
 
   MIC, mg/L  ≤0.125  0.25  0.5  1  2   4   8  16 |  >16
   Isolates       12     4    2  0  1  10  80  33 |   19
@@ -54,7 +54,7 @@ Counts as given in the request table4_readings_above_U_spain_2016_CIP.json.
   MIC90  not determined
     Sample value of the 161 isolates tested: >16 mg/L (n = 161, A = 19,
       M = 0); not the population MIC90.
-    Table 4 wording: not determined: 19 of 161 readings above 16 mg/L
+    Full wording: not determined: 19 of 161 readings above 16 mg/L
     Decision: unresolved (readings above U). Too many readings above 16 mg/L
       to place MIC90 within the panel, too few to place it above.
     Check: with 161 isolates, MIC90 is within the panel if at most 8 read
@@ -64,7 +64,7 @@ Counts as given in the request table4_readings_above_U_spain_2016_CIP.json.
       higher: MIC90 is within the panel if at least 11 of them read at or
       below its top. At the same share (11.8%), 1,255 isolates would show that
       MIC90 lies above the panel.
-    Table 4 wording: more isolates or a wider panel. A panel reaching higher
+    Full wording: more isolates or a wider panel. A panel reaching higher
       places MIC90 within it if at least 11 of the 19 readings above 16 mg/L
       read at or below its highest concentration. At an unchanged share of
       11.8% (limit 10%), more isolates would not place it within the panel,
@@ -127,12 +127,12 @@ sample value
      the panel, and crosses U when it is unresolved. An open end means the
      readings set no limit on that side.
 check
-     The counts of the counting rule for this number of isolates, at the
+     The counts of the top-well rule for this number of isolates, at the
      confidence level and design effect in Settings: the percentile is within
      the panel if A + M is at most the first count, and above the panel if A
-     reaches the second. Table 2 of the article lists them for its confidence
-     level and a design effect of 1; with a design effect above 1 they are the
-     counts for clustered isolates.
+     reaches the second. The article lists them for its confidence level and a
+     design effect of 1; with a design effect above 1 they are the counts for
+     clustered isolates.
 independence
      The decisions assume independent isolates that represent the population
      described: one isolate per animal, flock or batch, sampled as planned.
@@ -144,12 +144,12 @@ Methods:
   From the number of isolates (n), the number of readings above the highest
   tested concentration U (A) and the number of unclear readings at U (M),
   MIC90 was classified as within the dilution panel, above it or unresolved by
-  the exact counting rule of reference [1], at two-sided 95% confidence, for
+  the top-well rule of reference [1], at two-sided 95% confidence, for
   isolates declared representative of the population and independent.
   Software: reference [2].
 References:
-  [1] Kochanowski M, Żmudzki J. The top-well rule cuts errors in placing the
-      MIC90 of a bacterial population from 6–48% of samples to under 1%.
+  [1] Kochanowski M, Żmudzki J. A rule for deciding whether the MIC90 of a
+      bacterial population lies within the dilution panel.
   [2] Kochanowski M. Panel-MIC: deciding whether MIC90, P95 and P99 lie within
       the dilution panel [software]. Version {VERSION}. Zenodo; 2026. doi:
       10.5281/zenodo.24989737

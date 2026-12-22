@@ -3,7 +3,7 @@ name: release
 # Publishing the GitHub release v<version> makes every distributed file from that tag and checks it before anything
 # is published: the source distribution and the wheel (the tests run against the installed wheel), the source
 # archive of the tag, and the Docker image for linux/amd64 and linux/arm64 (docker.yml: the tests of the release run
-# inside each image, and the Table 4 examples give the same output in both images and with the wheel without Docker).
+# inside each image, and the five outcome examples give the same output in both images and with the wheel without Docker).
 # Only then are the files attached to the GitHub release, the wheel and the source distribution uploaded to PyPI
 # (trusted publishing, environment pypi), and all the files archived as the next version of the Zenodo record of
 # Panel-MIC (tools/zenodo_release.py, repository secret ZENODO_TOKEN; the record is the one whose concept DOI

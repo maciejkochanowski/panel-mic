@@ -22,7 +22,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - run: python -m pip install ".[dev,excel]"
       - run: python -m pytest
-      - run: panel-mic analyse examples/json/table4_within_spain_2016_STR.json
+      - run: panel-mic analyse examples/json/outcome_within_spain_2016_STR.json
       - run: panel-mic selftest --output selftest.txt
   thresholds-in-r:
     runs-on: ubuntu-latest

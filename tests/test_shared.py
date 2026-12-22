@@ -265,13 +265,13 @@ def test_one_sanitiser_for_reports_workbooks_and_csv():
 
 
 def test_the_terms_hold_at_every_confidence_level_and_design_effect():
-    """The check term names the counts of the rule at the settings of the run and says what Table 2 of the article
+    """The check term names the counts of the rule at the settings of the run and says what the article
     lists without naming a confidence level, so a report at 90% holds no "95%"; within the panel says, as its meaning
     does, that the panel can locate the percentile."""
     terms = dict(shared.TERMS)
-    assert terms['check'].startswith('The counts of the counting rule for this number of isolates, at the confidence '
+    assert terms['check'].startswith('The counts of the top-well rule for this number of isolates, at the confidence '
                                      'level and design effect in Settings:')
-    assert 'Table 2 of the article lists them for its confidence level and a design effect of 1' in terms['check']
+    assert 'The article lists them for its confidence level and a design effect of 1' in terms['check']
     assert not any('95' in term or '95' in text for term, text in shared.TERMS)   # the level is {level}
     assert 'so the panel can locate it' in terms['within the panel']
     assert 'so the panel can locate it' in shared.REPORT_TEMPLATES['meaning.within.one']

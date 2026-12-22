@@ -36,7 +36,7 @@ Decision thresholds. For every number of isolates n from 1 to 5,000, for MIC90, 
 percentile within the panel and the smallest count A that places it above the panel, {values} thresholds in all. They \
 were computed outside Panel-MIC, with {made_with}, by the script {script} (SHA-256 {script_sha}); the file has the \
 SHA-256 {t_sha}. The self-test computes every threshold again with the exact computation of the installed Panel-MIC, \
-with the functions of the counting rule and with those behind the words of the report, and checks each threshold on \
+with the functions of the top-well rule and with those behind the words of the report, and checks each threshold on \
 both sides. Thresholds that differ in this run: {t_diff}.
 
 Reading notation. The reference file {n_file} (SHA-256 {n_sha}) lists {cases} written readings, from "0.5" and \

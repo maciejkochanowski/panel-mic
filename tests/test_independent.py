@@ -1,4 +1,4 @@
-"""The counting rule against a separate implementation, and the calculator page against the package.
+"""The top-well rule against a separate implementation, and the calculator page against the package.
 
 The separate implementation computes the exact (Clopper-Pearson) limits with SciPy's beta quantiles, as in the
 article, and derives for every n the largest A + M that places the percentile within the panel and the smallest

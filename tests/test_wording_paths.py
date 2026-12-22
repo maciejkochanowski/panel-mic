@@ -279,7 +279,7 @@ def test_Wd_d_design_effect_without_iid():
 
 
 def test_report_record_exact_rule():
-    """D = 1: all fields for the Table 4 'within' example (Spain 2016, streptomycin)."""
+    """D = 1: all fields for the 'within' example (Spain 2016, streptomycin)."""
     ref = Reference((0.25, 0.5, 1, 2, 4, 8, 16), [3, 16, 118, 16, 2, 0, 0, 6], iid=True, label='STR')
     r = report(ref, .9)
     assert {k: r[k] for k in ('quantile', 'p', 'confidence', 'threshold', 'unit', 'n', 'A', 'M', 'possible',

@@ -5,7 +5,7 @@ and takes screenshots of those reports and of docs/index.html for the other docs
 all three parts; name parts to make only those: the page screenshots show docs/index.html as built, the report
 screenshots show the reports of the installed package. Needs Panel-MIC with openpyxl, and matplotlib, SciencePlots,
 Pillow and Playwright with Chrome or Chromium, none of which Panel-MIC itself needs. All text in the images is black;
-the only colour is the fill of a decision, as in Fig 2 of the article.
+the only colour is the fill of a decision, as in the decision map of the article.
 """
 import json
 import os
@@ -79,14 +79,14 @@ def wells():
 
 
 def reports(folder):
-    """The --report files of the page's example (narms_excel_export.csv) and of the streptomycin group of Table 4 with
+    """The --report files of the page's example (narms_excel_export.csv) and of the streptomycin group with
     MIC90, P95 and P99."""
     os.environ['SOURCE_DATE_EPOCH'] = EPOCH
     os.chdir(folder)
     assert main(['examples', 'try']) == 0
     assert main(['analyse', 'try/lab/narms_excel_export.csv', '--panels', 'try/lab/narms_batch_demo_panels.csv',
                  '--independent-isolates', '--report', 'export.html', '--output', 'export.txt']) == 0
-    request = json.loads((folder/'try'/'json'/'table4_within_spain_2016_STR.json').read_text(encoding='utf-8'))
+    request = json.loads((folder/'try'/'json'/'outcome_within_spain_2016_STR.json').read_text(encoding='utf-8'))
     request['percentiles'] = [0.9, 0.95, 0.99]   # the three percentiles reach three different decisions
     (folder/'streptomycin.json').write_text(json.dumps(request), encoding='utf-8')
     assert main(['analyse', 'streptomycin.json', '--report', 'str.html', '--output', 'str.txt']) == 0
@@ -104,7 +104,7 @@ def shot(pg, name, first, last, width):
 
 def page_shots(browser):
     """The four steps of From readings with the example, and the counts sections with the streptomycin group and the
-    five groups of Table 4."""
+    five example groups."""
     pg = browser.new_page(viewport={'width': 1060, 'height': 900}, device_scale_factor=2)
     pg.goto((ROOT/'docs'/'index.html').as_uri())
     pg.wait_for_timeout(500)
@@ -120,7 +120,7 @@ def page_shots(browser):
     pg.wait_for_timeout(500)
     shot(pg, 'page_one_group.png', pg.locator('#counts-one h2'), pg.locator('#single'), 1060)
     shot(pg, 'page_map.png', pg.locator('#counts-one h3', has_text='Decision map').first, pg.locator('#map1'), 1060)
-    pg.click('text=Load the five groups of Table 4')
+    pg.click('text=Load the five example groups')
     pg.wait_for_timeout(300)
     if not pg.inner_text('#many').strip():
         pg.click('#run')

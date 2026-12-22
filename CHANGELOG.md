@@ -1,9 +1,25 @@
 # Changes
 
-## Unreleased
+## 3.1.4 (2026-12-22)
+
+The decisions, the thresholds, the sample values, the intervals and the next steps are those of 3.1.3. The texts follow the present version of the article, and the calculator page has the two planning functions of the article.
+
+### Changed
+
+- The text to paste (report, page and workbook), the README, which PyPI shows as the description of the package, the guide and `docs/METHOD.md` name the article as "A rule for deciding whether the MIC90 of a bacterial population lies within the dilution panel". 3.1.3 gave an earlier title.
+- The texts no longer refer to tables, figures and appendices of the article by number, which changed with the article. The lines of the report marked "Table 4 wording" are marked "Full wording", the two workbook columns "Report as (wording of Table 4)" and "Next step (wording of Table 4)" are "Report as (full wording)" and "Next step (full wording)", and the terms, the key of the figures and the help of the command line name the article without a number.
+- The rule is called the top-well rule, as in the article (before: the counting rule).
+- The example files `examples/json/table4_*.json` are `examples/json/outcome_*.json`, one for each outcome of the rule. Their contents are the same.
+
+### New on the calculator page
+
+- "Number of isolates for a new study": for an expected share of the population above U, the fewest isolates from which every larger number, up to 5,000, places the percentile on its side of U with a probability of at least 80%, 90% or 95%.
+- Under an unresolved result of one group: the probability that two, three or five times as many isolates in total place the percentile within the panel or above it (beta-binomial distribution of the added readings above U, Jeffreys prior, independent isolates).
+- The section Method describes both and gives the error of a second decision on the same group.
 
 ### Repository
 
+- Two tests of the page wait for their condition as a function; as text, the content security policy of the page refused it whenever the condition was not met at the first look.
 - `tools/zenodo_release.py` finds the latest version of the record from the concept DOI that `CITATION.cff` cites (the public address of the concept record leads to it) and no longer takes `--record`, the ID of one version: the job zenodo of the release of 3.1.3 failed because that ID named version 3.0.0, which was deleted from Zenodo, and Zenodo timed out on the latest version of a deleted version. A read or a deletion that Zenodo's gateway answers with HTTP 502, 503 or 504 is sent again, up to three times, as an upload already was; a deletion answered 404 after such an answer counts as done.
 - `.github/workflows/zenodo-release.yml`, run by hand, archives a published release on Zenodo from the files attached to it, for a release whose job zenodo failed after the files went to the GitHub release and to PyPI.
 - `.github/workflows/paper-archive.yml` takes the record from the DOI that `paper/CITATION.cff` cites (none: a new record) and no longer has the input `record`.

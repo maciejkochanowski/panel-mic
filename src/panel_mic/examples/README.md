@@ -34,14 +34,13 @@ established by the software.
 
 ## Counts as JSON requests (`json/`)
 
-The five `table4_*.json` files are the five groups of Table 4 of the article, one for each outcome of the counting rule
-for MIC90:
+The five `outcome_*.json` files are five groups of the article, one for each outcome of the top-well rule for MIC90:
 
-    panel-mic analyse json/table4_within_spain_2016_STR.json
-    panel-mic analyse json/table4_above_spain_2016_NAL.json
-    panel-mic analyse json/table4_readings_above_U_spain_2016_CIP.json
-    panel-mic analyse json/table4_too_few_narms_2007_CHL.json
-    panel-mic analyse json/table4_unclear_cryptic_ETH.json
+    panel-mic analyse json/outcome_within_spain_2016_STR.json
+    panel-mic analyse json/outcome_above_spain_2016_NAL.json
+    panel-mic analyse json/outcome_readings_above_U_spain_2016_CIP.json
+    panel-mic analyse json/outcome_too_few_narms_2007_CHL.json
+    panel-mic analyse json/outcome_unclear_cryptic_ETH.json
 
 `campylobacter_tet_narms.json` is an archived NARMS collection of 34 readings; `certify_bdq.json` gives 392 bedaquiline
 readings for `panel-mic certify json/certify_bdq.json`.

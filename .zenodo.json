@@ -1,7 +1,7 @@
 {
   "title": "Panel-MIC: deciding whether MIC90, P95 and P99 lie within the dilution panel",
   "upload_type": "software",
-  "description": "Python implementation of the counting rule that decides from the counts at the highest tested concentration whether MIC90, P95 and P99 lie within the dilution panel, above it or cannot be placed, with the reporting phrase and next step of the article and its calculator page (docs/index.html).",
+  "description": "Python implementation of the top-well rule that decides from the counts at the highest tested concentration whether MIC90, P95 and P99 lie within the dilution panel, above it or cannot be placed, with the reporting phrase and next step of the article and its calculator page (docs/index.html).",
   "creators": [
     {
       "name": "Kochanowski, Maciej",

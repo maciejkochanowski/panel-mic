@@ -108,7 +108,7 @@ def test_no_grey_text_and_no_middle_dot():
 
 
 def test_every_colour_of_the_page_is_black_white_a_figure_grey_or_a_decision_fill():
-    """Black, white, the two greys of the figures (#404040 for readings above U, #8c8c8c) and the Fig 2 fills; the
+    """Black, white, the two greys of the figures (#404040 for readings above U, #8c8c8c) and the fills of the decision map; the
     decision maps of the counts sections draw their lines and points in black (3.0.0 used #111)."""
     allowed = {'#000', '#000000', '#fff', '#ffffff', '#404040', '#8c8c8c', '#d2d8e3', '#e2e2e2'}
     colours = {c.lower() for c in re.findall(r'(?<![&\w])#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b', PAGE_TEXT)}

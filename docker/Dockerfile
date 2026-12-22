@@ -4,10 +4,10 @@
 #
 # Build from the root of the repository, with the two release files in dist/ and their SHA-256 from
 # SHA256SUMS.txt of the release:
-#   docker build -f docker/Dockerfile -t panel-mic:3.1.3 \
-#     --build-arg VERSION=3.1.3 \
-#     --build-arg WHEEL_SHA256=<SHA-256 of dist/panel_mic-3.1.3-py3-none-any.whl> \
-#     --build-arg SDIST_SHA256=<SHA-256 of dist/panel_mic-3.1.3.tar.gz> .
+#   docker build -f docker/Dockerfile -t panel-mic:3.1.4 \
+#     --build-arg VERSION=3.1.4 \
+#     --build-arg WHEEL_SHA256=<SHA-256 of dist/panel_mic-3.1.4-py3-none-any.whl> \
+#     --build-arg SDIST_SHA256=<SHA-256 of dist/panel_mic-3.1.4.tar.gz> .
 # .github/workflows/docker.yml passes these from the files it builds the image of.
 #
 # The build installs the released wheel, checked by its SHA-256, and runs the full test suite of the released

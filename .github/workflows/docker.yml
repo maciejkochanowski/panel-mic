@@ -2,7 +2,7 @@ name: docker
 
 # Builds the Docker image of a version for linux/amd64 and linux/arm64 from its wheel and source distribution,
 # runs the tests of the release inside each image, saves each image as a file, loads that file again and checks
-# that the Table 4 examples give the same output on amd64, on arm64 and with the wheel installed without Docker.
+# that the five outcome examples give the same output on amd64, on arm64 and with the wheel installed without Docker.
 # release.yml calls it with the files it has just built, before anything is published. Run by hand, it builds the
 # image of a published version again from the files attached to that release and keeps the result as an artifact
 # of the run; it changes nothing in the release.
@@ -83,7 +83,7 @@ jobs:
           docker run --rm --platform "$PLATFORM" "$IMAGE" --version | tee version.txt
           grep -qx "panel-mic $VERSION" version.txt
           mkdir check
-          for f in examples/json/table4_*.json; do
+          for f in examples/json/outcome_*.json; do
             docker run --rm --platform "$PLATFORM" -v "$PWD/examples:/data/examples:ro" "$IMAGE" analyse "$f" > "check/$(basename "$f" .json).txt"
           done
           docker run --rm --platform "$PLATFORM" --entrypoint tail "$IMAGE" -n 3 /usr/share/doc/panel-mic/test-report.txt
@@ -124,7 +124,7 @@ jobs:
           mkdir native
           python -m pip install --no-deps --require-hashes --only-binary=:all: -r docker/requirements.txt
           python -m pip install --no-deps --no-index "dist/panel_mic-$VERSION-py3-none-any.whl"
-          for f in examples/json/table4_*.json; do
+          for f in examples/json/outcome_*.json; do
             panel-mic analyse "$f" > "native/$(basename "$f" .json).txt"
           done
       - uses: actions/download-artifact@v4
@@ -136,4 +136,4 @@ jobs:
           ls native
           diff -r native artifacts/image-amd64/check
           diff -r native artifacts/image-arm64/check
-          echo "The Table 4 examples give identical output on amd64, on arm64 and without Docker."
+          echo "The five outcome examples give identical output on amd64, on arm64 and without Docker."
