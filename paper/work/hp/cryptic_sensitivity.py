@@ -1,4 +1,4 @@
-"""CRyPTIC: the 1,221 isolates without a plate image, and the effect of missing readings (S3 Appendix).
+"""CRyPTIC: the 1,221 isolates without a plate image, and the effect of missing readings (S2 Appendix).
 
 Population of the plan. The plan (ANALYSIS_PLAN_CRyPTIC.md) takes the plate design from the plate image file name in
 the sample index (cryptic-index_20231027.json) and excludes the 1,221 isolates without a plate image. The phenotype

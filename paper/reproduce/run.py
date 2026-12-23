@@ -27,7 +27,7 @@ STATE = 'run_state.json'
 RUN_DIR = 'S2_File'
 REPORT_PARTS = ['report.md', 'report.json', 'step_logs', 'figures', 'tables', 'outputs']
 SAVE_LIMIT = 5 * 1024 * 1024          # files without a stored reference larger than this are listed, not copied
-REFERENCE_DIR = 'work/hp/reference'   # the submitted S1 to S7 Table and S1 File
+REFERENCE_DIR = 'work/hp/reference'   # the submitted S1 to S3 Table and S1 File
 # Reason given to every step that was not rerun because a file the run needed could not be downloaded. Such a
 # run is incomplete: it ends with exit status 3 unless an output differs or a step failed (exit status 1).
 DOWNLOAD_FAILED = 'download failed'
@@ -55,9 +55,9 @@ def parse_args(argv=None):
                     help='folder that holds the raw CRyPTIC files, or receives them when they are downloaded '
                          '(default: data/cryptic/ of the folder paper/; downloads go to the scratch copy)')
     ap.add_argument('--reference-dir', metavar='DIR',
-                    help='folder with the submitted S1_Table.xlsx to S7_Table.xlsx and S1_File.html, for the '
+                    help='folder with the submitted S1_Table.xlsx to S3_Table.xlsx and S1_File.html, for the '
                          'cell-by-cell comparison of the workbooks (default: work/hp/reference/ of the folder paper/)')
-    ap.add_argument('--manuscript', metavar='PATH', help='Manuscript.docx; enables check_numbers.py (needs pandoc)')
+    ap.add_argument('--manuscript', metavar='PATH', help='Manuscript.tex or .docx; enables check_numbers.py (needs pandoc)')
     ap.add_argument('--cluster-python', metavar='PATH',
                     help='interpreter of the environment of requirements_cluster.txt, for the steps of the '
                          'clustered-sampling study (default: this interpreter, if it has mpmath)')
@@ -393,7 +393,7 @@ class Runner:
             (self.run / d).mkdir(parents=True, exist_ok=True)
         if self.args.manuscript:
             (self.workdir / 'inputs').mkdir(exist_ok=True)
-            shutil.copyfile(self.args.manuscript, self.workdir / 'inputs' / 'Manuscript.docx')
+            shutil.copyfile(self.args.manuscript, self.workdir / 'inputs' / f'Manuscript{Path(self.args.manuscript).suffix}')
 
     def announce(self):
         """Remarks the reader needs before the first step starts."""
@@ -545,7 +545,7 @@ class Runner:
                 a = '"<Compute line of the stored cluster_report.md>"' if display else self.compute_text()
             out.append(a)
         if step.name == 'check_numbers':
-            out.append('../inputs/Manuscript.docx')
+            out.append('../inputs/Manuscript' + Path(self.args.manuscript or 'Manuscript.tex').suffix)
         return out
 
     def remaining_stages(self):

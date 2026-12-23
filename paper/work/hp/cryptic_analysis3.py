@@ -18,7 +18,7 @@ empty for contracted ones, where it cannot be observed; the share above the UKMY
 unchanged and contracted ceilings. Shares use all released readings (primary counting).
 
 Primary counting (all released MICs, M = 0) gives the per-unit table. The sensitivity countings S1 and S2 (S2:
-low-quality readings at U or above U unclear, S3 Appendix) are summarised in the JSON file only.
+low-quality readings at U or above U unclear, S2 Appendix) are summarised in the JSON file only.
 
 Checks; any failure stops the script:
  - the plan and the raw CRyPTIC files have their recorded SHA-256 checksums;

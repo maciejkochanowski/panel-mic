@@ -1,0 +1,125 @@
+{
+ "panel_mic_version": "3.1.3",
+ "n_max": 1000,
+ "percentiles": {
+  "MIC90": 0.9,
+  "P95": 0.95,
+  "P99": 0.99
+ },
+ "alphas": [
+  0.025,
+  0.05
+ ],
+ "n_min": {
+  "MIC90 alpha=0.025": 36,
+  "MIC90 alpha=0.05": 29,
+  "P95 alpha=0.025": 72,
+  "P95 alpha=0.05": 59,
+  "P99 alpha=0.025": 368,
+  "P99 alpha=0.05": 299
+ },
+ "clopper_pearson_mismatches": 0,
+ "interval_mismatches": 0,
+ "interval_examples": [],
+ "interval_cases": 12000,
+ "arithmetic_violations": {
+  "upper limit not monotone": 0,
+  "lower limit not monotone": 0,
+  "zero count decides below the minimum": 0,
+  "zero count fails at the minimum": 0
+ },
+ "arithmetic_cases": 2008000,
+ "thumb_k": {
+  "MIC90 alpha=0.025": 0.6,
+  "MIC90 alpha=0.05": 0.55,
+  "P95 alpha=0.025": 0.45,
+  "P95 alpha=0.05": 0.4,
+  "P99 alpha=0.025": 0.2,
+  "P99 alpha=0.05": 0.2
+ },
+ "thumb_less_strict_with_design_effect": {
+  "MIC90 D=1.5": 0,
+  "MIC90 D=2.0": 0,
+  "MIC90 D=3.0": 0,
+  "MIC90 D=4.0": 0,
+  "P95 D=1.5": 0,
+  "P95 D=2.0": 0,
+  "P95 D=3.0": 0,
+  "P95 D=4.0": 0,
+  "P99 D=1.5": 0,
+  "P99 D=2.0": 0,
+  "P99 D=3.0": 0,
+  "P99 D=4.0": 0
+ },
+ "thumb_cost": {
+  "MIC90": {
+   "within_same": 836,
+   "within_stricter": 164,
+   "above_same": 610,
+   "above_stricter": 390,
+   "max_gap_within": 1,
+   "max_gap_above": 1
+  },
+  "P95": {
+   "within_same": 548,
+   "within_stricter": 452,
+   "above_same": 405,
+   "above_stricter": 595,
+   "max_gap_within": 1,
+   "max_gap_above": 1
+  },
+  "P99": {
+   "within_same": 887,
+   "within_stricter": 113,
+   "above_same": 780,
+   "above_stricter": 220,
+   "max_gap_within": 1,
+   "max_gap_above": 1
+  }
+ },
+ "design_effect": {
+  "reversals": 0,
+  "within_above_flips": 0,
+  "d_prime_at_100": 119.8,
+  "continuous_at_1": true
+ },
+ "hoeffding": {
+  "structures": 120,
+  "cases": 8583,
+  "violations": 0,
+  "near_mean_cases": 162,
+  "near_mean_heterogeneous_larger": 120,
+  "thresholds_checked": 12000,
+  "thresholds_outside_range": 7,
+  "exception": {
+   "side": "above",
+   "percentile": "P99",
+   "n_max": 5
+  }
+ },
+ "error_budget": {
+  "MIC90": {
+   "largest_spent": 0.024988916643104358,
+   "mean_spent": 0.019931124611304737,
+   "n_at_largest": 127,
+   "n_from": 36,
+   "alpha": 0.025
+  },
+  "P95": {
+   "largest_spent": 0.024999761272552698,
+   "mean_spent": 0.018447073257380795,
+   "n_at_largest": 230,
+   "n_from": 72,
+   "alpha": 0.025
+  },
+  "P99": {
+   "largest_spent": 0.024973278209847002,
+   "mean_spent": 0.013665532673557575,
+   "n_at_largest": 555,
+   "n_from": 368,
+   "alpha": 0.025
+  }
+ },
+ "package_mismatches": 0,
+ "package_examples": []
+}

@@ -8,7 +8,9 @@ readings that must read at or below the top of a wider panel, isolates needed at
 recomputed here from thresholds found with Panel-MIC's numerical functions, and those of 300 random cases are
 confirmed with certify. The isolates needed at an unchanged share are the fewest isolates from which every larger
 number gives the decision; they are checked up to HORIZON = 20,000 isolates and are given only up to 5,000 (none
-otherwise), as in Panel-MIC 3.1.3. Writes out/page_check.json."""
+otherwise), as in Panel-MIC 3.1.3. (3) The numbers of isolates for a new study are compared with planning.py
+(out/planning_isolates.csv), and the probabilities of a decision with more isolates with values computed here with
+scipy.stats.betabinom for 2,000 random unresolved groups. Writes out/page_check.json."""
 import json
 import os
 import random
@@ -19,6 +21,7 @@ from functools import lru_cache
 
 import numpy as np
 import pandas as pd
+from scipy.stats import betabinom
 
 sys.path.insert(0, './work')
 import rule  # noqa: E402,F401  (checks the Panel-MIC version)
@@ -68,11 +71,25 @@ for _ in range(1500):
     m = rng.randint(0, min(n - a, n // 20))
     triples.add((n, a, m))
 cases = [(n, a, m, p, al) for (n, a, m) in sorted(triples) for p in PS for al in LEVELS]
+PLAN = pd.read_csv(H + 'out/planning_isolates.csv')
+ORDER = {'MIC90': 0.9, 'P95': 0.95, 'P99': 0.99}
+plan = dict(isolates=[[t / 100, ORDER[q], 0.025, g / 100] for q, t, g in zip(PLAN.percentile, PLAN.share_above_U_pct, PLAN.probability_pct)], more=[])
+rng = random.Random(20261222)
+while len(plan['more']) < 2000:
+    n = rng.randint(5, 1000)
+    a = rng.randint(0, n // 4)
+    m = rng.randint(0, min(n - a, 5))
+    p, al = rng.choice(PS), rng.choice(LEVELS)
+    if truth(n, a, m, p, al)[0] == 'unresolved':
+        plan['more'].append([n, a, m, rng.randint(n + 1, NMAX), p, al])
 with tempfile.TemporaryDirectory() as tmp:          # exchange files with Node.js, removed afterwards
     cases_json, answers_json = os.path.join(tmp, 'page_cases.json'), os.path.join(tmp, 'page_answers.json')
     with open(cases_json, 'w', encoding='utf-8', newline='\n') as f:
         json.dump(cases, f)
-    subprocess.run(['node', H + 'check_page.js', H + 'supp/S1_File.html', cases_json, answers_json],
+    plan_json = os.path.join(tmp, 'page_plan.json')
+    with open(plan_json, 'w', encoding='utf-8', newline='\n') as f:
+        json.dump(plan, f)
+    subprocess.run(['node', H + 'check_page.js', H + 'supp/S1_File.html', cases_json, answers_json, plan_json],
                    capture_output=True, text=True, check=True, encoding='utf-8')
     with open(answers_json, encoding='utf-8') as f:
         page = json.load(f)
@@ -166,10 +183,22 @@ for n, a, m, p, al, e in rng.sample(sample, 300):
         assert truth(k, a * k // n, 0, p, al)[0] == 'above the panel'
     confirmed += sum(v is not None for v in e[2:])
 
+# (4) planning
+for q, got, want in zip(plan['isolates'], page['planning']['isolates'], PLAN.isolates):
+    assert got == (None if pd.isna(want) else int(want)), (q, got, want)
+worst = 0.0
+for (n, a, m, N, p, al), got in zip(plan['more'], page['planning']['more']):
+    w, b, k = int(W[(p, al)][N]), int(B[(p, al)][N]), N - n
+    want = (betabinom.cdf(w - a - m, k, a + m + 0.5, n - a - m + 0.5) if w >= a + m else 0.0,
+            betabinom.sf(b - 1 - a, k, a + 0.5, n - a + 0.5))
+    worst = max(worst, abs(got[0] - want[0]), abs(got[1] - want[1]))
+assert worst < 1e-9, worst
+
 res = dict(n_max=page['n_max'], panel_mic_version=page['version'], groups=len(groups), distinct_count_triples=len(triples),
            group_count_triples=group_triples, decisions_compared=len(cases), differences=0,
            suggested_numbers_compared=numbers, suggested_number_differences=0, cases_confirmed_with_certify=300,
            suggested_numbers_confirmed_with_certify=confirmed,
+           planned_numbers_compared=len(plan['isolates']), probabilities_compared=2 * len(plan['more']),
            self_check=page['self_check'])
 json.dump(res, open(H + 'out/page_check.json', 'w', encoding='utf-8', newline='\n'), indent=1)
 print(res)

@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite the article it belongs to (see preferred-citation)."
 type: software
-title: "Reproducibility package: analysis code for the article 'The top-well rule cuts errors in placing the MIC90 of a bacterial population from 6–48% of samples to under 1%'"
+title: "Reproducibility package: analysis code for the article 'A rule for deciding whether the MIC90 of a bacterial population lies within the dilution panel'"
 abstract: "Code, derived input data and stored outputs of the article, with one command, python3 reproduce.py, that reruns the analysis and compares every regenerated output with the stored one."
-version: 1.0.5
+version: 1.0.6
 doi: 10.5281/zenodo.25421184
 license: MIT
 repository-code: "https://github.com/maciejkochanowski/panel-mic"
@@ -16,7 +16,7 @@ authors:
 preferred-citation:
   type: article
   status: submitted
-  title: "The top-well rule cuts errors in placing the MIC90 of a bacterial population from 6–48% of samples to under 1%"
+  title: "A rule for deciding whether the MIC90 of a bacterial population lies within the dilution panel"
   authors:
     - given-names: Maciej
       family-names: Kochanowski

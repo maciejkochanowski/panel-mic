@@ -1,14 +1,14 @@
 """The expected-outputs manifest (reproduce/expected_manifest.json): load, check and build.
 
 The manifest records, for every file of the analysis tree of the reproducibility package, its SHA-256 and size; for every output
-the rerun compares, how it is compared and which table, figure or number source it belongs to; for S1 to S7
+the rerun compares, how it is compared and which table, figure or number source it belongs to; for S1 to S3
 Table and S1 File, which are not stored in the reproducibility package, the content of the submitted files; and the checksums of
 the files that are fetched (the three raw CRyPTIC files and the eight large outputs of the clustered-sampling
 study). It is written by this module from the files themselves, never by hand:
 
     python3 -m reproduce.manifest --reference-dir DIR [--cluster-originals DIR] [--check-against MANIFEST.txt]
 
-run from the folder paper/, where DIR holds the submitted S1_Table.xlsx to S7_Table.xlsx and S1_File.html.
+run from the folder paper/, where DIR holds the submitted S1_Table.xlsx to S3_Table.xlsx and S1_File.html.
 
 Standard library only.
 """
@@ -27,8 +27,7 @@ NAME = 'expected_manifest.json'
 ROOT_FILES = ['LICENSE', 'requirements_analysis.txt', 'requirements_cluster.txt', 'requirements_page.txt', steps.WHEEL,
               steps.SDIST]
 TREE_DIRS = ['data', 'work']
-REFERENCE_FILES = ['S1_Table.xlsx', 'S2_Table.xlsx', 'S3_Table.xlsx', 'S4_Table.xlsx', 'S5_Table.xlsx', 'S6_Table.xlsx',
-                   'S7_Table.xlsx', 'S1_File.html']
+REFERENCE_FILES = ['S1_Table.xlsx', 'S2_Table.xlsx', 'S3_Table.xlsx', 'S1_File.html']
 # How a kind of file is compared with its reference (reproduce/compare.py).
 COMPARE = {'html': 'bytes (SHA-256 of the submitted file)',
            'xlsx': 'content of every workbook member, time of writing left out, and every cell against the submitted workbook'}
@@ -248,7 +247,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog='python3 -m reproduce.manifest', description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--s2', default=str(s2_root()), help='the folder paper/ as shipped (default: this folder)')
-    ap.add_argument('--reference-dir', required=True, help='folder with the submitted S1 to S7 Table and S1 File')
+    ap.add_argument('--reference-dir', required=True, help='folder with the submitted S1 to S3 Table and S1 File')
     ap.add_argument('--cluster-originals', help='folder with the eight original outputs of the clustered-sampling '
                                                 'study; adds the checksums of their decompressed content')
     ap.add_argument('--check-against', help='checksum list (MANIFEST.txt or SHA256SUMS.txt) in which the five '

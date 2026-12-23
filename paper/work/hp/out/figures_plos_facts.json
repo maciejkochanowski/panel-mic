@@ -1,5 +1,5 @@
 {
- "Fig2": {
+ "Fig3": {
   "legend_texts": [
    "NARMS (USA)",
    "Spain (EU)",
@@ -247,7 +247,7 @@
    }
   ]
  },
- "Fig3": {
+ "Fig4": {
   "legend_texts": [
    "within the panel",
    "unresolved: too few isolates",
@@ -459,130 +459,6 @@
    }
   ]
  },
- "Fig4": {
-  "legend_texts": [
-   "NARMS",
-   "CRyPTIC"
-  ],
-  "max_font_pt": 9.0,
-  "min_font_pt": 8.0,
-  "panels": [
-   {
-    "data": [
-     {
-      "kind": "line",
-      "n": 5,
-      "sha256": "1d40a63be4c3b91e8f0945362870812f56f607e09c87cab7e6a5682e7a065670"
-     },
-     {
-      "kind": "line",
-      "n": 5,
-      "sha256": "43aedf066a3438a743c16c3c6e6ef6c1e732985351e315f0ec8282982eb8900b"
-     },
-     {
-      "kind": "line",
-      "n": 5,
-      "sha256": "c9893614aa03c11ba0453e7c966ec06a6bfadadb38d11e0878c7b710da4ff618"
-     },
-     {
-      "kind": "line",
-      "n": 5,
-      "sha256": "60ccf5516af8cb11a1b873c7055834c4b0f5a277dd9ee8d134f89712e7c71ec5"
-     },
-     {
-      "kind": "line",
-      "n": 4,
-      "sha256": "c1a70b007ee9e2628e40cef210ff6ee8491521c6918a86b597621d9417a53ae6"
-     },
-     {
-      "kind": "line",
-      "n": 4,
-      "sha256": "58674f0bc0e995d17359a011f2779709dda7bd0833e14c5991b4f1267df4a963"
-     },
-     {
-      "kind": "line",
-      "n": 4,
-      "sha256": "fbd93a23ddf87d2fd5837d7a5ed74c28e0ae7e7df348a277737681bb129ca9ab"
-     },
-     {
-      "kind": "line",
-      "n": 4,
-      "sha256": "9feddaca17c35791110f7760b75a9737956ee7c27d50d26aa2176d2a3968a583"
-     }
-    ],
-    "texts": [
-     ">U replaced by U",
-     "sample percentile",
-     "rule: single wrong category",
-     "rule: interval misses the category",
-     "A",
-     "36",
-     "50",
-     "100",
-     "170",
-     "300",
-     "0.1",
-     "1",
-     "10",
-     "100"
-    ],
-    "title": "",
-    "xlabel": "Isolates tested (n)",
-    "xlim": [
-     30.0,
-     340.0
-    ],
-    "xscale": "log",
-    "ylabel": "Wrong MIC90 category (%)",
-    "ylim": [
-     0.03,
-     100.0
-    ],
-    "yscale": "log"
-   },
-   {
-    "data": [
-     {
-      "kind": "line",
-      "n": 5,
-      "sha256": "f60331d1e4ac6690b5c6f2261acbc4a2d790435cbd30e8a08d982374ce5747b3"
-     },
-     {
-      "kind": "line",
-      "n": 4,
-      "sha256": "c3b0f07b12e81104b1857f02644a1f0d3ebb8e42c9138d0887f8a982a3b64cae"
-     }
-    ],
-    "texts": [
-     "B",
-     "36",
-     "50",
-     "100",
-     "170",
-     "300",
-     "$\\mathdefault{0}$",
-     "$\\mathdefault{20}$",
-     "$\\mathdefault{40}$",
-     "$\\mathdefault{60}$",
-     "$\\mathdefault{80}$",
-     "$\\mathdefault{100}$"
-    ],
-    "title": "",
-    "xlabel": "Isolates tested (n)",
-    "xlim": [
-     30.0,
-     340.0
-    ],
-    "xscale": "log",
-    "ylabel": "Rule gives the population\ncategory alone (%)",
-    "ylim": [
-     0.0,
-     100.0
-    ],
-    "yscale": "linear"
-   }
-  ]
- },
  "Fig5": {
   "legend_texts": [
    "all groups, virtual ceilings",
@@ -712,6 +588,119 @@
     "ylim": [
      -3.0,
      103.0
+    ],
+    "yscale": "linear"
+   }
+  ]
+ },
+ "Fig6": {
+  "legend_texts": [
+   "NARMS",
+   "CRyPTIC"
+  ],
+  "max_font_pt": 9.0,
+  "min_font_pt": 8.0,
+  "panels": [
+   {
+    "data": [
+     {
+      "kind": "line",
+      "n": 5,
+      "sha256": "43aedf066a3438a743c16c3c6e6ef6c1e732985351e315f0ec8282982eb8900b"
+     },
+     {
+      "kind": "line",
+      "n": 5,
+      "sha256": "60ccf5516af8cb11a1b873c7055834c4b0f5a277dd9ee8d134f89712e7c71ec5"
+     },
+     {
+      "kind": "line",
+      "n": 5,
+      "sha256": "c9893614aa03c11ba0453e7c966ec06a6bfadadb38d11e0878c7b710da4ff618"
+     },
+     {
+      "kind": "line",
+      "n": 4,
+      "sha256": "58674f0bc0e995d17359a011f2779709dda7bd0833e14c5991b4f1267df4a963"
+     },
+     {
+      "kind": "line",
+      "n": 4,
+      "sha256": "9feddaca17c35791110f7760b75a9737956ee7c27d50d26aa2176d2a3968a583"
+     },
+     {
+      "kind": "line",
+      "n": 4,
+      "sha256": "fbd93a23ddf87d2fd5837d7a5ed74c28e0ae7e7df348a277737681bb129ca9ab"
+     }
+    ],
+    "texts": [
+     "sample MIC90 wrong",
+     "interval misses the population MIC90",
+     "interval is a single wrong concentration",
+     "A",
+     "36",
+     "50",
+     "100",
+     "170",
+     "300",
+     "0.1",
+     "1",
+     "10",
+     "100"
+    ],
+    "title": "",
+    "xlabel": "Isolates tested (n)",
+    "xlim": [
+     30.0,
+     340.0
+    ],
+    "xscale": "log",
+    "ylabel": "Samples (%)",
+    "ylim": [
+     0.03,
+     100.0
+    ],
+    "yscale": "log"
+   },
+   {
+    "data": [
+     {
+      "kind": "line",
+      "n": 5,
+      "sha256": "f60331d1e4ac6690b5c6f2261acbc4a2d790435cbd30e8a08d982374ce5747b3"
+     },
+     {
+      "kind": "line",
+      "n": 4,
+      "sha256": "c3b0f07b12e81104b1857f02644a1f0d3ebb8e42c9138d0887f8a982a3b64cae"
+     }
+    ],
+    "texts": [
+     "B",
+     "36",
+     "50",
+     "100",
+     "170",
+     "300",
+     "$\\mathdefault{0}$",
+     "$\\mathdefault{20}$",
+     "$\\mathdefault{40}$",
+     "$\\mathdefault{60}$",
+     "$\\mathdefault{80}$",
+     "$\\mathdefault{100}$"
+    ],
+    "title": "",
+    "xlabel": "Isolates tested (n)",
+    "xlim": [
+     30.0,
+     340.0
+    ],
+    "xscale": "log",
+    "ylabel": "Interval is the population\nMIC90 alone (%)",
+    "ylim": [
+     0.0,
+     100.0
     ],
     "yscale": "linear"
    }

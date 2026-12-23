@@ -1,4 +1,4 @@
-"""Worked examples for the laboratory section (Table 4): one real group for each outcome of the counting rule."""
+"""Worked examples for the laboratory section (Fig 2): one real group for each outcome of the counting rule."""
 import json
 import math
 import sys
@@ -52,9 +52,9 @@ smp, lo, hi = summary(list(zip(h.sign, h.micv, h.cnt)))
 ex['too_few'] = dict(group=f'{c.taxon}, {c.drug}, {c.SOURCE.replace("Retail ", "").lower()}, NARMS {c.YEAR}', n=int(c.n), U=float(c.U),
                      A=int(c.A), M=int(c.M), decision=cause(int(c.A), int(c.M), int(c.n), 0.9), sample=smp, lo=lo, hi=hi)
 # CRyPTIC: within when readings are taken as reported, unresolved when low-quality readings at or above U are unclear.
-# The group of Table 4 is fixed. In the submitted version it was the group with the most unclear readings when
+# The group of Fig 2 is fixed. In the submitted version it was the group with the most unclear readings when
 # readings at U/2 were also counted; with the definition used now another group has slightly more (52), and the group
-# is kept so that Table 4 shows the same group.
+# is kept so that Fig 2 shows the same group.
 A = pd.read_csv(O + 'cryptic_audit.csv'); A = A[A.p == 0.9]
 pr = A[A.variant == 'primary'].set_index(['drug', 'plate', 'site'])
 s2 = A[A.variant == 'S2'].set_index(['drug', 'plate', 'site'])

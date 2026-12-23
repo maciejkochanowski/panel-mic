@@ -1,5 +1,5 @@
-"""PLOS ONE figures Fig 2 to Fig 5 (TIFF, LZW, 450 dpi, RGB) in SciencePlots physics style; all numbers from
-out/results.json. Fig 1, the schematic of the rule, is drawn by fig_rule_schematic.py. Deterministic: no timestamps or
+"""PLOS ONE figures Fig 3 to Fig 6 (TIFF, LZW, 450 dpi, RGB) in SciencePlots physics style; all numbers from
+out/results.json. Fig 1 and Fig 2 are drawn by fig_design_groups.py. Deterministic: no timestamps or
 software metadata. Text in Arial (PLOS), 8 to 12 pt at the saved size, which is the print size; where Arial is not
 installed (Linux), Liberation Sans, metrically identical, is used, so the pixels differ but nothing else. All text is
 black (#000000; asserted); panel letters A, B, C are bold. The content of each figure (plotted values, limits, texts) is
@@ -33,7 +33,7 @@ plt.rcParams.update({
     'ytick.minor.size': 2, 'lines.linewidth': 1.0, 'legend.frameon': False, 'hatch.linewidth': 0.5,
 })
 K, G, LG, B = 'black', '#6e6e6e', '#c4c4c4', '#2f4b7c'
-# Fig 3A fills behind black numbers, lightened to a contrast ratio of at least 4.5:1 with black (WCAG) and in the same
+# Fig 4A fills behind black numbers, lightened to a contrast ratio of at least 4.5:1 with black (WCAG) and in the same
 # order of shading as before: B at 74% over white (contrast 4.8:1), mid grey (5.3:1)
 B3, G3 = '#657a9e', '#808080'
 FS = 8            # annotations and legends (pt at print size; PLOS minimum)
@@ -105,7 +105,7 @@ def save(fig, name):
     plt.close(fig)
 
 
-# ===== Fig 2: decision map =====
+# ===== Fig 3: decision map =====
 N = pd.read_csv('./data/narms_strata_audit.csv')
 S = pd.read_csv('./data/spain_histograms.csv')
 U_OLD = dict(CIP=16, ERY=128, GEN=16, NAL=64, STR=16, TET=64)
@@ -140,7 +140,7 @@ for ax, (p, nm, key) in zip(axes, [(0.9, 'MIC90', '0.9'), (0.95, 'P95', '0.95'),
     ax.set_xlabel('Isolates in group (n)')
     ax.set_title(nm, fontsize=8.5, pad=11)
 axes[0].set_ylabel('Readings above U or unclear (%)')
-# the five groups of Table 4 (worked examples), labelled by drug, at their counts as reported (primary analysis)
+# the five groups of Fig 2 (worked examples), labelled by drug, at their counts as reported (primary analysis)
 LABEL_POS = dict(within=(1.25, -1.2, 'left'), above=(1.25, -4.5, 'left'), unresolved_above_U=(1.25, 0.6, 'left'),
                  too_few=(0.80, 2.0, 'right'), unclear=(0.80, 2.4, 'right'))   # (x factor, y offset in %, alignment)
 for key, (fx, dy, ha) in LABEL_POS.items():
@@ -151,13 +151,13 @@ for key, (fx, dy, ha) in LABEL_POS.items():
                  bbox=dict(boxstyle='square,pad=0.1', fc='white', ec='none', alpha=0.85))
 axes[0].text(2.6, 44, 'above', fontsize=FS)
 axes[0].text(2.6, 22, 'unresolved', fontsize=FS)
-axes[0].text(1900, 4.2, 'within', fontsize=FS, ha='right', zorder=5, bbox=dict(boxstyle='square,pad=0.15', fc='white', ec='none', alpha=0.85))
+axes[0].text(1900, 2.0, 'within', fontsize=FS, ha='right', zorder=5, bbox=dict(boxstyle='square,pad=0.15', fc='white', ec='none', alpha=0.85))
 for ax, s in zip(axes, ['A', 'B', 'C']):
     lab(ax, s, x=-0.04 if s != 'A' else -0.2)
 fig.legend(*axes[0].get_legend_handles_labels(), loc='upper center', bbox_to_anchor=(0.5, 1.1), ncol=3, handletextpad=0.2, columnspacing=1.2, markerscale=1.6)
-save(fig, 'Fig2')
+save(fig, 'Fig3')
 
-# ===== Fig 3: decision profile, unclear readings =====
+# ===== Fig 4: decision profile, unclear readings =====
 fig = plt.figure(figsize=(7.2, 4.4))
 gs = fig.add_gridspec(2, 2, height_ratios=[1.25, 1], hspace=0.55, wspace=0.32)
 ax = fig.add_subplot(gs[0, :])
@@ -213,41 +213,6 @@ for q, (tx, ty) in (('0.02', (4.45, 88)), ('0.04', (4.1, 38)), ('0.06', (0.25, 4
     ax.text(tx, ty, f'{float(q) * 100:.0f}% above U', fontsize=FS, va='bottom')
 ax.text(0.03, 0.05, 'n = 170', transform=ax.transAxes, fontsize=FS)
 lab(ax, 'C', x=-0.27)
-save(fig, 'Fig3')
-
-# ===== Fig 4: benchmark =====
-fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.7), gridspec_kw=dict(wspace=0.32))
-ax = axes[0]
-for prog, ls, mk in (('NARMS', '-', 'o'), ('CRyPTIC', '--', 's')):
-    bm = pd.DataFrame(R['benchmark'][prog])
-    wrong_rule = bm['interval_wrong_single'] if 'interval_wrong_single' in bm else bm['rule_wrong_single']
-    ax.plot(bm.n, bm.clipped_wrong, ls=ls, marker=mk, ms=3, color=K, mfc='white')
-    ax.plot(bm.n, bm.signed_wrong, ls=ls, marker=mk, ms=3, color=G, mfc='white')
-    ax.plot(bm.n, wrong_rule, ls=ls, marker=mk, ms=3, color=B, mfc=B)
-    miss = bm['interval_miss_any'] if 'interval_miss_any' in bm else bm['rule_miss_any']
-    ax.plot(bm.n, miss, ls=ls, marker=mk, ms=3, color=B, mfc='white', lw=0.8)
-ax.set_xscale('log'); ax.set_yscale('log'); ax.set_xlim(30, 340); ax.set_ylim(0.03, 100)
-ax.set_xticks([36, 50, 100, 170, 300]); ax.set_xticklabels(['36', '50', '100', '170', '300'])
-ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
-ax.set_yticks([0.1, 1, 10, 100]); ax.set_yticklabels(['0.1', '1', '10', '100'])
-ax.set_xlabel('Isolates tested (n)'); ax.set_ylabel('Wrong MIC90 category (%)')
-ax.text(250, 55, '>U replaced by U', fontsize=FS, ha='right')
-ax.text(250, 3.0, 'sample percentile', fontsize=FS, ha='right')
-ax.text(250, 0.045, 'rule: single wrong category', fontsize=FS, ha='right', va='bottom')
-ax.text(290, 0.85, 'rule: interval misses the category', fontsize=FS, ha='right', va='bottom')
-
-lab(ax, 'A', x=-0.2)
-ax = axes[1]
-for prog, ls, mk in (('NARMS', '-', 'o'), ('CRyPTIC', '--', 's')):
-    bm = pd.DataFrame(R['benchmark'][prog])
-    single = bm['interval_correct_single'] if 'interval_correct_single' in bm else bm['rule_correct_single']
-    ax.plot(bm.n, single, ls=ls, marker=mk, ms=3, color=B, mfc=B, label=prog)
-ax.set_xscale('log'); ax.set_xlim(30, 340); ax.set_ylim(0, 100)
-ax.set_xticks([36, 50, 100, 170, 300]); ax.set_xticklabels(['36', '50', '100', '170', '300'])
-ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
-ax.set_xlabel('Isolates tested (n)'); ax.set_ylabel('Rule gives the population\ncategory alone (%)')
-ax.legend(loc='lower right')
-lab(ax, 'B', x=-0.2)
 save(fig, 'Fig4')
 
 # ===== Fig 5: panel extensions (real and virtual) =====
@@ -290,11 +255,41 @@ ax.scatter(a1.n[ok], 100 * a1.share_observed[ok], s=9, c=B, lw=0, label='entered
 ax.step(nn, req, where='post', color=K, lw=1.0, label='minimum share required')
 ax.set_xscale('log'); ax.set_xlim(30, 2000); ax.set_ylim(-3, 103)
 ax.set_xlabel('Isolates in group (n)'); ax.set_ylabel('Readings above U in the added dilution (%)')
-# legend above the plot area (as the top legend of Fig 2), so that it hides no data point
+# legend above the plot area (as the top legend of Fig 3), so that it hides no data point
 ax.legend(loc='lower center', bbox_to_anchor=(0.5, 1.02), ncol=2, fontsize=FS, markerscale=1.5, handlelength=1.6,
           handletextpad=0.3, columnspacing=0.9, borderaxespad=0.0)
 lab(ax, 'B', x=-0.24, y=1.04)
 save(fig, 'Fig5')
+
+# ===== Fig 6: sample MIC90 and its interval =====
+fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.7), gridspec_kw=dict(wspace=0.32))
+SM = pd.DataFrame(R['sample_mic90']['table'])
+SM = SM[SM.populations == 'all']
+for prog, ls, mk in (('NARMS', '-', 'o'), ('CRyPTIC', '--', 's')):
+    bm = SM[SM.programme == prog]
+    axes[0].plot(bm.n, bm.sample_wrong, ls=ls, marker=mk, ms=3, color=K, mfc='white')
+    axes[0].plot(bm.n, bm.interval_missed, ls=ls, marker=mk, ms=3, color=B, mfc='white', lw=0.8)
+    axes[0].plot(bm.n, bm.interval_wrong_alone, ls=ls, marker=mk, ms=3, color=B, mfc=B)
+    axes[1].plot(bm.n, bm.interval_right_alone, ls=ls, marker=mk, ms=3, color=B, mfc=B, label=prog)
+for ax in axes:
+    ax.set_xscale('log'); ax.set_xlim(30, 340)
+    ax.set_xticks([36, 50, 100, 170, 300]); ax.set_xticklabels(['36', '50', '100', '170', '300'])
+    ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+    ax.set_xlabel('Isolates tested (n)')
+ax = axes[0]
+ax.set_yscale('log'); ax.set_ylim(0.03, 100)
+ax.set_yticks([0.1, 1, 10, 100]); ax.set_yticklabels(['0.1', '1', '10', '100'])
+ax.set_ylabel('Samples (%)')
+ax.text(300, 30, 'sample MIC90 wrong', fontsize=FS, ha='right')
+ax.text(300, 0.75, 'interval misses the population MIC90', fontsize=FS, ha='right', va='bottom')
+ax.text(300, 0.034, 'interval is a single wrong concentration', fontsize=FS, ha='right', va='bottom')
+lab(ax, 'A', x=-0.2)
+ax = axes[1]
+ax.set_ylim(0, 100)
+ax.set_ylabel('Interval is the population\nMIC90 alone (%)')
+ax.legend(loc='lower right')
+lab(ax, 'B', x=-0.2)
+save(fig, 'Fig6')
 with open(O + 'figures_plos_facts.json', 'w', encoding='utf-8', newline='\n') as fh:
     json.dump(FACTS, fh, indent=1, sort_keys=True)
     fh.write('\n')

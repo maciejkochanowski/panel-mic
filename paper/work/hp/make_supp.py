@@ -1,6 +1,6 @@
-"""Supporting tables S1-S7 (XLSX) for the PLOS ONE submission. The Summary sheets of S1-S3 Table, S4 Table and the
-Readings sheet of S7 Table take every value from out/results.json (the column source names the field or the derivation)
-and check the values the manuscript quotes."""
+"""Supporting tables S1 to S3 (XLSX) for the PLOS ONE submission. The Summary sheets, the sheets on the comparison with
+the sample MIC90 and the sheet Second_reading of S3 Table take every value from out/results.json (the column source names
+the field or the derivation) and check the values the manuscript quotes."""
 import sys
 
 import pandas as pd
@@ -53,7 +53,7 @@ def decide(df):
     return df
 
 
-# ---- Summary sheets (S1 to S3 Table) and S4 Table: every value read from out/results.json (R) or derived from it as
+# ---- Summary sheets: every value read from out/results.json (R) or derived from it as
 # stated in the column 'source'; percentages rounded with round() to the decimals the text quotes.
 import json  # noqa: E402
 
@@ -114,7 +114,7 @@ assert T1.drug_name.notna().all() and (T1.drug_name != '').all()
 assert len(T1) == 5973
 readme1 = pd.DataFrame({'column': ['programme', 'organism', 'drug', 'drug_name', 'source_or_laboratory', 'year_round_or_plate', 'plate', 'U_mg_L', 'n', 'A', 'M', 'MIC90, P95, P99'],
                         'meaning': ['data source', 'taxon', 'drug code as in the source data', 'drug name',
-                                    'NARMS retail meat source; Spain host; CRyPTIC laboratory code (site.10 is laboratory 10 in Table 4 of the article)',
+                                    'NARMS retail meat source; Spain host; CRyPTIC laboratory, numbered as in the release',
                                     'NARMS year; Spain monitoring round; CRyPTIC plate', 'panel or plate design', 'highest tested concentration (mg/L)',
                                     'isolates in the group', 'readings definitely above U', 'unclear readings (may lie on either side of U)',
                                     'decision for the percentile: within (percentile at or below U), above (percentile above U), or unresolved with its type (too few isolates, or readings above U); two-sided 95% exact limits']})
@@ -185,7 +185,7 @@ assert tuple(q.loc[('CRyPTIC', 'P99'), ['within', 'within_pct']]) == (41, 19.7)
 assert [r[2] for r in rows[:10]] == [1782, 31.1, 0, 13, 3949, 2525, 901, 523, 1424, 36.1] and rows[2][3] == 34
 assert [r[2] for r in rows[10:]] == [116, 10, 13, 113, 5, 13, 111, 8, 13, 107, 3, 11]
 readme1 = pd.concat([readme1, pd.DataFrame({'column': ['Summary (sheet)'], 'meaning': [
-    'Summary: decisions of the counting rule for MIC90, P95 and P99 in each programme (counts and percentages of groups), '
+    'Summary: decisions of the top-well rule for MIC90, P95 and P99 in each programme (counts and percentages of groups), '
     'groups whose sample percentile was a value within the panel and how many of them were not confirmed within the panel '
     '(with the type of the unresolved result), group sizes, and the drug-organism combinations in which these findings '
     'occurred. Two-sided 95% exact limits.']}), pd.DataFrame({'column': [
@@ -195,13 +195,13 @@ readme1 = pd.concat([readme1, pd.DataFrame({'column': ['Summary (sheet)'], 'mean
         'groups whose sample percentile (the concentration at which the cumulative count first reaches p × n isolates; '
         'p = 0.90, 0.95, 0.99) is a value within the panel: at least ⌈p × n⌉ readings definitely at or below U, '
         'that is A + M ≤ n − ⌈p × n⌉',
-        'of the groups counted in sample_value_within, those whose population percentile the counting rule did not '
+        'of the groups counted in sample_value_within, those whose population percentile the top-well rule did not '
         'place within the panel; not_confirmed_pct gives them as % of sample_value_within, '
         'not_confirmed_too_few_isolates those with fewer isolates than the minimum for a decision within the panel '
         '(36, 72 and 368 for MIC90, P95 and P99), and not_confirmed_readings_above_U the others',
-        'where the value comes from: R.<key> is the key of results.json (work/hp/out/results.json in the reproducibility package) that '
+        'for readers who rerun the analysis: R.<key> is the key of results.json (work/hp/out/results.json in the reproducibility package) that '
         'holds it; "derived:" gives the calculation from such values or from sheet groups']})], ignore_index=True)
-with pd.ExcelWriter(S + 'S1_Table.xlsx') as w:
+with pd.ExcelWriter(S + 'S1_Table.xlsx', engine='openpyxl') as w:
     readme1.to_excel(w, sheet_name='README', index=False)
     write_blocks(w, 'Summary', [('title', 'Decisions by programme and percentile'), ('table', sum1),
                                 ('title', 'Group sizes and drug-organism combinations'), ('table', sizes1)])
@@ -214,8 +214,9 @@ NE = pd.read_csv('./data/narms_extension_strata.csv')
 NC = pd.read_csv(O + 'narms_contractions.csv')
 CI = pd.read_csv(O + 'cryptic_info.csv')
 CC = CI[(CI.variant == 'primary') & (CI.change == 'contraction')]
-readme2 = pd.DataFrame({'sheet': ['extensions_MIC90', 'NARMS_extension_readings', 'NARMS_contractions', 'CRyPTIC_contractions', 'virtual_extensions', 'ceiling_check', 'ceiling_check_pooled'],
-                        'content': ['105 extension groups: MIC90 decision at the old ceiling (with the type of an unresolved result) and at the new ceiling, same isolates',
+readme2 = pd.DataFrame({'sheet': ['panel_changes', 'extensions_MIC90', 'NARMS_extension_readings', 'NARMS_contractions', 'CRyPTIC_contractions', 'virtual_extensions', 'ceiling_check', 'ceiling_check_pooled'],
+                        'content': ['the panel changes evaluated on the same isolates: 105 extension and 57 contraction groups; the isolates of each row were tested on the wider panel and read at both ceilings',
+                                    '105 extension groups: MIC90 decision at the old ceiling (with the type of an unresolved result) and at the new ceiling, same isolates',
                                     'NARMS extension groups: readings above the old ceiling, recovered as numerical MICs, and above the new ceiling; MIC90, P95, P99 decisions',
                                     'NARMS contraction groups (enterococci): numerical readings lost and decisions at the old and the new ceiling',
                                     'CRyPTIC contraction groups (UKMYC5 isolates): counts and decisions at the old and the new ceiling for MIC90, P95, P99',
@@ -324,15 +325,21 @@ readme2 = pd.concat([readme2, pd.DataFrame({'sheet': ['Summary'], 'content': [
     'added dilutions; NARMS readings recovered by extensions; virtual extensions by category and number of added dilutions; '
     'the share of readings above U that must lie within one added dilution; NARMS and CRyPTIC contractions; nitrofurantoin in '
     'E. faecium in the comparison of virtual and physical ceilings.']})], ignore_index=True)
-data2 = {'extensions_MIC90': X,
-         'NARMS_extension_readings': NE.drop(columns=['old', 'new']).rename(columns=dict(uo='U_old', un='U_new')),
-         'NARMS_contractions': NC.rename(columns=dict(uo='U_old', un='U_new')),
-         'CRyPTIC_contractions': CC.drop(columns=['variant', 'change']),
-         'virtual_extensions': pd.read_csv(O + 'virtual_extensions.csv'),
+PC = pd.DataFrame([dict(programme=c['programme'], organisms=', '.join(c['taxa']), drug=c['drug'], drug_name=DRUG[c['drug']], U_old=c['U_old'],
+                        U_new=c['U_new'], dilutions_added=c['dilutions'],
+                        isolates_of=c['tested'] if isinstance(c['tested'], str) else ', '.join(map(str, c['tested'])), groups=c['groups'])
+                   for c in R['panel_changes']['rows']])
+assert len(PC) == 19 and PC[PC.dilutions_added > 0].groups.sum() == 105 and PC[PC.dilutions_added < 0].groups.sum() == 57
+data2 = {'panel_changes': PC,
+         'extensions_MIC90': X.rename(columns=dict(prog='programme', taxon='organism', unit='source_round_or_laboratory', doublings='dilutions_added', old='decision_at_old_ceiling', new='decision_at_new_ceiling')),
+         'NARMS_extension_readings': NE.drop(columns=['old', 'new']).rename(columns=dict(uo='U_old', un='U_new', taxon='organism')),
+         'NARMS_contractions': NC.rename(columns=dict(uo='U_old', un='U_new', taxon='organism', old='old_plate', new='new_plate')),
+         'CRyPTIC_contractions': CC.drop(columns=['variant', 'change']).assign(p=lambda d: d.p.map({0.9: 'MIC90', 0.95: 'P95', 0.99: 'P99'})).rename(columns=dict(site='laboratory', p='percentile', old='decision_at_old_ceiling', new='decision_at_new_ceiling')),
+         'virtual_extensions': pd.read_csv(O + 'virtual_extensions.csv').rename(columns=dict(prog='programme', unit='group', U='U_mg_L', d='dilutions_below_U', c='virtual_ceiling_mg_L', old='decision_at_virtual_ceiling', new='decision_at_U')),
          'ceiling_check': pd.read_csv(O + 'ceiling_check_strata.csv'),
          'ceiling_check_pooled': CK}
 # Column dictionary of every sheet (several columns may share one entry); concentrations in mg/L.
-LAB = 'CRyPTIC laboratory code (site.10 is laboratory 10 in Table 4 of the article)'
+LAB = 'CRyPTIC laboratory, numbered as in the release'
 DECS = 'MIC90, P95 and P99 decisions (within, above or unresolved) at the old and at the new ceiling'
 cols2 = pd.DataFrame([dict(sheet=s_, column=c_, meaning=m_) for s_, c_, m_ in [
     ('Summary', 'category_at_old_ceiling', 'MIC90 decision at the old ceiling (real extensions) or at the virtual ceiling (virtual extensions)'),
@@ -343,61 +350,67 @@ cols2 = pd.DataFrame([dict(sheet=s_, column=c_, meaning=m_) for s_, c_, m_ in [
     ('Summary', 'combinations_with_any_within', 'of these combinations, those with at least one group within the panel after the '
                                                  'extension (real extensions: rows "all" only)'),
     ('Summary', 'item, value, out_of', 'a quantity, its value and, where given, the number it is out of'),
-    ('Summary', 'source', 'R.<key> is the key of results.json (work/hp/out/results.json in the reproducibility package) that holds the value'),
+    ('Summary', 'source', 'for readers who rerun the analysis: the key R.<key> of results.json (work/hp/out/results.json in the reproducibility package) that holds the value'),
     ('Summary', 'within_after, within_after_pct, above_after', 'groups with MIC90 within the panel at U, their % of groups, '
                                                                'and groups with MIC90 above the panel at U'),
     ('Summary', 'n', 'isolates'),
     ('Summary', 'T_largest_A_plus_M_within', 'largest A + M that places MIC90 within the panel for n'),
     ('Summary', 'A_min_smallest_A_above', 'smallest A that places MIC90 above the panel for n'),
     ('Summary', 'share_required_pct', 'smallest share, in %, of the readings above U that must lie within one added dilution '
-                                      'for MIC90 to enter the panel: 100 × (A_min − T) / A_min (S1 Appendix, Remark 1)'),
+                                      'for MIC90 to enter the panel: 100 × (A_min − T) / A_min'),
     ('Summary', 'decision_at_old_ceiling, decision_at_new_ceiling', 'decisions of the same isolates at the old and the new ceiling'),
     ('Summary', 'percentile', 'MIC90, P95 or P99'),
-    ('extensions_MIC90', 'prog, taxon, drug', 'programme, organism and drug code'),
-    ('extensions_MIC90', 'unit', 'NARMS retail meat source; Spain monitoring round; ' + LAB),
-    ('extensions_MIC90', 'doublings', 'doubling dilutions added by the extension'),
-    ('extensions_MIC90', 'old', 'MIC90 decision at the old ceiling, with the type of an unresolved result (a decision, not a plate code)'),
-    ('extensions_MIC90', 'new', 'MIC90 decision at the new ceiling (a decision, not a plate code)'),
+    ('panel_changes', 'programme, organisms', 'programme and the taxa tested'),
+    ('panel_changes', 'drug, drug_name', 'drug code and name'),
+    ('panel_changes', 'U_old, U_new', 'ceiling (highest tested concentration) before and after the change, mg/L'),
+    ('panel_changes', 'dilutions_added', 'doubling dilutions added (positive) or removed (negative)'),
+    ('panel_changes', 'isolates_of', 'year, round or plate design of the isolates read at both ceilings: for extensions the new '
+                                     'panel (NARMS, first year on the new plate), for contractions the old one (NARMS, last year on the old plate)'),
+    ('panel_changes', 'groups', 'groups: taxon and meat source in NARMS, species and round in Spain, laboratory in CRyPTIC'),
+    ('extensions_MIC90', 'programme, organism, drug', 'programme, organism and drug code'),
+    ('extensions_MIC90', 'source_round_or_laboratory', 'NARMS retail meat source; Spain monitoring round; ' + LAB),
+    ('extensions_MIC90', 'dilutions_added', 'doubling dilutions added by the extension'),
+    ('extensions_MIC90', 'decision_at_old_ceiling', 'MIC90 decision at the old ceiling, with the type of an unresolved result'),
+    ('extensions_MIC90', 'decision_at_new_ceiling', 'MIC90 decision at the new ceiling'),
     ('extensions_MIC90', 'n', 'isolates, the same at both ceilings: NARMS first year on the new plate, Spain 2022 or 2024 '
                               'round, CRyPTIC UKMYC6 isolates'),
     ('NARMS_extension_readings', 'drug', 'drug code'),
     ('NARMS_extension_readings', 'U_old, U_new', 'ceiling (highest tested concentration) of the old and of the new plate, mg/L'),
-    ('NARMS_extension_readings', 'taxon, source', 'organism and retail meat source'),
+    ('NARMS_extension_readings', 'organism, source', 'organism and retail meat source'),
     ('NARMS_extension_readings', 'old_year, new_year', 'last year on the old plate and first year on the new plate; the '
                                                        'isolates are those of new_year'),
     ('NARMS_extension_readings', 'n', 'isolates'),
     ('NARMS_extension_readings', 'above_old, above_new', 'readings above U_old and above U_new'),
     ('NARMS_extension_readings', 'recovered', 'above_old − above_new: readings above the old ceiling with a numerical MIC on the wider panel'),
     ('NARMS_extension_readings', 'mic90_old, mic90_new, p95_old, p95_new, p99_old, p99_new', DECS),
-    ('NARMS_contractions', 'old, new', 'codes of the old plate and of the new plate with the lower ceiling (plate codes, not decisions)'),
+    ('NARMS_contractions', 'old_plate, new_plate', 'codes of the old plate and of the new plate, which has the lower ceiling'),
     ('NARMS_contractions', 'drug', 'drug code'),
     ('NARMS_contractions', 'U_old, U_new', 'ceiling of the old plate and the lower ceiling of the new plate, mg/L'),
-    ('NARMS_contractions', 'taxon, source', 'organism and retail meat source'),
+    ('NARMS_contractions', 'organism, source', 'organism and retail meat source'),
     ('NARMS_contractions', 'year', 'last year on the old plate; its isolates are read at both ceilings'),
     ('NARMS_contractions', 'n', 'isolates'),
     ('NARMS_contractions', 'A_old, A_new', 'readings above U_old and above U_new'),
     ('NARMS_contractions', 'numeric_lost', 'numerical readings above U_new, which become readings above U at the new ceiling'),
     ('NARMS_contractions', 'mic90_old, mic90_new, p95_old, p95_new, p99_old, p99_new', DECS),
     ('CRyPTIC_contractions', 'drug', 'drug code'),
-    ('CRyPTIC_contractions', 'site', LAB),
+    ('CRyPTIC_contractions', 'laboratory', LAB),
     ('CRyPTIC_contractions', 'n', 'UKMYC5 isolates of the laboratory'),
     ('CRyPTIC_contractions', 'U_old, U_new', 'ceiling on UKMYC5 and the lower ceiling on UKMYC6, mg/L'),
     ('CRyPTIC_contractions', 'A_old, M_old, A_new, M_new', 'readings above the ceiling and unclear readings at it, at U_old (A_old, M_old) '
                                                                  'and at U_new (A_new, M_new)'),
-    ('CRyPTIC_contractions', 'p', 'percentile as a fraction: 0.9 (MIC90), 0.95 (P95), 0.99 (P99)'),
-    ('CRyPTIC_contractions', 'old', 'decision at the old ceiling, with the type of an unresolved result'),
-    ('CRyPTIC_contractions', 'new', 'decision at the new ceiling'),
-    ('virtual_extensions', 'prog, organism, drug', 'programme, organism and drug code'),
-    ('virtual_extensions', 'unit', 'group: NARMS meat source|year|plate; Spain round; CRyPTIC laboratory|plate (site.10 is '
-                                   'laboratory 10 in Table 4 of the article)'),
-    ('virtual_extensions', 'U', 'highest tested concentration of the group, mg/L'),
-    ('virtual_extensions', 'd', 'doubling dilutions between the virtual ceiling and U (1, 2 or 3)'),
-    ('virtual_extensions', 'c', 'virtual ceiling U/2^d, mg/L'),
+    ('CRyPTIC_contractions', 'percentile', 'MIC90, P95 or P99'),
+    ('CRyPTIC_contractions', 'decision_at_old_ceiling', 'decision at the old ceiling, with the type of an unresolved result'),
+    ('CRyPTIC_contractions', 'decision_at_new_ceiling', 'decision at the new ceiling'),
+    ('virtual_extensions', 'programme, organism, drug', 'programme, organism and drug code'),
+    ('virtual_extensions', 'group', 'NARMS meat source, year and plate; Spain round; CRyPTIC laboratory (numbered as in the release) and plate'),
+    ('virtual_extensions', 'U_mg_L', 'highest tested concentration of the group, mg/L'),
+    ('virtual_extensions', 'dilutions_below_U', 'doubling dilutions between the virtual ceiling and U (1, 2 or 3)'),
+    ('virtual_extensions', 'virtual_ceiling_mg_L', 'virtual ceiling U/2^d, mg/L'),
     ('virtual_extensions', 'n', 'isolates'),
-    ('virtual_extensions', 'A_old, M_old', 'readings above c and unclear readings at c'),
+    ('virtual_extensions', 'A_old, M_old', 'readings above the virtual ceiling and unclear readings at it'),
     ('virtual_extensions', 'A_new, M_new', 'readings above U and unclear readings at U'),
-    ('virtual_extensions', 'old', 'MIC90 decision at c, with the type of an unresolved result'),
-    ('virtual_extensions', 'new', 'MIC90 decision at U'),
+    ('virtual_extensions', 'decision_at_virtual_ceiling', 'MIC90 decision at the virtual ceiling, with the type of an unresolved result'),
+    ('virtual_extensions', 'decision_at_U', 'MIC90 decision at U'),
     ('virtual_extensions', 'share_required', 'fraction (0 to 1) of the A_old + M_old readings that must read at or below U for '
                                              'MIC90 to be within the panel at U: (A_old + M_old − T) / (A_old + M_old), T the '
                                              'largest A + M within the panel for n, at least 0; 1 when no count places MIC90 '
@@ -406,7 +419,7 @@ cols2 = pd.DataFrame([dict(sheet=s_, column=c_, meaning=m_) for s_, c_, m_ in [
                                              '(A_old + M_old − A_new − M_new) / (A_old + M_old); empty when A_old + M_old = 0'),
     ('ceiling_check', 'programme, ceiling', 'programme; extended (ceiling raised on the new plate) or unchanged (reference)'),
     ('ceiling_check', 'drug, organism', 'drug code and organism'),
-    ('ceiling_check', 'stratum', LAB + '; NARMS meat source|last year on the old plate->first year on the new plate'),
+    ('ceiling_check', 'stratum', LAB + '; NARMS meat source, last year on the old plate to first year on the new plate'),
     ('ceiling_check', 'ceiling_mg_L', 'ceiling of the old plate, at which both plates are read, mg/L'),
     ('ceiling_check', 'old_plate, new_plate', 'plate designs (CRyPTIC) or plate codes (NARMS)'),
     ('ceiling_check', 'old_above, old_n', 'readings above the ceiling, and all readings, on the old plate'),
@@ -427,7 +440,7 @@ for s_, df_ in [('Summary', None)] + list(data2.items()):
     listed = [c for x in cols2[cols2.sheet == s_].column for c in x.split(', ')]
     shown = list(dict.fromkeys(c for b in _blocks for c in b.columns)) if df_ is None else list(df_.columns)
     assert sorted(listed) == sorted(shown) and len(listed) == len(set(listed)), (s_, listed, shown)   # every column, once
-with pd.ExcelWriter(S + 'S2_Table.xlsx') as w:
+with pd.ExcelWriter(S + 'S2_Table.xlsx', engine='openpyxl') as w:
     write_blocks(w, 'README', [('table', readme2), ('title', 'Columns of each sheet (concentrations in mg/L)'), ('table', cols2)])
     write_blocks(w, 'Summary', [
         ('title', 'Real panel extensions, MIC90: decisions at the old and the new ceiling (same isolates)'), ('table', ext),
@@ -442,7 +455,7 @@ with pd.ExcelWriter(S + 'S2_Table.xlsx') as w:
     for name, df_ in data2.items():
         df_.to_excel(w, sheet_name=name, index=False)
 
-# ---- S3 Table: sensitivity analyses (MIC90)
+# ---- S3 Table, sensitivity analyses (MIC90)
 import json  # noqa: E402
 DE = json.load(open(O + 'design_effect.json', encoding='utf-8'))
 DG = pd.read_csv(O + 'design_effect_groups.csv')
@@ -476,13 +489,13 @@ note = pd.DataFrame({'note': [
     f"NARMS: per-group design effect 1 + (sum n_i^2 / n - 1) * rho, rho = {DE['rho']:.4f} (intra-state correlation), upper95 uses rho = {DE['rho_upper95']:.4f}.",
     f"CRyPTIC: no information on clustering within laboratories; 'with_design_effect' uses the NARMS median {DE['estimate']['deff_median']:.2f} and 'with_upper95_design_effect' the NARMS 90th percentile {DE['estimate']['deff_p90']:.2f}.",
     'Decisions use n and the counts divided by the design effect; within from A + M divided by D, above from A divided by D_above = 1 + 1.2 (D - 1).',
-    'MIC90_changes, column within_above_reversals: always 0 (S1 Appendix, Proposition 4); kept as a check of the code.',
+    'MIC90_changes, column within_above_reversals: always 0, because a design effect can only make a decision unresolved (S1 Appendix); kept as a check of the code.',
     'CRyPTIC_reading_quality: numbers of CRyPTIC groups with each decision (unresolved of either type) for MIC90, P95 and P99 '
     '(column percentile: 0.9, 0.95, 0.99), with all released readings (the primary analysis) and in the two '
-    'sensitivity analyses of S3 Appendix: high-quality readings only, and low-quality readings at U or above U counted '
+    'sensitivity analyses of S2 Appendix: high-quality readings only, and low-quality readings at U or above U counted '
     'as unclear.',
-    f"MIC90_by_group: MIC90 decision of every NARMS and CRyPTIC group (group: taxon|meat source|year|plate in NARMS, "
-    f"laboratory|plate in CRyPTIC) without a design effect (primary), with the design effect of column design_effect "
+    f"MIC90_by_group: MIC90 decision of every NARMS and CRyPTIC group (group: taxon, meat source, year and plate in NARMS, "
+    f"laboratory and plate in CRyPTIC) without a design effect (primary), with the design effect of column design_effect "
     f"(with_design_effect), with a larger design effect (with_upper95_design_effect) and at the 90% level, 5% in each tail "
     f"(alpha_5pct_per_tail). design_effect is the group's own design effect at rho = {DE['rho']:.4f} in NARMS and the NARMS "
     f"median {DE['estimate']['deff_median']:.2f} in CRyPTIC; with_upper95_design_effect uses, in NARMS, the group's design "
@@ -491,7 +504,7 @@ note = pd.DataFrame({'note': [
     f"effects estimated per group) and CRyPTIC (NARMS design effects applied), and no design effect was applied to the "
     f"Spanish groups.",
     'critical_design_effect: every group with its MIC90 decision and, for within and above decisions, the largest design effect at which the decision still holds.',
-    'NARMS_frequency_intervals: share of groups with MIC90 not within the panel, and share of groups with the sample MIC90 within the panel whose population MIC90 was not confirmed there; 95% percentile intervals from 100,000 resamples of drug-organism combinations (reported in the paper) and of isolate sets (taxon, meat source and year).']})
+    'NARMS_frequency_intervals: share of groups with MIC90 not within the panel, and share of groups with the sample MIC90 within the panel whose population MIC90 was not confirmed there; 95% percentile intervals from 100,000 resamples of drug-organism combinations and of isolate sets (taxon, meat source and year).']})
 _rb = json.load(open(O + 'robustness_bounds.json', encoding='utf-8'))
 FI = pd.DataFrame([dict(resampling_unit=lab_, units=v['units'], resamples=v['resamples'], finding=f_, percent=v[k]['pct'], lower95=v[k]['lo'], upper95=v[k]['hi'])
                    for lab_, v in (('drug-organism combination', _rb['narms_intervals']['by_combination']), ('isolate set (taxon, meat source, year)', _rb['narms_intervals']['by_isolate_set']))
@@ -577,11 +590,11 @@ assert tuple(l_.loc[('NARMS', '90%'), ['within', 'above', 'unresolved_too_few_is
 assert tuple(l_.loc[('CRyPTIC', '90%'), ['decisions_changed_from_95', 'decisions_changed_pct']]) == (2, 1.0)
 assert [r[2] for r in rows] == [36, 72, 368, 29, 59, 299, 54, 46, 1672, 29.2, 863, 96, 34, 62]
 note = pd.concat([note, pd.DataFrame({'note': [
-    'Summary: sensitivity results behind the statements of the main text, with related counts: design effects and the decisions they make unresolved '
+    'Sensitivity: results behind the statements of the main text, with related counts: design effects and the decisions they make unresolved '
     '(NARMS, and the NARMS design effects applied to CRyPTIC), median critical design effects, MIC90 decisions at the 90% level '
     'against the 95% level (including groups whose sample MIC90 was within the panel but whose population MIC90 was not '
     'confirmed), minimum numbers of isolates at both levels and the NARMS groups too small for either.',
-    'Summary, block "MIC90 at the 95% and the 90% level": the cells decisions_changed_from_95 and decisions_changed_pct are '
+    'Sensitivity, block "MIC90 at the 95% and the 90% level": the cells decisions_changed_from_95 and decisions_changed_pct are '
     'empty for Spain; results.json records the number of decisions changed by the 90% level for NARMS and CRyPTIC only.']})],
     ignore_index=True)
 ER_ = R['expected_resistance']
@@ -600,9 +613,158 @@ note = pd.concat([note, pd.DataFrame({'note': [
     'macrolides). NARMS codes: ERY erythromycin, TYL tylosin, LIN lincomycin, QDA quinupristin-dalfopristin, GEN gentamicin, '
     'KAN kanamycin, STR streptomycin, AZI azithromycin. E. hirae has no row in the EUCAST tables. not_within_pct and '
     'above_pct: percent of the groups left with MIC90 not within the panel and above the panel.']})], ignore_index=True)
-with pd.ExcelWriter(S + 'S3_Table.xlsx') as w:
-    note.to_excel(w, sheet_name='README', index=False)
-    write_blocks(w, 'Summary', [
+# ---- S3 Table, comparison with the sample MIC90 (sample_mic90.py, side_of_u.py, decision_probabilities.py)
+SM = pd.DataFrame(R['sample_mic90']['table'])
+sm = SM.rename(columns=dict(n='n_isolates_per_sample', populations='set_of_populations', count='populations',
+                            sample_wrong='sample_MIC90_wrong_pct', sample_wrong_side='sample_MIC90_on_wrong_side_of_U_pct',
+                            replaced_wrong='sample_MIC90_wrong_with_gtU_stored_as_U_pct', within='counts_place_MIC90_within_pct',
+                            wrong_after_within='sample_MIC90_wrong_among_those_pct', interval_missed='interval_misses_population_MIC90_pct',
+                            interval_right_alone='interval_is_population_MIC90_alone_pct', interval_two_or_more='interval_two_or_more_categories_pct',
+                            interval_wrong_alone='interval_is_single_wrong_category_pct'))
+sm = sm[['programme', 'n_isolates_per_sample', 'set_of_populations', 'populations', 'sample_MIC90_wrong_pct',
+         'sample_MIC90_on_wrong_side_of_U_pct', 'sample_MIC90_wrong_with_gtU_stored_as_U_pct', 'counts_place_MIC90_within_pct',
+         'sample_MIC90_wrong_among_those_pct', 'interval_misses_population_MIC90_pct', 'interval_is_population_MIC90_alone_pct',
+         'interval_two_or_more_categories_pct', 'interval_is_single_wrong_category_pct']]
+_p = [c for c in sm.columns if c.endswith('_pct')]
+sm[_p] = sm[_p].astype(float).round(2)
+sm = sm.sort_values(['set_of_populations', 'programme', 'n_isolates_per_sample'],
+                    key=lambda c: c.map({v: i for i, v in enumerate(SM.populations.unique())}) if c.name == 'set_of_populations'
+                    else c.map({'NARMS': 0, 'CRyPTIC': 1}) if c.name == 'programme' else c)
+# text check
+a_ = SM[SM.populations == 'all'].set_index(['programme', 'n'])
+rng = lambda x, d=0: (round(float(x.min()), d), round(float(x.max()), d))
+assert rng(a_.sample_wrong) == (6, 28) and rng(a_.replaced_wrong) == (33, 48)
+assert (round(a_.sample_wrong['NARMS', 100]), round(a_.sample_wrong['CRyPTIC', 100])) == (9, 19)
+assert rng(100 * (1 - a_.sample_wrong_side / a_.sample_wrong)) == (69, 80)
+assert rng(a_.wrong_after_within['NARMS']) == (5, 12) and rng(a_.wrong_after_within['CRyPTIC']) == (12, 26)
+assert round(a_.interval_missed.max(), 2) == 0.70 and round(a_.interval_wrong_alone.max(), 2) == 0.28
+assert rng(a_.interval_right_alone) == (21, 74) and rng(a_.interval_two_or_more) == (26, 78)
+assert round((100 * a_.interval_wrong_alone / (a_.interval_wrong_alone + a_.interval_right_alone)).max(), 1) == 1.3
+assert (round(a_.interval_right_alone['NARMS', 36]), round(a_.interval_right_alone['NARMS', 300])) == (48, 74)
+_ab = SM[SM.populations == 'MIC90 above U'].set_index(['programme', 'n'])['count']
+assert [round(100 * _ab[g, 100] / a_['count'][g, 100]) for g in ('NARMS', 'CRyPTIC')] == [28, 25] or \
+       [round(100 * _ab[g, 100] / a_['count'][g, 100], 1) for g in ('NARMS', 'CRyPTIC')] == [28.1, 24.5]
+assert rng(SM[SM.populations == 'at least 100 isolates'].sample_wrong) == (7, 31)
+assert rng(SM[SM.populations == 'at least 100 isolates, no boundary'].sample_wrong) == (5, 30)
+su = pd.DataFrame(R['side_of_u']['table'])
+_su = su[su.min_group_n == 1]
+assert rng(_su.sample_wrong, 1) == (1.4, 7.2) and round(_su.rule_wrong.max(), 2) == 0.20 and rng(_su.no_decision) == (8, 36)
+su = su.rename(columns=dict(n='n_isolates_per_sample', min_group_n='smallest_group_kept', groups='populations',
+                            sample_wrong='sample_MIC90_wrong_side_pct', rule_wrong='rule_wrong_side_pct',
+                            no_decision='rule_no_decision_pct', rule_right='rule_right_side_pct',
+                            rule_wrong_if_decided='rule_wrong_side_among_decisions_pct'))
+dp = pd.DataFrame(R['decision_probabilities'])
+_dp = dp.set_index(['n', 'theta_pct'])
+assert [round(_dp.loc[k_, c], 1) for k_ in ((100, 12), (300, 12)) for c in ('sample_within', 'within')] == [33.4, 0.5, 16.4, 0.1]
+assert [round(_dp.loc[k_, 'within']) for k_ in ((100, 5), (300, 5))] == [44, 88]
+assert [tuple(_dp.loc[(n_, 5), ['sample_max', 'W']]) for n_ in (100, 300)] == [(10, 4), (30, 19)]
+dp = dp[['n', 'theta_pct', 'sample_max', 'sample_within', 'W', 'B', 'within', 'no_decision', 'above', 'wrong']].rename(columns=dict(
+    n='n_isolates', theta_pct='true_share_above_U_pct', sample_max='most_readings_above_U_with_sample_MIC90_within',
+    sample_within='sample_MIC90_within_pct', W='most_readings_above_U_for_within', B='fewest_readings_above_U_for_above',
+    within='rule_within_pct', no_decision='rule_no_decision_pct', above='rule_above_pct', wrong='rule_wrong_side_pct'))
+
+# ---- S3 Table, planning (planning.py)
+pl = pd.DataFrame(R['planning']['needed'])
+plan_ = pl.pivot(index=['percentile', 'share_above_U_pct'], columns='probability_pct', values='isolates').reset_index()
+plan_.columns = ['percentile', 'share_above_U_pct', 'isolates_80pct', 'isolates_90pct']
+plan_.insert(2, 'lies', ['at or below U' if s_ <= {'MIC90': 10, 'P95': 5, 'P99': 1}[q_] else 'above U' for q_, s_ in zip(plan_.percentile, plan_.share_above_U_pct)])
+more_ = pd.DataFrame(R['planning']['more']).rename(columns=dict(n='n_isolates', A='readings_above_U', total='isolates_in_total'))
+more_[['within_pct', 'above_pct', 'unresolved_pct']] = more_[['within_pct', 'above_pct', 'unresolved_pct']].round(1)
+cal_ = pd.DataFrame(R['planning']['calibration'])
+cal_[['calculated_pct', 'observed_pct']] = cal_[['calculated_pct', 'observed_pct']].round(1)
+two_ = pd.DataFrame([dict(first_sample='1 to 35 isolates' if 'below' in k_ else '36 to 500 isolates', decision=k_.split(', ')[1].split()[0] + ' the panel',
+                          total='fixed before the added isolates are tested' if k_.endswith('fixed') else 'chosen after the first counts',
+                          largest_error_pct=round(v_, 1)) for k_, v_ in R['planning']['two_rounds_pct'].items()])
+
+# ---- S3 Table, second reading of the top wells, CRyPTIC (second_reading.py)
+sr = R['second_reading']
+summ7 = long_block([
+    ('MICs (13 drugs, isolates with a plate image)', sr['readings_with_mic'], '', 'R.second_reading.readings_with_mic'),
+    ('MICs with both a Vizion and an AMyGDA reading', sr['readings_both'], sr['readings_with_mic'], 'R.second_reading.readings_both'),
+    ('above U by both readings', sr['both_above'], sr['readings_both'], 'R.second_reading.both_above'),
+    ('above U by the Vizion reading only', sr['worker_only'], sr['readings_both'], 'R.second_reading.worker_only'),
+    ('above U by the AMyGDA reading only', sr['software_only'], sr['readings_both'], 'R.second_reading.software_only'),
+    ("Cohen's kappa (above U or not)", round(sr['kappa'], 3), '', 'R.second_reading.kappa'),
+    ('disagreements, % of MICs that either reading puts above U', round(sr['disagreements_pct_of_any_above'], 1), '',
+     'R.second_reading.disagreements_pct_of_any_above'),
+    ('disagreements one well apart', sr['one_well_apart'], sr['disagreements'], 'R.second_reading.one_well_apart'),
+    ('disagreements labelled HIGH quality', sr['quality_high_among_disagreements'], sr['disagreements'],
+     'R.second_reading.quality_high_among_disagreements'),
+    ('MICs with a Vizion reading at U or above U', sr['first_reading_at_or_above_U'], sr['readings_both'],
+     'R.second_reading.first_reading_at_or_above_U'),
+    ('disagreements among them', sr['disagreements_in_first_reading_at_or_above_U'], sr['disagreements'],
+     'R.second_reading.disagreements_in_first_reading_at_or_above_U')], programme=False)
+dec7 = pd.DataFrame([dict(percentile=f'P{k}' if k != 90 else 'MIC90', groups=v['units'], Vizion_and_AMyGDA_decisions_differ=v['worker_software_differ'],
+                          opposite_decisions=v['opposite'], disagreements_unclear_within=v['disagree_unclear']['within'],
+                          disagreements_unclear_unresolved=v['disagree_unclear']['unresolved'], disagreements_unclear_above=v['disagree_unclear']['above'],
+                          Vizion_within_becomes_unresolved=v['worker_within_to_unresolved'], Vizion_above_becomes_unresolved=v['worker_above_to_unresolved'],
+                          second_reading_of_top_wells_gives_full_result=v['second_top_equals_full'])
+                     for k, v in ((90, sr['P90']), (95, sr['P95']), (99, sr['P99']))])
+units7 = pd.read_csv(O + 'second_reading.csv')
+units7 = units7.rename(columns={c: c.replace('worker', 'Vizion').replace('software', 'AMyGDA') for c in units7.columns})
+
+sheets3 = pd.DataFrame([dict(sheet=a, content=b) for a, b in [
+    ('Sample_MIC90', 'comparison with the sample MIC90 (Fig 6): every observed NARMS and CRyPTIC histogram is a population, and samples of n '
+                     'isolates are evaluated exactly from binomial probabilities; five sets of populations (all; MIC90 at or below U; MIC90 '
+                     'above U; at least 100 isolates; at least 100 isolates without populations whose cumulative share reaches 0.90 within '
+                     'one isolate of a dilution boundary)'),
+    ('Side_of_U', 'the same for the side of U only, with the Spanish groups; groups without unclear readings'),
+    ('Decision_probabilities', 'independent isolates, no unclear readings: probability that the sample MIC90 lies within the panel and '
+                               'probabilities of the three decisions of the rule at a stated true share of the population above U (Fig 4C '
+                               'uses 170 isolates)'),
+    ('Planned_isolates', 'number of independent isolates for a new study (Table 2): the fewest from which every larger number up to 5,000 places '
+                         'the percentile on its side of U with a probability of at least 80% or 90%, by the true share of the population above U'),
+    ('More_isolates', 'unresolved groups of 20 to 500 isolates without unclear readings: probability of each decision on MIC90 when 2, 3 or 5 times '
+                      'as many isolates have been tested in total (S1 Appendix, section 9)'),
+    ('More_isolates_check', 'the same probabilities against the observed groups of at least 100 isolates taken as populations, by class of the '
+                            'calculated probability of a decision, and the largest error of a decision on MIC90 when an unresolved group is tested '
+                            'once more (S1 Appendix, section 9)'),
+    ('Second_reading', 'readings of the top wells on the CRyPTIC plates by a laboratory scientist (Vizion) and by the AMyGDA software; a '
+                       'reading is above U when its well is the well of the readings reported as >; and the MIC90, P95 and P99 decisions of '
+                       'the 208 groups from each reading, with disagreements counted as unclear, and with only the MICs first read at U or above U read again'),
+    ('Second_reading_groups', 'one row per laboratory, plate and drug: n, readings above U by Vizion, by AMyGDA, by both, disagreements, and '
+                              'the counts and decisions of each way of counting'),
+    ('Sensitivity', 'summary of the sensitivity analyses quoted in the text'),
+    ('MIC90_changes, CRyPTIC_reading_quality, MIC90_by_group, critical_design_effect, NARMS_frequency_intervals, expected_resistance',
+     'described in the notes below')]])
+cols3 = pd.DataFrame([dict(sheet=a, column=b, meaning=c) for a, b, c in [
+    ('Sample_MIC90', 'populations', 'number of observed histograms (groups) treated as populations; results are averaged over them with equal weight'),
+    ('Sample_MIC90', 'sample_MIC90_wrong_pct', '% of samples whose sample MIC90 (rank ceil(0.9 n), the sign > kept) is another category than the population MIC90'),
+    ('Sample_MIC90', 'sample_MIC90_on_wrong_side_of_U_pct', '% of samples in which it also lies on the other side of U'),
+    ('Sample_MIC90', 'sample_MIC90_wrong_with_gtU_stored_as_U_pct', 'the same error when a reading >U is stored as the number U; always 100 when the population MIC90 lies above U'),
+    ('Sample_MIC90', 'counts_place_MIC90_within_pct', '% of samples in which the counts place MIC90 within the panel'),
+    ('Sample_MIC90', 'sample_MIC90_wrong_among_those_pct', '% of these samples whose sample MIC90 is another category than the population MIC90; when the '
+                                                           'population MIC90 lies above U, such samples are the wrong decisions themselves'),
+    ('Sample_MIC90', 'interval_misses_population_MIC90_pct', '% of samples whose 95% interval does not hold the population MIC90'),
+    ('Sample_MIC90', 'interval_is_population_MIC90_alone_pct, interval_two_or_more_categories_pct, interval_is_single_wrong_category_pct',
+     '% of samples whose interval is the population MIC90 alone, covers two or more categories, or is one wrong category; the three add up to 100'),
+    ('Side_of_U', 'smallest_group_kept', '1: every group without unclear readings; 36 or 170: groups with fewer isolates left out, 170 isolates per sample'),
+    ('Side_of_U', 'sample_MIC90_wrong_side_pct', '% of samples in which the sample MIC90 lies on the other side of U than the population MIC90'),
+    ('Side_of_U', 'rule_wrong_side_pct, rule_no_decision_pct, rule_right_side_pct', '% of samples in which the rule places MIC90 on the wrong side of U, gives no decision, or places it on the right side'),
+    ('Side_of_U', 'rule_wrong_side_among_decisions_pct', "the rule's errors as a share of the samples it decides"),
+    ('Decision_probabilities', 'true_share_above_U_pct', 'true share of the population above U; the population MIC90 lies at or below U when it is at most 10%'),
+    ('Decision_probabilities', 'most_readings_above_U_with_sample_MIC90_within, sample_MIC90_within_pct', 'largest number of readings above U with which the sample MIC90 still lies within the panel, and the probability of such a sample'),
+    ('Decision_probabilities', 'most_readings_above_U_for_within, fewest_readings_above_U_for_above', 'the values of Table 1'),
+    ('Decision_probabilities', 'rule_within_pct, rule_no_decision_pct, rule_above_pct', 'probability (%) of each decision of the rule'),
+    ('Decision_probabilities', 'rule_wrong_side_pct', 'probability (%) of a decision on the wrong side of U'),
+    ('Planned_isolates', 'lies', 'side of U on which the population percentile lies at that share'),
+    ('Planned_isolates', 'isolates_80pct, isolates_90pct', 'number of isolates for a probability of at least 80% or 90%'),
+    ('More_isolates', 'within_pct, above_pct, unresolved_pct', 'probability (%) that the whole group is placed within the panel, above it, or remains unresolved; '
+                                                              'beta-binomial distribution of the added readings above U (Jeffreys prior)'),
+    ('More_isolates_check', 'calculated_pct, observed_pct', 'mean calculated probability of a decision, and percentage of the samples from the observed groups that reached one')]])
+with pd.ExcelWriter(S + 'S3_Table.xlsx', engine='openpyxl') as w:
+    write_blocks(w, 'README', [('title', 'Sheets'), ('table', sheets3), ('title', 'Columns of the first sheets (percentages of samples unless stated)'),
+                               ('table', cols3), ('title', 'Notes on the sensitivity analyses'), ('table', note)])
+    sm.to_excel(w, sheet_name='Sample_MIC90', index=False)
+    su.to_excel(w, sheet_name='Side_of_U', index=False)
+    dp.to_excel(w, sheet_name='Decision_probabilities', index=False)
+    plan_.to_excel(w, sheet_name='Planned_isolates', index=False)
+    more_.to_excel(w, sheet_name='More_isolates', index=False)
+    write_blocks(w, 'More_isolates_check', [('title', 'Calculated and observed probability of a decision (first samples of 50, 100 and 170 isolates, totals of 2, 3 and 5 times that number)'),
+                                            ('table', cal_), ('title', 'Largest error of the final decision on MIC90 when an unresolved group is tested once more (totals up to 5 times the first number, at least 180)'), ('table', two_)])
+    write_blocks(w, 'Second_reading', [('title', 'Readings'), ('table', summ7), ('title', 'Decisions of the 208 groups'), ('table', dec7)])
+    units7.to_excel(w, sheet_name='Second_reading_groups', index=False)
+    write_blocks(w, 'Sensitivity', [
         ('title', 'Design effects for clustering by state (NARMS, MIC90)'), ('table', de1),
         ('title', f"NARMS design effects applied to CRyPTIC ({RC['groups']} groups)"), ('table', de2),
         ('title', 'Critical design effect: median over decisions'), ('table', cde),
@@ -615,137 +777,23 @@ with pd.ExcelWriter(S + 'S3_Table.xlsx') as w:
     FI.to_excel(w, sheet_name='NARMS_frequency_intervals', index=False)
     ER_tab.to_excel(w, sheet_name='expected_resistance', index=False)
 
-# ---- S4 Table: comparison with shortcuts; NARMS keys interval_*, CRyPTIC keys rule_* for the same quantities
-cmp_ = []
-for prog, rk in (('NARMS', 'interval'), ('CRyPTIC', 'rule')):
-    for b in R['benchmark'][prog]:
-        ok, bad = b[f'{rk}_correct_single'], b[f'{rk}_wrong_single']
-        cmp_.append(dict(programme=prog, n_isolates_per_sample=b['n'], populations=R['benchmark_populations'][prog],
-                         gtU_replaced_by_U_wrong_category_pct=round(b['clipped_wrong'], 2),
-                         sample_percentile_with_sign_wrong_category_pct=round(b['signed_wrong'], 2),
-                         rule_single_wrong_category_pct=round(bad, 2),
-                         rule_interval_misses_population_category_pct=round(b[f'{rk}_miss_any'], 2),
-                         rule_population_category_alone_pct=round(ok, 2),
-                         rule_any_single_category_pct=round(ok + bad, 2),
-                         rule_two_or_more_categories_pct=round(100 - ok - bad, 2)))
-cmp_ = pd.DataFrame(cmp_)
-# text check
-c_ = cmp_.set_index(['programme', 'n_isolates_per_sample'])
-assert list(c_.loc['NARMS'].index) == [36, 50, 100, 170, 300] and list(c_.loc['CRyPTIC'].index) == [36, 100, 170, 300]
-assert tuple(c_.loc[('NARMS', 100), ['gtU_replaced_by_U_wrong_category_pct', 'sample_percentile_with_sign_wrong_category_pct',
-                                     'rule_single_wrong_category_pct', 'rule_interval_misses_population_category_pct']]) == (35.42, 9.18, 0.13, 0.21)
-assert tuple(c_.loc[('CRyPTIC', 100), ['gtU_replaced_by_U_wrong_category_pct', 'sample_percentile_with_sign_wrong_category_pct',
-                                       'rule_single_wrong_category_pct']]) == (40.08, 19.01, 0.22)
-short = cmp_[['gtU_replaced_by_U_wrong_category_pct', 'sample_percentile_with_sign_wrong_category_pct']]
-assert (short.min().min(), short.max().max()) == (5.61, 47.65)
-assert c_.loc[('NARMS', 300), 'sample_percentile_with_sign_wrong_category_pct'] == 5.61
-assert c_.loc[('CRyPTIC', 36), 'gtU_replaced_by_U_wrong_category_pct'] == 47.65
-assert c_.loc[('CRyPTIC', 36), 'sample_percentile_with_sign_wrong_category_pct'] == 27.70
-assert cmp_.gtU_replaced_by_U_wrong_category_pct.min() == 32.73 and cmp_.rule_single_wrong_category_pct.max() == 0.28
-for prog, lo, hi, plo, phi in (('NARMS', 0.09, 0.34, 48.05, 74.43), ('CRyPTIC', 0.18, 0.70, 21.40, 51.16)):
-    m_ = c_.loc[prog]
-    assert (m_.rule_interval_misses_population_category_pct.min(), m_.rule_interval_misses_population_category_pct.max()) == (lo, hi)
-    assert (m_.rule_population_category_alone_pct.min(), m_.rule_population_category_alone_pct.max()) == (plo, phi)
-readme4 = pd.DataFrame({'column': [
-    'programme, n_isolates_per_sample', 'populations', 'gtU_replaced_by_U_wrong_category_pct',
-    'sample_percentile_with_sign_wrong_category_pct', 'rule_single_wrong_category_pct',
-    'rule_interval_misses_population_category_pct', 'rule_population_category_alone_pct',
-    'rule_any_single_category_pct, rule_two_or_more_categories_pct', '(note)'], 'meaning': [
-    'source of the observed MIC histograms treated as populations, and the number of isolates in each sample',
-    'number of observed histograms (groups) treated as populations; results are averaged over them with equal weight',
-    '% of samples in which the sample 90th percentile with >U replaced by U names a single MIC90 category that differs from '
-    'the population category',
-    'the same for the sample 90th percentile with its sign kept (>U reported as >U)',
-    "% of samples in which both ends of the rule's distribution-free 95% interval fall in one category that differs from the "
-    'population category',
-    "% of samples in which the rule's interval, whatever its width, does not contain the population category",
-    "% of samples in which the rule's interval is the population category alone",
-    '% of samples in which the interval is one category (right or wrong), or two or more categories',
-    'Probabilities are computed exactly from the binomial distribution, without simulation (Methods, "Comparison with '
-    'shortcuts"). Values are percentages.']})
-with pd.ExcelWriter(S + 'S4_Table.xlsx') as w:
-    readme4.to_excel(w, sheet_name='README', index=False)
-    cmp_.to_excel(w, sheet_name='Comparison with shortcuts', index=False)
-
-# ---- S5 Table: side of U (side_of_u.py, R.side_of_u)
-su = pd.DataFrame(R['side_of_u']['table'])
-su = su.rename(columns=dict(n='n_isolates_per_sample', min_group_n='smallest_group_kept', groups='populations',
-                            sample_wrong='sample_percentile_wrong_side_pct', rule_wrong='rule_wrong_side_pct',
-                            no_decision='rule_no_decision_pct', rule_right='rule_right_side_pct',
-                            rule_wrong_if_decided='rule_wrong_side_among_decisions_pct'))
-readme5 = pd.DataFrame({'column': [
-    'programme, n_isolates_per_sample', 'smallest_group_kept', 'populations', 'sample_percentile_wrong_side_pct',
-    'rule_wrong_side_pct', 'rule_no_decision_pct', 'rule_right_side_pct', 'rule_wrong_side_among_decisions_pct', '(note)'],
-    'meaning': [
-    'source of the groups treated as populations, and the number of isolates in each new sample',
-    '1: every group without unclear readings; 36 or 170: groups with fewer isolates left out (sensitivity rows, 170 isolates per sample)',
-    'number of groups treated as populations; results are averaged over them with equal weight',
-    '% of samples in which the sample 90th percentile, its sign kept, lies on the other side of U than the population MIC90',
-    '% of samples in which the rule places MIC90 on the other side of U (within the panel when it lies above U, or above when it lies at or below U)',
-    '% of samples in which the rule gives no decision',
-    '% of samples in which the rule places MIC90 on its side of U',
-    "the rule's errors as a share of the samples it decides",
-    'Each group is a population whose share above U is its observed share; its MIC90 lies at or below U when at most one '
-    'tenth of its readings lie above U. Probabilities are binomial and exact (Methods; work/hp/side_of_u.py). Values are percentages.']})
-with pd.ExcelWriter(S + 'S5_Table.xlsx') as w:
-    readme5.to_excel(w, sheet_name='README', index=False)
-    su.to_excel(w, sheet_name='Side of U', index=False)
-
-# ---- S6 Table: probabilities of the three decisions at a given true share (decision_probabilities.py)
-dp = pd.DataFrame(R['decision_probabilities']).rename(columns=dict(n='n_isolates', W='W_largest_A_within', B='B_smallest_A_above',
-                                                                   theta_pct='true_share_above_U_pct', within='within_pct',
-                                                                   no_decision='no_decision_pct', above='above_pct', wrong='wrong_side_pct'))
-readme6 = pd.DataFrame({'column': ['n_isolates', 'W_largest_A_within, B_smallest_A_above', 'true_share_above_U_pct',
-                                   'within_pct, no_decision_pct, above_pct', 'wrong_side_pct', '(note)'], 'meaning': [
-    'isolates tested, independent, no unclear readings',
-    'thresholds of the rule for MIC90 (largest count above U that places MIC90 within the panel, smallest that places it above)',
-    'true share of the population above U; MIC90 lies at or below U when it is at most 10%',
-    'probability (%) that the rule places MIC90 within the panel, gives no decision, or places it above the panel',
-    'probability (%) of a decision on the wrong side of U: above for a share of at most 10%, within for a larger share',
-    'Properties of the rule at a stated true share (as Fig 3C), from the binomial distribution; not a sample size to plan '
-    'from a share estimated in a small sample (work/hp/decision_probabilities.py).']})
-with pd.ExcelWriter(S + 'S6_Table.xlsx') as w:
-    readme6.to_excel(w, sheet_name='README', index=False)
-    dp.to_excel(w, sheet_name='Decision probabilities', index=False)
-
-# ---- S7 Table: second reading of the top wells, CRyPTIC (second_reading.py)
-sr = R['second_reading']
-summ7 = long_block([
-    ('readings with an MIC (13 drugs, isolates of the plan)', sr['readings_with_mic'], '', 'R.second_reading.readings_with_mic'),
-    ('readings with both a worker and a software reading', sr['readings_both'], sr['readings_with_mic'], 'R.second_reading.readings_both'),
-    ('above U by both readers', sr['both_above'], sr['readings_both'], 'R.second_reading.both_above'),
-    ('above U by the worker only', sr['worker_only'], sr['readings_both'], 'R.second_reading.worker_only'),
-    ('above U by the software only', sr['software_only'], sr['readings_both'], 'R.second_reading.software_only'),
-    ("Cohen's kappa (above U or not)", round(sr['kappa'], 3), '', 'R.second_reading.kappa'),
-    ('disagreements, % of readings that either reader puts above U', round(sr['disagreements_pct_of_any_above'], 1), '',
-     'R.second_reading.disagreements_pct_of_any_above'),
-    ('disagreements one well apart', sr['one_well_apart'], sr['disagreements'], 'R.second_reading.one_well_apart'),
-    ('disagreements labelled HIGH quality', sr['quality_high_among_disagreements'], sr['disagreements'],
-     'R.second_reading.quality_high_among_disagreements'),
-    ('readings whose first reading is at U or above U', sr['first_reading_at_or_above_U'], sr['readings_both'],
-     'R.second_reading.first_reading_at_or_above_U'),
-    ('disagreements among them', sr['disagreements_in_first_reading_at_or_above_U'], sr['disagreements'],
-     'R.second_reading.disagreements_in_first_reading_at_or_above_U')], programme=False)
-dec7 = pd.DataFrame([dict(percentile=f'P{k}' if k != 90 else 'MIC90', units=v['units'], worker_and_software_differ=v['worker_software_differ'],
-                          opposite_decisions=v['opposite'], disagreements_unclear_within=v['disagree_unclear']['within'],
-                          disagreements_unclear_unresolved=v['disagree_unclear']['unresolved'], disagreements_unclear_above=v['disagree_unclear']['above'],
-                          worker_within_becomes_unresolved=v['worker_within_to_unresolved'], worker_above_becomes_unresolved=v['worker_above_to_unresolved'],
-                          second_reading_of_top_wells_gives_full_result=v['second_top_equals_full'])
-                     for k, v in ((90, sr['P90']), (95, sr['P95']), (99, sr['P99']))])
-units7 = pd.read_csv(O + 'second_reading.csv')
-readme7 = pd.DataFrame({'sheet': ['Readings', 'Decisions', 'Units'], 'content': [
-    'readings of the top wells by the trained worker (Vizion) and by the software (AMyGDA) on the same plates; a reading is '
-    'above U when its well is the well of the readings reported as >; value and out_of, source names the field of results.json',
-    'MIC90, P95 and P99 decisions of the 208 units: worker alone against software alone; the decision when a reading on which '
-    'the readers disagree counts as unclear (A = above U by both, M = disagreements); and when only the readings whose first '
-    'reading is at U or above U are read again',
-    'one row per site x plate x drug: n, readings above U by the worker, by the software, by both, disagreements, and the counts '
-    'and decisions of each way of counting (work/hp/second_reading.py)']})
-with pd.ExcelWriter(S + 'S7_Table.xlsx') as w:
-    readme7.to_excel(w, sheet_name='README', index=False)
-    summ7.to_excel(w, sheet_name='Readings', index=False)
-    dec7.to_excel(w, sheet_name='Decisions', index=False)
-    units7.to_excel(w, sheet_name='Units', index=False)
-
 print(pd.DataFrame(chg).to_string(index=False))
 print(T1.groupby('programme').MIC90.value_counts().unstack().to_string())
+
+# ---- the three workbooks in a readable form: laboratories by number, parts of a group separated by commas, at most five
+# significant digits for computed percentages and shares (values with up to seven digits, such as concentrations, are kept)
+import re  # noqa: E402
+import openpyxl  # noqa: E402
+HEAD = dict(DRUG='drug', PLATE='plate', site='laboratory')
+for f in ('S1_Table.xlsx', 'S2_Table.xlsx', 'S3_Table.xlsx'):
+    wb = openpyxl.load_workbook(S + f)
+    for ws in wb:
+        for row in ws.iter_rows():
+            for c in row:
+                v = c.value
+                if isinstance(v, str) and ws.title != 'README' and not v.startswith(('R.', 'derived')):
+                    v = re.sub(r'\bsite\.0*(\d+)', r'laboratory \1', v).replace('->', ' to ')
+                    c.value = HEAD.get(v, v.replace('|', ', '))
+                elif isinstance(v, float) and len(repr(v).lstrip('-0.').replace('.', '')) > 7:
+                    c.value = float(f'{v:.5g}')
+    wb.save(S + f)

@@ -47,8 +47,8 @@ NOT_RERUN = 'not rerun'
 # Sources (rows of the per-source table of the report)
 S_RESULTS = 'Numbers of the manuscript (results.json)'
 S_CHECKS = 'Independent checks (README step 5)'
-S_CLUSTER = 'Clustered-sampling study (S4 Appendix)'
-S_S5 = 'S5 Appendix'
+S_CLUSTER = 'Clustered-sampling study (docs/clustered_sampling_study.md)'
+S_S5 = 'Fixed concentrations (docs/fixed_concentration.md)'
 
 
 def _kind(path):
@@ -188,7 +188,10 @@ MAIN = [
               'It is built with Python 3.13.18 (requirements_page.txt, --page-python), as the page of the '
               'Panel-MIC 3.1.3 release was: the page holds the error messages of the json module of the Python '
               'that builds it, and those of Python 3.12 differ.'),
-    Step('20', 'page_check', 'work/hp/page_check.py', reads=[AUDIT, SPAIN, OUT + 'cryptic_audit.csv', S1_FILE],
+    Step('19a', 'planning', 'work/hp/planning.py', reads=[AUDIT, OUT + 'cryptic_audit.csv'],
+         writes=[_o('planning_isolates.csv', [R3]), _o('planning_more_isolates.csv', [R3]), _o('planning.json', [R3])],
+         seconds=30, readme=R3),
+    Step('20', 'page_check', 'work/hp/page_check.py', reads=[AUDIT, SPAIN, OUT + 'cryptic_audit.csv', S1_FILE, OUT + 'planning_isolates.csv'],
          writes=[_o('page_check.json', [R3])], needs=['node'], seconds=66, readme=R3),
     Step('21', 'analyse_check', 'work/hp/analyse_check.py',
          reads=[PARQUET, REGISTRY, AUDIT, SPAIN, OUT + 'worked_examples.json', SDIST, OUT + 'cryptic_audit.csv',
@@ -212,23 +215,28 @@ MAIN = [
          writes=[_o('decision_probabilities.csv', [R3])], seconds=1, readme=R3),
     Step('21e', 'two_sd_rule', 'work/hp/two_sd_rule.py', reads=[AUDIT, SPAIN, OUT + 'cryptic_audit.csv'],
          writes=[_o('two_sd_rule.csv', [R3]), _o('two_sd_rule.json', [R3])], seconds=36, readme=R3),
+    Step('21f', 'sample_mic90', 'work/hp/sample_mic90.py', reads=[PARQUET, BENCH, OUT + 'prelim.json'] + RAW_CRYPTIC,
+         writes=[_o('sample_mic90.csv', [R3]), _o('sample_mic90.json', [R3])], needs=['raw'], seconds=22, readme=R3,
+         note='Stops unless its rows for all populations equal benchmark_by_n.csv and the CRyPTIC benchmark of prelim.json.'),
+    Step('21g', 'rule_checks', 'work/hp/rule_checks.py', reads=[],
+         writes=[_o('rule_checks.json', [R3])], seconds=16, readme=R3),
     Step('22', 'results', 'work/hp/results.py',
          reads=[OUT + n for n in ('prelim.json', 'cryptic_results.json', 'extensions_pooled_mic90.csv',
                                   'narms_contractions.csv', 'cryptic_info.csv', 'cryptic_audit.csv',
                                   'design_effect.json', 'cryptic_prior.csv', 'worked_examples.json',
                                   'virtual_extensions.csv', 'robustness_bounds.json', 'ceiling_check.json',
                                   'panel_mic_check.json', 'page_check.json', 'cryptic_sensitivity.json',
-                                  'second_reading.json', 'side_of_u.json', 'decision_probabilities.csv',
-                                  'two_sd_rule.json')] + [AUDIT, SPAIN, EXT_STRATA, PARQUET],
+                                  'second_reading.json', 'side_of_u.json', 'decision_probabilities.csv', 'sample_mic90.json',
+                                  'two_sd_rule.json', 'planning.json')] + [AUDIT, SPAIN, EXT_STRATA, PARQUET],
          writes=[_o('results.json', [S_RESULTS, R3])], seconds=6, readme='README, Results file, and step 3'),
-    Step('23', 'fig_rule_schematic', 'work/hp/fig_rule_schematic.py', reads=[],
-         writes=[_o('fig_rule_schematic_facts.json', ['Fig 1'])],
-         saved=_figure('Fig1', preview=False) + [FIG + 'Fig1_check.log'], needs=['font'], seconds=2, readme=R4),
+    Step('23', 'fig_design_groups', 'work/hp/fig_design_groups.py', reads=[SPAIN, NARMS_RAW, OUT + 'virtual_extensions.csv'],
+         writes=[_o('fig_design_groups_facts.json', ['Fig 1', 'Fig 2'], pointers={'Fig 1': '/texts/Fig1', 'Fig 2': '/groups'})],
+         saved=_figure('Fig1', preview=False) + _figure('Fig2', preview=False), needs=['font'], seconds=12, readme=R4),
     Step('24', 'figures_plos', 'work/hp/figures_plos.py',
          reads=[OUT + 'results.json', AUDIT, SPAIN, OUT + 'cryptic_audit.csv', OUT + 'virtual_extensions.csv'],
-         writes=[_o('figures_plos_facts.json', ['Fig 2', 'Fig 3', 'Fig 4', 'Fig 5'],
-                    pointers={'Fig 2': '/Fig2', 'Fig 3': '/Fig3', 'Fig 4': '/Fig4', 'Fig 5': '/Fig5'})],
-         saved=_figure('Fig2') + _figure('Fig3') + _figure('Fig4') + _figure('Fig5'), seconds=38, readme=R4),
+         writes=[_o('figures_plos_facts.json', ['Fig 3', 'Fig 4', 'Fig 5', 'Fig 6'],
+                    pointers={'Fig 3': '/Fig3', 'Fig 4': '/Fig4', 'Fig 5': '/Fig5', 'Fig 6': '/Fig6'})],
+         saved=_figure('Fig3') + _figure('Fig4') + _figure('Fig5') + _figure('Fig6'), seconds=38, readme=R4),
     Step('25', 'make_supp', 'work/hp/make_supp.py',
          reads=[OUT + n for n in ('results.json', 'cryptic_audit.csv', 'extensions_pooled_mic90.csv',
                                   'narms_contractions.csv', 'cryptic_info.csv', 'ceiling_check.json',
@@ -237,12 +245,10 @@ MAIN = [
                                   'second_reading.csv')]
          + [AUDIT, SPAIN, EXT_STRATA],
          writes=[Output(SUPP + 'S1_Table.xlsx', ['Table S1']), Output(SUPP + 'S2_Table.xlsx', ['Table S2']),
-                 Output(SUPP + 'S3_Table.xlsx', ['Table S3']), Output(SUPP + 'S4_Table.xlsx', ['Table S4']),
-                 Output(SUPP + 'S5_Table.xlsx', ['Table S5']), Output(SUPP + 'S6_Table.xlsx', ['Table S6']),
-                 Output(SUPP + 'S7_Table.xlsx', ['Table S7'])],
+                 Output(SUPP + 'S3_Table.xlsx', ['Table S3'])],
          seconds=8, readme=R4,
          note='The workbooks store the time of writing, so their bytes change with every run; their content is '
-              'compared with the content of the submitted S1 to S7 Table.'),
+              'compared with the content of the submitted S1 to S3 Table.'),
     Step('25a', 's5_applications', 'work/hp/s5_applications.py', reads=[NARMS_RAW, REGISTRY, SPAIN, EFSA],
          writes=[_o(n, [S_S5, R4]) for n in S5_APPLICATIONS], readme=R4),
     Step('25b', 's5_biology', 'work/hp/s5_biology.py', reads=[NARMS_RAW, REGISTRY, SPAIN],
@@ -250,7 +256,7 @@ MAIN = [
     Step('25c', 's5_figures', 'work/hp/s5_figures.py',
          reads=[OUT + n for n in S5_APPLICATIONS[1:] + S5_BIOLOGY[1:5]],
          saved=[FIG + n + '.png' for n in ('S5_FigA_biology', 'S5_FigB_timelines', 'S5_FigC_practice')], readme=R4,
-         note='Figures A to C of S5 Appendix; the values they draw are the compared tables of steps 25a and 25b.'),
+         note='Figures A to C of docs/fixed_concentration.md; the values they draw are the compared tables of steps 25a and 25b.'),
     Step('26', 'narms_recount', 'work/hp/narms_recount.py', reads=[NARMS_RAW, REGISTRY, AUDIT], seconds=4, readme=R5,
          expects=[Expect('strata only in one of the two counts, strata with different n, A or M',
                          r'^strata only in one of the two: (\d+) \| strata with different n/A/M: (\d+)\s*$', ('0', '0'))]),
@@ -263,8 +269,8 @@ MAIN = [
          note='Needs the text of the five Spanish reports in data/spain_pdf/, which is not part of the reproducibility package.'),
     Step('29a', 's5_check', 'work/hp/s5_check.py',
          reads=[OUT + n for n in S5_APPLICATIONS + S5_BIOLOGY[1:5]] + [EFSA, SPAIN, NARMS_RAW, REGISTRY], readme=R5,
-         expects=[Expect('failed checks of S5 Appendix', r'^failed checks: (\d+)\s*$', ('0',))],
-         note='Recomputes every decision and count of S5 Appendix with the separate implementation work/micstats.py.'),
+         expects=[Expect('failed checks of the fixed-concentration analyses', r'^failed checks: (\d+)\s*$', ('0',))],
+         note='Recomputes every decision and count of the fixed-concentration analyses with the separate implementation work/micstats.py.'),
     Step('29b', 'efsa_check', 'work/hp/efsa_check.py', reads=EFSA_XLSX + [EFSA], readme=R5,
          expects=[Expect('rows of the EFSA table that differ from the workbooks',
                          r'^rows that differ from the workbooks: (\d+)\s*$', ('0',))],
@@ -279,20 +285,20 @@ MAIN = [
          writes=[_o('cryptic_unclear_definitions.json', [R6]),
                  _o('cryptic_unclear_definitions.csv', [R6])],
          needs=['raw', 'methods'], seconds=5, readme=R6,
-         note='Definitions of unclear readings compared for S3 Appendix; needs the third raw CRyPTIC file, '
+         note='Definitions of unclear readings compared for S2 Appendix; needs the third raw CRyPTIC file, '
               'UKMYC_PHENOTYPES.csv.gz.'),
     Step('31b', 'cryptic_one_per_patient', 'work/hp/cryptic_one_per_patient.py',
          reads=RAW_CRYPTIC + [OUT + 'cryptic_audit.csv'],
          writes=[_o('cryptic_one_per_patient.json', [R6]), _o('cryptic_one_per_patient.csv', [R6])],
          needs=['raw'], seconds=4, readme=R6,
          note='One isolate per patient in every CRyPTIC group, and whether the choice of the isolate can change a '
-              'decision (S3 Appendix).'),
+              'decision (S2 Appendix).'),
 ]
 
-# check_numbers reads outputs of steps 31a, 31b and 34, so it runs after the stored-output steps of the study
+# check_numbers reads outputs of steps 31a and 31b, so it runs after them
 CHECK_NUMBERS = Step('36a', 'check_numbers', 'work/hp/check_numbers.py',
          reads=[OUT + 'results.json', OUT + 'cryptic_unclear_definitions.json', OUT + 'cryptic_one_per_patient.json',
-                OUT + 'cluster_figure_facts.json', 'data/narms_strata_audit.csv'], needs=['manuscript'],
+                OUT + 'cryptic_audit.csv', OUT + 'critical_deff_groups.csv', 'data/narms_strata_audit.csv'], needs=['manuscript'],
          seconds=1, readme=R5,
          expects=[Expect('numbers of the manuscript without a source', r'^numbers checked: \d+; not traced: (\d+)\s*$', ('0',))],
          note='Run only when the manuscript is given with --manuscript (needs pandoc).')
@@ -332,7 +338,7 @@ def stored_steps(first_id=33, fresh=False):
              readme=RC + ', step 3', evidence=ev_check, modes=('cluster',)),
         Step(ids[1], 'cluster_figure', 'work/hp/cluster_figure.py',
              reads=[OUT + 'cluster_equal.csv', OUT + 'cluster_narms.csv.gz', OUT + 'cluster_remedy2.csv.gz'],
-             writes=[_o('cluster_figure_facts.json', ['S1 Fig', S_CLUSTER])], saved=_figure('ClusterError'),
+             writes=[_o('cluster_figure_facts.json', [S_CLUSTER])], saved=_figure('ClusterError'),
              needs=['cluster_env', 'assets'], env='cluster', readme=RC + ', step 4', evidence=ev_made,
              modes=('cluster',)),
         Step(ids[2], 'cluster_gates', 'work/hp/cluster_gates.py', args=['--workers', '8'],

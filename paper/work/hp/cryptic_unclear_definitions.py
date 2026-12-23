@@ -1,4 +1,4 @@
-"""Definitions of unclear readings for the CRyPTIC sensitivity analysis S2, compared (S3 Appendix, section 5).
+"""Definitions of unclear readings for the CRyPTIC sensitivity analysis S2, compared (S2 Appendix, section 4).
 
 For every CRyPTIC group (drug, plate design, laboratory) the readings are counted as B (at or below U), A (above U)
 or M (unclear) under five definitions; readings that are not of low quality are counted as reported in all five:

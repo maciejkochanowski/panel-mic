@@ -1,4 +1,4 @@
-"""CRyPTIC: a second reading of the top wells. Trained reader against the software reading of the same plates (S7 Table).
+"""CRyPTIC: a second reading of the top wells. Trained reader against the software reading of the same plates (S3 Table).
 
 Every CRyPTIC plate was read by a trained laboratory worker (Vizion; PRIMARY_DILUTION of UKMYC_PHENOTYPES.csv.gz) and its
 image by software (AMyGDA; AMYGDA_DILUTION). DILUTION is the number of the well; the reading lies above U when its well

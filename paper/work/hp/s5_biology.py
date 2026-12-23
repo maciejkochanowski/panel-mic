@@ -1,4 +1,4 @@
-"""Biological patterns for S5 Appendix: what the counts show when the population is
+"""Biological patterns for docs/fixed_concentration.md: what the counts show when the population is
 split by year, serovar, host or species. Every decision is made at the ECOFF of Commission Implementing Decision (EU)
 2020/1729 (Annex, Tables 2 to 4), and only in groups whose plates all test that concentration.
 

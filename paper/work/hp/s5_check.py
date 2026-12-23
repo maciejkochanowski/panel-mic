@@ -1,4 +1,4 @@
-"""Independent check of S5 Appendix.
+"""Independent check of docs/fixed_concentration.md.
 
 Recomputes from the S5 CSV tables, and partly from the raw inputs, with the separate implementation micstats.py
 (not Panel-MIC and not the code of s5_applications.py or s5_biology.py):
@@ -9,7 +9,7 @@ Recomputes from the S5 CSV tables, and partly from the raw inputs, with the sepa
   5. EFSA n and A from the raw table, and the Spanish counts from the histograms,
   5b. the four biology panels, recounted from the raw NARMS file and the Spanish histograms, the source scan, and
       the panel counts against the ECOFF groups of s5_applications.py,
-and, when the source of S5 Appendix is given, checks that every number in its text is one of the independently
+and, when the source of that text is given, checks that every number in its text is one of the independently
 recomputed values. It reads the outputs of s5_applications.py and s5_biology.py in work/hp/out and the inputs in data/.
 
     python3 work/hp/s5_check.py [S5_Appendix.tex]
@@ -331,7 +331,7 @@ best = max(years_with, key=years_with.get)
 check('scan: most consistent taxon and drug, years', (best, years_with[best]), (('E. coli', 'GEN'), 17))
 V |= {2018, 2016, 17, 391, 439, 6, 7, 8, 14, 210, 167, 12, 5}
 if TEX is None:
-    print('the source of S5 Appendix was not given: the numbers of its text were not traced')
+    print('the source of docs/fixed_concentration.md was not given: the numbers of its text were not traced')
 else:
     tex0 = open(TEX, encoding='utf-8').read()
     check('words in the text match the counts ("six of seven", "nine commonest")',

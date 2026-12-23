@@ -1,4 +1,4 @@
-"""S5 Appendix: what the counts show when the concentration c is fixed in advance.
+"""docs/fixed_concentration.md: what the counts show when the concentration c is fixed in advance.
 
 1. NARMS 2002 to 2020: for each series (drug, taxon, retail source), the decision for MIC90 and P95 in each year at c,
    the highest concentration tested on every plate that the series used, and the years in which a series moved

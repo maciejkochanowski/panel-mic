@@ -137,7 +137,7 @@ def test_failed_download_of_the_release_assets_is_recorded(tmp_path, monkeypatch
 
 
 # ---------------------------------------------------------------- the third raw CRyPTIC file
-CRYPTIC_STEPS = ['05', '06', '07', '08', '09', '10', '13', '21a', '21b', '31', '31a', '31b']
+CRYPTIC_STEPS = ['05', '06', '07', '08', '09', '10', '13', '21a', '21b', '21f', '31', '31a', '31b']
 
 
 def _with_third_file(tmp_path, monkeypatch, third, argv=()):
@@ -386,7 +386,7 @@ def test_report_of_an_incomplete_run():
     d = report.build(r, [], None, code)
     assert d['schema'] == 1 and d['exit_status'] == 3 and d['incomplete'] is True
     assert d['steps_not_rerun_download_failed'] == [s.id for s in r.steps if 'raw' in s.needs]
-    assert len(d['steps_not_rerun_download_failed']) == 12
+    assert len(d['steps_not_rerun_download_failed']) == 13
     assert [f['file'] for f in d['download_failures']] == steps.RAW_CRYPTIC
     assert d['totals'][compare.IDENTICAL] == d['totals'][compare.WITHIN] == d['totals'][compare.DIFFERS] == 0
     assert d['totals']['not rerun'] == d['totals']['items'] > 0                 # nothing is counted as agreeing
@@ -404,7 +404,7 @@ def test_report_of_an_incomplete_run():
     assert '- C library: glibc 2.41; Python 3.13.18; architecture x86_64' in lines
     assert '- Processor reports FMA: yes; AVX2: yes (flags of /proc/cpuinfo)' in lines
     assert 'not rerun (download failed)' in md
-    assert 'This run is incomplete: 12 steps (05, 06, 07, 08, 09, 10, 13, 21a, 21b, 31, 31a, 31b)' in md
+    assert 'This run is incomplete: 13 steps (05, 06, 07, 08, 09, 10, 13, 21a, 21b, 21f, 31, 31a, 31b)' in md
     assert any(line.startswith('Note: Download failed for `data/cryptic/') for line in lines)
     assert '\u00b7' not in md and 'reproduced' not in md
 

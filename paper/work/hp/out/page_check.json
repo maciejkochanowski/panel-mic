@@ -10,5 +10,7 @@
  "suggested_number_differences": 0,
  "cases_confirmed_with_certify": 300,
  "suggested_numbers_confirmed_with_certify": 367,
+ "planned_numbers_compared": 74,
+ "probabilities_compared": 4000,
  "self_check": true
 }

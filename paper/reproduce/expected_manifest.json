@@ -2,7 +2,7 @@
  "schema": 1,
  "written_by": "python3 -m reproduce.manifest",
  "tolerance_relative": 1e-12,
- "s2_tree_sha256": "4080fa60407197be71bd1c2e4f3697f17841896d9e0a5f87704da83eb2685735",
+ "s2_tree_sha256": "76f49f7a0d60587eb45bffdf6cac6e94d5de09312d761c1cdfc27f4d4238fdff",
  "s2_tree": {
   "LICENSE": {
    "sha256": "ad3ac474c738a7fbbd6dae9bfd003bcbb5675042bb126722799bfcc7a02584f3",
@@ -89,8 +89,8 @@
    "bytes": 14903
   },
   "work/hp/build_page.py": {
-   "sha256": "211b80932080c3d076c1abe78e06e4fc3b4ec98b5977b8255a2f4adab6d45443",
-   "bytes": 300774
+   "sha256": "87f879d2ea225dc06a9cf1949605b3077b7b540ec8bfe50b1a888bce6f148e8f",
+   "bytes": 308419
   },
   "work/hp/ceiling_check.py": {
    "sha256": "215ae236391080e638f783dbe8ce73cc25395f38853c092014a0099e2b3f4a14",
@@ -101,16 +101,20 @@
    "bytes": 919
   },
   "work/hp/check_numbers.py": {
-   "sha256": "f54e1f6c5a5a554d8db4d59d68b76ff50d3f923424b62cbc108980448443fb91",
-   "bytes": 11442
+   "sha256": "a58d939e2e4061322416d3796aef82df4823fc1c9f490c9546e792a418ed1c35",
+   "bytes": 13111
   },
   "work/hp/check_page.js": {
-   "sha256": "f6631e79d0135c8a60f869b7e65d3315f3653d0ff60a26a0caca06d83f83c8f5",
-   "bytes": 1050
+   "sha256": "1895ac72c17ebc59a7ffec46b2fe3f145041aa4417adad841ba747795de4e056",
+   "bytes": 1615
   },
   "work/hp/check_words.js": {
    "sha256": "49dc00a23ceef0b86071167c59144e93be1b92a417bb4f3bd66d85d4eacfb4f8",
    "bytes": 1270
+  },
+  "work/hp/cluster_appendix.py": {
+   "sha256": "9c74995e0f13afb91c4ca47c9d8d55419c6e32f8938be98a4bd490dc5cfa9b86",
+   "bytes": 16542
   },
   "work/hp/cluster_exact.py": {
    "sha256": "128848cfdbc6c92c7328ba17377747996d9cd2ea63a5302f708f5e581d622821",
@@ -153,11 +157,11 @@
    "bytes": 27010
   },
   "work/hp/cryptic_analysis.py": {
-   "sha256": "f981c6ccc329fb278c2461fda718b9e8c7aa4020c9df18aa96ef6271e5bbe4f7",
+   "sha256": "4df5b78761686b015132846841616a905f171b9b3e257fe015bfa51e0fc08df1",
    "bytes": 6041
   },
   "work/hp/cryptic_analysis3.py": {
-   "sha256": "ea7faadbbbc1676f017665693aff8af01b800f6585f7d5421b7582eb6a942685",
+   "sha256": "c9cd120137816972f0646d55bb6d1dc2029968d9a8d4a783d7da3e54d72d377b",
    "bytes": 17914
   },
   "work/hp/cryptic_gate.py": {
@@ -169,7 +173,7 @@
    "bytes": 1500
   },
   "work/hp/cryptic_one_per_patient.py": {
-   "sha256": "0447a813e92c0b5a2f4436c14514287e43f793831358c69d80e2fb1e22f5399f",
+   "sha256": "f751256add4ba94055ad239a41300002344edc290097cf080fe4fd3fa5fd7f76",
    "bytes": 5566
   },
   "work/hp/cryptic_recount.py": {
@@ -177,7 +181,7 @@
    "bytes": 1463
   },
   "work/hp/cryptic_sensitivity.py": {
-   "sha256": "1732e160034eb14b2415ac4285a6468efb553385d39d553a24cde18cb81709cb",
+   "sha256": "e507d8048ed62473661002817b876d4a855c803e8ad5de4e480fc20393db8318",
    "bytes": 6036
   },
   "work/hp/cryptic_summary.py": {
@@ -185,12 +189,12 @@
    "bytes": 3825
   },
   "work/hp/cryptic_unclear_definitions.py": {
-   "sha256": "0735f9d200fee2bcfc77f884af85bcd51f9f86a8fc4e073f6642585fae927728",
+   "sha256": "161376bb435893ffa17185c007826d96c61af5415df902687396e10823df8909",
    "bytes": 16247
   },
   "work/hp/decision_probabilities.py": {
-   "sha256": "a6c78b72dd74c6fe6a3e88e15f2d8c4e98add2781673419eb2afa727fbb19c75",
-   "bytes": 1789
+   "sha256": "57a3abbad2182724ff0cdb5a5c820fb5bfd19de10d3375c16a76e948ba0ed894",
+   "bytes": 2002
   },
   "work/hp/design_effect.py": {
    "sha256": "2480d8daaf1a74be954d6c1ece969c5103ae2b05a8c77876585287da2221ef1f",
@@ -208,21 +212,21 @@
    "sha256": "1e8d16ef05011377deddd977b79c801a5233e3454f33100f54e1db5c3ebea9bd",
    "bytes": 1970
   },
-  "work/hp/fig_rule_schematic.py": {
-   "sha256": "192ae6a50b5bbea24b4fde371717ee13ac73ee4a901850349f5002a871d12a3e",
-   "bytes": 20572
+  "work/hp/fig_design_groups.py": {
+   "sha256": "d565a6b9985567d13262e1a6d05d1277257315cf36173eab2ac697bb9fd048f8",
+   "bytes": 24080
   },
   "work/hp/figures_plos.py": {
-   "sha256": "9c71409bb25ab433e02c7636e480a32eaa62a84eda8d72e024129c42173f551e",
-   "bytes": 18595
+   "sha256": "c666412fa9cd5f55e0c4a21688aaf3586522dd804429265fbec0cf4bc9cd395f",
+   "bytes": 17957
   },
   "work/hp/guarantees.py": {
    "sha256": "fa220cdb54665ab89beb76331c06eeb365723689c4b920ef633ce2accdd6ba13",
    "bytes": 824
   },
   "work/hp/make_supp.py": {
-   "sha256": "516c62849a1c675343846ee0ce2bf6029804cdd4d6792b688ed4128f4800a6ef",
-   "bytes": 65189
+   "sha256": "96db58d6bcd7175d42d551fa0a1aceefeb4c6a9afe5bf0e31a9b72da288c7ad2",
+   "bytes": 73033
   },
   "work/hp/narms_contractions.py": {
    "sha256": "d4d130d88a0ea4930c09bed2c24ca7c336a577eb84afe087a650f6356c940770",
@@ -353,8 +357,8 @@
    "bytes": 20063
   },
   "work/hp/out/decision_probabilities.csv": {
-   "sha256": "7c7f88aa137b556d2b4ba8c5112872563e8a98e50271bb67ba3978fbd80dd4df",
-   "bytes": 3512
+   "sha256": "d9c41e3b40b0fa5e024e56119360e6b4405b3376e4f24c55f385ca1cba77c58e",
+   "bytes": 4867
   },
   "work/hp/out/design_effect.json": {
    "sha256": "39fd4be9ff574b2a04a0be459ee560fde7fd4932365c76bd8c0d77cb029fef89",
@@ -368,25 +372,37 @@
    "sha256": "26282b996074a7735c068ce2c30c575527f9a3dc87e4f57156c170af8355f67d",
    "bytes": 6739
   },
-  "work/hp/out/fig_rule_schematic_facts.json": {
-   "sha256": "90d2ccafedf6f2da1542343e63da12464fe04358e3776f95d475a4aed1a5ae30",
-   "bytes": 5469
+  "work/hp/out/fig_design_groups_facts.json": {
+   "sha256": "60ff6954338ee117d91d62da88ae52a5dccd9b3b7d9e0e7f12fa951ab4c64d30",
+   "bytes": 6263
   },
   "work/hp/out/figures_plos_facts.json": {
-   "sha256": "6fa26b63930e5d8d34c031265b76726608468de8019ce8bd7d446998b20adaa8",
-   "bytes": 15580
+   "sha256": "0ea151b149d49a63ff33cbb5f5003ccd417d66a8cfd552e2cf032f4167fc8ca1",
+   "bytes": 15288
   },
   "work/hp/out/narms_contractions.csv": {
    "sha256": "b6e9e97185a0f978a70a87e9dd9cb19416a8c1f9df58851ee884825c29c4905c",
    "bytes": 4131
   },
   "work/hp/out/page_check.json": {
-   "sha256": "ef1e69b999a6a74cf7db4a7bf89889a34f1a8ec71961aa6d8e3d3aaa86fdfe01",
-   "bytes": 363
+   "sha256": "851cf68169acf422c1734f1d56cdd13eb6d8943e99f86aee83259220c20ff235",
+   "bytes": 429
   },
   "work/hp/out/panel_mic_check.json": {
    "sha256": "8ccfd9d28db09d49e888d18b3acd6280d886ba5be147596a3e9adab60f6b3b91",
    "bytes": 319
+  },
+  "work/hp/out/planning.json": {
+   "sha256": "cff5c6ebeb6467b7010e4cff240b0d39f49a69eb7c2558bf08d0bc22d5c4031b",
+   "bytes": 72753
+  },
+  "work/hp/out/planning_isolates.csv": {
+   "sha256": "8e68aada82b90b133ee76ac014b1e4dc8617d588c62f4f6b7f32e1015e420e86",
+   "bytes": 1729
+  },
+  "work/hp/out/planning_more_isolates.csv": {
+   "sha256": "720d68c14e4d8312b226fbaefb168eef86162be4ccef41271eea832492b7dd89",
+   "bytes": 17538
   },
   "work/hp/out/prelim.json": {
    "sha256": "0055847952885f2b6ed4e025f8756e539c3885ef3fd91aee522a04265f5821bd",
@@ -397,12 +413,16 @@
    "bytes": 6788
   },
   "work/hp/out/results.json": {
-   "sha256": "7d9bc765a04264debec1693e10b9e552f9c53c31f87a8cc13d41d9d3f430ac72",
-   "bytes": 70853
+   "sha256": "99ffbbddd6627da81d9c4aff09aa5868abbe2a0dd5d99f2029bac029ce57acb7",
+   "bytes": 174389
   },
   "work/hp/out/robustness_bounds.json": {
    "sha256": "f17f58902bd5f84d2ffabc71dec8538b5bce49c59ee36612bd95c61f31bfa0a3",
    "bytes": 2581
+  },
+  "work/hp/out/rule_checks.json": {
+   "sha256": "902747fd0580748a65e18192359098d22f6cef615f1073b8a1891f0f07b3f372",
+   "bytes": 2544
   },
   "work/hp/out/s5_bio_a_infantis.csv": {
    "sha256": "1bd23c915783256e2b57d79e07c5573ad206f7e9a5ba37bc0979508fe17790a5",
@@ -452,6 +472,14 @@
    "sha256": "0e33be346a806d9230e18748fcb4683896711fc3cde85ba21fbb3f90d11b7ae0",
    "bytes": 6340
   },
+  "work/hp/out/sample_mic90.csv": {
+   "sha256": "a81334e914ed0a7f15e8c14fde04ee081d6d6dea3ad112498f4a860f37ba6018",
+   "bytes": 7966
+  },
+  "work/hp/out/sample_mic90.json": {
+   "sha256": "c63aab951450bfd737be87def487adabe3d1102c85a9d5fddf2a4e724f95d173",
+   "bytes": 22211
+  },
   "work/hp/out/second_reading.csv": {
    "sha256": "91d5e2c914ff8f1f47f0fc7a13fcb6f29f010601d4d98936ab8ce46f10eac76e",
    "bytes": 27727
@@ -485,79 +513,75 @@
    "bytes": 977
   },
   "work/hp/page_check.py": {
-   "sha256": "1ef47f5549403f9747ed40dc900cd11a92d51602f725e34779b9777363846517",
-   "bytes": 8209
+   "sha256": "6d7737b60006708984874cc2346e28ffddf78edc0cc2bc050f6fcd9f83e7f43f",
+   "bytes": 9911
   },
   "work/hp/panel_mic_check.py": {
    "sha256": "2717b2d820f9e277fe21c4bd0ba28f011a292758fbbb948e3bbe5a8e5e62eb97",
    "bytes": 3829
+  },
+  "work/hp/planning.py": {
+   "sha256": "a22d632f27af81d51c7e224ce29e2ea28c445397f2c180f712ebe689bdd2bd5a",
+   "bytes": 8181
   },
   "work/hp/prelim.py": {
    "sha256": "50bbbb6ca3f962520ca847670c04fc8bf8bf655ab8adc09ae7b3e5f9cf8bb5a7",
    "bytes": 6302
   },
   "work/hp/reference/S1_File.html": {
-   "sha256": "d985229dda69ff1c68a8bc435b3905fca1e2ba6d372fbee7b0dbd8c17ed500c0",
-   "bytes": 455113
+   "sha256": "6424030fd761b6c119d88de7042465bf18dd4fe626ccd9a428022f70717e1571",
+   "bytes": 461178
   },
   "work/hp/reference/S1_Table.xlsx": {
-   "sha256": "a5c863a8beb87af316f3af61ecbca8f4f5d8d0bba08dcb763ebee449ed9922e1",
-   "bytes": 324165
+   "sha256": "b1a1f2100285fabd0f99ccc060580e7a47569b7ac36d3e7fa734301fb4b936d3",
+   "bytes": 324181
   },
   "work/hp/reference/S2_Table.xlsx": {
-   "sha256": "84c7d4d7d01e5f7c4c186f8adea8b4b4dff96944eaa01fca80bf4ce5038777d4",
-   "bytes": 1117627
+   "sha256": "ba66f9430d1681beaa160ae27dcbcd0f2a1413d3eeaaf7e3313d16305eef5ffb",
+   "bytes": 1076082
   },
   "work/hp/reference/S3_Table.xlsx": {
-   "sha256": "055b6e1461788fb146531af26ac59bf575241d91ad83961fe0248173bdd07b1f",
-   "bytes": 536477
-  },
-  "work/hp/reference/S4_Table.xlsx": {
-   "sha256": "6cad2d6fb57d102a729112ff9d136ce86f99acf9bc04ba497ce83cfe7c529341",
-   "bytes": 6691
-  },
-  "work/hp/reference/S5_Table.xlsx": {
-   "sha256": "e781d59be62e3937a0d5f872ea2e0bd88491d72b2a347effa89099cbc6d81d0c",
-   "bytes": 7398
-  },
-  "work/hp/reference/S6_Table.xlsx": {
-   "sha256": "6f36b200d83761a961abb2d6227d2051a967f10b317d89cddd0444c15ce818ff",
-   "bytes": 8578
-  },
-  "work/hp/reference/S7_Table.xlsx": {
-   "sha256": "e53f47669a79b1da526a10c618cab818ecbac81b2f2a4f77e44ccae03ad484fb",
-   "bytes": 23627
+   "sha256": "e6438a5b0a35b368d9da72d2cf809d4d3853b4d07f8373791a7a96c4c6805ca3",
+   "bytes": 550172
   },
   "work/hp/results.py": {
-   "sha256": "8d7aa318a0fd2c971212fa2898828759eecd720dc1cafacd6d907c40a489a5f9",
-   "bytes": 20482
+   "sha256": "609d5870d181b96f2197e220a0976442941deec18af728789ea4a0e11f9635c0",
+   "bytes": 20724
   },
   "work/hp/robustness_bounds.py": {
    "sha256": "fc34d7534f3edf7f81caad80049b4a13213a75c2442a1cdba5847c5390b106f3",
    "bytes": 7402
   },
+  "work/hp/rule_checks.py": {
+   "sha256": "8967721d06011684f8ba7a008bf76b838331027a953d9f13a35ef790f93721ad",
+   "bytes": 14393
+  },
   "work/hp/s5_applications.py": {
-   "sha256": "7d9f892ebd55f9eb5fbfde39f2c028fe6ba6d4eaef20e84fc5debdc5a9722b09",
-   "bytes": 16974
+   "sha256": "0fb63e2ca35011dddcecee53ffdf5ec8a4f1066b758232464adaa17d25dbfab8",
+   "bytes": 16990
   },
   "work/hp/s5_biology.py": {
-   "sha256": "b6bde7a19b3ded45689f1ba477e22b3636ba0374a03403fecd267472751ada70",
-   "bytes": 13543
+   "sha256": "41098d6be487444e92eb865b5ebdfb856510778853806bcb6be060910b02c956",
+   "bytes": 13559
   },
   "work/hp/s5_check.py": {
-   "sha256": "14ec44ae9df5467bddd8098cf432b0984254f0d98578ba291d1e06203c45dfad",
-   "bytes": 21222
+   "sha256": "1ab62fa83d85c6da8f4d9bdb70ffd1323873c7a20edb9060074a8acfefe06251",
+   "bytes": 21252
   },
   "work/hp/s5_figures.py": {
-   "sha256": "c408ba8edce7e55c21e1e95899b56324da90c1f0ca590a299b16de7183f6607a",
-   "bytes": 18751
+   "sha256": "586352909dac012a06fdbf3bd7cdef4fdbb8fc43c51fff3538787e13b169d19a",
+   "bytes": 18767
+  },
+  "work/hp/sample_mic90.py": {
+   "sha256": "2e1001ffb52181f887f1cb97f250e7bd9835dcd4c3f735d06aea9514e99fb7c2",
+   "bytes": 7345
   },
   "work/hp/second_reading.py": {
-   "sha256": "93cdbe2ac5e0b866d25cf6288d8c443f27303c5a27d5b63ffcc9c3601c2be9da",
+   "sha256": "9c59a67d4e974245d7478865701964636555fdfaa18453bbb6d86514f4ad603f",
    "bytes": 6231
   },
   "work/hp/side_of_u.py": {
-   "sha256": "ec3dc39086a83120dec6ffc2e77622fa5fce7091fecd40bbc17ba93e4022736d",
+   "sha256": "07a88ebfcf9b2afc35a7a62c36e60a5baf5edb415b34e80b2efaf1f807ed4356",
    "bytes": 4934
   },
   "work/hp/spain_check.py": {
@@ -573,8 +597,8 @@
    "bytes": 5278
   },
   "work/hp/worked_examples.py": {
-   "sha256": "9bbfa1080f39c32d4e256dbedda09bde13fbab6c907f505f6628abded36ea3bd",
-   "bytes": 3562
+   "sha256": "ef3ef827821a9dbfd40cd40fa0cfe709e444f40f5b637151168b8b4763ff498c",
+   "bytes": 3556
   },
   "work/micstats.py": {
    "sha256": "afb32cdb4c854c71021b2f568d18b752eca5ee2e5609c611aa484c722f390057",
@@ -684,7 +708,7 @@
    "compare": "bytes, then values",
    "step": "37",
    "source": [
-    "Clustered-sampling study (S4 Appendix)"
+    "Clustered-sampling study (docs/clustered_sampling_study.md)"
    ],
    "sha256": "a951689aa1544838d94d77b23571d8472fdccf1fd5843de11b704df16e35b93b",
    "bytes": 178682,
@@ -695,7 +719,7 @@
    "compare": "bytes, then values",
    "step": "33",
    "source": [
-    "Clustered-sampling study (S4 Appendix)"
+    "Clustered-sampling study (docs/clustered_sampling_study.md)"
    ],
    "sha256": "aaf6807fd2bff50f82878e700f88aa23db5a15a1bac153cf6e4dcc7e50c32828",
    "bytes": 692,
@@ -706,7 +730,7 @@
    "compare": "bytes, then values",
    "step": "37",
    "source": [
-    "Clustered-sampling study (S4 Appendix)"
+    "Clustered-sampling study (docs/clustered_sampling_study.md)"
    ],
    "sha256": "23299cc6832b7911b7d5401f91201b1716d214c89fdeadcb6efd264a91a19fb7",
    "bytes": 30750,
@@ -717,8 +741,7 @@
    "compare": "bytes, then values",
    "step": "34",
    "source": [
-    "S1 Fig",
-    "Clustered-sampling study (S4 Appendix)"
+    "Clustered-sampling study (docs/clustered_sampling_study.md)"
    ],
    "sha256": "74930efd17d05592e7e9d37d204b01bda144371c4b7f7eaf841551df9a24dafa",
    "bytes": 4327,
@@ -729,7 +752,7 @@
    "compare": "bytes, then values",
    "step": "35",
    "source": [
-    "Clustered-sampling study (S4 Appendix)"
+    "Clustered-sampling study (docs/clustered_sampling_study.md)"
    ],
    "sha256": "7fde7594a0bc2d9549316d8b4370062249c38b62ec1acc9e06199356525a0936",
    "bytes": 5121,
@@ -740,7 +763,7 @@
    "compare": "bytes, then values",
    "step": "37",
    "source": [
-    "Clustered-sampling study (S4 Appendix)"
+    "Clustered-sampling study (docs/clustered_sampling_study.md)"
    ],
    "sha256": "386481f1fca943dacb30d21c293237fdc958eebe7b76835b3c41b327b10a87df",
    "bytes": 234739,
@@ -751,7 +774,7 @@
    "compare": "bytes, then values",
    "step": "37",
    "source": [
-    "Clustered-sampling study (S4 Appendix)"
+    "Clustered-sampling study (docs/clustered_sampling_study.md)"
    ],
    "sha256": "14c0d0ce0961ce8b07054b940b499c6c396789bf3e06d29ee4c62e2b901dc28d",
    "bytes": 8826,
@@ -762,7 +785,7 @@
    "compare": "bytes, then values",
    "step": "32",
    "source": [
-    "Clustered-sampling study (S4 Appendix)"
+    "Clustered-sampling study (docs/clustered_sampling_study.md)"
    ],
    "sha256": "c89242553c33df486a21ca83783927d2e178e5b23f09bc2cd8d3efb576ceb3e3",
    "bytes": 469935,
@@ -773,7 +796,7 @@
    "compare": "bytes, then values",
    "step": "37",
    "source": [
-    "Clustered-sampling study (S4 Appendix)"
+    "Clustered-sampling study (docs/clustered_sampling_study.md)"
    ],
    "sha256": "382a954db3544f5504c97e5f8d2f0851af03214f16ca984e665e7b72a49660fd",
    "bytes": 97250,
@@ -784,7 +807,7 @@
    "compare": "bytes, then values",
    "step": "37",
    "source": [
-    "Clustered-sampling study (S4 Appendix)"
+    "Clustered-sampling study (docs/clustered_sampling_study.md)"
    ],
    "sha256": "7b9474546232f9c3030cbe7d7f4c8a5043ad7d1af79971bf4277e31c5834cda3",
    "bytes": 682204,
@@ -795,7 +818,7 @@
    "compare": "bytes, then values",
    "step": "36",
    "source": [
-    "Clustered-sampling study (S4 Appendix)"
+    "Clustered-sampling study (docs/clustered_sampling_study.md)"
    ],
    "sha256": "7a3b6020f998667297decf3d521c0caf67c6e34c6a645f5eef36d192630ae22d",
    "bytes": 16756,
@@ -806,7 +829,7 @@
    "compare": "bytes, then values",
    "step": "37",
    "source": [
-    "Clustered-sampling study (S4 Appendix)"
+    "Clustered-sampling study (docs/clustered_sampling_study.md)"
    ],
    "sha256": "93f8efc8e1b9cd08f6721b443403e6e635abeccfe1f9cb1405901301c3df4370",
    "bytes": 169490,
@@ -817,7 +840,7 @@
    "compare": "bytes, then values",
    "step": "37",
    "source": [
-    "Clustered-sampling study (S4 Appendix)"
+    "Clustered-sampling study (docs/clustered_sampling_study.md)"
    ],
    "sha256": "bffe553a4ec371045628800fad3a977a5c69698f0e061871526b847bc6fb108b",
    "bytes": 9360,
@@ -973,8 +996,8 @@
    "source": [
     "README step 3"
    ],
-   "sha256": "7c7f88aa137b556d2b4ba8c5112872563e8a98e50271bb67ba3978fbd80dd4df",
-   "bytes": 3512,
+   "sha256": "d9c41e3b40b0fa5e024e56119360e6b4405b3376e4f24c55f385ca1cba77c58e",
+   "bytes": 4867,
    "reference": "the reproducibility package"
   },
   "work/hp/out/design_effect.json": {
@@ -1010,15 +1033,16 @@
    "bytes": 6739,
    "reference": "the reproducibility package"
   },
-  "work/hp/out/fig_rule_schematic_facts.json": {
+  "work/hp/out/fig_design_groups_facts.json": {
    "kind": "json",
    "compare": "bytes, then values",
    "step": "23",
    "source": [
-    "Fig 1"
+    "Fig 1",
+    "Fig 2"
    ],
-   "sha256": "90d2ccafedf6f2da1542343e63da12464fe04358e3776f95d475a4aed1a5ae30",
-   "bytes": 5469,
+   "sha256": "60ff6954338ee117d91d62da88ae52a5dccd9b3b7d9e0e7f12fa951ab4c64d30",
+   "bytes": 6263,
    "reference": "the reproducibility package"
   },
   "work/hp/out/figures_plos_facts.json": {
@@ -1026,13 +1050,13 @@
    "compare": "bytes, then values",
    "step": "24",
    "source": [
-    "Fig 2",
     "Fig 3",
     "Fig 4",
-    "Fig 5"
+    "Fig 5",
+    "Fig 6"
    ],
-   "sha256": "6fa26b63930e5d8d34c031265b76726608468de8019ce8bd7d446998b20adaa8",
-   "bytes": 15580,
+   "sha256": "0ea151b149d49a63ff33cbb5f5003ccd417d66a8cfd552e2cf032f4167fc8ca1",
+   "bytes": 15288,
    "reference": "the reproducibility package"
   },
   "work/hp/out/narms_contractions.csv": {
@@ -1053,8 +1077,8 @@
    "source": [
     "README step 3"
    ],
-   "sha256": "ef1e69b999a6a74cf7db4a7bf89889a34f1a8ec71961aa6d8e3d3aaa86fdfe01",
-   "bytes": 363,
+   "sha256": "851cf68169acf422c1734f1d56cdd13eb6d8943e99f86aee83259220c20ff235",
+   "bytes": 429,
    "reference": "the reproducibility package"
   },
   "work/hp/out/panel_mic_check.json": {
@@ -1066,6 +1090,39 @@
    ],
    "sha256": "8ccfd9d28db09d49e888d18b3acd6280d886ba5be147596a3e9adab60f6b3b91",
    "bytes": 319,
+   "reference": "the reproducibility package"
+  },
+  "work/hp/out/planning.json": {
+   "kind": "json",
+   "compare": "bytes, then values",
+   "step": "19a",
+   "source": [
+    "README step 3"
+   ],
+   "sha256": "cff5c6ebeb6467b7010e4cff240b0d39f49a69eb7c2558bf08d0bc22d5c4031b",
+   "bytes": 72753,
+   "reference": "the reproducibility package"
+  },
+  "work/hp/out/planning_isolates.csv": {
+   "kind": "csv",
+   "compare": "bytes, then values",
+   "step": "19a",
+   "source": [
+    "README step 3"
+   ],
+   "sha256": "8e68aada82b90b133ee76ac014b1e4dc8617d588c62f4f6b7f32e1015e420e86",
+   "bytes": 1729,
+   "reference": "the reproducibility package"
+  },
+  "work/hp/out/planning_more_isolates.csv": {
+   "kind": "csv",
+   "compare": "bytes, then values",
+   "step": "19a",
+   "source": [
+    "README step 3"
+   ],
+   "sha256": "720d68c14e4d8312b226fbaefb168eef86162be4ccef41271eea832492b7dd89",
+   "bytes": 17538,
    "reference": "the reproducibility package"
   },
   "work/hp/out/prelim.json": {
@@ -1099,8 +1156,8 @@
     "Numbers of the manuscript (results.json)",
     "README step 3"
    ],
-   "sha256": "7d9bc765a04264debec1693e10b9e552f9c53c31f87a8cc13d41d9d3f430ac72",
-   "bytes": 70853,
+   "sha256": "99ffbbddd6627da81d9c4aff09aa5868abbe2a0dd5d99f2029bac029ce57acb7",
+   "bytes": 174389,
    "reference": "the reproducibility package"
   },
   "work/hp/out/robustness_bounds.json": {
@@ -1114,12 +1171,23 @@
    "bytes": 2581,
    "reference": "the reproducibility package"
   },
+  "work/hp/out/rule_checks.json": {
+   "kind": "json",
+   "compare": "bytes, then values",
+   "step": "21g",
+   "source": [
+    "README step 3"
+   ],
+   "sha256": "902747fd0580748a65e18192359098d22f6cef615f1073b8a1891f0f07b3f372",
+   "bytes": 2544,
+   "reference": "the reproducibility package"
+  },
   "work/hp/out/s5_bio_a_infantis.csv": {
    "kind": "csv",
    "compare": "bytes, then values",
    "step": "25b",
    "source": [
-    "S5 Appendix",
+    "Fixed concentrations (docs/fixed_concentration.md)",
     "README step 4"
    ],
    "sha256": "1bd23c915783256e2b57d79e07c5573ad206f7e9a5ba37bc0979508fe17790a5",
@@ -1131,7 +1199,7 @@
    "compare": "bytes, then values",
    "step": "25b",
    "source": [
-    "S5 Appendix",
+    "Fixed concentrations (docs/fixed_concentration.md)",
     "README step 4"
    ],
    "sha256": "103736f428e1bc4277582e116b29b453816d362ad420f66268b69058dd7dc612",
@@ -1143,7 +1211,7 @@
    "compare": "bytes, then values",
    "step": "25b",
    "source": [
-    "S5 Appendix",
+    "Fixed concentrations (docs/fixed_concentration.md)",
     "README step 4"
    ],
    "sha256": "1fb3f007adfa5a12fe845bc7db34638e7aecf0089fc235389535ecf8109e47df",
@@ -1155,7 +1223,7 @@
    "compare": "bytes, then values",
    "step": "25b",
    "source": [
-    "S5 Appendix",
+    "Fixed concentrations (docs/fixed_concentration.md)",
     "README step 4"
    ],
    "sha256": "cbf55fdce7f563f109d2af406caa1aed508e13766642014275b145ac9253bba7",
@@ -1167,7 +1235,7 @@
    "compare": "bytes, then values",
    "step": "25b",
    "source": [
-    "S5 Appendix",
+    "Fixed concentrations (docs/fixed_concentration.md)",
     "README step 4"
    ],
    "sha256": "de52f4a9c856f5a0721af0a7ab97929077bd8e0910e6674af0e28fb1fc38b0f4",
@@ -1179,7 +1247,7 @@
    "compare": "bytes, then values",
    "step": "25b",
    "source": [
-    "S5 Appendix",
+    "Fixed concentrations (docs/fixed_concentration.md)",
     "README step 4"
    ],
    "sha256": "9106de22fbb4b700f744ed76959ece58fdbcf46eee1bf782e2c37c90a40e4f88",
@@ -1191,7 +1259,7 @@
    "compare": "bytes, then values",
    "step": "25a",
    "source": [
-    "S5 Appendix",
+    "Fixed concentrations (docs/fixed_concentration.md)",
     "README step 4"
    ],
    "sha256": "7eb12e01a3e57147a199eda31898bb9289f740f62f4d8d7ae85b21dcc3e0116e",
@@ -1203,7 +1271,7 @@
    "compare": "bytes, then values",
    "step": "25a",
    "source": [
-    "S5 Appendix",
+    "Fixed concentrations (docs/fixed_concentration.md)",
     "README step 4"
    ],
    "sha256": "1fe1b33197064e6d7b9afc4070edcfcdbc446ae753c1e1b1bce108bd8f966f92",
@@ -1215,7 +1283,7 @@
    "compare": "bytes, then values",
    "step": "25a",
    "source": [
-    "S5 Appendix",
+    "Fixed concentrations (docs/fixed_concentration.md)",
     "README step 4"
    ],
    "sha256": "d56efb2607c8a2122efc9ec3ed0fc55ecdfd3f36f6c2e115e793fdb088cbda07",
@@ -1227,7 +1295,7 @@
    "compare": "bytes, then values",
    "step": "25a",
    "source": [
-    "S5 Appendix",
+    "Fixed concentrations (docs/fixed_concentration.md)",
     "README step 4"
    ],
    "sha256": "e669001cbb8470a87a0a63ec47a6f8956167d4f3cb8062e3b99183debb18f405",
@@ -1239,7 +1307,7 @@
    "compare": "bytes, then values",
    "step": "25a",
    "source": [
-    "S5 Appendix",
+    "Fixed concentrations (docs/fixed_concentration.md)",
     "README step 4"
    ],
    "sha256": "21d45a78a1938820ffb8069215cdee82adc6a1cdece65f99509d08d823e20822",
@@ -1251,11 +1319,33 @@
    "compare": "bytes, then values",
    "step": "25a",
    "source": [
-    "S5 Appendix",
+    "Fixed concentrations (docs/fixed_concentration.md)",
     "README step 4"
    ],
    "sha256": "0e33be346a806d9230e18748fcb4683896711fc3cde85ba21fbb3f90d11b7ae0",
    "bytes": 6340,
+   "reference": "the reproducibility package"
+  },
+  "work/hp/out/sample_mic90.csv": {
+   "kind": "csv",
+   "compare": "bytes, then values",
+   "step": "21f",
+   "source": [
+    "README step 3"
+   ],
+   "sha256": "a81334e914ed0a7f15e8c14fde04ee081d6d6dea3ad112498f4a860f37ba6018",
+   "bytes": 7966,
+   "reference": "the reproducibility package"
+  },
+  "work/hp/out/sample_mic90.json": {
+   "kind": "json",
+   "compare": "bytes, then values",
+   "step": "21f",
+   "source": [
+    "README step 3"
+   ],
+   "sha256": "c63aab951450bfd737be87def487adabe3d1102c85a9d5fddf2a4e724f95d173",
+   "bytes": 22211,
    "reference": "the reproducibility package"
   },
   "work/hp/out/second_reading.csv": {
@@ -1353,8 +1443,8 @@
    "source": [
     "S1 File"
    ],
-   "sha256": "d985229dda69ff1c68a8bc435b3905fca1e2ba6d372fbee7b0dbd8c17ed500c0",
-   "bytes": 455113,
+   "sha256": "6424030fd761b6c119d88de7042465bf18dd4fe626ccd9a428022f70717e1571",
+   "bytes": 461178,
    "reference": "submitted file S1_File.html"
   },
   "work/hp/supp/S1_Table.xlsx": {
@@ -1364,8 +1454,8 @@
    "source": [
     "Table S1"
    ],
-   "sha256": "a5c863a8beb87af316f3af61ecbca8f4f5d8d0bba08dcb763ebee449ed9922e1",
-   "bytes": 324165,
+   "sha256": "b1a1f2100285fabd0f99ccc060580e7a47569b7ac36d3e7fa734301fb4b936d3",
+   "bytes": 324181,
    "reference": "submitted file S1_Table.xlsx"
   },
   "work/hp/supp/S2_Table.xlsx": {
@@ -1375,8 +1465,8 @@
    "source": [
     "Table S2"
    ],
-   "sha256": "84c7d4d7d01e5f7c4c186f8adea8b4b4dff96944eaa01fca80bf4ce5038777d4",
-   "bytes": 1117627,
+   "sha256": "ba66f9430d1681beaa160ae27dcbcd0f2a1413d3eeaaf7e3313d16305eef5ffb",
+   "bytes": 1076082,
    "reference": "submitted file S2_Table.xlsx"
   },
   "work/hp/supp/S3_Table.xlsx": {
@@ -1386,53 +1476,9 @@
    "source": [
     "Table S3"
    ],
-   "sha256": "055b6e1461788fb146531af26ac59bf575241d91ad83961fe0248173bdd07b1f",
-   "bytes": 536477,
+   "sha256": "e6438a5b0a35b368d9da72d2cf809d4d3853b4d07f8373791a7a96c4c6805ca3",
+   "bytes": 550172,
    "reference": "submitted file S3_Table.xlsx"
-  },
-  "work/hp/supp/S4_Table.xlsx": {
-   "kind": "xlsx",
-   "compare": "content of every workbook member, time of writing left out, and every cell against the submitted workbook",
-   "step": "25",
-   "source": [
-    "Table S4"
-   ],
-   "sha256": "6cad2d6fb57d102a729112ff9d136ce86f99acf9bc04ba497ce83cfe7c529341",
-   "bytes": 6691,
-   "reference": "submitted file S4_Table.xlsx"
-  },
-  "work/hp/supp/S5_Table.xlsx": {
-   "kind": "xlsx",
-   "compare": "content of every workbook member, time of writing left out, and every cell against the submitted workbook",
-   "step": "25",
-   "source": [
-    "Table S5"
-   ],
-   "sha256": "e781d59be62e3937a0d5f872ea2e0bd88491d72b2a347effa89099cbc6d81d0c",
-   "bytes": 7398,
-   "reference": "submitted file S5_Table.xlsx"
-  },
-  "work/hp/supp/S6_Table.xlsx": {
-   "kind": "xlsx",
-   "compare": "content of every workbook member, time of writing left out, and every cell against the submitted workbook",
-   "step": "25",
-   "source": [
-    "Table S6"
-   ],
-   "sha256": "6f36b200d83761a961abb2d6227d2051a967f10b317d89cddd0444c15ce818ff",
-   "bytes": 8578,
-   "reference": "submitted file S6_Table.xlsx"
-  },
-  "work/hp/supp/S7_Table.xlsx": {
-   "kind": "xlsx",
-   "compare": "content of every workbook member, time of writing left out, and every cell against the submitted workbook",
-   "step": "25",
-   "source": [
-    "Table S7"
-   ],
-   "sha256": "e53f47669a79b1da526a10c618cab818ecbac81b2f2a4f77e44ccae03ad484fb",
-   "bytes": 23627,
-   "reference": "submitted file S7_Table.xlsx"
   }
  },
  "outputs_by_source": {
@@ -1465,6 +1511,9 @@
    "work/hp/out/ceiling_check.json",
    "work/hp/out/ceiling_check_strata.csv",
    "work/hp/out/panel_mic_check.json",
+   "work/hp/out/planning_isolates.csv",
+   "work/hp/out/planning_more_isolates.csv",
+   "work/hp/out/planning.json",
    "work/hp/out/page_check.json",
    "work/hp/out/analyse_check.json",
    "work/hp/out/cryptic_sensitivity.csv",
@@ -1476,6 +1525,9 @@
    "work/hp/out/decision_probabilities.csv",
    "work/hp/out/two_sd_rule.csv",
    "work/hp/out/two_sd_rule.json",
+   "work/hp/out/sample_mic90.csv",
+   "work/hp/out/sample_mic90.json",
+   "work/hp/out/rule_checks.json",
    "work/hp/out/results.json"
   ],
   "S1 File": [
@@ -1485,10 +1537,10 @@
    "work/hp/out/results.json"
   ],
   "Fig 1": [
-   "work/hp/out/fig_rule_schematic_facts.json"
+   "work/hp/out/fig_design_groups_facts.json"
   ],
   "Fig 2": [
-   "work/hp/out/figures_plos_facts.json"
+   "work/hp/out/fig_design_groups_facts.json"
   ],
   "Fig 3": [
    "work/hp/out/figures_plos_facts.json"
@@ -1497,6 +1549,9 @@
    "work/hp/out/figures_plos_facts.json"
   ],
   "Fig 5": [
+   "work/hp/out/figures_plos_facts.json"
+  ],
+  "Fig 6": [
    "work/hp/out/figures_plos_facts.json"
   ],
   "Table S1": [
@@ -1508,19 +1563,7 @@
   "Table S3": [
    "work/hp/supp/S3_Table.xlsx"
   ],
-  "Table S4": [
-   "work/hp/supp/S4_Table.xlsx"
-  ],
-  "Table S5": [
-   "work/hp/supp/S5_Table.xlsx"
-  ],
-  "Table S6": [
-   "work/hp/supp/S6_Table.xlsx"
-  ],
-  "Table S7": [
-   "work/hp/supp/S7_Table.xlsx"
-  ],
-  "S5 Appendix": [
+  "Fixed concentrations (docs/fixed_concentration.md)": [
    "work/hp/out/s5_results.json",
    "work/hp/out/s5_narms_timeline.csv",
    "work/hp/out/s5_narms_changes.csv",
@@ -1556,7 +1599,7 @@
    "work/hp/out/cryptic_one_per_patient.json",
    "work/hp/out/cryptic_one_per_patient.csv"
   ],
-  "Clustered-sampling study (S4 Appendix)": [
+  "Clustered-sampling study (docs/clustered_sampling_study.md)": [
    "work/hp/out/cluster_narms_structure.csv",
    "work/hp/out/cluster_check_r4b.json",
    "work/hp/out/cluster_figure_facts.json",
@@ -1570,16 +1613,13 @@
    "work/hp/out/cluster_checks.json",
    "work/hp/out/cluster_summary.json",
    "work/hp/out/cluster_remedy2.json"
-  ],
-  "S1 Fig": [
-   "work/hp/out/cluster_figure_facts.json"
   ]
  },
  "workbooks": {
   "work/hp/supp/S1_Table.xlsx": {
    "reference_file": "S1_Table.xlsx",
-   "sha256": "a5c863a8beb87af316f3af61ecbca8f4f5d8d0bba08dcb763ebee449ed9922e1",
-   "bytes": 324165,
+   "sha256": "b1a1f2100285fabd0f99ccc060580e7a47569b7ac36d3e7fa734301fb4b936d3",
+   "bytes": 324181,
    "member_order": [
     "docProps/app.xml",
     "docProps/core.xml",
@@ -1607,16 +1647,16 @@
      "bytes": 10140
     },
     "xl/worksheets/sheet1.xml": {
-     "sha256": "fead118389a12a18597243d8ba724fbb92db2d280f57073784fd9f89c63dd299",
-     "bytes": 4535
+     "sha256": "93f6edc26edb7dcf41a3a358c90cb2c9c2a7c3dc72f6e88114df29b78ebce8d3",
+     "bytes": 4513
     },
     "xl/worksheets/sheet2.xml": {
-     "sha256": "e0ebd46032f3f1c2e9f1188097debff7e8b352fe2228633be62fde24eb8b13b2",
-     "bytes": 14098
+     "sha256": "d6c07e1ee4bd45676df4a411f22a742bb5d21a154b00255884a0025836327fe2",
+     "bytes": 13981
     },
     "xl/worksheets/sheet3.xml": {
-     "sha256": "892d3c3dbbdeb71d3d1a0243675a97bc85c599f5ac83d7785f87e7f36ff5c6d3",
-     "bytes": 4303643
+     "sha256": "c471e25f856a1ac2eb1040fbdf1e452fd120b00f38abc5bd7891538a3c870ad5",
+     "bytes": 4304761
     },
     "xl/styles.xml": {
      "sha256": "c7b12b9e3bb2ee4e41fde2c6b76e18c100aa411d8d8cdcba5ca7b75735cb3717",
@@ -1642,8 +1682,8 @@
   },
   "work/hp/supp/S2_Table.xlsx": {
    "reference_file": "S2_Table.xlsx",
-   "sha256": "84c7d4d7d01e5f7c4c186f8adea8b4b4dff96944eaa01fca80bf4ce5038777d4",
-   "bytes": 1117627,
+   "sha256": "ba66f9430d1681beaa160ae27dcbcd0f2a1413d3eeaaf7e3313d16305eef5ffb",
+   "bytes": 1076082,
    "member_order": [
     "docProps/app.xml",
     "docProps/core.xml",
@@ -1657,6 +1697,7 @@
     "xl/worksheets/sheet7.xml",
     "xl/worksheets/sheet8.xml",
     "xl/worksheets/sheet9.xml",
+    "xl/worksheets/sheet10.xml",
     "xl/styles.xml",
     "_rels/.rels",
     "xl/workbook.xml",
@@ -1677,40 +1718,44 @@
      "bytes": 10140
     },
     "xl/worksheets/sheet1.xml": {
-     "sha256": "eea28ce3e9ba997e4ac9e53d49c12ff86d7146a22400a6c846202f6004f60ca7",
-     "bytes": 21445
+     "sha256": "38bb6948b5eef9fc6506acdd17ba7060914bc4802aa4482b50f668ae2f35992a",
+     "bytes": 23328
     },
     "xl/worksheets/sheet2.xml": {
-     "sha256": "205f701bd639dd659c5eb0f7c9b14c2b3e4c6dbad55fcda2f2bd8595355501c5",
-     "bytes": 20125
+     "sha256": "a7573dbceee89fa782012ab7d958468a47b6700128762d94a536b0368b7f2b22",
+     "bytes": 19744
     },
     "xl/worksheets/sheet3.xml": {
-     "sha256": "d7e69bf94bfe02488a9cf03087c6b10af57bab97f324c4bb66ceba6c994cb766",
-     "bytes": 42839
+     "sha256": "bebb77109ff1745195629b62e15618a7fcd4de271a63779dbb0dd841bd50bd54",
+     "bytes": 8628
     },
     "xl/worksheets/sheet4.xml": {
-     "sha256": "5e7f9472b88bc8b47d719f3550d8c2156b4b0ba021441458d3cb92d41d9e0498",
-     "bytes": 43620
+     "sha256": "5a6e14214ceb79a05174a453b32dd753a9274e370f5f4304410027f57244a6c6",
+     "bytes": 43135
     },
     "xl/worksheets/sheet5.xml": {
-     "sha256": "ebff05bbb037d99cc12928bf4d76f92778df7f545122b0d1ecfc46a506ed4285",
-     "bytes": 27914
+     "sha256": "ad42ceb672af1f4a009adb09a065fc02f4b4bb8d652b4766b0efd24df388c2c6",
+     "bytes": 43623
     },
     "xl/worksheets/sheet6.xml": {
-     "sha256": "c0264891564ed2f7d47deea9e5ca94d353739b20dcef60a16c5a181de42f4265",
-     "bytes": 34269
+     "sha256": "14df3657d90a9968921beac2a29cc28f7262bfc8b4b051e9489067ca68a7f498",
+     "bytes": 27929
     },
     "xl/worksheets/sheet7.xml": {
-     "sha256": "48c4574485473f50c1f4f6dedaad8cd3d477783015a6f1bcc75785b1876315aa",
-     "bytes": 12291404
+     "sha256": "097f9efe547e70ba97f579bdff12d1c57babcad185411c09ea2511febb95635b",
+     "bytes": 35926
     },
     "xl/worksheets/sheet8.xml": {
-     "sha256": "749e29098a55782f2440eaa3ebfcc6a5776d6ecf34a1dcaf385f76656243f0b5",
-     "bytes": 230498
+     "sha256": "a7d80d2d60cb693dfd0397f7acf15caccabfd017a05cd1f4e3d0a8250ab56c38",
+     "bytes": 12071682
     },
     "xl/worksheets/sheet9.xml": {
-     "sha256": "086b4c698293d0ecc372ce0f22dd92e8587a107e2baa6c4ae4dc6391d819f689",
-     "bytes": 4245
+     "sha256": "1b9764d5d63ea6a1b08775cba2f6ebfa22fbec339eeab61a2f017f9529f2b944",
+     "bytes": 230818
+    },
+    "xl/worksheets/sheet10.xml": {
+     "sha256": "afa4f058b4a8c1c969e4c054b2c3dfa3810179920c85d6ccf51f9f70bcbab9d1",
+     "bytes": 3969
     },
     "xl/styles.xml": {
      "sha256": "c7b12b9e3bb2ee4e41fde2c6b76e18c100aa411d8d8cdcba5ca7b75735cb3717",
@@ -1721,23 +1766,23 @@
      "bytes": 534
     },
     "xl/workbook.xml": {
-     "sha256": "8308698b701c316022cfce076fe17434d47d409d0cd89c54653b139684b5a758",
-     "bytes": 1145
+     "sha256": "dec57cf64ef972c900c5e59c7f76c917749948f5749beae6fcff8bc3a8fb2348",
+     "bytes": 1217
     },
     "xl/_rels/workbook.xml.rels": {
-     "sha256": "273a2d22ca09f5805789db28690bfbba74687771a2ee9c04f9036e01db64b623",
-     "bytes": 1677
+     "sha256": "af4d16fab2c91ebca93cb33d78bfa7969c6a9131fbc3391c994f3030042d5359",
+     "bytes": 1825
     },
     "[Content_Types].xml": {
-     "sha256": "fd8f6f7c98b89989acbc4978e44ba4a4621f4ed3149ee26e7a3762a8756e019e",
-     "bytes": 2079
+     "sha256": "0273a2b0731c339f63103361e5cc536567802d00160618e88a21e4be215593e4",
+     "bytes": 2217
     }
    }
   },
   "work/hp/supp/S3_Table.xlsx": {
    "reference_file": "S3_Table.xlsx",
-   "sha256": "055b6e1461788fb146531af26ac59bf575241d91ad83961fe0248173bdd07b1f",
-   "bytes": 536477,
+   "sha256": "e6438a5b0a35b368d9da72d2cf809d4d3853b4d07f8373791a7a96c4c6805ca3",
+   "bytes": 550172,
    "member_order": [
     "docProps/app.xml",
     "docProps/core.xml",
@@ -1750,6 +1795,14 @@
     "xl/worksheets/sheet6.xml",
     "xl/worksheets/sheet7.xml",
     "xl/worksheets/sheet8.xml",
+    "xl/worksheets/sheet9.xml",
+    "xl/worksheets/sheet10.xml",
+    "xl/worksheets/sheet11.xml",
+    "xl/worksheets/sheet12.xml",
+    "xl/worksheets/sheet13.xml",
+    "xl/worksheets/sheet14.xml",
+    "xl/worksheets/sheet15.xml",
+    "xl/worksheets/sheet16.xml",
     "xl/styles.xml",
     "_rels/.rels",
     "xl/workbook.xml",
@@ -1770,95 +1823,68 @@
      "bytes": 10140
     },
     "xl/worksheets/sheet1.xml": {
-     "sha256": "5ebe9e41a0436b5cca9bcf2ae4df6cdc56d909f2c8578578d02d2782e2661262",
-     "bytes": 4950
+     "sha256": "e7fe1252d5a5c747a0102094ab2b8ac1aeb1dfd7e14837f920de7b55c634de29",
+     "bytes": 15217
     },
     "xl/worksheets/sheet2.xml": {
-     "sha256": "583302d243797260053204b5637a6e59e615257daec6531c1ec9d89eb35c9fb4",
-     "bytes": 13696
+     "sha256": "00486530af66df03bf38a009919fde70febcb990334c32be2ee01b7a0932f11b",
+     "bytes": 23429
     },
     "xl/worksheets/sheet3.xml": {
+     "sha256": "dff837dfd7cf263ac17741b48f6010afb9f8331be1a95901cb07dfa5ce29d594",
+     "bytes": 7044
+    },
+    "xl/worksheets/sheet4.xml": {
+     "sha256": "47e590ac10699e002248e6086a706a1736a4735bd8efe09d75029ca1d660c44c",
+     "bytes": 19891
+    },
+    "xl/worksheets/sheet5.xml": {
+     "sha256": "dafb3bf133c48b008c5195fbf6e323f1b1e6f1ea57ba6cb2a1640652c6dcadbe",
+     "bytes": 8603
+    },
+    "xl/worksheets/sheet6.xml": {
+     "sha256": "2f8d0597d3d3c993f8faa07e29a9b068bcf0d02212b86a841c07abadd4de91ee",
+     "bytes": 80948
+    },
+    "xl/worksheets/sheet7.xml": {
+     "sha256": "f3aaa54920b210fb49ecf7ed910297070d4f29ef53ffb3392366bc872664eaeb",
+     "bytes": 5699
+    },
+    "xl/worksheets/sheet8.xml": {
+     "sha256": "279a1644e26a3742f87230a6e4b2afe03cc8a7de919a779dc1666324c22a1d11",
+     "bytes": 5184
+    },
+    "xl/worksheets/sheet9.xml": {
+     "sha256": "8ccdafa18f24cf4d0140c11e8861de747d563420a8cc30b15a15ead3076bfc98",
+     "bytes": 212956
+    },
+    "xl/worksheets/sheet10.xml": {
+     "sha256": "5f12b5e4f006574c1c93549bea77694218fe666185d9b1b49b7278e622f62ad0",
+     "bytes": 12985
+    },
+    "xl/worksheets/sheet11.xml": {
      "sha256": "692653545823a6d119790278c87af42df5bbadac56a67929571a5da46d580332",
      "bytes": 2072
     },
-    "xl/worksheets/sheet4.xml": {
+    "xl/worksheets/sheet12.xml": {
      "sha256": "58ecf64771f0f0f4c8e290ff35c440add3a497a910ee5a21a6d66c8d90b5c146",
      "bytes": 2661
     },
-    "xl/worksheets/sheet5.xml": {
-     "sha256": "a79926d16db63e8fdadd4ec207cf95a51d6422e61b8cc1fda58f2e5885dd8ca1",
-     "bytes": 3292023
+    "xl/worksheets/sheet13.xml": {
+     "sha256": "6f4d7c7212847f84598bb79f4bf77f22fd5f50e50e2de5e204a15e99db7399e1",
+     "bytes": 3310542
     },
-    "xl/worksheets/sheet6.xml": {
-     "sha256": "e3b3aa0716186ea8d9557080f42fb57c55d74c403c062b6d64fa1c44628f8a59",
-     "bytes": 2648744
+    "xl/worksheets/sheet14.xml": {
+     "sha256": "e7ee56bcc008590f49f9b9bb1c77cc6c278966eff471504171ff5993ba1ac55b",
+     "bytes": 2559631
     },
-    "xl/worksheets/sheet7.xml": {
-     "sha256": "4d515179f2c18a7b29c5f5649979fb3c5c27c68b5cc024b4d8b18ea966a70e63",
-     "bytes": 2348
+    "xl/worksheets/sheet15.xml": {
+     "sha256": "bbcbfc18d765c05a0c7b8990cb9c45e0c61e558b1d86253795c27a35a3d8c468",
+     "bytes": 2214
     },
-    "xl/worksheets/sheet8.xml": {
-     "sha256": "652d4f669c7b29870e6d55f8f4a303bec1c3b9b6c8a0d8c6b7fae1f664af15c5",
-     "bytes": 1735
-    },
-    "xl/styles.xml": {
-     "sha256": "c7b12b9e3bb2ee4e41fde2c6b76e18c100aa411d8d8cdcba5ca7b75735cb3717",
-     "bytes": 2631
-    },
-    "_rels/.rels": {
-     "sha256": "ec869ae44fc833c25e58afa6ae766147aa72a99147522f6070e511475222827d",
-     "bytes": 534
-    },
-    "xl/workbook.xml": {
-     "sha256": "a8096437f96f7d65ca95b67d0319e56dd46d4b39123f3831b13b26576b8a7ca2",
-     "bytes": 1075
-    },
-    "xl/_rels/workbook.xml.rels": {
-     "sha256": "9f654330fb91b90f5c808a23eb98e335ebb367b7f5f15963e12135ae03c2048d",
-     "bytes": 1530
-    },
-    "[Content_Types].xml": {
-     "sha256": "a03d2a14176f1bcb11c9e74a2fb5bb023e2a5a57b7b39e3a01ba41620917944d",
-     "bytes": 1942
-    }
-   }
-  },
-  "work/hp/supp/S4_Table.xlsx": {
-   "reference_file": "S4_Table.xlsx",
-   "sha256": "6cad2d6fb57d102a729112ff9d136ce86f99acf9bc04ba497ce83cfe7c529341",
-   "bytes": 6691,
-   "member_order": [
-    "docProps/app.xml",
-    "docProps/core.xml",
-    "xl/theme/theme1.xml",
-    "xl/worksheets/sheet1.xml",
-    "xl/worksheets/sheet2.xml",
-    "xl/styles.xml",
-    "_rels/.rels",
-    "xl/workbook.xml",
-    "xl/_rels/workbook.xml.rels",
-    "[Content_Types].xml"
-   ],
-   "members": {
-    "docProps/app.xml": {
-     "sha256": "209fca6b00afe72a5029754b94be5953d8f16d96f67130325566b9366ad4ccc5",
-     "bytes": 205
-    },
-    "docProps/core.xml": {
-     "sha256": "4430994492aa70f7d1cc26c052eace659c6ed82f51fd41541384da091e7de45d",
-     "bytes": 419
-    },
-    "xl/theme/theme1.xml": {
-     "sha256": "d15e8ebf78ef7b9720839d7ae8fdc81a7df5bc24706d8e137df61a5683c358d9",
-     "bytes": 10140
-    },
-    "xl/worksheets/sheet1.xml": {
-     "sha256": "ce3a4722ff5554fe86a3485cd3fa83215d4feb29aa8d57a8c7c14519b4cb03ea",
-     "bytes": 2835
-    },
-    "xl/worksheets/sheet2.xml": {
-     "sha256": "bc6e6665a572edc00605804a76490cdf4d0ae425fdebf22b475a92ac986d3ece",
-     "bytes": 4394
+    "xl/worksheets/sheet16.xml": {
+     "sha256": "9d02e192d8c64b3a4c5c5269f856507e3edc4c14969dce97d6353a9ef7aa1ab7",
+     "bytes": 1709
     },
     "xl/styles.xml": {
      "sha256": "c7b12b9e3bb2ee4e41fde2c6b76e18c100aa411d8d8cdcba5ca7b75735cb3717",
@@ -1869,203 +1895,16 @@
      "bytes": 534
     },
     "xl/workbook.xml": {
-     "sha256": "d48ffe7d7a04815f689855b6c19e0692ab5a78c3972b0a1672c5af0300c0a989",
-     "bytes": 635
+     "sha256": "7d59d966de2c05f41e6877206284229202fdea1a3ebb3faf7c83e91117575cd3",
+     "bytes": 1675
     },
     "xl/_rels/workbook.xml.rels": {
-     "sha256": "15586b8b5fa62b6cbe80c791dc12827c15c2c511f84901daf48e025d77259225",
-     "bytes": 653
+     "sha256": "f43d46fa233d67aac75b5bd565f28e7762ed3a38b4912e9c75634b204eb528e8",
+     "bytes": 2713
     },
     "[Content_Types].xml": {
-     "sha256": "8b17c67fc07ed1bc8cddabf0c66e4fb2195cfdb89689998adc2dccbaca1fb71b",
-     "bytes": 1120
-    }
-   }
-  },
-  "work/hp/supp/S5_Table.xlsx": {
-   "reference_file": "S5_Table.xlsx",
-   "sha256": "e781d59be62e3937a0d5f872ea2e0bd88491d72b2a347effa89099cbc6d81d0c",
-   "bytes": 7398,
-   "member_order": [
-    "docProps/app.xml",
-    "docProps/core.xml",
-    "xl/theme/theme1.xml",
-    "xl/worksheets/sheet1.xml",
-    "xl/worksheets/sheet2.xml",
-    "xl/styles.xml",
-    "_rels/.rels",
-    "xl/workbook.xml",
-    "xl/_rels/workbook.xml.rels",
-    "[Content_Types].xml"
-   ],
-   "members": {
-    "docProps/app.xml": {
-     "sha256": "209fca6b00afe72a5029754b94be5953d8f16d96f67130325566b9366ad4ccc5",
-     "bytes": 205
-    },
-    "docProps/core.xml": {
-     "sha256": "4430994492aa70f7d1cc26c052eace659c6ed82f51fd41541384da091e7de45d",
-     "bytes": 419
-    },
-    "xl/theme/theme1.xml": {
-     "sha256": "d15e8ebf78ef7b9720839d7ae8fdc81a7df5bc24706d8e137df61a5683c358d9",
-     "bytes": 10140
-    },
-    "xl/worksheets/sheet1.xml": {
-     "sha256": "c5d64309af3f5b8036dca84ebd571c6591a75cea6a31bf1a2feda9b248ef1ee6",
-     "bytes": 2703
-    },
-    "xl/worksheets/sheet2.xml": {
-     "sha256": "44cf08cf9776a98542dd06309310855c40dc31d77e0d4af964392315e07717b2",
-     "bytes": 7539
-    },
-    "xl/styles.xml": {
-     "sha256": "c7b12b9e3bb2ee4e41fde2c6b76e18c100aa411d8d8cdcba5ca7b75735cb3717",
-     "bytes": 2631
-    },
-    "_rels/.rels": {
-     "sha256": "ec869ae44fc833c25e58afa6ae766147aa72a99147522f6070e511475222827d",
-     "bytes": 534
-    },
-    "xl/workbook.xml": {
-     "sha256": "1b7005204f96cd2448760f7e94b2a81f7e706ccc73f5a03885a2f8df286fd1a3",
-     "bytes": 619
-    },
-    "xl/_rels/workbook.xml.rels": {
-     "sha256": "15586b8b5fa62b6cbe80c791dc12827c15c2c511f84901daf48e025d77259225",
-     "bytes": 653
-    },
-    "[Content_Types].xml": {
-     "sha256": "8b17c67fc07ed1bc8cddabf0c66e4fb2195cfdb89689998adc2dccbaca1fb71b",
-     "bytes": 1120
-    }
-   }
-  },
-  "work/hp/supp/S6_Table.xlsx": {
-   "reference_file": "S6_Table.xlsx",
-   "sha256": "6f36b200d83761a961abb2d6227d2051a967f10b317d89cddd0444c15ce818ff",
-   "bytes": 8578,
-   "member_order": [
-    "docProps/app.xml",
-    "docProps/core.xml",
-    "xl/theme/theme1.xml",
-    "xl/worksheets/sheet1.xml",
-    "xl/worksheets/sheet2.xml",
-    "xl/styles.xml",
-    "_rels/.rels",
-    "xl/workbook.xml",
-    "xl/_rels/workbook.xml.rels",
-    "[Content_Types].xml"
-   ],
-   "members": {
-    "docProps/app.xml": {
-     "sha256": "209fca6b00afe72a5029754b94be5953d8f16d96f67130325566b9366ad4ccc5",
-     "bytes": 205
-    },
-    "docProps/core.xml": {
-     "sha256": "4430994492aa70f7d1cc26c052eace659c6ed82f51fd41541384da091e7de45d",
-     "bytes": 419
-    },
-    "xl/theme/theme1.xml": {
-     "sha256": "d15e8ebf78ef7b9720839d7ae8fdc81a7df5bc24706d8e137df61a5683c358d9",
-     "bytes": 10140
-    },
-    "xl/worksheets/sheet1.xml": {
-     "sha256": "d4838221be6df3fca23381fd2fed9c27f0b5b23ca823e3f89c0546c6ac1fcb85",
-     "bytes": 2013
-    },
-    "xl/worksheets/sheet2.xml": {
-     "sha256": "aa7c21f7c38f4bdc8027ff629efbda69e7a89f736de8e33f676791a1991a7ebd",
-     "bytes": 15670
-    },
-    "xl/styles.xml": {
-     "sha256": "c7b12b9e3bb2ee4e41fde2c6b76e18c100aa411d8d8cdcba5ca7b75735cb3717",
-     "bytes": 2631
-    },
-    "_rels/.rels": {
-     "sha256": "ec869ae44fc833c25e58afa6ae766147aa72a99147522f6070e511475222827d",
-     "bytes": 534
-    },
-    "xl/workbook.xml": {
-     "sha256": "bb2530f9f3ba583bb5bcff665a40f481e8ec992c49ffae261771e4d7654c608d",
-     "bytes": 632
-    },
-    "xl/_rels/workbook.xml.rels": {
-     "sha256": "15586b8b5fa62b6cbe80c791dc12827c15c2c511f84901daf48e025d77259225",
-     "bytes": 653
-    },
-    "[Content_Types].xml": {
-     "sha256": "8b17c67fc07ed1bc8cddabf0c66e4fb2195cfdb89689998adc2dccbaca1fb71b",
-     "bytes": 1120
-    }
-   }
-  },
-  "work/hp/supp/S7_Table.xlsx": {
-   "reference_file": "S7_Table.xlsx",
-   "sha256": "e53f47669a79b1da526a10c618cab818ecbac81b2f2a4f77e44ccae03ad484fb",
-   "bytes": 23627,
-   "member_order": [
-    "docProps/app.xml",
-    "docProps/core.xml",
-    "xl/theme/theme1.xml",
-    "xl/worksheets/sheet1.xml",
-    "xl/worksheets/sheet2.xml",
-    "xl/worksheets/sheet3.xml",
-    "xl/worksheets/sheet4.xml",
-    "xl/styles.xml",
-    "_rels/.rels",
-    "xl/workbook.xml",
-    "xl/_rels/workbook.xml.rels",
-    "[Content_Types].xml"
-   ],
-   "members": {
-    "docProps/app.xml": {
-     "sha256": "209fca6b00afe72a5029754b94be5953d8f16d96f67130325566b9366ad4ccc5",
-     "bytes": 205
-    },
-    "docProps/core.xml": {
-     "sha256": "4430994492aa70f7d1cc26c052eace659c6ed82f51fd41541384da091e7de45d",
-     "bytes": 419
-    },
-    "xl/theme/theme1.xml": {
-     "sha256": "d15e8ebf78ef7b9720839d7ae8fdc81a7df5bc24706d8e137df61a5683c358d9",
-     "bytes": 10140
-    },
-    "xl/worksheets/sheet1.xml": {
-     "sha256": "953565adc19a502870fdc256cef816682b0440b24f0db20af6fece53f80f61e5",
-     "bytes": 1634
-    },
-    "xl/worksheets/sheet2.xml": {
-     "sha256": "5b287e687194e980193721356e554ab7689bf6e7a73d0c51d47ca71ed93c5cec",
-     "bytes": 3341
-    },
-    "xl/worksheets/sheet3.xml": {
-     "sha256": "2c1c5c652e3285ced935b7345aa7bfb8c682510f3dadb9004996afe8e894df53",
-     "bytes": 2159
-    },
-    "xl/worksheets/sheet4.xml": {
-     "sha256": "cdd7aa96aa29d6e064307ad83027a0e6bfc619e27d9d15748d932e31fa996c38",
-     "bytes": 211840
-    },
-    "xl/styles.xml": {
-     "sha256": "c7b12b9e3bb2ee4e41fde2c6b76e18c100aa411d8d8cdcba5ca7b75735cb3717",
-     "bytes": 2631
-    },
-    "_rels/.rels": {
-     "sha256": "ec869ae44fc833c25e58afa6ae766147aa72a99147522f6070e511475222827d",
-     "bytes": 534
-    },
-    "xl/workbook.xml": {
-     "sha256": "199a8758fb5d728f0162b3b50bb36f6ae6c99bfe119553693aa5ffda8a93883b",
-     "bytes": 746
-    },
-    "xl/_rels/workbook.xml.rels": {
-     "sha256": "b3ea04c9752005fa1567bc19dfa9e8774191604cf38daeb9fc1eb945d68f15a0",
-     "bytes": 945
-    },
-    "[Content_Types].xml": {
-     "sha256": "91abb32dfd9bbc23ea48fec6d395f82f55c05c11c1a4d46dc8b404ad57496669",
-     "bytes": 1394
+     "sha256": "fc0dc68ad8ee2e36b652ce380056411b5020eb75516079876471a64d29e4489d",
+     "bytes": 3045
     }
    }
   }

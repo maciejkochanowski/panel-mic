@@ -1,5 +1,5 @@
 {
-  "title": "Reproducibility package: analysis code for the article 'The top-well rule cuts errors in placing the MIC90 of a bacterial population from 6–48% of samples to under 1%'",
+  "title": "Reproducibility package: analysis code for the article 'A rule for deciding whether the MIC90 of a bacterial population lies within the dilution panel'",
   "upload_type": "software",
   "description": "Code, derived input data and stored outputs of the article, with one command, python3 reproduce.py, that reruns the analysis and compares every regenerated output with the stored one. The decisions are computed with Panel-MIC 3.1.3, whose release wheel and source distribution the package holds. The three EFSA and ECDC workbooks in data/efsa_2018/ (unchanged) and the table derived from them, data/efsa_2018_occres_clean.csv, come from the 2017/2018 annexes of the European Union Summary Report on Antimicrobial Resistance, doi:10.5281/zenodo.3628719, licensed under CC BY 4.0.",
   "creators": [

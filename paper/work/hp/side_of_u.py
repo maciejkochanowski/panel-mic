@@ -1,4 +1,4 @@
-"""Side of U: how often the sample percentile and the counting rule place MIC90 on the wrong side of U (S5 Table).
+"""Side of U: how often the sample percentile and the counting rule place MIC90 on the wrong side of U (S3 Table).
 
 Each group with no unclear readings (M = 0) is taken as a population whose share above U is its observed share,
 theta = A / n_group. Its MIC90 lies at or below U when 10 A <= n_group (integer comparison) and above U otherwise. For a

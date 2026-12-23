@@ -1,8 +1,9 @@
 """Every number in the manuscript text must come from out/results.json (directly or by a stated derivation), from
 the other outputs it names (cryptic_unclear_definitions.json, cryptic_one_per_patient.json,
-cluster_figure_facts.json, data/narms_strata_audit.csv) or from an explicit list of context numbers (years,
+cryptic_audit.csv, data/narms_strata_audit.csv) or from an explicit list of context numbers (years,
 concentrations, software versions, definitions).
-Usage: python check_numbers.py Manuscript.docx -> lists numbers that are in neither set; exit code 1 if any."""
+Usage: python check_numbers.py Manuscript.tex (or .docx) -> lists numbers that are in neither set; exit code 1 if any."""
+import csv
 import json
 import os
 import re
@@ -89,44 +90,65 @@ for p in ('P90', 'P95', 'P99'):
 OPP = json.load(open(os.path.join(O, 'cryptic_one_per_patient.json'), encoding='utf-8'))
 for p in ('P90', 'P95', 'P99'):
     add(OPP[p]['changed_first_isolate'], f'CRyPTIC {p} decisions changed by one isolate per patient (cryptic_one_per_patient.json)')
-F = json.load(open(os.path.join(O, 'cluster_figure_facts.json'), encoding='utf-8'))
-for v, why in [(F['settings']['rho'], 'S1 Fig: rho of the evaluation grid'),
-               (round(R['design_effect']['rho'], 4), 'S1 Fig: NARMS estimate of rho, four decimals'),
-               (round(F['A']['100']['old_max_pct'], 2), 'S1 Fig A: D on both sides, 100 isolates per cluster'),
-               (round(F['A']['500']['old_max_pct'], 2), 'S1 Fig A: D on both sides, 500 isolates per cluster'),
-               (round(max(a['new_max_pct'] for a in F['A'].values()), 2), 'S1 Fig A: implemented rule'),
-               (round(F['B']['D = 1 | model 2']['above_alpha_pct'], 1), 'S1 Fig B: D = 1, logit-normal'),
-               (round(F['B']['D = 1 | model 1']['above_alpha_pct'], 1), 'S1 Fig B: D = 1, beta-binomial'),
-               (round(F['B']['W and B from D | model 2']['above_alpha_pct'], 1), 'S1 Fig B: D on both sides, logit-normal'),
-               (F['B']['W and B from D | model 2']['above_alpha'], 'S1 Fig B: D on both sides, groups'),
-               (round(F['B']['W and B from D | model 2']['max_ratio'], 3), 'S1 Fig B: D on both sides, largest ratio'),
-               (round(max(v['max_ratio'] for k, v in F['B'].items() if k.startswith('implemented')), 3), 'S1 Fig B: implemented rule'),
-               (round(max(F['C'][k]['max_pct'] for k in ('20', '100', '500')), 2), 'S1 Fig C: largest false within error'),
-               (F['C']['all_rows_D_true']['rows'], 'S1 Fig C: grid scenarios with the true design effect'),
-               (F['implemented_all_rows']['rows'], 'S1 Fig: all scenarios of the implemented rule'),
-               (round(F['implemented_all_rows']['max_ratio'], 3), 'S1 Fig: largest ratio of the implemented rule')]:
-    allowed.setdefault(float(v), why)
-# the NARMS group of the Introduction (data/narms_strata_audit.csv)
-import csv  # noqa: E402
+# decisions in groups of at least 36 isolates
+for prog, name in (('NARMS', 'narms'), ('Spain', 'spain'), ('CRyPTIC', 'cryptic')):
+    c = R['profile'][prog]['0.9']
+    big_n = sum(c.values()) - R['group_sizes'][prog]['lt36'] if prog != 'Spain' else sum(c.values())
+    dec = (b36['mic90']['within'] + b36['mic90']['above']) if prog == 'NARMS' else None
+    add(big_n, f'{prog}: groups with at least 36 isolates')
+    if dec:
+        add(dec, f'{prog}: MIC90 decided in groups with at least 36 isolates')
+        add(pct(dec, big_n), f'{prog}: the same, %')
+with open(os.path.join(O, 'cryptic_audit.csv'), encoding='utf-8', newline='') as fh:
+    big = [r for r in csv.DictReader(fh) if r['variant'] == 'primary' and float(r['p']) == 0.9 and int(r['n']) >= 36]
+add(sum(r['status'] != 'unresolved' for r in big), 'CRyPTIC: MIC90 decided in groups with at least 36 isolates')
+add(pct(sum(r['status'] != 'unresolved' for r in big), len(big)), 'CRyPTIC: the same, %')
+# comparison with the sample MIC90 (results.sample_mic90): shares derived from two entries
+SM = {(r['programme'], r['n'], r['populations']): r for r in R['sample_mic90']['table']}
+for (prog, n, pops), r in SM.items():
+    if pops == 'all':
+        add(100 * (1 - r['sample_wrong_side'] / r['sample_wrong']), f'{prog} {n}: errors of the sample MIC90 on the right side of U, %')
+        add(pct(r['interval_wrong_alone'], r['interval_wrong_alone'] + r['interval_right_alone']), f'{prog} {n}: wrong among single categories, %')
+        add(pct(SM[(prog, n, 'MIC90 above U')]['count'], r['count']), f'{prog}: histograms with MIC90 above U, %')
+c = R['profile']['NARMS']['0.9']
+add(sum(c.values()) - c['within'], 'NARMS: MIC90 not placed within the panel')
+# conclusive NARMS decisions that hold at a design effect of 2 and of 3 (critical_deff_groups.csv)
+with open(os.path.join(O, 'critical_deff_groups.csv'), encoding='utf-8', newline='') as fh:
+    crit = [float(r['critical_design_effect']) for r in csv.DictReader(fh) if r['programme'] == 'NARMS' and r['MIC90'] in ('within', 'above')]
+add(len(crit), 'NARMS: conclusive MIC90 decisions')
+for D in (2, 3):
+    add(sum(v >= D for v in crit), f'NARMS: conclusive decisions that hold at a design effect of {D}')
+    add(pct(sum(v >= D for v in crit), len(crit)), f'NARMS: the same at {D}, %')
+sr = R['second_reading']
+add(sr['both_above'] + sr['worker_only'] + sr['software_only'], 'CRyPTIC: MICs above U by either reading')
+for k, v in R['expected_resistance'].items():
+    if k != 'all_groups':
+        add(round(v['groups_left'] * v['not_within_pct'] / 100), f'NARMS without {k}: MIC90 not placed within the panel')
+# the NARMS group of the Results (data/narms_strata_audit.csv)
 with open(os.path.join(HP, '..', '..', 'data', 'narms_strata_audit.csv'), encoding='utf-8', newline='') as fh:
     ex = [r for r in csv.DictReader(fh) if (r['taxon'], r['drug'], r['SOURCE'], r['YEAR'], r['PLATE']) ==
           ('Salmonella', 'COT', 'Retail Chickens', '2019', 'CMV4AGNF')]
 assert len(ex) == 1
-add(int(ex[0]['n']), 'Introduction: Salmonella, trimethoprim-sulfamethoxazole, retail chicken 2019, isolates')
-add(int(ex[0]['A']), 'Introduction: the same group, readings above U')
-add(pct(int(ex[0]['A']), int(ex[0]['n'])), 'Introduction: the same group, % above U')
+add(int(ex[0]['n']), 'Results: Salmonella, trimethoprim-sulfamethoxazole, retail chicken 2019, isolates')
+add(int(ex[0]['A']), 'Results: the same group, readings above U')
+add(pct(int(ex[0]['A']), int(ex[0]['n'])), 'Results: the same group, % above U')
 # sample MIC90 within the panel, not confirmed although the group was large enough: by the readings above U, or by
 # the unclear readings alone (results.sample_vs_population)
 for prog, P in R['sample_vs_population'].items():
     for p, s_ in P.items():
         add(s_['not_confirmed_readings'] - s_['not_confirmed_unclear_only'], f'{prog} {p}: not confirmed because of readings above U')
         add(s_['not_confirmed_unclear_only'], f'{prog} {p}: not confirmed because of the unclear readings alone')
-# example of clustering in Results and S4 Appendix: 1020 isolates in 2, 6 or 30 clusters at the NARMS estimate of rho
+# example of clustering in the Discussion and S1 Appendix: 1020 isolates in 2, 6 or 30 clusters at the NARMS estimate of rho
 add(1020, 'clustering example: isolates')
 for k in (2, 6, 30):
     m = 1020 // k
     add(m, f'clustering example: {k} clusters of {m} isolates')
     add(round(1020 / (1 + (m - 1) * R['design_effect']['rho'])), f'clustering example: independent isolates that {k} clusters of {m} are worth')
+# planning (results.planning): probability that the first counts and more isolates give a decision, and 100 less it
+for r in R['planning']['more']:
+    if r['n'] == 100:
+        add(100 - r['unresolved_pct'], f"100 isolates, {r['A']} above U, {r['total']} in total: decision, %")
+add(R['planning']['calibration_largest_difference_points'], 'planning: largest difference between calculated and observed probabilities')
 # real extensions named in Results (results.extension_groups)
 eg = R['extension_groups']
 big = [g for g in eg if g['n'] >= 36]
@@ -149,14 +171,18 @@ for k, vs in CONTEXT.items():
     for v in vs:
         allowed.setdefault(float(v), k)
 
-docx = sys.argv[1]
-txt = subprocess.run([os.environ.get('PANDOC', 'pandoc'), docx, '-t', 'plain', '--wrap=none'], capture_output=True, text=True,
-                     encoding='utf-8').stdout                  # pandoc writes UTF-8 whatever the locale
+source = sys.argv[1]
+body = open(source, encoding='utf-8').read().split(r'\begin{thebibliography}')[0] + r'\end{document}' if source.endswith('.tex') else None
+if body is not None:  # pandoc drops a number at the start of a table cell after a >{...} column prefix
+    body = re.sub(r'>\{\\(?:raggedright|centering)\\arraybackslash\}', '', body)
+txt = subprocess.run([os.environ.get('PANDOC', 'pandoc')] + ([source] if body is None else ['-f', 'latex']) + ['-t', 'plain', '--wrap=none'], capture_output=True, text=True,
+                     encoding='utf-8', input=body).stdout                  # pandoc writes UTF-8 whatever the locale
 txt = txt.split('\nReferences\n')[0]                      # reference list excluded
 txt = re.sub(r'\[[0-9,–\-]+\]', ' ', txt)                 # citation numbers
 txt = re.sub(r'(?<=\d),(?=\d{3}\b)', '', txt)             # thousands separators
 txt = txt.replace('0002-9982-3028', '').replace('24-100', '')
 bad = []
+assert txt.strip(), 'pandoc gave no text'
 for m in re.finditer(r'(?<![A-Za-z0-9.])\d+(?:\.\d+)?', txt):
     v = float(m.group(0))
     if v not in allowed:

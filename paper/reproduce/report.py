@@ -17,8 +17,8 @@ from .compare import DIFFERS, IDENTICAL, WITHIN
 SCHEMA = 1
 ZIP_HASH_FILE = 'S2_File.zip.sha256'      # optional, next to reproduce.py: SHA-256 of the S2_File.zip this tree was packed into
 
-SOURCE_ORDER = ['Table S1', 'Table S2', 'Table S3', 'Table S4', 'Table S5', 'Table S6', 'Table S7', 'S1 File', 'Fig 1', 'Fig 2', 'Fig 3', 'Fig 4',
-                'Fig 5', 'S1 Fig', steps.S_S5, steps.S_RESULTS] + ['README step %d' % i for i in range(1, 7)] + [steps.S_CHECKS,
+SOURCE_ORDER = ['Table S1', 'Table S2', 'Table S3', 'S1 File', 'Fig 1', 'Fig 2', 'Fig 3', 'Fig 4',
+                'Fig 5', 'Fig 6', steps.S_S5, steps.S_RESULTS] + ['README step %d' % i for i in range(1, 7)] + [steps.S_CHECKS,
                                                                                                     steps.S_CLUSTER]
 
 STORED_ONLY_NOTES = {
@@ -469,7 +469,7 @@ def markdown(d):
     w('')
     w('Figures are compared through their facts files (plotted values, limits and texts); the redrawn images are '
       'saved in `figures/` and are not compared, because their pixels depend on the fonts of the computer.'
-      + (' The workbooks S1 to S7 Table store the time of writing, so they are compared by content with the submitted '
+      + (' The workbooks S1 to S3 Table store the time of writing, so they are compared by content with the submitted '
          'workbooks; the regenerated workbooks and S1 File are saved in `tables/`.' if d['mode'] == 'standard' else
          ' This mode runs only steps of the clustered-sampling study; the other outputs of the reproducibility package are outside its scope.'))
     w('')
@@ -576,7 +576,7 @@ def markdown(d):
             w(f'Intermediate files of the clustered-sampling study in `cluster_store/`: {d["cluster_store_bytes"]:,} bytes (not kept).')
             w('')
 
-    w('## Clustered-sampling study (S4 Appendix, S1 Fig)')
+    w('## Clustered-sampling study (docs/clustered_sampling_study.md)')
     w('')
     by = {r['name']: r for r in d['steps']}
     if d['mode'] == 'standard':
@@ -592,15 +592,15 @@ def markdown(d):
         gates = by.get('cluster_gates')
         if gates and gates['status'] == 'ok':
             w('')
-            w('The checks of the stored outputs (README steps 3 to 6: the stored-threshold check, S1 Fig, gates G1 '
+            w('The checks of the stored outputs (README steps 3 to 6: the stored-threshold check, the figure, gates G1 '
               'to G9 and the report) were run on the eight stored outputs that are not part of the reproducibility package. These are '
               'checks on stored results: the outputs themselves were not recomputed.')
         elif gates:
             w('')
-            w(f'README steps 3 to 6 of the study (the stored-threshold check, S1 Fig, gates G1 to G9 and the report) '
+            w(f'README steps 3 to 6 of the study (the stored-threshold check, the figure, gates G1 to G9 and the report) '
               f'were not rerun: {gates.get("reason")}.')
     elif d['mode'] == 'cluster-stored':
-        w('This run did README steps 3 to 6 of the study (the stored-threshold check, S1 Fig, gates G1 to G9 and the '
+        w('This run did README steps 3 to 6 of the study (the stored-threshold check, the figure, gates G1 to G9 and the '
           'report) on the eight stored outputs that are not part of the reproducibility package. These are checks on stored results: '
           'the outputs themselves were not recomputed.')
     else:

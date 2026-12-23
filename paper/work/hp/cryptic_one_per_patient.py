@@ -1,4 +1,4 @@
-"""CRyPTIC: one isolate per patient (S3 Appendix).
+"""CRyPTIC: one isolate per patient (S2 Appendix).
 
 The rule assumes independent isolates, and some CRyPTIC patients contributed more than one isolate. The isolate
 identifier UNIQUEID reads site.XX.subj.<patient>.lab.<laboratory>.iso.<number>, so the patient is the site together

@@ -1,4 +1,4 @@
-"""Figures A to C of S5 Appendix, drawn from the outputs of s5_biology.py and s5_applications.py in work/hp/out.
+"""Figures A to C of docs/fixed_concentration.md, drawn from the outputs of s5_biology.py and s5_applications.py in work/hp/out.
 
 A: biological patterns at the ECOFF (S. Infantis in chicken, serovar profiles, E. coli gentamicin by host,
 Campylobacter erythromycin by species). B: NARMS series whose MIC90 decision at c changed between years.

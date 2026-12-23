@@ -77,7 +77,7 @@ ci = pd.read_csv(O + 'cryptic_info.csv')
 cc = ci[(ci.variant == 'primary') & (ci.change == 'contraction')]
 R['cryptic_contractions'] = {str(p): pd.crosstab(cc[cc.p == p].old, cc[cc.p == p].new).to_dict() for p in (0.9, 0.95, 0.99)}
 
-# panel changes evaluated on the same isolates (Table 3): ceilings, dilutions, years or plate, groups
+# panel changes evaluated on the same isolates (S2 Table): ceilings, dilutions, years or plate, groups
 SPAIN_U = dict(CIP=(16, 32), ERY=(128, 512))  # Decision 2013/652/EU -> Decision (EU) 2020/1729
 c90 = ci[(ci.variant == 'primary') & (ci.p == 0.9)]
 pc = []
@@ -300,13 +300,16 @@ R['panel_mic_check'] = json.load(open(O + 'panel_mic_check.json', encoding='utf-
 R['calculator'] = json.load(open(O + 'page_check.json', encoding='utf-8'))
 
 # --- CRyPTIC isolates without a plate image and missing readings (cryptic_sensitivity.py), second reading of the top
-# wells (second_reading.py), the side of U (side_of_u.py, S5 Table), decision probabilities at a given share
-# (decision_probabilities.py, S6 Table) and the rule of two standard deviations (two_sd_rule.py, S1 Appendix)
+# wells (second_reading.py), the side of U (side_of_u.py), decision probabilities at a given share
+# (decision_probabilities.py), the sample MIC90 with and without its interval (sample_mic90.py) and the rule of two
+# standard deviations (two_sd_rule.py), and the numbers of isolates for planning (planning.py)
 R['cryptic_sensitivity'] = json.load(open(O + 'cryptic_sensitivity.json', encoding='utf-8'))
 R['second_reading'] = json.load(open(O + 'second_reading.json', encoding='utf-8'))
 R['side_of_u'] = json.load(open(O + 'side_of_u.json', encoding='utf-8'))
 R['decision_probabilities'] = pd.read_csv(O + 'decision_probabilities.csv').to_dict(orient='records')
+R['sample_mic90'] = json.load(open(O + 'sample_mic90.json', encoding='utf-8'))
 R['two_sd_rule'] = json.load(open(O + 'two_sd_rule.json', encoding='utf-8'))
+R['planning'] = json.load(open(O + 'planning.json', encoding='utf-8'))
 
 json.dump(R, open(O + 'results.json', 'w', encoding='utf-8', newline='\n'), indent=1, default=lambda o: int(o) if isinstance(o, (np.integer,)) else float(o))
 print(json.dumps({k: R[k] for k in ('narms', 'spain', 'totals', 'min_n', 'narms_extensions', 'narms_contractions', 'robustness', 'unclear_calc_T170')}, indent=1, default=str))

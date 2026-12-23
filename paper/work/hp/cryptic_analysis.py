@@ -35,7 +35,7 @@ def counts(df, U, variant):
     above = (df['sign'] == '>') | ((df['sign'] == '=') & (df.mic > U + 1e-9))
     if variant == 'S2':
         # S2 counts low-quality readings reported at U or above U as unclear; with the error of the dilution test of
-        # about one doubling dilution such readings may lie on either side of U. S3 Appendix (section 5) compares this
+        # about one doubling dilution such readings may lie on either side of U. S2 Appendix (section 4) compares this
         # with other definitions, including the plan's (which also named readings at U/2).
         near = above | ((df['sign'] == '=') & (abs(df.mic - U) < 1e-9))
         amb = (df.quality == 'LOW') & near

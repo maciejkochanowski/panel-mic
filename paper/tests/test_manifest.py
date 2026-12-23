@@ -44,13 +44,13 @@ def test_every_compared_output_has_a_reference(shipped):
             assert len(rec['sha256']) == 64 and rec['bytes'] > 0
             assert rec['kind'] == out.kind
             if out.path.startswith(steps.SUPP):
-                assert out.path not in shipped['s2_tree']          # S1 to S7 Table and S1 File are not in the reproducibility package
+                assert out.path not in shipped['s2_tree']          # S1 to S3 Table and S1 File are not in the reproducibility package
             else:
                 assert shipped['s2_tree'][out.path]['sha256'] == rec['sha256']
 
 
 def test_workbooks_are_recorded_by_member(shipped):
-    assert sorted(shipped['workbooks']) == [steps.SUPP + f'S{i}_Table.xlsx' for i in range(1, 8)]
+    assert sorted(shipped['workbooks']) == [steps.SUPP + f'S{i}_Table.xlsx' for i in range(1, 4)]
     for path, rec in shipped['workbooks'].items():
         assert rec['sha256'] == shipped['files'][path]['sha256']
         assert 'docProps/core.xml' in rec['members'] and rec['member_order'][0]
