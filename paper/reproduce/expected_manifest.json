@@ -2,7 +2,7 @@
  "schema": 1,
  "written_by": "python3 -m reproduce.manifest",
  "tolerance_relative": 1e-12,
- "s2_tree_sha256": "76f49f7a0d60587eb45bffdf6cac6e94d5de09312d761c1cdfc27f4d4238fdff",
+ "s2_tree_sha256": "5812b785729ae2f2d7d4ff9b54d3c039c4882b9863f30555cbe7213cdd2ac92c",
  "s2_tree": {
   "LICENSE": {
    "sha256": "ad3ac474c738a7fbbd6dae9bfd003bcbb5675042bb126722799bfcc7a02584f3",
@@ -393,16 +393,16 @@
    "bytes": 319
   },
   "work/hp/out/planning.json": {
-   "sha256": "cff5c6ebeb6467b7010e4cff240b0d39f49a69eb7c2558bf08d0bc22d5c4031b",
-   "bytes": 72753
+   "sha256": "7cf7e21b636685003e05e1345b2840fe7d180ffaace832a3153a96fc50b0fcdd",
+   "bytes": 72722
   },
   "work/hp/out/planning_isolates.csv": {
    "sha256": "8e68aada82b90b133ee76ac014b1e4dc8617d588c62f4f6b7f32e1015e420e86",
    "bytes": 1729
   },
   "work/hp/out/planning_more_isolates.csv": {
-   "sha256": "720d68c14e4d8312b226fbaefb168eef86162be4ccef41271eea832492b7dd89",
-   "bytes": 17538
+   "sha256": "acbf3f8d3a44a8651cc04b6e50383f812c41abb544f3b646ebd198ba9b491c81",
+   "bytes": 17542
   },
   "work/hp/out/prelim.json": {
    "sha256": "0055847952885f2b6ed4e025f8756e539c3885ef3fd91aee522a04265f5821bd",
@@ -413,8 +413,8 @@
    "bytes": 6788
   },
   "work/hp/out/results.json": {
-   "sha256": "99ffbbddd6627da81d9c4aff09aa5868abbe2a0dd5d99f2029bac029ce57acb7",
-   "bytes": 174389
+   "sha256": "4f2ce668f98f61f5bdc22a7c1c65982ab6119e67cf7ff97f0d2d83875ca5fcf5",
+   "bytes": 174358
   },
   "work/hp/out/robustness_bounds.json": {
    "sha256": "f17f58902bd5f84d2ffabc71dec8538b5bce49c59ee36612bd95c61f31bfa0a3",
@@ -521,8 +521,8 @@
    "bytes": 3829
   },
   "work/hp/planning.py": {
-   "sha256": "a22d632f27af81d51c7e224ce29e2ea28c445397f2c180f712ebe689bdd2bd5a",
-   "bytes": 8181
+   "sha256": "d11b91fbc18fbea8d122e30bb0d0c6ba9fb109695a352507d8e3954058c83616",
+   "bytes": 8234
   },
   "work/hp/prelim.py": {
    "sha256": "50bbbb6ca3f962520ca847670c04fc8bf8bf655ab8adc09ae7b3e5f9cf8bb5a7",
@@ -1099,8 +1099,8 @@
    "source": [
     "README step 3"
    ],
-   "sha256": "cff5c6ebeb6467b7010e4cff240b0d39f49a69eb7c2558bf08d0bc22d5c4031b",
-   "bytes": 72753,
+   "sha256": "7cf7e21b636685003e05e1345b2840fe7d180ffaace832a3153a96fc50b0fcdd",
+   "bytes": 72722,
    "reference": "the reproducibility package"
   },
   "work/hp/out/planning_isolates.csv": {
@@ -1121,8 +1121,8 @@
    "source": [
     "README step 3"
    ],
-   "sha256": "720d68c14e4d8312b226fbaefb168eef86162be4ccef41271eea832492b7dd89",
-   "bytes": 17538,
+   "sha256": "acbf3f8d3a44a8651cc04b6e50383f812c41abb544f3b646ebd198ba9b491c81",
+   "bytes": 17542,
    "reference": "the reproducibility package"
   },
   "work/hp/out/prelim.json": {
@@ -1156,8 +1156,8 @@
     "Numbers of the manuscript (results.json)",
     "README step 3"
    ],
-   "sha256": "99ffbbddd6627da81d9c4aff09aa5868abbe2a0dd5d99f2029bac029ce57acb7",
-   "bytes": 174389,
+   "sha256": "4f2ce668f98f61f5bdc22a7c1c65982ab6119e67cf7ff97f0d2d83875ca5fcf5",
+   "bytes": 174358,
    "reference": "the reproducibility package"
   },
   "work/hp/out/robustness_bounds.json": {

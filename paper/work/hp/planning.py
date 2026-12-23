@@ -86,7 +86,7 @@ def chances(n, a, m, N, p):
     """Probabilities of the decisions within and above with N isolates in total (added readings are never unclear)."""
     k, w, b = N - n, W(N, p), B(N, p)
     within = betabinom.cdf(w - a - m, k, a + m + 0.5, n - a - m + 0.5) if w >= a + m else 0.0
-    above = betabinom.sf(b - 1 - a, k, a + 0.5, n - a + 0.5)
+    above = betabinom.cdf(k - (b - a), k, n - a + 0.5, a + 0.5)  # the upper tail as a sum; SciPy's sf is 1 - cdf
     return float(within), float(above)
 
 
