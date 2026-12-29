@@ -1,6 +1,7 @@
 """Every number in the manuscript text must come from out/results.json (directly or by a stated derivation), from
 the other outputs it names (cryptic_unclear_definitions.json, cryptic_one_per_patient.json,
-cryptic_audit.csv, data/narms_strata_audit.csv, s5_results.json, s5_bio_results.json, s5_narms_changes.csv, s5_efsa_groups.csv) or from an explicit list of context numbers (years,
+cryptic_audit.csv, data/narms_strata_audit.csv, s5_results.json, s5_bio_results.json, s5_bio_a_infantis.csv, s5_narms_changes.csv,
+s5_efsa_groups.csv) or from an explicit list of context numbers (years,
 concentrations, software versions, definitions).
 Usage: python check_numbers.py Manuscript.tex (or .docx) -> lists numbers that are in neither set; exit code 1 if any."""
 import csv
@@ -164,6 +165,10 @@ S5 = json.load(open(os.path.join(O, 's5_results.json'), encoding='utf-8'))
 SB = json.load(open(os.path.join(O, 's5_bio_results.json'), encoding='utf-8'))
 add(SB['a']['inf_2016']['n'], 'ECOFF: S. Infantis from retail chicken in 2016, isolates')
 add(SB['a']['inf_2016']['A'], 'ECOFF: the same group, isolates above the ECOFF of ciprofloxacin')
+with open(os.path.join(O, 's5_bio_a_infantis.csv'), encoding='utf-8', newline='') as fh:
+    all16 = next(r for r in csv.DictReader(fh) if r['row'] == 'All serovars' and r['year'] == '2016')
+add(int(all16['n']), 'ECOFF: Salmonella from retail chicken in 2016, isolates of all serovars')
+add(int(all16['A']), 'ECOFF: the same group, isolates above the ECOFF of ciprofloxacin')
 add(SB['a']['years'], 'ECOFF: years with NARMS readings (2002 to 2019 without 2015)')
 assert SB['a']['other_within_years'] == SB['a']['years']       # "in all 17 years"
 add(SB['a']['first_above_all'] - SB['a']['first_above_infantis'], 'ECOFF: years by which Infantis preceded all serovars')
@@ -218,6 +223,9 @@ def cdf(k, n, q):
 add(300 // 10, 'label criterion: readings above the breakpoint that the sample MIC90 of 300 isolates allows')
 assert abs(cdf(10, 100, 0.12) - 1 / 3) < 0.005              # "a third of samples of 100 isolates"
 add(round(100 * cdf(30, 300, 0.12)), 'label criterion: 12% above the breakpoint, samples of 300 that meet it, %')
+# S. Infantis in 2016: the probability of its count, or a higher one, if 10% of the population lay above the ECOFF
+add(round(100 * (1 - cdf(SB['a']['inf_2016']['A'] - 1, SB['a']['inf_2016']['n'], 0.10)), 1),
+    'ECOFF: 5 or more of 12 isolates above it if 10% of the population is, %')
 # lot quality assurance sampling: 44 isolates, decision number 5 (thresholds 5% and 20%), population with 10% resistant
 for v in (44, 20):
     add(v, 'LQAS plan: isolates and upper threshold (%)')
