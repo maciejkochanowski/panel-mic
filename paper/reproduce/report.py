@@ -18,7 +18,7 @@ SCHEMA = 1
 ZIP_HASH_FILE = 'S2_File.zip.sha256'      # optional, next to reproduce.py: SHA-256 of the S2_File.zip this tree was packed into
 
 SOURCE_ORDER = ['Table S1', 'Table S2', 'Table S3', 'S1 File', 'Fig 1', 'Fig 2', 'Fig 3', 'Fig 4',
-                'Fig 5', 'Fig 6', steps.S_S5, steps.S_RESULTS] + ['README step %d' % i for i in range(1, 7)] + [steps.S_CHECKS,
+                'Fig 5', 'Fig 6', 'Fig 7', steps.S_S5, steps.S_RESULTS] + ['README step %d' % i for i in range(1, 7)] + [steps.S_CHECKS,
                                                                                                     steps.S_CLUSTER]
 
 STORED_ONLY_NOTES = {

@@ -1,0 +1,1714 @@
+{
+ "Fig7": {
+  "key": [
+   "at or below the ECOFF",
+   "above the ECOFF",
+   "unresolved: too few isolates",
+   "unresolved: readings above the ECOFF"
+  ],
+  "max_font_pt": 9.0,
+  "min_font_pt": 8.0,
+  "panels": {
+   "A": {
+    "cells": [
+     {
+      "A": 0,
+      "column": "2002",
+      "decision": "within",
+      "n": 60,
+      "row": "All serovars",
+      "text": "0"
+     },
+     {
+      "A": 1,
+      "column": "2003",
+      "decision": "within",
+      "n": 83,
+      "row": "All serovars",
+      "text": "1"
+     },
+     {
+      "A": 0,
+      "column": "2004",
+      "decision": "within",
+      "n": 157,
+      "row": "All serovars",
+      "text": "0"
+     },
+     {
+      "A": 1,
+      "column": "2005",
+      "decision": "within",
+      "n": 153,
+      "row": "All serovars",
+      "text": "1"
+     },
+     {
+      "A": 1,
+      "column": "2006",
+      "decision": "within",
+      "n": 152,
+      "row": "All serovars",
+      "text": "1"
+     },
+     {
+      "A": 0,
+      "column": "2007",
+      "decision": "within",
+      "n": 99,
+      "row": "All serovars",
+      "text": "0"
+     },
+     {
+      "A": 0,
+      "column": "2008",
+      "decision": "within",
+      "n": 198,
+      "row": "All serovars",
+      "text": "0"
+     },
+     {
+      "A": 1,
+      "column": "2009",
+      "decision": "within",
+      "n": 272,
+      "row": "All serovars",
+      "text": "0"
+     },
+     {
+      "A": 0,
+      "column": "2010",
+      "decision": "within",
+      "n": 171,
+      "row": "All serovars",
+      "text": "0"
+     },
+     {
+      "A": 0,
+      "column": "2011",
+      "decision": "within",
+      "n": 158,
+      "row": "All serovars",
+      "text": "0"
+     },
+     {
+      "A": 0,
+      "column": "2012",
+      "decision": "within",
+      "n": 233,
+      "row": "All serovars",
+      "text": "0"
+     },
+     {
+      "A": 0,
+      "column": "2013",
+      "decision": "within",
+      "n": 208,
+      "row": "All serovars",
+      "text": "0"
+     },
+     {
+      "A": 1,
+      "column": "2014",
+      "decision": "within",
+      "n": 143,
+      "row": "All serovars",
+      "text": "1"
+     },
+     {
+      "A": 9,
+      "column": "2016",
+      "decision": "within",
+      "n": 241,
+      "row": "All serovars",
+      "text": "4"
+     },
+     {
+      "A": 23,
+      "column": "2017",
+      "decision": "unresolved: readings above U",
+      "n": 270,
+      "row": "All serovars",
+      "text": "9"
+     },
+     {
+      "A": 53,
+      "column": "2018",
+      "decision": "above",
+      "n": 285,
+      "row": "All serovars",
+      "text": "19"
+     },
+     {
+      "A": 439,
+      "column": "2019",
+      "decision": "above",
+      "n": 1389,
+      "row": "All serovars",
+      "text": "32"
+     },
+     {
+      "A": 0,
+      "column": "2002",
+      "decision": "unresolved: too few isolates",
+      "n": 1,
+      "row": "Infantis",
+      "text": ""
+     },
+     {
+      "A": 0,
+      "column": "2006",
+      "decision": "unresolved: too few isolates",
+      "n": 1,
+      "row": "Infantis",
+      "text": ""
+     },
+     {
+      "A": 0,
+      "column": "2007",
+      "decision": "unresolved: too few isolates",
+      "n": 1,
+      "row": "Infantis",
+      "text": ""
+     },
+     {
+      "A": 0,
+      "column": "2008",
+      "decision": "unresolved: too few isolates",
+      "n": 5,
+      "row": "Infantis",
+      "text": ""
+     },
+     {
+      "A": 0,
+      "column": "2009",
+      "decision": "unresolved: too few isolates",
+      "n": 3,
+      "row": "Infantis",
+      "text": ""
+     },
+     {
+      "A": 0,
+      "column": "2010",
+      "decision": "unresolved: too few isolates",
+      "n": 3,
+      "row": "Infantis",
+      "text": ""
+     },
+     {
+      "A": 0,
+      "column": "2011",
+      "decision": "unresolved: too few isolates",
+      "n": 4,
+      "row": "Infantis",
+      "text": ""
+     },
+     {
+      "A": 0,
+      "column": "2012",
+      "decision": "unresolved: too few isolates",
+      "n": 3,
+      "row": "Infantis",
+      "text": ""
+     },
+     {
+      "A": 0,
+      "column": "2013",
+      "decision": "unresolved: too few isolates",
+      "n": 8,
+      "row": "Infantis",
+      "text": ""
+     },
+     {
+      "A": 1,
+      "column": "2014",
+      "decision": "unresolved: too few isolates",
+      "n": 4,
+      "row": "Infantis",
+      "text": ""
+     },
+     {
+      "A": 5,
+      "column": "2016",
+      "decision": "above",
+      "n": 12,
+      "row": "Infantis",
+      "text": "42"
+     },
+     {
+      "A": 23,
+      "column": "2017",
+      "decision": "above",
+      "n": 27,
+      "row": "Infantis",
+      "text": "85"
+     },
+     {
+      "A": 39,
+      "column": "2018",
+      "decision": "above",
+      "n": 43,
+      "row": "Infantis",
+      "text": "91"
+     },
+     {
+      "A": 391,
+      "column": "2019",
+      "decision": "above",
+      "n": 398,
+      "row": "Infantis",
+      "text": "98"
+     },
+     {
+      "A": 0,
+      "column": "2002",
+      "decision": "within",
+      "n": 59,
+      "row": "Other serovars",
+      "text": "0"
+     },
+     {
+      "A": 1,
+      "column": "2003",
+      "decision": "within",
+      "n": 83,
+      "row": "Other serovars",
+      "text": "1"
+     },
+     {
+      "A": 0,
+      "column": "2004",
+      "decision": "within",
+      "n": 157,
+      "row": "Other serovars",
+      "text": "0"
+     },
+     {
+      "A": 1,
+      "column": "2005",
+      "decision": "within",
+      "n": 153,
+      "row": "Other serovars",
+      "text": "1"
+     },
+     {
+      "A": 1,
+      "column": "2006",
+      "decision": "within",
+      "n": 151,
+      "row": "Other serovars",
+      "text": "1"
+     },
+     {
+      "A": 0,
+      "column": "2007",
+      "decision": "within",
+      "n": 98,
+      "row": "Other serovars",
+      "text": "0"
+     },
+     {
+      "A": 0,
+      "column": "2008",
+      "decision": "within",
+      "n": 193,
+      "row": "Other serovars",
+      "text": "0"
+     },
+     {
+      "A": 1,
+      "column": "2009",
+      "decision": "within",
+      "n": 269,
+      "row": "Other serovars",
+      "text": "0"
+     },
+     {
+      "A": 0,
+      "column": "2010",
+      "decision": "within",
+      "n": 168,
+      "row": "Other serovars",
+      "text": "0"
+     },
+     {
+      "A": 0,
+      "column": "2011",
+      "decision": "within",
+      "n": 154,
+      "row": "Other serovars",
+      "text": "0"
+     },
+     {
+      "A": 0,
+      "column": "2012",
+      "decision": "within",
+      "n": 230,
+      "row": "Other serovars",
+      "text": "0"
+     },
+     {
+      "A": 0,
+      "column": "2013",
+      "decision": "within",
+      "n": 200,
+      "row": "Other serovars",
+      "text": "0"
+     },
+     {
+      "A": 0,
+      "column": "2014",
+      "decision": "within",
+      "n": 139,
+      "row": "Other serovars",
+      "text": "0"
+     },
+     {
+      "A": 4,
+      "column": "2016",
+      "decision": "within",
+      "n": 229,
+      "row": "Other serovars",
+      "text": "2"
+     },
+     {
+      "A": 0,
+      "column": "2017",
+      "decision": "within",
+      "n": 243,
+      "row": "Other serovars",
+      "text": "0"
+     },
+     {
+      "A": 14,
+      "column": "2018",
+      "decision": "within",
+      "n": 242,
+      "row": "Other serovars",
+      "text": "6"
+     },
+     {
+      "A": 48,
+      "column": "2019",
+      "decision": "within",
+      "n": 991,
+      "row": "Other serovars",
+      "text": "5"
+     }
+    ],
+    "title": "$\\mathit{Salmonella}$, retail chicken, ciprofloxacin, MIC90"
+   },
+   "B": {
+    "cells": [
+     {
+      "A": 256,
+      "column": "AMP",
+      "decision": "above",
+      "n": 562,
+      "row": "Infantis",
+      "text": "46"
+     },
+     {
+      "A": 301,
+      "column": "CHL",
+      "decision": "above",
+      "n": 561,
+      "row": "Infantis",
+      "text": "54"
+     },
+     {
+      "A": 526,
+      "column": "CIP",
+      "decision": "above",
+      "n": 561,
+      "row": "Infantis",
+      "text": "94"
+     },
+     {
+      "A": 354,
+      "column": "GEN",
+      "decision": "above",
+      "n": 561,
+      "row": "Infantis",
+      "text": "63"
+     },
+     {
+      "A": 0,
+      "column": "MER",
+      "decision": "within",
+      "n": 562,
+      "row": "Infantis",
+      "text": "0"
+     },
+     {
+      "A": 528,
+      "column": "NAL",
+      "decision": "above",
+      "n": 561,
+      "row": "Infantis",
+      "text": "94"
+     },
+     {
+      "A": 491,
+      "column": "TET",
+      "decision": "above",
+      "n": 561,
+      "row": "Infantis",
+      "text": "88"
+     },
+     {
+      "A": 209,
+      "column": "AMP",
+      "decision": "above",
+      "n": 382,
+      "row": "Reading",
+      "text": "55"
+     },
+     {
+      "A": 0,
+      "column": "CHL",
+      "decision": "within",
+      "n": 382,
+      "row": "Reading",
+      "text": "0"
+     },
+     {
+      "A": 4,
+      "column": "CIP",
+      "decision": "within",
+      "n": 382,
+      "row": "Reading",
+      "text": "1"
+     },
+     {
+      "A": 11,
+      "column": "GEN",
+      "decision": "within",
+      "n": 382,
+      "row": "Reading",
+      "text": "3"
+     },
+     {
+      "A": 0,
+      "column": "MER",
+      "decision": "within",
+      "n": 382,
+      "row": "Reading",
+      "text": "0"
+     },
+     {
+      "A": 3,
+      "column": "NAL",
+      "decision": "within",
+      "n": 382,
+      "row": "Reading",
+      "text": "1"
+     },
+     {
+      "A": 96,
+      "column": "TET",
+      "decision": "above",
+      "n": 382,
+      "row": "Reading",
+      "text": "25"
+     },
+     {
+      "A": 52,
+      "column": "AMP",
+      "decision": "above",
+      "n": 270,
+      "row": "Typhimurium",
+      "text": "19"
+     },
+     {
+      "A": 9,
+      "column": "CHL",
+      "decision": "within",
+      "n": 270,
+      "row": "Typhimurium",
+      "text": "3"
+     },
+     {
+      "A": 2,
+      "column": "CIP",
+      "decision": "within",
+      "n": 270,
+      "row": "Typhimurium",
+      "text": "1"
+     },
+     {
+      "A": 31,
+      "column": "GEN",
+      "decision": "unresolved: readings above U",
+      "n": 270,
+      "row": "Typhimurium",
+      "text": "11"
+     },
+     {
+      "A": 0,
+      "column": "MER",
+      "decision": "within",
+      "n": 270,
+      "row": "Typhimurium",
+      "text": "0"
+     },
+     {
+      "A": 2,
+      "column": "NAL",
+      "decision": "within",
+      "n": 270,
+      "row": "Typhimurium",
+      "text": "1"
+     },
+     {
+      "A": 219,
+      "column": "TET",
+      "decision": "above",
+      "n": 270,
+      "row": "Typhimurium",
+      "text": "81"
+     },
+     {
+      "A": 6,
+      "column": "AMP",
+      "decision": "unresolved: readings above U",
+      "n": 79,
+      "row": "Heidelberg",
+      "text": "8"
+     },
+     {
+      "A": 1,
+      "column": "CHL",
+      "decision": "within",
+      "n": 79,
+      "row": "Heidelberg",
+      "text": "1"
+     },
+     {
+      "A": 0,
+      "column": "CIP",
+      "decision": "within",
+      "n": 79,
+      "row": "Heidelberg",
+      "text": "0"
+     },
+     {
+      "A": 34,
+      "column": "GEN",
+      "decision": "above",
+      "n": 79,
+      "row": "Heidelberg",
+      "text": "43"
+     },
+     {
+      "A": 0,
+      "column": "MER",
+      "decision": "within",
+      "n": 79,
+      "row": "Heidelberg",
+      "text": "0"
+     },
+     {
+      "A": 0,
+      "column": "NAL",
+      "decision": "within",
+      "n": 79,
+      "row": "Heidelberg",
+      "text": "0"
+     },
+     {
+      "A": 21,
+      "column": "TET",
+      "decision": "above",
+      "n": 79,
+      "row": "Heidelberg",
+      "text": "27"
+     },
+     {
+      "A": 22,
+      "column": "AMP",
+      "decision": "above",
+      "n": 72,
+      "row": "I 4,5,12:i:-",
+      "text": "31"
+     },
+     {
+      "A": 0,
+      "column": "CHL",
+      "decision": "within",
+      "n": 72,
+      "row": "I 4,5,12:i:-",
+      "text": "0"
+     },
+     {
+      "A": 3,
+      "column": "CIP",
+      "decision": "unresolved: readings above U",
+      "n": 72,
+      "row": "I 4,5,12:i:-",
+      "text": "4"
+     },
+     {
+      "A": 6,
+      "column": "GEN",
+      "decision": "unresolved: readings above U",
+      "n": 72,
+      "row": "I 4,5,12:i:-",
+      "text": "8"
+     },
+     {
+      "A": 0,
+      "column": "MER",
+      "decision": "within",
+      "n": 72,
+      "row": "I 4,5,12:i:-",
+      "text": "0"
+     },
+     {
+      "A": 2,
+      "column": "NAL",
+      "decision": "within",
+      "n": 72,
+      "row": "I 4,5,12:i:-",
+      "text": "3"
+     },
+     {
+      "A": 47,
+      "column": "TET",
+      "decision": "above",
+      "n": 72,
+      "row": "I 4,5,12:i:-",
+      "text": "65"
+     },
+     {
+      "A": 34,
+      "column": "AMP",
+      "decision": "within",
+      "n": 845,
+      "row": "Kentucky",
+      "text": "4"
+     },
+     {
+      "A": 1,
+      "column": "CHL",
+      "decision": "within",
+      "n": 845,
+      "row": "Kentucky",
+      "text": "0"
+     },
+     {
+      "A": 6,
+      "column": "CIP",
+      "decision": "within",
+      "n": 844,
+      "row": "Kentucky",
+      "text": "1"
+     },
+     {
+      "A": 17,
+      "column": "GEN",
+      "decision": "within",
+      "n": 844,
+      "row": "Kentucky",
+      "text": "2"
+     },
+     {
+      "A": 0,
+      "column": "MER",
+      "decision": "within",
+      "n": 845,
+      "row": "Kentucky",
+      "text": "0"
+     },
+     {
+      "A": 5,
+      "column": "NAL",
+      "decision": "within",
+      "n": 844,
+      "row": "Kentucky",
+      "text": "1"
+     },
+     {
+      "A": 548,
+      "column": "TET",
+      "decision": "above",
+      "n": 845,
+      "row": "Kentucky",
+      "text": "65"
+     },
+     {
+      "A": 11,
+      "column": "AMP",
+      "decision": "unresolved: readings above U",
+      "n": 133,
+      "row": "Hadar",
+      "text": "8"
+     },
+     {
+      "A": 0,
+      "column": "CHL",
+      "decision": "within",
+      "n": 133,
+      "row": "Hadar",
+      "text": "0"
+     },
+     {
+      "A": 2,
+      "column": "CIP",
+      "decision": "within",
+      "n": 133,
+      "row": "Hadar",
+      "text": "2"
+     },
+     {
+      "A": 3,
+      "column": "GEN",
+      "decision": "within",
+      "n": 133,
+      "row": "Hadar",
+      "text": "2"
+     },
+     {
+      "A": 0,
+      "column": "MER",
+      "decision": "within",
+      "n": 133,
+      "row": "Hadar",
+      "text": "0"
+     },
+     {
+      "A": 0,
+      "column": "NAL",
+      "decision": "within",
+      "n": 133,
+      "row": "Hadar",
+      "text": "0"
+     },
+     {
+      "A": 122,
+      "column": "TET",
+      "decision": "above",
+      "n": 133,
+      "row": "Hadar",
+      "text": "92"
+     },
+     {
+      "A": 6,
+      "column": "AMP",
+      "decision": "unresolved: readings above U",
+      "n": 122,
+      "row": "Schwarzengrund",
+      "text": "5"
+     },
+     {
+      "A": 0,
+      "column": "CHL",
+      "decision": "within",
+      "n": 122,
+      "row": "Schwarzengrund",
+      "text": "0"
+     },
+     {
+      "A": 0,
+      "column": "CIP",
+      "decision": "within",
+      "n": 122,
+      "row": "Schwarzengrund",
+      "text": "0"
+     },
+     {
+      "A": 4,
+      "column": "GEN",
+      "decision": "within",
+      "n": 122,
+      "row": "Schwarzengrund",
+      "text": "3"
+     },
+     {
+      "A": 0,
+      "column": "MER",
+      "decision": "within",
+      "n": 122,
+      "row": "Schwarzengrund",
+      "text": "0"
+     },
+     {
+      "A": 0,
+      "column": "NAL",
+      "decision": "within",
+      "n": 122,
+      "row": "Schwarzengrund",
+      "text": "0"
+     },
+     {
+      "A": 42,
+      "column": "TET",
+      "decision": "above",
+      "n": 122,
+      "row": "Schwarzengrund",
+      "text": "34"
+     },
+     {
+      "A": 6,
+      "column": "AMP",
+      "decision": "within",
+      "n": 350,
+      "row": "Enteritidis",
+      "text": "2"
+     },
+     {
+      "A": 0,
+      "column": "CHL",
+      "decision": "within",
+      "n": 350,
+      "row": "Enteritidis",
+      "text": "0"
+     },
+     {
+      "A": 45,
+      "column": "CIP",
+      "decision": "unresolved: readings above U",
+      "n": 350,
+      "row": "Enteritidis",
+      "text": "13"
+     },
+     {
+      "A": 0,
+      "column": "GEN",
+      "decision": "within",
+      "n": 350,
+      "row": "Enteritidis",
+      "text": "0"
+     },
+     {
+      "A": 0,
+      "column": "MER",
+      "decision": "within",
+      "n": 350,
+      "row": "Enteritidis",
+      "text": "0"
+     },
+     {
+      "A": 44,
+      "column": "NAL",
+      "decision": "unresolved: readings above U",
+      "n": 350,
+      "row": "Enteritidis",
+      "text": "13"
+     },
+     {
+      "A": 4,
+      "column": "TET",
+      "decision": "within",
+      "n": 350,
+      "row": "Enteritidis",
+      "text": "1"
+     }
+    ],
+    "title": "$\\mathit{Salmonella}$ serovars, 2016\u20132019, MIC90"
+   },
+   "C": {
+    "cells": [
+     {
+      "A": 78,
+      "column": "2002",
+      "decision": "above",
+      "n": 282,
+      "row": "Chicken",
+      "text": "28"
+     },
+     {
+      "A": 122,
+      "column": "2003",
+      "decision": "above",
+      "n": 396,
+      "row": "Chicken",
+      "text": "31"
+     },
+     {
+      "A": 135,
+      "column": "2004",
+      "decision": "above",
+      "n": 399,
+      "row": "Chicken",
+      "text": "34"
+     },
+     {
+      "A": 161,
+      "column": "2005",
+      "decision": "above",
+      "n": 393,
+      "row": "Chicken",
+      "text": "41"
+     },
+     {
+      "A": 169,
+      "column": "2006",
+      "decision": "above",
+      "n": 417,
+      "row": "Chicken",
+      "text": "41"
+     },
+     {
+      "A": 112,
+      "column": "2007",
+      "decision": "above",
+      "n": 299,
+      "row": "Chicken",
+      "text": "37"
+     },
+     {
+      "A": 109,
+      "column": "2008",
+      "decision": "above",
+      "n": 306,
+      "row": "Chicken",
+      "text": "36"
+     },
+     {
+      "A": 115,
+      "column": "2009",
+      "decision": "above",
+      "n": 315,
+      "row": "Chicken",
+      "text": "37"
+     },
+     {
+      "A": 127,
+      "column": "2010",
+      "decision": "above",
+      "n": 357,
+      "row": "Chicken",
+      "text": "36"
+     },
+     {
+      "A": 136,
+      "column": "2011",
+      "decision": "above",
+      "n": 341,
+      "row": "Chicken",
+      "text": "40"
+     },
+     {
+      "A": 134,
+      "column": "2012",
+      "decision": "above",
+      "n": 386,
+      "row": "Chicken",
+      "text": "35"
+     },
+     {
+      "A": 129,
+      "column": "2013",
+      "decision": "above",
+      "n": 360,
+      "row": "Chicken",
+      "text": "36"
+     },
+     {
+      "A": 135,
+      "column": "2014",
+      "decision": "above",
+      "n": 317,
+      "row": "Chicken",
+      "text": "43"
+     },
+     {
+      "A": 73,
+      "column": "2016",
+      "decision": "above",
+      "n": 211,
+      "row": "Chicken",
+      "text": "35"
+     },
+     {
+      "A": 94,
+      "column": "2017",
+      "decision": "above",
+      "n": 352,
+      "row": "Chicken",
+      "text": "27"
+     },
+     {
+      "A": 32,
+      "column": "2018",
+      "decision": "above",
+      "n": 128,
+      "row": "Chicken",
+      "text": "25"
+     },
+     {
+      "A": 46,
+      "column": "2019",
+      "decision": "above",
+      "n": 293,
+      "row": "Chicken",
+      "text": "16"
+     },
+     {
+      "A": 87,
+      "column": "2002",
+      "decision": "above",
+      "n": 303,
+      "row": "Ground turkey",
+      "text": "29"
+     },
+     {
+      "A": 107,
+      "column": "2003",
+      "decision": "above",
+      "n": 333,
+      "row": "Ground turkey",
+      "text": "32"
+     },
+     {
+      "A": 118,
+      "column": "2004",
+      "decision": "above",
+      "n": 375,
+      "row": "Ground turkey",
+      "text": "31"
+     },
+     {
+      "A": 120,
+      "column": "2005",
+      "decision": "above",
+      "n": 395,
+      "row": "Ground turkey",
+      "text": "30"
+     },
+     {
+      "A": 132,
+      "column": "2006",
+      "decision": "above",
+      "n": 385,
+      "row": "Ground turkey",
+      "text": "34"
+     },
+     {
+      "A": 104,
+      "column": "2007",
+      "decision": "above",
+      "n": 315,
+      "row": "Ground turkey",
+      "text": "33"
+     },
+     {
+      "A": 116,
+      "column": "2008",
+      "decision": "above",
+      "n": 300,
+      "row": "Ground turkey",
+      "text": "39"
+     },
+     {
+      "A": 124,
+      "column": "2009",
+      "decision": "above",
+      "n": 306,
+      "row": "Ground turkey",
+      "text": "41"
+     },
+     {
+      "A": 114,
+      "column": "2010",
+      "decision": "above",
+      "n": 369,
+      "row": "Ground turkey",
+      "text": "31"
+     },
+     {
+      "A": 139,
+      "column": "2011",
+      "decision": "above",
+      "n": 368,
+      "row": "Ground turkey",
+      "text": "38"
+     },
+     {
+      "A": 175,
+      "column": "2012",
+      "decision": "above",
+      "n": 391,
+      "row": "Ground turkey",
+      "text": "45"
+     },
+     {
+      "A": 110,
+      "column": "2013",
+      "decision": "above",
+      "n": 374,
+      "row": "Ground turkey",
+      "text": "29"
+     },
+     {
+      "A": 140,
+      "column": "2014",
+      "decision": "above",
+      "n": 397,
+      "row": "Ground turkey",
+      "text": "35"
+     },
+     {
+      "A": 97,
+      "column": "2016",
+      "decision": "above",
+      "n": 331,
+      "row": "Ground turkey",
+      "text": "29"
+     },
+     {
+      "A": 125,
+      "column": "2017",
+      "decision": "above",
+      "n": 481,
+      "row": "Ground turkey",
+      "text": "26"
+     },
+     {
+      "A": 40,
+      "column": "2018",
+      "decision": "above",
+      "n": 153,
+      "row": "Ground turkey",
+      "text": "26"
+     },
+     {
+      "A": 110,
+      "column": "2019",
+      "decision": "above",
+      "n": 476,
+      "row": "Ground turkey",
+      "text": "23"
+     },
+     {
+      "A": 3,
+      "column": "2002",
+      "decision": "within",
+      "n": 294,
+      "row": "Ground beef",
+      "text": "1"
+     },
+     {
+      "A": 5,
+      "column": "2003",
+      "decision": "within",
+      "n": 310,
+      "row": "Ground beef",
+      "text": "2"
+     },
+     {
+      "A": 2,
+      "column": "2004",
+      "decision": "within",
+      "n": 338,
+      "row": "Ground beef",
+      "text": "1"
+     },
+     {
+      "A": 0,
+      "column": "2005",
+      "decision": "within",
+      "n": 316,
+      "row": "Ground beef",
+      "text": "0"
+     },
+     {
+      "A": 17,
+      "column": "2006",
+      "decision": "within",
+      "n": 294,
+      "row": "Ground beef",
+      "text": "6"
+     },
+     {
+      "A": 4,
+      "column": "2007",
+      "decision": "within",
+      "n": 255,
+      "row": "Ground beef",
+      "text": "2"
+     },
+     {
+      "A": 5,
+      "column": "2008",
+      "decision": "within",
+      "n": 250,
+      "row": "Ground beef",
+      "text": "2"
+     },
+     {
+      "A": 3,
+      "column": "2009",
+      "decision": "within",
+      "n": 247,
+      "row": "Ground beef",
+      "text": "1"
+     },
+     {
+      "A": 2,
+      "column": "2010",
+      "decision": "within",
+      "n": 269,
+      "row": "Ground beef",
+      "text": "1"
+     },
+     {
+      "A": 1,
+      "column": "2011",
+      "decision": "within",
+      "n": 215,
+      "row": "Ground beef",
+      "text": "0"
+     },
+     {
+      "A": 5,
+      "column": "2012",
+      "decision": "within",
+      "n": 271,
+      "row": "Ground beef",
+      "text": "2"
+     },
+     {
+      "A": 1,
+      "column": "2013",
+      "decision": "within",
+      "n": 227,
+      "row": "Ground beef",
+      "text": "0"
+     },
+     {
+      "A": 1,
+      "column": "2014",
+      "decision": "within",
+      "n": 205,
+      "row": "Ground beef",
+      "text": "0"
+     },
+     {
+      "A": 1,
+      "column": "2016",
+      "decision": "within",
+      "n": 174,
+      "row": "Ground beef",
+      "text": "1"
+     },
+     {
+      "A": 0,
+      "column": "2017",
+      "decision": "within",
+      "n": 271,
+      "row": "Ground beef",
+      "text": "0"
+     },
+     {
+      "A": 0,
+      "column": "2018",
+      "decision": "within",
+      "n": 88,
+      "row": "Ground beef",
+      "text": "0"
+     },
+     {
+      "A": 5,
+      "column": "2019",
+      "decision": "within",
+      "n": 274,
+      "row": "Ground beef",
+      "text": "2"
+     },
+     {
+      "A": 3,
+      "column": "2002",
+      "decision": "within",
+      "n": 182,
+      "row": "Pork chops",
+      "text": "2"
+     },
+     {
+      "A": 4,
+      "column": "2003",
+      "decision": "within",
+      "n": 218,
+      "row": "Pork chops",
+      "text": "2"
+     },
+     {
+      "A": 4,
+      "column": "2004",
+      "decision": "within",
+      "n": 232,
+      "row": "Pork chops",
+      "text": "2"
+     },
+     {
+      "A": 2,
+      "column": "2005",
+      "decision": "within",
+      "n": 205,
+      "row": "Pork chops",
+      "text": "1"
+     },
+     {
+      "A": 7,
+      "column": "2006",
+      "decision": "within",
+      "n": 182,
+      "row": "Pork chops",
+      "text": "4"
+     },
+     {
+      "A": 3,
+      "column": "2007",
+      "decision": "within",
+      "n": 152,
+      "row": "Pork chops",
+      "text": "2"
+     },
+     {
+      "A": 4,
+      "column": "2008",
+      "decision": "within",
+      "n": 146,
+      "row": "Pork chops",
+      "text": "3"
+     },
+     {
+      "A": 6,
+      "column": "2009",
+      "decision": "within",
+      "n": 147,
+      "row": "Pork chops",
+      "text": "4"
+     },
+     {
+      "A": 9,
+      "column": "2010",
+      "decision": "within",
+      "n": 183,
+      "row": "Pork chops",
+      "text": "5"
+     },
+     {
+      "A": 2,
+      "column": "2011",
+      "decision": "within",
+      "n": 146,
+      "row": "Pork chops",
+      "text": "1"
+     },
+     {
+      "A": 5,
+      "column": "2012",
+      "decision": "within",
+      "n": 161,
+      "row": "Pork chops",
+      "text": "3"
+     },
+     {
+      "A": 3,
+      "column": "2013",
+      "decision": "within",
+      "n": 208,
+      "row": "Pork chops",
+      "text": "1"
+     },
+     {
+      "A": 4,
+      "column": "2014",
+      "decision": "within",
+      "n": 205,
+      "row": "Pork chops",
+      "text": "2"
+     },
+     {
+      "A": 3,
+      "column": "2016",
+      "decision": "within",
+      "n": 137,
+      "row": "Pork chops",
+      "text": "2"
+     },
+     {
+      "A": 3,
+      "column": "2017",
+      "decision": "within",
+      "n": 226,
+      "row": "Pork chops",
+      "text": "1"
+     },
+     {
+      "A": 2,
+      "column": "2018",
+      "decision": "within",
+      "n": 72,
+      "row": "Pork chops",
+      "text": "3"
+     },
+     {
+      "A": 10,
+      "column": "2019",
+      "decision": "within",
+      "n": 222,
+      "row": "Pork chops",
+      "text": "5"
+     }
+    ],
+    "title": "$\\mathit{E.\\ coli}$, gentamicin, MIC90"
+   },
+   "D": {
+    "cells": [
+     {
+      "A": 4,
+      "column": "2004",
+      "decision": "within",
+      "n": 509,
+      "row": "NARMS, C. jejuni",
+      "text": "1"
+     },
+     {
+      "A": 2,
+      "column": "2005",
+      "decision": "within",
+      "n": 403,
+      "row": "NARMS, C. jejuni",
+      "text": "0"
+     },
+     {
+      "A": 4,
+      "column": "2006",
+      "decision": "within",
+      "n": 425,
+      "row": "NARMS, C. jejuni",
+      "text": "1"
+     },
+     {
+      "A": 2,
+      "column": "2007",
+      "decision": "within",
+      "n": 332,
+      "row": "NARMS, C. jejuni",
+      "text": "1"
+     },
+     {
+      "A": 4,
+      "column": "2008",
+      "decision": "within",
+      "n": 329,
+      "row": "NARMS, C. jejuni",
+      "text": "1"
+     },
+     {
+      "A": 4,
+      "column": "2009",
+      "decision": "within",
+      "n": 404,
+      "row": "NARMS, C. jejuni",
+      "text": "1"
+     },
+     {
+      "A": 2,
+      "column": "2010",
+      "decision": "within",
+      "n": 355,
+      "row": "NARMS, C. jejuni",
+      "text": "1"
+     },
+     {
+      "A": 2,
+      "column": "2011",
+      "decision": "within",
+      "n": 393,
+      "row": "NARMS, C. jejuni",
+      "text": "1"
+     },
+     {
+      "A": 3,
+      "column": "2012",
+      "decision": "within",
+      "n": 472,
+      "row": "NARMS, C. jejuni",
+      "text": "1"
+     },
+     {
+      "A": 7,
+      "column": "2013",
+      "decision": "within",
+      "n": 428,
+      "row": "NARMS, C. jejuni",
+      "text": "2"
+     },
+     {
+      "A": 1,
+      "column": "2014",
+      "decision": "within",
+      "n": 369,
+      "row": "NARMS, C. jejuni",
+      "text": "0"
+     },
+     {
+      "A": 0,
+      "column": "2018",
+      "decision": "within",
+      "n": 275,
+      "row": "NARMS, C. jejuni",
+      "text": "0"
+     },
+     {
+      "A": 18,
+      "column": "2004",
+      "decision": "above",
+      "n": 195,
+      "row": "NARMS, C. coli",
+      "text": "9"
+     },
+     {
+      "A": 15,
+      "column": "2005",
+      "decision": "above",
+      "n": 151,
+      "row": "NARMS, C. coli",
+      "text": "10"
+     },
+     {
+      "A": 8,
+      "column": "2006",
+      "decision": "unresolved: readings above U",
+      "n": 145,
+      "row": "NARMS, C. coli",
+      "text": "6"
+     },
+     {
+      "A": 10,
+      "column": "2007",
+      "decision": "unresolved: readings above U",
+      "n": 143,
+      "row": "NARMS, C. coli",
+      "text": "7"
+     },
+     {
+      "A": 18,
+      "column": "2008",
+      "decision": "above",
+      "n": 181,
+      "row": "NARMS, C. coli",
+      "text": "10"
+     },
+     {
+      "A": 8,
+      "column": "2009",
+      "decision": "unresolved: readings above U",
+      "n": 176,
+      "row": "NARMS, C. coli",
+      "text": "5"
+     },
+     {
+      "A": 6,
+      "column": "2010",
+      "decision": "unresolved: readings above U",
+      "n": 148,
+      "row": "NARMS, C. coli",
+      "text": "4"
+     },
+     {
+      "A": 11,
+      "column": "2011",
+      "decision": "unresolved: readings above U",
+      "n": 210,
+      "row": "NARMS, C. coli",
+      "text": "5"
+     },
+     {
+      "A": 22,
+      "column": "2012",
+      "decision": "above",
+      "n": 198,
+      "row": "NARMS, C. coli",
+      "text": "11"
+     },
+     {
+      "A": 19,
+      "column": "2013",
+      "decision": "above",
+      "n": 197,
+      "row": "NARMS, C. coli",
+      "text": "10"
+     },
+     {
+      "A": 17,
+      "column": "2014",
+      "decision": "above",
+      "n": 149,
+      "row": "NARMS, C. coli",
+      "text": "11"
+     },
+     {
+      "A": 4,
+      "column": "2018",
+      "decision": "unresolved: readings above U",
+      "n": 147,
+      "row": "NARMS, C. coli",
+      "text": "3"
+     },
+     {
+      "A": 1,
+      "column": "2016",
+      "decision": "within",
+      "n": 161,
+      "row": "Spain, C. jejuni",
+      "text": "1"
+     },
+     {
+      "A": 0,
+      "column": "2018",
+      "decision": "within",
+      "n": 156,
+      "row": "Spain, C. jejuni",
+      "text": "0"
+     },
+     {
+      "A": 0,
+      "column": "2020",
+      "decision": "within",
+      "n": 170,
+      "row": "Spain, C. jejuni",
+      "text": "0"
+     },
+     {
+      "A": 0,
+      "column": "2022",
+      "decision": "within",
+      "n": 170,
+      "row": "Spain, C. jejuni",
+      "text": "0"
+     },
+     {
+      "A": 0,
+      "column": "2024",
+      "decision": "within",
+      "n": 170,
+      "row": "Spain, C. jejuni",
+      "text": "0"
+     },
+     {
+      "A": 23,
+      "column": "2022",
+      "decision": "above",
+      "n": 92,
+      "row": "Spain, C. coli",
+      "text": "25"
+     },
+     {
+      "A": 19,
+      "column": "2024",
+      "decision": "above",
+      "n": 127,
+      "row": "Spain, C. coli",
+      "text": "15"
+     }
+    ],
+    "title": "$\\mathit{Campylobacter}$, erythromycin, P95"
+   }
+  }
+ }
+}

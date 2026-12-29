@@ -1,6 +1,6 @@
 # What the three counts can show at a fixed concentration
 
-The top-well rule needs three counts at one concentration c: the isolates, the readings above c and those unclear at c. Any c fixed in advance will do, such as a breakpoint, an ECOFF or the top of a panel, with an error of at most 2.5%. Table C of S2 Appendix of the article lists questions that can be answered in this way. This document shows examples in the data of the article.
+The top-well rule needs three counts at one concentration c: the isolates, the readings above c and those unclear at c. Any c fixed in advance will do, such as a breakpoint, an ECOFF or the top of a panel, with an error of at most 2.5%. Table E of S2 Appendix of the article lists questions that can be answered in this way. This document shows examples in the data of the article. The article reports the main ones in its section "The same counts at an ECOFF", and its Fig 7 shows the decisions of Fig A below (drawn by `work/hp/fig_ecoff.py`).
 
 ## 1. Biological patterns
 

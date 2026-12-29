@@ -3,7 +3,7 @@ message: "If you use this code, please cite the article it belongs to (see prefe
 type: software
 title: "Reproducibility package: analysis code for the article 'A rule for deciding whether the MIC90 of a bacterial population lies within the dilution panel'"
 abstract: "Code, derived input data and stored outputs of the article, with one command, python3 reproduce.py, that reruns the analysis and compares every regenerated output with the stored one."
-version: 1.0.7
+version: 1.0.8
 doi: 10.5281/zenodo.25421184
 license: MIT
 repository-code: "https://github.com/maciejkochanowski/panel-mic"

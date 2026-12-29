@@ -1,6 +1,6 @@
 """Every number in the manuscript text must come from out/results.json (directly or by a stated derivation), from
 the other outputs it names (cryptic_unclear_definitions.json, cryptic_one_per_patient.json,
-cryptic_audit.csv, data/narms_strata_audit.csv) or from an explicit list of context numbers (years,
+cryptic_audit.csv, data/narms_strata_audit.csv, s5_results.json, s5_bio_results.json, s5_narms_changes.csv, s5_efsa_groups.csv) or from an explicit list of context numbers (years,
 concentrations, software versions, definitions).
 Usage: python check_numbers.py Manuscript.tex (or .docx) -> lists numbers that are in neither set; exit code 1 if any."""
 import csv
@@ -158,8 +158,79 @@ add(len([g for g in big if g['drug'] == 'INH' and g['old'] == 'above']), 'isonia
 add(len([g for g in big if g['drug'] == 'INH' and g['old'] == 'above' and g['new'] == 'within']), 'isoniazid groups that entered the panel')
 add(min(g['n'] for g in eg if g['prog'] == 'Spain'), 'smallest Spanish group (isolates per round)')
 
+# decisions at the ECOFF (Fig 7 and the section "The same counts at an ECOFF"): s5_results.json, s5_bio_results.json and
+# s5_narms_changes.csv, written by s5_applications.py and s5_biology.py
+S5 = json.load(open(os.path.join(O, 's5_results.json'), encoding='utf-8'))
+SB = json.load(open(os.path.join(O, 's5_bio_results.json'), encoding='utf-8'))
+add(SB['a']['inf_2016']['n'], 'ECOFF: S. Infantis from retail chicken in 2016, isolates')
+add(SB['a']['inf_2016']['A'], 'ECOFF: the same group, isolates above the ECOFF of ciprofloxacin')
+add(SB['a']['years'], 'ECOFF: years with NARMS readings (2002 to 2019 without 2015)')
+assert SB['a']['other_within_years'] == SB['a']['years']       # "in all 17 years"
+add(SB['a']['first_above_all'] - SB['a']['first_above_infantis'], 'ECOFF: years by which Infantis preceded all serovars')
+for v in SB['a']['inf_share_of_above']['2019']:
+    add(v, 'ECOFF: isolates above the ECOFF in 2019, Infantis and all serovars')
+add(SB['b']['above_per_serovar']['Infantis'], 'ECOFF: drugs for which Infantis lay above the ECOFF')
+add(len(SB['b']['drugs']), 'ECOFF: drugs compared between serovars')
+add(len(SB['b']['serovars']), 'ECOFF: serovars compared')
+for v in (min(SB['b']['isolates'].values()), max(SB['b']['isolates'].values())):
+    add(v, 'ECOFF: isolates of the serovars compared, smallest and largest number')
+assert all(v['above'] == v['years'] for k, v in SB['c'].items() if k in ('Retail Chickens', 'Retail Ground Turkey'))
+assert all(v['within'] == v['years'] for k, v in SB['c'].items() if k in ('Retail Ground Beef', 'Retail Pork Chops'))
+jej = [v for k, v in SB['d'].items() if k.endswith('C. jejuni')]
+col = [v for k, v in SB['d'].items() if k.endswith('C. coli')]
+assert all(v['within'] == v['rounds'] for v in jej)             # "in all 17 rounds"
+add(sum(v['rounds'] for v in jej), 'ECOFF: rounds of C. jejuni, all with P95 at or below the ECOFF of erythromycin')
+add(sum(v['above'] for v in col), 'ECOFF: rounds of C. coli with P95 above the ECOFF of erythromycin')
+add(sum(v['rounds'] for v in col), 'ECOFF: rounds of C. coli')
+add(SB['decisions'], 'ECOFF: decisions shown in Fig 7')
+add(S5['tl_series'], 'ECOFF: NARMS series read at a common concentration')
+add(S5['tl_mic90_changes'], 'ECOFF: changes of the MIC90 decision between consecutive decided years')
+add(S5['tl_mic90_changes_confirmed'], 'ECOFF: changes confirmed by the next decided year')
+with open(os.path.join(O, 's5_narms_changes.csv'), encoding='utf-8', newline='') as fh:
+    chg = [r for r in csv.DictReader(fh) if r['percentile'] == 'mic90' and r['confirmed'] == 'True']
+assert len(chg) == S5['tl_mic90_changes_confirmed']
+assert not any(r['plate_change'] == 'True' for r in chg if r['to'] == 'above')    # "both rises on an unchanged plate"
+add(sum(r['to'] == 'above' for r in chg), 'ECOFF: confirmed rises of MIC90')
+add(sum(r['to'] == 'within' for r in chg), 'ECOFF: confirmed falls of MIC90')
+add(sum(r['to'] == 'within' and r['plate_change'] == 'True' for r in chg), 'ECOFF: confirmed falls that came with a new plate design')
+EF = S5['efsa']
+add(EF['groups'], 'EU tables for 2018: groups')
+add(EF['n_ge_368'], 'EU tables for 2018: groups with at least 368 isolates')
+ec, sa = EF['by_organism']['E. coli'], EF['by_organism']['Salmonella']
+for v in (ec['groups'], ec['mic90']['within'], ec['mic90']['above']):
+    add(v, 'EU tables for 2018: indicator E. coli, groups and MIC90 decisions at the ECOFF')
+for v in (sa['groups'], sa['mic90']['unresolved: too few isolates'], sa['median_n']):
+    add(v, 'EU tables for 2018: Salmonella, groups, groups with too few isolates and median isolates')
+with open(os.path.join(O, 's5_efsa_groups.csv'), encoding='utf-8', newline='') as fh:
+    sal_n = [int(r['n']) for r in csv.DictReader(fh) if r['organism'] == 'Salmonella']
+assert len(sal_n) == sa['groups'] and 2 * sum(v < 36 for v in sal_n) > len(sal_n)   # "more than half ... smaller than this minimum"
+
+# exact binomial probabilities quoted in the Discussion
+from math import comb
+
+
+def cdf(k, n, q):
+    """P(X <= k) for X binomial(n, q)."""
+    return sum(comb(n, i) * q ** i * (1 - q) ** (n - i) for i in range(k + 1))
+
+
+# label criterion: the sample MIC90 lies at or below a breakpoint when at most 10% of the isolates read above it
+add(300 // 10, 'label criterion: readings above the breakpoint that the sample MIC90 of 300 isolates allows')
+assert abs(cdf(10, 100, 0.12) - 1 / 3) < 0.005              # "a third of samples of 100 isolates"
+add(round(100 * cdf(30, 300, 0.12)), 'label criterion: 12% above the breakpoint, samples of 300 that meet it, %')
+# lot quality assurance sampling: 44 isolates, decision number 5 (thresholds 5% and 20%), population with 10% resistant
+for v in (44, 20):
+    add(v, 'LQAS plan: isolates and upper threshold (%)')
+add(round(100 * (1 - cdf(4, 44, 0.10))), 'LQAS plan: a population with 10% resistant classified as high, %')
+w44 = max(k for k in range(-1, 45) if k < 0 or cdf(k, 44, 0.10) <= 0.025)
+b44 = min(k for k in range(0, 46) if 1 - cdf(k - 1, 44, 0.10) <= 0.025)
+add(round(100 * (cdf(b44 - 1, 44, 0.10) - (cdf(w44, 44, 0.10) if w44 >= 0 else 0))), 'the rule on 44 isolates, 10% above c: unresolved, %')
+# survey cited as an example of small groups (isolates of two species)
+for v in (29, 37):
+    add(v, 'survey of respiratory pathogens: isolates of H. somni and G. parasuis')
+
 CONTEXT = {
-    'years': [1989, 1934, 1936, 1941, 1983, 1981, 2002, 2010, 2013, 2016, 2018, 2020, 2021, 2022, 2024, 2025, 2026, 2028, 2034, 2017, 2019, 2023, 2014, 2007, 1965],
+    'years': [2015, 1989, 1934, 1936, 1941, 1983, 1981, 2002, 2010, 2013, 2016, 2018, 2020, 2021, 2022, 2024, 2025, 2026, 2028, 2034, 2017, 2019, 2023, 2014, 2007, 1965],
     'percentile orders and definitions': [90, 95, 99, 0.9, 0.90, 0.95, 0.99, 50, 10, 2.5, 5, 0.025, 1, 2, 3, 4, 6, 7, 8, 3, 50],
     'ceilings and concentrations (mg/L, from the plate designs)': [4, 8, 16, 32, 64, 128, 512],
     'software versions': [3.13, 18, 1.18, 2.5, 3.0, 3.1, 3.11, 2.2, 2.1, 5.5, 6.2],

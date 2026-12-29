@@ -257,6 +257,8 @@ MAIN = [
          reads=[OUT + n for n in S5_APPLICATIONS[1:] + S5_BIOLOGY[1:5]],
          saved=[FIG + n + '.png' for n in ('S5_FigA_biology', 'S5_FigB_timelines', 'S5_FigC_practice')], readme=R4,
          note='Figures A to C of docs/fixed_concentration.md; the values they draw are the compared tables of steps 25a and 25b.'),
+    Step('25d', 'fig_ecoff', 'work/hp/fig_ecoff.py', reads=[OUT + n for n in S5_BIOLOGY[1:5]],
+         writes=[_o('fig_ecoff_facts.json', ['Fig 7'], pointers={'Fig 7': '/Fig7'})], saved=_figure('Fig7'), readme=R4),
     Step('26', 'narms_recount', 'work/hp/narms_recount.py', reads=[NARMS_RAW, REGISTRY, AUDIT], seconds=4, readme=R5,
          expects=[Expect('strata only in one of the two counts, strata with different n, A or M',
                          r'^strata only in one of the two: (\d+) \| strata with different n/A/M: (\d+)\s*$', ('0', '0'))]),

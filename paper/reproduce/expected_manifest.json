@@ -2,7 +2,7 @@
  "schema": 1,
  "written_by": "python3 -m reproduce.manifest",
  "tolerance_relative": 1e-12,
- "s2_tree_sha256": "e745836e23c78173167637896537d29f0bbb61d3cc6a07b9d87a4a4609d4d3dc",
+ "s2_tree_sha256": "faceefbcab945f2e07caf5e0a0300bc4ebb99f585eaa0034f67def9b39edd518",
  "s2_tree": {
   "LICENSE": {
    "sha256": "ad3ac474c738a7fbbd6dae9bfd003bcbb5675042bb126722799bfcc7a02584f3",
@@ -101,8 +101,8 @@
    "bytes": 919
   },
   "work/hp/check_numbers.py": {
-   "sha256": "a58d939e2e4061322416d3796aef82df4823fc1c9f490c9546e792a418ed1c35",
-   "bytes": 13111
+   "sha256": "b13ef3cd8b864112c3323fb3dfb09625bba7c5a202a3a64847700a2148a459b4",
+   "bytes": 18545
   },
   "work/hp/check_page.js": {
    "sha256": "1895ac72c17ebc59a7ffec46b2fe3f145041aa4417adad841ba747795de4e056",
@@ -215,6 +215,10 @@
   "work/hp/fig_design_groups.py": {
    "sha256": "38148494ac6bef2c9aa3871cc4683e9a539ef27934a3f91918f0bc31755816fd",
    "bytes": 24076
+  },
+  "work/hp/fig_ecoff.py": {
+   "sha256": "7a6f8f82d661f57dac8e89f2fb79d5380333b848cce03c54312fe0dc8524ea47",
+   "bytes": 9437
   },
   "work/hp/figures_plos.py": {
    "sha256": "db72ddef1c5a9e446fcbf7609a14323add05e1b89ca5a5c21aa453344a3e7aeb",
@@ -375,6 +379,10 @@
   "work/hp/out/fig_design_groups_facts.json": {
    "sha256": "fba2286082badd0902c4ca6c163e0154227fe3653c9ef4a78da2ae4680fa46a0",
    "bytes": 6259
+  },
+  "work/hp/out/fig_ecoff_facts.json": {
+   "sha256": "abda2efb38e736a211d52fad0ec9f064acf617b17e99064892211aae812a17e2",
+   "bytes": 31223
   },
   "work/hp/out/figures_plos_facts.json": {
    "sha256": "34676616e7166249c1f9c3cc948de7f39b43d4321df98651caf16d2e7df7e939",
@@ -1045,6 +1053,17 @@
    "bytes": 6259,
    "reference": "the reproducibility package"
   },
+  "work/hp/out/fig_ecoff_facts.json": {
+   "kind": "json",
+   "compare": "bytes, then values",
+   "step": "25d",
+   "source": [
+    "Fig 7"
+   ],
+   "sha256": "abda2efb38e736a211d52fad0ec9f064acf617b17e99064892211aae812a17e2",
+   "bytes": 31223,
+   "reference": "the reproducibility package"
+  },
   "work/hp/out/figures_plos_facts.json": {
    "kind": "json",
    "compare": "bytes, then values",
@@ -1590,6 +1609,9 @@
    "work/hp/out/s5_bio_c_hosts.csv",
    "work/hp/out/s5_bio_d_species.csv",
    "work/hp/out/s5_bio_scan_sources.csv"
+  ],
+  "Fig 7": [
+   "work/hp/out/fig_ecoff_facts.json"
   ],
   "README step 6": [
    "work/hp/out/cryptic_analysis3.csv",
