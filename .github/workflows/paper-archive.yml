@@ -1,10 +1,13 @@
 name: paper-archive
 
 # Archives the reproducibility package of the article, the folder paper/ of the branch paper, on Zenodo: the files
-# of that folder at one commit as a ZIP file, with its SHA-256. If paper/CITATION.cff of that commit cites a DOI, it
-# is the concept DOI of the record and the files become its next version; if it cites none, they become the first
-# version of a new record. The version is the one of paper/CITATION.cff and the metadata are those of
-# paper/.zenodo.json at that commit. Run by hand.
+# of that folder at one commit as a ZIP file, the Docker image (linux/amd64) that its Dockerfile builds from these
+# files, and the SHA-256 of both. The image is saved as a file and loaded again from it, and a standard run of
+# reproduce.py is made in it (about 70 minutes); nothing is archived if an output differs or a script fails. If
+# paper/CITATION.cff of that commit cites a DOI, it is the concept DOI of the record and the files become its next
+# version; if it cites none, they become the first version of a new record. The version is the one of
+# paper/CITATION.cff and the metadata are those of paper/.zenodo.json at that commit. Run by hand. If only the job
+# zenodo fails, "Re-run failed jobs" uses the files of the job package again.
 
 on:
   workflow_dispatch:
@@ -17,21 +20,24 @@ on:
 permissions:
   contents: read
 
+defaults:
+  run:
+    shell: bash
+
 jobs:
-  zenodo:
+  package:
     runs-on: ubuntu-24.04
+    timeout-minutes: 240
     env:
       COMMIT: ${{ inputs.commit }}
+    outputs:
+      version: ${{ steps.v.outputs.version }}
     steps:
-      - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with:
           ref: paper
           path: paper-branch
           fetch-depth: 0
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
       - name: The commit is on the branch paper; its version
         id: v
         run: |
@@ -40,27 +46,76 @@ jobs:
           VERSION=$(git -C paper-branch show "$COMMIT:paper/CITATION.cff" | sed -n 's/^version: *"\{0,1\}\([^"]*\)"\{0,1\} *$/\1/p')
           [[ -n "$VERSION" ]]
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          echo "PACKAGE=reproducibility-package-$VERSION" >> "$GITHUB_ENV"
+          echo "IMAGE_FILE=panel-mic-paper_${VERSION}_docker_linux-amd64.tar.gz" >> "$GITHUB_ENV"
       - name: Pack the folder paper/ of the commit
-        env:
-          VERSION: ${{ steps.v.outputs.version }}
         run: |
-          mkdir out
-          git -C paper-branch archive --format=zip --prefix="reproducibility-package-$VERSION/" \
-            --output="$PWD/out/reproducibility-package-$VERSION.zip" "$COMMIT:paper"
-          git -C paper-branch show "$COMMIT:paper/.zenodo.json" > zenodo.json
-          git -C paper-branch show "$COMMIT:paper/CITATION.cff" > citation.cff
-          (cd out && sha256sum "reproducibility-package-$VERSION.zip" > SHA256SUMS.txt && cat SHA256SUMS.txt)
-          ls -l out
+          mkdir -p upload/files
+          git -C paper-branch archive --format=zip --prefix="$PACKAGE/" \
+            --output="$PWD/upload/files/$PACKAGE.zip" "$COMMIT:paper"
+          git -C paper-branch show "$COMMIT:paper/.zenodo.json" > upload/zenodo.json
+          git -C paper-branch show "$COMMIT:paper/CITATION.cff" > upload/citation.cff
+      - name: Build the image from the packed files
+        run: |
+          unzip -q "upload/files/$PACKAGE.zip" -d unpacked
+          docker build --platform linux/amd64 --target analysis --progress plain \
+            --tag "panel-mic-paper:$VERSION" --tag panel-mic-paper:analysis "unpacked/$PACKAGE"
+      - name: Save the image
+        run: |
+          docker save "panel-mic-paper:$VERSION" panel-mic-paper:analysis | gzip -n -9 > "upload/files/$IMAGE_FILE"
+          (cd upload/files && sha256sum "$PACKAGE.zip" "$IMAGE_FILE" > SHA256SUMS.txt && cat SHA256SUMS.txt)
+          ls -l upload/files
+      - name: Load the saved file and make a standard run in it
+        run: |
+          docker image rm "panel-mic-paper:$VERSION" panel-mic-paper:analysis
+          docker load --input "upload/files/$IMAGE_FILE"
+          docker image inspect "panel-mic-paper:$VERSION" --format '{{.Id}} {{.Os}}/{{.Architecture}}'
+          mkdir report
+          # The command of paper/README.md. It exits with 0 only when no output differs and no script failed.
+          docker run --rm --user "$(id -u):$(id -g)" --volume "$PWD/report:/report" panel-mic-paper:analysis
+      - name: Report in the summary of the job
+        if: always()
+        run: |
+          if [ -f report/report.md ]; then cat report/report.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package
+          path: upload/
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+
+  zenodo:
+    needs: package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      COMMIT: ${{ inputs.commit }}
+      VERSION: ${{ needs.package.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: package
+          path: upload
+      - name: Check the files
+        run: |
+          cd upload/files
+          sha256sum --check SHA256SUMS.txt
+          ls -l
       - name: Archive on Zenodo
         env:
           ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
-          VERSION: ${{ steps.v.outputs.version }}
         run: |
           URL="${{ github.server_url }}/${{ github.repository }}/tree/$COMMIT/paper"
-          if ! grep -q '^doi:' citation.cff; then
-            python tools/zenodo_release.py create --metadata zenodo.json --version "$VERSION" \
-              --date "$(date -u +%F)" --tag-url "$URL" out/*
+          if ! grep -q '^doi:' upload/citation.cff; then
+            python tools/zenodo_release.py create --metadata upload/zenodo.json --version "$VERSION" \
+              --date "$(date -u +%F)" --tag-url "$URL" upload/files/*
           else
-            python tools/zenodo_release.py publish --citation citation.cff --metadata zenodo.json \
-              --version "$VERSION" --date "$(date -u +%F)" --tag-url "$URL" out/*
+            python tools/zenodo_release.py publish --citation upload/citation.cff --metadata upload/zenodo.json \
+              --version "$VERSION" --date "$(date -u +%F)" --tag-url "$URL" upload/files/*
           fi

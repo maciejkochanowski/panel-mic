@@ -1,5 +1,9 @@
 # Changes
 
+## After 3.1.4 (repository only, no change to the package)
+
+- `.github/workflows/paper-archive.yml` archives with the reproducibility package of the article the Docker image that its `Dockerfile` builds, ready to load (`panel-mic-paper_<version>_docker_linux-amd64.tar.gz`). The saved image is loaded again and a standard run of `reproduce.py` is made in it; nothing is archived if an output differs or a script fails.
+
 ## 3.1.4 (2026-12-23)
 
 The decisions, the thresholds, the sample values, the intervals and the next steps are those of 3.1.3. The texts follow the present version of the article, and the calculator page has the two planning functions of the article.
