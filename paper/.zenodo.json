@@ -18,7 +18,7 @@
     "dilution panel",
     "reproducibility"
   ],
-  "files_note": "The folder paper/ of the branch paper of the Panel-MIC repository at the commit linked below, as a ZIP file; README.md in it explains how to rerun the analysis. SHA256SUMS.txt gives the SHA-256 of the ZIP file.",
+  "files_note": "The folder paper/ of the branch paper of the Panel-MIC repository at the commit linked below, as a ZIP file; README.md in it explains how to rerun the analysis. The file whose name ends in .tar.gz is the Docker image (linux/amd64) built from this folder, with Python and every library in fixed versions; it was archived after a standard run of reproduce.py in it, in which no output differed (docker load --input FILE; see README.md). SHA256SUMS.txt gives the SHA-256 of both files.",
   "related_identifiers": [
     {
       "identifier": "10.5281/zenodo.25501144",

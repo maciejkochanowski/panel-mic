@@ -54,6 +54,12 @@ With Docker no Python environment has to be installed. The `Dockerfile` of this 
     mkdir -p reproduce_report
     docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/reproduce_report:/report" panel-mic-paper:analysis
 
+The Zenodo record of this package (doi:10.5281/zenodo.25421184) also holds this image ready to use, as the file `panel-mic-paper_<version>_docker_linux-amd64.tar.gz`, where `<version>` is the version in `CITATION.cff`. Loading it takes the place of the first command and needs neither Docker Hub, nor PyPI, nor the Debian archive:
+
+    docker load --input panel-mic-paper_<version>_docker_linux-amd64.tar.gz
+
+It is archived only after a standard run in the image loaded from this file, in which no output differed and no script failed. The raw CRyPTIC files are not in the image.
+
 The report is written to `/report` in the container, which is the folder `reproduce_report/` here. Options of `reproduce.py` are added at the end of the `docker run` line. The raw CRyPTIC files are looked for in `/cryptic` and downloaded when they are absent. To run without network, mount a folder that holds them:
 
     docker run --rm --network none --user "$(id -u):$(id -g)" -v "$PWD/reproduce_report:/report" -v "$PWD/data/cryptic:/cryptic:ro" panel-mic-paper:analysis --offline
