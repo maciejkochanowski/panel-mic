@@ -26,6 +26,11 @@
       "sha256": "efc514be429bacba968c2c4bbcc16fa57e9c38b902824d0f361c430cfcfde4dc"
      },
      {
+      "kind": "line",
+      "n": 2,
+      "sha256": "4e870d5ff306ba281f4c37527ded36503b708b3aaf24aaa0b009b0f6d309554a"
+     },
+     {
       "kind": "FillBetweenPolyCollection",
       "n": 913,
       "sha256": "cd6a771d1d21a85cd7bcc9571aae7acf2544a6861c0770c22b6bc883cf2421a1"
@@ -49,6 +54,11 @@
       "kind": "PathCollection",
       "n": 208,
       "sha256": "93a60447946975f62fe83e18b2ad33033bbccc13a83ff080314bfdea91668cf9"
+     },
+     {
+      "kind": "PathCollection",
+      "n": 26,
+      "sha256": "69295ff0c5dfdc59b44f8b63c3aaf990179664d06cbde6768b654c07cd5cf9e1"
      },
      {
       "kind": "PathCollection",

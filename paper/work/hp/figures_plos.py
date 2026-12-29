@@ -140,7 +140,8 @@ for ax, (p, nm, key) in zip(axes, [(0.9, 'MIC90', '0.9'), (0.95, 'P95', '0.95'),
     ax.set_xlabel('Isolates in group (n)')
     ax.set_title(nm, fontsize=8.5, pad=11)
 axes[0].set_ylabel('Readings above U or unclear (%)')
-# the five groups of Fig 2 (worked examples), labelled by drug, at their counts as reported (primary analysis)
+# the five groups of Fig 2 (worked examples), labelled by drug, at their counts as reported (primary analysis); for
+# ethionamide, the unclear readings of Fig 2E are added below
 LABEL_POS = dict(within=(1.25, -1.2, 'left'), above=(1.25, -4.5, 'left'), unresolved_above_U=(1.25, 0.6, 'left'),
                  too_few=(0.80, 2.0, 'right'), unclear=(0.80, 2.4, 'right'))   # (x factor, y offset in %, alignment)
 for key, (fx, dy, ha) in LABEL_POS.items():
@@ -149,6 +150,14 @@ for key, (fx, dy, ha) in LABEL_POS.items():
     axes[0].scatter([x], [y], s=26, facecolors='white', edgecolors=K, marker='o', lw=0.9, zorder=6, clip_on=False)
     axes[0].text(x * fx, y + dy, ex['group'].split(', ')[1], fontsize=FS, ha=ha, va='center', zorder=7,
                  bbox=dict(boxstyle='square,pad=0.1', fc='white', ec='none', alpha=0.85))
+# ethionamide (Fig 2E): the circle is A/n, the readings above U alone; a line leads up to a dot at (A + M)/n, with the
+# 50 low-quality readings at U counted as unclear. The range between them crosses both boundaries: unresolved.
+ex = R['worked_examples']['unclear']
+M_ETH = ex['M_s2']
+y0, y1 = 100 * ex['A'] / ex['n'], 100 * (ex['A'] + M_ETH) / ex['n']
+assert ex['A'] + M_ETH > max_possible_for_within(ex['n'], 0.9) and ex['A'] < min_definite_for_above(ex['n'], 0.9)
+axes[0].plot([ex['n']] * 2, [y0, y1], color=K, lw=0.9, zorder=5.5, solid_capstyle='butt')
+axes[0].scatter([ex['n']], [y1], s=14, c=K, marker='o', lw=0, zorder=6)
 axes[0].text(2.6, 44, 'above', fontsize=FS)
 axes[0].text(2.6, 22, 'unresolved', fontsize=FS)
 axes[0].text(1900, 2.0, 'within', fontsize=FS, ha='right', zorder=5, bbox=dict(boxstyle='square,pad=0.15', fc='white', ec='none', alpha=0.85))

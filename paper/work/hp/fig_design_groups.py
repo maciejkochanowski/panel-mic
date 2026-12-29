@@ -439,7 +439,7 @@ GX, TX, GW, GH, KEY_LINE, KEY_GAP = 0.12, LETTER_DX, 0.13, 0.16, 0.135, 0.07
 y = kh - 0.02
 for glyph, lines in [('open', ['isolates inhibited at this concentration']), ('dark', ['A: growth in every well (>U)']),
                      ('hatch', ['M: unclear at the top well, may lie on either side of U']), ('triangle', ['sample MIC90']),
-                     ('marks', ['Table 1 values for n: within if A + M ≤ lower mark,', 'above if A ≥ upper mark']),
+                     ('marks', ['Thresholds for n: within if A + M ≤ lower mark,', 'above if A ≥ upper mark']),
                      ('dashed', ['highest tested concentration U'])]:
     yc = y - len(lines) * KEY_LINE / 2
     if glyph in ('open', 'dark', 'hatch'):

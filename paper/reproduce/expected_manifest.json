@@ -2,7 +2,7 @@
  "schema": 1,
  "written_by": "python3 -m reproduce.manifest",
  "tolerance_relative": 1e-12,
- "s2_tree_sha256": "5812b785729ae2f2d7d4ff9b54d3c039c4882b9863f30555cbe7213cdd2ac92c",
+ "s2_tree_sha256": "e745836e23c78173167637896537d29f0bbb61d3cc6a07b9d87a4a4609d4d3dc",
  "s2_tree": {
   "LICENSE": {
    "sha256": "ad3ac474c738a7fbbd6dae9bfd003bcbb5675042bb126722799bfcc7a02584f3",
@@ -213,12 +213,12 @@
    "bytes": 1970
   },
   "work/hp/fig_design_groups.py": {
-   "sha256": "d565a6b9985567d13262e1a6d05d1277257315cf36173eab2ac697bb9fd048f8",
-   "bytes": 24080
+   "sha256": "38148494ac6bef2c9aa3871cc4683e9a539ef27934a3f91918f0bc31755816fd",
+   "bytes": 24076
   },
   "work/hp/figures_plos.py": {
-   "sha256": "c666412fa9cd5f55e0c4a21688aaf3586522dd804429265fbec0cf4bc9cd395f",
-   "bytes": 17957
+   "sha256": "db72ddef1c5a9e446fcbf7609a14323add05e1b89ca5a5c21aa453344a3e7aeb",
+   "bytes": 18654
   },
   "work/hp/guarantees.py": {
    "sha256": "fa220cdb54665ab89beb76331c06eeb365723689c4b920ef633ce2accdd6ba13",
@@ -373,12 +373,12 @@
    "bytes": 6739
   },
   "work/hp/out/fig_design_groups_facts.json": {
-   "sha256": "60ff6954338ee117d91d62da88ae52a5dccd9b3b7d9e0e7f12fa951ab4c64d30",
-   "bytes": 6263
+   "sha256": "fba2286082badd0902c4ca6c163e0154227fe3653c9ef4a78da2ae4680fa46a0",
+   "bytes": 6259
   },
   "work/hp/out/figures_plos_facts.json": {
-   "sha256": "0ea151b149d49a63ff33cbb5f5003ccd417d66a8cfd552e2cf032f4167fc8ca1",
-   "bytes": 15288
+   "sha256": "34676616e7166249c1f9c3cc948de7f39b43d4321df98651caf16d2e7df7e939",
+   "bytes": 15567
   },
   "work/hp/out/narms_contractions.csv": {
    "sha256": "b6e9e97185a0f978a70a87e9dd9cb19416a8c1f9df58851ee884825c29c4905c",
@@ -1041,8 +1041,8 @@
     "Fig 1",
     "Fig 2"
    ],
-   "sha256": "60ff6954338ee117d91d62da88ae52a5dccd9b3b7d9e0e7f12fa951ab4c64d30",
-   "bytes": 6263,
+   "sha256": "fba2286082badd0902c4ca6c163e0154227fe3653c9ef4a78da2ae4680fa46a0",
+   "bytes": 6259,
    "reference": "the reproducibility package"
   },
   "work/hp/out/figures_plos_facts.json": {
@@ -1055,8 +1055,8 @@
     "Fig 5",
     "Fig 6"
    ],
-   "sha256": "0ea151b149d49a63ff33cbb5f5003ccd417d66a8cfd552e2cf032f4167fc8ca1",
-   "bytes": 15288,
+   "sha256": "34676616e7166249c1f9c3cc948de7f39b43d4321df98651caf16d2e7df7e939",
+   "bytes": 15567,
    "reference": "the reproducibility package"
   },
   "work/hp/out/narms_contractions.csv": {

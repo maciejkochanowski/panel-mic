@@ -299,7 +299,7 @@
    "A: growth in every well (>U)",
    "M: unclear at the top well, may lie on either side of U",
    "sample MIC90",
-   "Table 1 values for n: within if A + M \u2264 lower mark,",
+   "Thresholds for n: within if A + M \u2264 lower mark,",
    "above if A \u2265 upper mark",
    "highest tested concentration U",
    "A",
