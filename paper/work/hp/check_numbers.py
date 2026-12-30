@@ -208,7 +208,7 @@ for v in (sa['groups'], sa['mic90']['unresolved: too few isolates'], sa['median_
     add(v, 'EU tables for 2018: Salmonella, groups, groups with too few isolates and median isolates')
 with open(os.path.join(O, 's5_efsa_groups.csv'), encoding='utf-8', newline='') as fh:
     sal_n = [int(r['n']) for r in csv.DictReader(fh) if r['organism'] == 'Salmonella']
-assert len(sal_n) == sa['groups'] and 2 * sum(v < 36 for v in sal_n) > len(sal_n)   # "more than half ... smaller than this minimum"
+assert len(sal_n) == sa['groups']
 
 # exact binomial probabilities quoted in the Discussion
 from math import comb

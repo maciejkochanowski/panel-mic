@@ -2,7 +2,7 @@
  "schema": 1,
  "written_by": "python3 -m reproduce.manifest",
  "tolerance_relative": 1e-12,
- "s2_tree_sha256": "2c8e27dfac94e8842d502e72d0845f8c51bc1b7155c9c09004e9b4859acaa429",
+ "s2_tree_sha256": "258990b87fc0db0729dd956a5ebbbcf9d7b9f21b6a14a93e61cb73caacd3f9fc",
  "s2_tree": {
   "LICENSE": {
    "sha256": "ad3ac474c738a7fbbd6dae9bfd003bcbb5675042bb126722799bfcc7a02584f3",
@@ -101,8 +101,8 @@
    "bytes": 919
   },
   "work/hp/check_numbers.py": {
-   "sha256": "51743d84e835df3a49e1de959a1919d4c9b109c1cda26f9b7b48d8129b7f4cae",
-   "bytes": 19298
+   "sha256": "bef9ed09835b483ce1bae6678ed8123dc7aab1d49c9229592b38f99e227a4517",
+   "bytes": 19199
   },
   "work/hp/check_page.js": {
    "sha256": "1895ac72c17ebc59a7ffec46b2fe3f145041aa4417adad841ba747795de4e056",
