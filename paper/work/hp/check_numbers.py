@@ -233,9 +233,10 @@ add(round(100 * (1 - cdf(4, 44, 0.10))), 'LQAS plan: a population with 10% resis
 w44 = max(k for k in range(-1, 45) if k < 0 or cdf(k, 44, 0.10) <= 0.025)
 b44 = min(k for k in range(0, 46) if 1 - cdf(k - 1, 44, 0.10) <= 0.025)
 add(round(100 * (cdf(b44 - 1, 44, 0.10) - (cdf(w44, 44, 0.10) if w44 >= 0 else 0))), 'the rule on 44 isolates, 10% above c: unresolved, %')
-# survey cited as an example of small groups (isolates of two species)
+# examples of small groups: 29 isolates, too few for MIC90, and 37, enough only without a reading above U
+assert 0.9 ** 29 > 0.025 >= 0.9 ** 37 and cdf(1, 37, 0.10) > 0.025
 for v in (29, 37):
-    add(v, 'survey of respiratory pathogens: isolates of H. somni and G. parasuis')
+    add(v, 'examples of small groups, isolates')
 
 CONTEXT = {
     'years': [2015, 1989, 1934, 1936, 1941, 1983, 1981, 2002, 2010, 2013, 2016, 2018, 2020, 2021, 2022, 2024, 2025, 2026, 2028, 2034, 2017, 2019, 2023, 2014, 2007, 1965],
